@@ -2,7 +2,7 @@
 // All rights reserved.
 //
 // Filename: workbench_message.proto
-// Description: 算法预测工作台读模型与写请求（Portal /api/v2/workbench/）
+// Description: 门户「场站查看」消息
 //
 // http://www.sfere-elec.com/
 
@@ -10,1473 +10,579 @@
 // @generated from file workbench/workbench_message.proto (package fusion.ai.proto.workbench, syntax proto3)
 /* eslint-disable */
 
-import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import { enumDesc, fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
+import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../buf/validate/validate_pb";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file workbench/workbench_message.proto.
  */
 export const file_workbench_workbench_message: GenFile = /*@__PURE__*/
-  fileDesc("CiF3b3JrYmVuY2gvd29ya2JlbmNoX21lc3NhZ2UucHJvdG8SGWZ1c2lvbi5haS5wcm90by53b3JrYmVuY2gioAEKC0dhcEludGVydmFsEhoKCHN0YXJ0X21zGAEgASgDUghzdGFydF9tcxIWCgZlbmRfbXMYAiABKANSBmVuZF9tcxImCg5taXNzaW5nX3BvaW50cxgDIAEoBVIObWlzc2luZ19wb2ludHMSDwoHZGlzcGxheRgEIAEoCRIkCg1iYWNrZmlsbF9ocmVmGAUgASgJUg1iYWNrZmlsbF9ocmVmIlQKDUNvdmVyYWdlUG9pbnQSFAoFdHNfbXMYASABKANSBXRzX21zEhIKBXZhbHVlGAIgASgBSACIAQESDwoHcHJlc2VudBgDIAEoCEIICgZfdmFsdWUiowIKDENvdmVyYWdlQmFuZBI7CgRraW5kGAEgASgOMi0uZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5Db3ZlcmFnZVNlcmllc0tpbmQSJgoOY292ZXJhZ2VfcmF0aW8YAiABKAFSDmNvdmVyYWdlX3JhdGlvEhoKCGdyaWRfbWluGAMgASgFUghncmlkX21pbhIiCgxzb3VyY2VfbGFiZWwYBCABKAlSDHNvdXJjZV9sYWJlbBI4CgZwb2ludHMYBSADKAsyKC5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLkNvdmVyYWdlUG9pbnQSNAoEZ2FwcxgGIAMoCzImLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guR2FwSW50ZXJ2YWwi5gIKDkRhdGFSZWFkeUNoZWNrEigKD3JlZ2lzdHJhdGlvbl9pZBgBIAEoCVIPcmVnaXN0cmF0aW9uX2lkEhwKCWV2YWxfZGF0ZRgCIAEoCVIJZXZhbF9kYXRlEhAKCHRpbWV6b25lGAMgASgJEjsKBnN0YXR1cxgEIAEoDjIrLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guUmVhZHlDaGVja1N0YXR1cxI2CgVwb3dlchgFIAEoCzInLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guQ292ZXJhZ2VCYW5kEj0KB3dlYXRoZXIYBiABKAsyJy5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLkNvdmVyYWdlQmFuZEgAiAEBEjoKCmNoZWNrZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUgpjaGVja2VkX2F0QgoKCF93ZWF0aGVyItgCCg9GdXNpb25Nb2RlbFZpZXcSKAoPcmVnaXN0cmF0aW9uX2lkGAEgASgJUg9yZWdpc3RyYXRpb25faWQSHAoJbW9kZWxfa2V5GAIgASgJUgltb2RlbF9rZXkSDwoHdmVyc2lvbhgDIAEoCRI7CgZzdGF0dXMYBCABKA4yKy5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLk1vZGVsUmVhZHlTdGF0dXMSLQoPbGFzdF90cmFpbmVkX2F0GAUgASgJSABSD2xhc3RfdHJhaW5lZF9hdIgBARInCgxhcnRpZmFjdF91cmkYBiABKAlIAVIMYXJ0aWZhY3RfdXJpiAEBEjIKFGN1cnJlbnRfdHJhaW5fam9iX2lkGAcgASgJUhRjdXJyZW50X3RyYWluX2pvYl9pZEISChBfbGFzdF90cmFpbmVkX2F0Qg8KDV9hcnRpZmFjdF91cmkiRAoMVHJhaW5Mb2dMaW5lEgsKA3NlcRgBIAEoAxIKCgJ0cxgCIAEoCRINCgVsZXZlbBgDIAEoCRIMCgRsaW5lGAQgASgJIsICCgxUcmFpbkpvYlZpZXcSFgoGam9iX2lkGAEgASgJUgZqb2JfaWQSKAoPcmVnaXN0cmF0aW9uX2lkGAIgASgJUg9yZWdpc3RyYXRpb25faWQSNAoGc3RhdHVzGAMgASgOMiQuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5Kb2JTdGF0dXMSIwoKc3RhcnRlZF9hdBgEIAEoCUgAUgpzdGFydGVkX2F0iAEBEiUKC2ZpbmlzaGVkX2F0GAUgASgJSAFSC2ZpbmlzaGVkX2F0iAEBEhgKB2xvZ19zZXEYBiABKANSB2xvZ19zZXESNQoEbG9ncxgHIAMoCzInLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guVHJhaW5Mb2dMaW5lQg0KC19zdGFydGVkX2F0Qg4KDF9maW5pc2hlZF9hdCK3BQoOUHJlZGljdEpvYlZpZXcSFgoGam9iX2lkGAEgASgJUgZqb2JfaWQSKAoPcmVnaXN0cmF0aW9uX2lkGAIgASgJUg9yZWdpc3RyYXRpb25faWQSNAoGc3RhdHVzGAMgASgOMiQuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5Kb2JTdGF0dXMSIgoMcHJvZ3Jlc3NfcGN0GAQgASgFUgxwcm9ncmVzc19wY3QSDQoFc3RhZ2UYBSABKAkSRQoGc3RhZ2VzGAYgAygLMjUuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5QcmVkaWN0Sm9iVmlldy5TdGFnZXNFbnRyeRIcCglldmFsX2RhdGUYByABKAlSCWV2YWxfZGF0ZRIeCgpkYXlfb2Zmc2V0GAggASgFUgpkYXlfb2Zmc2V0EigKD2dyYW51bGFyaXR5X21pbhgJIAEoBVIPZ3JhbnVsYXJpdHlfbWluEiQKDWhvcml6b25faG91cnMYCiABKAVSDWhvcml6b25faG91cnMSGgoIbW9kZWxfaWQYCyABKAlSCG1vZGVsX2lkEg8KB21lc3NhZ2UYDCABKAkSIwoKc3RhcnRlZF9hdBgNIAEoCUgAUgpzdGFydGVkX2F0iAEBEiUKC2ZpbmlzaGVkX2F0GA4gASgJSAFSC2ZpbmlzaGVkX2F0iAEBEiMKCnVwZGF0ZWRfYXQYDyABKAlIAlIKdXBkYXRlZF9hdIgBARpZCgtTdGFnZXNFbnRyeRILCgNrZXkYASABKAkSOQoFdmFsdWUYAiABKA4yKi5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLlN0YWdlU3RlcFN0YXR1czoCOAFCDQoLX3N0YXJ0ZWRfYXRCDgoMX2ZpbmlzaGVkX2F0Qg0KC191cGRhdGVkX2F0Io4BCgtTZXJpZXNQb2ludBIUCgV0c19tcxgBIAEoA1IFdHNfbXMSJwoMcHJlZGljdGVkX2t3GAIgASgBSABSDHByZWRpY3RlZF9rd4gBARIhCglhY3R1YWxfa3cYAyABKAFIAVIJYWN0dWFsX2t3iAEBQg8KDV9wcmVkaWN0ZWRfa3dCDAoKX2FjdHVhbF9rdyKmAgoNRXZhbERheVNlcmllcxIoCg9yZWdpc3RyYXRpb25faWQYASABKAlSD3JlZ2lzdHJhdGlvbl9pZBIcCglldmFsX2RhdGUYAiABKAlSCWV2YWxfZGF0ZRIQCgh0aW1lem9uZRgDIAEoCRIoCg9ncmFudWxhcml0eV9taW4YBCABKAVSD2dyYW51bGFyaXR5X21pbhIcCgltb2RlbF9rZXkYBSABKAlSCW1vZGVsX2tleRIpCg1tb2RlbF92ZXJzaW9uGAYgASgJSABSDW1vZGVsX3ZlcnNpb26IAQESNgoGcG9pbnRzGAcgAygLMiYuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5TZXJpZXNQb2ludEIQCg5fbW9kZWxfdmVyc2lvbiKIAwoORXZhbERheU1ldHJpY3MSKAoPcmVnaXN0cmF0aW9uX2lkGAEgASgJUg9yZWdpc3RyYXRpb25faWQSHAoJZXZhbF9kYXRlGAIgASgJUglldmFsX2RhdGUSHAoJbW9kZWxfa2V5GAMgASgJUgltb2RlbF9rZXkSKQoNbW9kZWxfdmVyc2lvbhgEIAEoCUgAUg1tb2RlbF92ZXJzaW9uiAEBEhEKBG1hcGUYBSABKAFIAYgBARIRCgRybXNlGAYgASgBSAKIAQESEAoDbWFlGAcgASgBSAOIAQESEgoFc21hcGUYCCABKAFIBIgBARIhCglwYXNzX3JhdGUYCSABKAFIBVIJcGFzc19yYXRliAEBEiMKCm1hcGVfZGVsdGEYCiABKAFIBlIKbWFwZV9kZWx0YYgBAUIQCg5fbW9kZWxfdmVyc2lvbkIHCgVfbWFwZUIHCgVfcm1zZUIGCgRfbWFlQggKBl9zbWFwZUIMCgpfcGFzc19yYXRlQg0KC19tYXBlX2RlbHRhImkKEUV2YWxEYXlNZXRyaWNzUm93EhwKCWV2YWxfZGF0ZRgBIAEoCVIJZXZhbF9kYXRlEhEKBG1hcGUYAiABKAFIAIgBARIRCgRybXNlGAMgASgBSAGIAQFCBwoFX21hcGVCBwoFX3Jtc2UiiwEKEkV2YWxEYXlNZXRyaWNzUGFnZRI6CgRyb3dzGAEgAygLMiwuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5FdmFsRGF5TWV0cmljc1JvdxINCgV0b3RhbBgCIAEoBRIMCgRwYWdlGAMgASgFEhwKCXBhZ2Vfc2l6ZRgEIAEoBVIJcGFnZV9zaXplIuUBChhHZXREYXRhUmVhZHlDaGVja1JlcXVlc3QSMwoPcmVnaXN0cmF0aW9uX2lkGAEgASgJQgm6SAZyBBABGEBSD3JlZ2lzdHJhdGlvbl9pZBJGCglldmFsX2RhdGUYAiABKAlCI7pIIHIeMhxeWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0kSABSCWV2YWxfZGF0ZYgBARIrCg5pbmNsdWRlX3BvaW50cxgDIAEoCEgBUg5pbmNsdWRlX3BvaW50c4gBAUIMCgpfZXZhbF9kYXRlQhEKD19pbmNsdWRlX3BvaW50cyJVChlHZXREYXRhUmVhZHlDaGVja1Jlc3BvbnNlEjgKBWNoZWNrGAEgASgLMikuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5EYXRhUmVhZHlDaGVjayJMChVHZXRGdXNpb25Nb2RlbFJlcXVlc3QSMwoPcmVnaXN0cmF0aW9uX2lkGAEgASgJQgm6SAZyBBABGEBSD3JlZ2lzdHJhdGlvbl9pZCJTChZHZXRGdXNpb25Nb2RlbFJlc3BvbnNlEjkKBW1vZGVsGAEgASgLMiouZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5GdXNpb25Nb2RlbFZpZXciTAoVQ3JlYXRlVHJhaW5Kb2JSZXF1ZXN0EjMKD3JlZ2lzdHJhdGlvbl9pZBgBIAEoCUIJukgGcgQQARhAUg9yZWdpc3RyYXRpb25faWQiZgoWQ3JlYXRlVHJhaW5Kb2JSZXNwb25zZRIWCgZqb2JfaWQYASABKAlSBmpvYl9pZBI0CgZzdGF0dXMYAiABKA4yJC5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLkpvYlN0YXR1cyK/AgoXQ3JlYXRlUHJlZGljdEpvYlJlcXVlc3QSMwoPcmVnaXN0cmF0aW9uX2lkGAEgASgJQgm6SAZyBBABGEBSD3JlZ2lzdHJhdGlvbl9pZBJGCglldmFsX2RhdGUYAiABKAlCI7pIIHIeMhxeWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0kSABSCWV2YWxfZGF0ZYgBARI8Cg9ncmFudWxhcml0eV9taW4YAyABKAVCDbpIChoIMAUwDzAeMDxIAVIPZ3JhbnVsYXJpdHlfbWluiAEBEjUKDWhvcml6b25faG91cnMYBCABKAVCCrpIBxoFGKgBKAFIAlINaG9yaXpvbl9ob3Vyc4gBAUIMCgpfZXZhbF9kYXRlQhIKEF9ncmFudWxhcml0eV9taW5CEAoOX2hvcml6b25faG91cnMiaAoYQ3JlYXRlUHJlZGljdEpvYlJlc3BvbnNlEhYKBmpvYl9pZBgBIAEoCVIGam9iX2lkEjQKBnN0YXR1cxgCIAEoDjIkLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guSm9iU3RhdHVzIkYKD0dldFRyYWluUmVxdWVzdBIzCg9yZWdpc3RyYXRpb25faWQYASABKAlCCbpIBnIEEAEYQFIPcmVnaXN0cmF0aW9uX2lkIqcCChBHZXRUcmFpblJlc3BvbnNlEigKD3JlZ2lzdHJhdGlvbl9pZBgBIAEoCVIPcmVnaXN0cmF0aW9uX2lkEjIKFGN1cnJlbnRfdHJhaW5fam9iX2lkGAIgASgJUhRjdXJyZW50X3RyYWluX2pvYl9pZBI+CgVtb2RlbBgDIAEoCzIqLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guRnVzaW9uTW9kZWxWaWV3SACIAQESOQoDam9iGAQgASgLMicuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5UcmFpbkpvYlZpZXdIAYgBARIoCg9jYW5fc3RhcnRfdHJhaW4YBSABKAhSD2Nhbl9zdGFydF90cmFpbkIICgZfbW9kZWxCBgoEX2pvYiJIChFHZXRQcmVkaWN0UmVxdWVzdBIzCg9yZWdpc3RyYXRpb25faWQYASABKAlCCbpIBnIEEAEYQFIPcmVnaXN0cmF0aW9uX2lkIukBChJHZXRQcmVkaWN0UmVzcG9uc2USKAoPcmVnaXN0cmF0aW9uX2lkGAEgASgJUg9yZWdpc3RyYXRpb25faWQSNgoWY3VycmVudF9wcmVkaWN0X2pvYl9pZBgCIAEoCVIWY3VycmVudF9wcmVkaWN0X2pvYl9pZBI7CgNqb2IYAyABKAsyKS5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLlByZWRpY3RKb2JWaWV3SACIAQESLAoRY2FuX3N0YXJ0X3ByZWRpY3QYBCABKAhSEWNhbl9zdGFydF9wcmVkaWN0QgYKBF9qb2Ii4wEKF0dldEV2YWxEYXlTZXJpZXNSZXF1ZXN0EjMKD3JlZ2lzdHJhdGlvbl9pZBgBIAEoCUIJukgGcgQQARhAUg9yZWdpc3RyYXRpb25faWQSQQoJZXZhbF9kYXRlGAIgASgJQiO6SCByHjIcXlswLTldezR9LVswLTldezJ9LVswLTldezJ9JFIJZXZhbF9kYXRlEjwKD2dyYW51bGFyaXR5X21pbhgDIAEoBUINukgKGggwBTAPMB4wPEgAUg9ncmFudWxhcml0eV9taW6IAQFCEgoQX2dyYW51bGFyaXR5X21pbiJUChhHZXRFdmFsRGF5U2VyaWVzUmVzcG9uc2USOAoGc2VyaWVzGAEgASgLMiguZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5FdmFsRGF5U2VyaWVzIpIBChhHZXRFdmFsRGF5TWV0cmljc1JlcXVlc3QSMwoPcmVnaXN0cmF0aW9uX2lkGAEgASgJQgm6SAZyBBABGEBSD3JlZ2lzdHJhdGlvbl9pZBJBCglldmFsX2RhdGUYAiABKAlCI7pIIHIeMhxeWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0kUglldmFsX2RhdGUiVwoZR2V0RXZhbERheU1ldHJpY3NSZXNwb25zZRI6CgdtZXRyaWNzGAEgASgLMikuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5FdmFsRGF5TWV0cmljcyLyAQobTGlzdEV2YWxEYWlseU1ldHJpY3NSZXF1ZXN0EjMKD3JlZ2lzdHJhdGlvbl9pZBgBIAEoCUIJukgGcgQQARhAUg9yZWdpc3RyYXRpb25faWQSEQoEcGFnZRgCIAEoBUgAiAEBEiEKCXBhZ2Vfc2l6ZRgDIAEoBUgBUglwYWdlX3NpemWIAQESRAoIZW5kX2RhdGUYBCABKAlCI7pIIHIeMhxeWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0kSAJSCGVuZF9kYXRliAEBQgcKBV9wYWdlQgwKCl9wYWdlX3NpemVCCwoJX2VuZF9kYXRlIlsKHExpc3RFdmFsRGFpbHlNZXRyaWNzUmVzcG9uc2USOwoEcGFnZRgBIAEoCzItLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guRXZhbERheU1ldHJpY3NQYWdlKo0BChBSZWFkeUNoZWNrU3RhdHVzEiIKHlJFQURZX0NIRUNLX1NUQVRVU19VTlNQRUNJRklFRBAAEhsKF1JFQURZX0NIRUNLX1NUQVRVU19QQVNTEAESGwoXUkVBRFlfQ0hFQ0tfU1RBVFVTX1dBUk4QAhIbChdSRUFEWV9DSEVDS19TVEFUVVNfRkFJTBADKnwKEkNvdmVyYWdlU2VyaWVzS2luZBIkCiBDT1ZFUkFHRV9TRVJJRVNfS0lORF9VTlNQRUNJRklFRBAAEh4KGkNPVkVSQUdFX1NFUklFU19LSU5EX1BPV0VSEAESIAocQ09WRVJBR0VfU0VSSUVTX0tJTkRfV0VBVEhFUhACKtIBChBNb2RlbFJlYWR5U3RhdHVzEiIKHk1PREVMX1JFQURZX1NUQVRVU19VTlNQRUNJRklFRBAAEhwKGE1PREVMX1JFQURZX1NUQVRVU19SRUFEWRABEh8KG01PREVMX1JFQURZX1NUQVRVU19UUkFJTklORxACEhwKGE1PREVMX1JFQURZX1NUQVRVU19TVEFMRRADEh4KGk1PREVMX1JFQURZX1NUQVRVU19NSVNTSU5HEAQSHQoZTU9ERUxfUkVBRFlfU1RBVFVTX0ZBSUxFRBAFKqEBCglKb2JTdGF0dXMSGgoWSk9CX1NUQVRVU19VTlNQRUNJRklFRBAAEhUKEUpPQl9TVEFUVVNfUVVFVUVEEAESFgoSSk9CX1NUQVRVU19SVU5OSU5HEAISGAoUSk9CX1NUQVRVU19TVUNDRUVERUQQAxIVChFKT0JfU1RBVFVTX0ZBSUxFRBAEEhgKFEpPQl9TVEFUVVNfQ0FOQ0VMTEVEEAUqrAEKD1N0YWdlU3RlcFN0YXR1cxIhCh1TVEFHRV9TVEVQX1NUQVRVU19VTlNQRUNJRklFRBAAEh0KGVNUQUdFX1NURVBfU1RBVFVTX1BFTkRJTkcQARIdChlTVEFHRV9TVEVQX1NUQVRVU19SVU5OSU5HEAISGgoWU1RBR0VfU1RFUF9TVEFUVVNfRE9ORRADEhwKGFNUQUdFX1NURVBfU1RBVFVTX0ZBSUxFRBAEQuMBCh1jb20uZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaEIVV29ya2JlbmNoTWVzc2FnZVByb3RvUAFaI2Z1c2lvbi5haS5wcm90by53b3JrYmVuY2g7d29ya2JlbmNoogIERkFQV6oCGUZ1c2lvbi5BaS5Qcm90by5Xb3JrYmVuY2jKAhlGdXNpb25cQWlcUHJvdG9cV29ya2JlbmNo4gIlRnVzaW9uXEFpXFByb3RvXFdvcmtiZW5jaFxHUEJNZXRhZGF0YeoCHEZ1c2lvbjo6QWk6OlByb3RvOjpXb3JrYmVuY2hiBnByb3RvMw", [file_buf_validate_validate, file_google_protobuf_timestamp]);
+  fileDesc("CiF3b3JrYmVuY2gvd29ya2JlbmNoX21lc3NhZ2UucHJvdG8SGWZ1c2lvbi5haS5wcm90by53b3JrYmVuY2giJgoZTGlzdFdvcmtiZW5jaFNpdGVzUmVxdWVzdBIJCgFxGAEgASgJImgKEFdvcmtiZW5jaFNpdGVSb3cSGAoHc2l0ZV9pZBgBIAEoCVIHc2l0ZV9pZBIMCgRuYW1lGAIgASgJEgwKBHRhZ3MYAyADKAkSHgoKbW9kdWxlX2lkcxgEIAMoCVIKbW9kdWxlX2lkcyJXChpMaXN0V29ya2JlbmNoU2l0ZXNSZXNwb25zZRI5CgRyb3dzGAEgAygLMisuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5Xb3JrYmVuY2hTaXRlUm93Ir4BChZHZXRXb3JrYmVuY2hEYXlSZXF1ZXN0EiEKB3NpdGVfaWQYASABKAlCB7pIBHICEAFSB3NpdGVfaWQSHAoJbW9kdWxlX2lkGAIgASgJUgltb2R1bGVfaWQSNAoEZGF0ZRgDIAEoCUImukgjciEyH14kfF5bMC05XXs0fS1bMC05XXsyfS1bMC05XXsyfSQSLQoMaGlzdG9yeV9kYXlzGAQgASgFQgm6SAYaBBgfKABSDGhpc3RvcnlfZGF5cyLMAgoTV29ya2JlbmNoTW9kdWxlQ2FyZBIcCgltb2R1bGVfaWQYASABKAlSCW1vZHVsZV9pZBIMCgRuYW1lGAIgASgJEgwKBGtpbmQYAyABKAkSDwoHZW5hYmxlZBgEIAEoCBIOCgZzdGF0dXMYBSABKAkSLgoScHJvZHVjdGlvbl92ZXJzaW9uGAYgASgJUhJwcm9kdWN0aW9uX3ZlcnNpb24SJgoOaGVhZGxpbmVfbGFiZWwYByABKAlSDmhlYWRsaW5lX2xhYmVsEiYKDmhlYWRsaW5lX3ZhbHVlGAggASgBUg5oZWFkbGluZV92YWx1ZRIiCgxoYXNfaGVhZGxpbmUYCSABKAhSDGhhc19oZWFkbGluZRIaCghiYXRjaF9pZBgKIAEoCVIIYmF0Y2hfaWQSGgoIYmF0Y2hfYXQYCyABKAlSCGJhdGNoX2F0IkkKFFdvcmtiZW5jaFNlcmllc1BvaW50EhQKBXRzX21zGAEgASgDUgV0c19tcxINCgV2YWx1ZRgCIAEoARIMCgRraW5kGAMgASgJInUKDkZvcmVjYXN0RWZmZWN0EgwKBG1hcGUYASABKAESDAoEcm1zZRgCIAEoARIcCglwYXNzX3JhdGUYAyABKAFSCXBhc3NfcmF0ZRIJCgFuGAQgASgFEh4KCnRyZW5kX2hpbnQYBSABKAlSCnRyZW5kX2hpbnQiqgEKDlN0cmF0ZWd5RWZmZWN0EiIKDHBsYW5fcmV2ZW51ZRgBIAEoAVIMcGxhbl9yZXZlbnVlEiYKDmFjdHVhbF9yZXZlbnVlGAIgASgBUg5hY3R1YWxfcmV2ZW51ZRImCg5leGVjX2RldmlhdGlvbhgDIAEoAVIOZXhlY19kZXZpYXRpb24SJAoNY29tcGxldGVfcmF0ZRgEIAEoAVINY29tcGxldGVfcmF0ZSJLCg5Xb3JrYmVuY2hJbnB1dBIMCgRpdGVtGAEgASgJEg0KBWxhYmVsGAIgASgJEgwKBHJhdGUYAyABKAESDgoGc3RhdHVzGAQgASgJIsMBChNXb3JrYmVuY2hIaXN0b3J5Um93EgwKBGRhdGUYASABKAkSJAoNbW9kZWxfdmVyc2lvbhgCIAEoCVINbW9kZWxfdmVyc2lvbhI7Cghmb3JlY2FzdBgDIAEoCzIpLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guRm9yZWNhc3RFZmZlY3QSOwoIc3RyYXRlZ3kYBCABKAsyKS5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLlN0cmF0ZWd5RWZmZWN0Ip0GChdHZXRXb3JrYmVuY2hEYXlSZXNwb25zZRIYCgdzaXRlX2lkGAEgASgJUgdzaXRlX2lkEhwKCXNpdGVfbmFtZRgCIAEoCVIJc2l0ZV9uYW1lEhwKCW1vZHVsZV9pZBgDIAEoCVIJbW9kdWxlX2lkEigKD3JlZ2lzdHJhdGlvbl9pZBgEIAEoCVIPcmVnaXN0cmF0aW9uX2lkEgwKBGRhdGUYBSABKAkSDAoEa2luZBgGIAEoCRI9CgVjYXJkcxgHIAMoCzIuLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guV29ya2JlbmNoTW9kdWxlQ2FyZBIgCgtjaGFydF90aXRsZRgIIAEoCVILY2hhcnRfdGl0bGUSKAoPZ3JhbnVsYXJpdHlfbWluGAkgASgFUg9ncmFudWxhcml0eV9taW4SIgoMaG9yaXpvbl9oaW50GAogASgJUgxob3Jpem9uX2hpbnQSGgoIYmF0Y2hfaWQYCyABKAlSCGJhdGNoX2lkEiQKDW1vZGVsX3ZlcnNpb24YDCABKAlSDW1vZGVsX3ZlcnNpb24SPwoGcG9pbnRzGA0gAygLMi8uZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5Xb3JrYmVuY2hTZXJpZXNQb2ludBJNCgxkYXlfZm9yZWNhc3QYDiABKAsyKS5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLkZvcmVjYXN0RWZmZWN0UgxkYXlfZm9yZWNhc3QSTQoMZGF5X3N0cmF0ZWd5GA8gASgLMikuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5TdHJhdGVneUVmZmVjdFIMZGF5X3N0cmF0ZWd5EhoKCGdhcF9ub3RlGBAgASgJUghnYXBfbm90ZRI5CgZpbnB1dHMYESADKAsyKS5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLldvcmtiZW5jaElucHV0Ej8KB2hpc3RvcnkYEiADKAsyLi5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLldvcmtiZW5jaEhpc3RvcnlSb3ciywEKG0xpc3RXb3JrYmVuY2hIaXN0b3J5UmVxdWVzdBIhCgdzaXRlX2lkGAEgASgJQge6SARyAhABUgdzaXRlX2lkEiUKCW1vZHVsZV9pZBgCIAEoCUIHukgEcgIQAVIJbW9kdWxlX2lkEjEKBGZyb20YAyABKAlCI7pIIHIeMhxeWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0kEi8KAnRvGAQgASgJQiO6SCByHjIcXlswLTldezR9LVswLTldezJ9LVswLTldezJ9JCKiAQocTGlzdFdvcmtiZW5jaEhpc3RvcnlSZXNwb25zZRIYCgdzaXRlX2lkGAEgASgJUgdzaXRlX2lkEhwKCW1vZHVsZV9pZBgCIAEoCVIJbW9kdWxlX2lkEgwKBGtpbmQYAyABKAkSPAoEcm93cxgEIAMoCzIuLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guV29ya2JlbmNoSGlzdG9yeVJvd0LjAQodY29tLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2hCFVdvcmtiZW5jaE1lc3NhZ2VQcm90b1ABWiNmdXNpb24uYWkucHJvdG8ud29ya2JlbmNoO3dvcmtiZW5jaKICBEZBUFeqAhlGdXNpb24uQWkuUHJvdG8uV29ya2JlbmNoygIZRnVzaW9uXEFpXFByb3RvXFdvcmtiZW5jaOICJUZ1c2lvblxBaVxQcm90b1xXb3JrYmVuY2hcR1BCTWV0YWRhdGHqAhxGdXNpb246OkFpOjpQcm90bzo6V29ya2JlbmNoYgZwcm90bzM", [file_buf_validate_validate]);
 
 /**
- * @generated from message fusion.ai.proto.workbench.GapInterval
+ * @generated from message fusion.ai.proto.workbench.ListWorkbenchSitesRequest
  */
-export type GapInterval = Message<"fusion.ai.proto.workbench.GapInterval"> & {
+export type ListWorkbenchSitesRequest = Message<"fusion.ai.proto.workbench.ListWorkbenchSitesRequest"> & {
   /**
-   * 缺口起点 Unix 毫秒；闭开区间 [start_ms, end_ms)
+   * 关键词匹配 site_id / name；可空。
    *
-   * @generated from field: int64 start_ms = 1 [json_name = "start_ms"];
+   * @generated from field: string q = 1;
    */
-  startMs: bigint;
-
-  /**
-   * 缺口终点 Unix 毫秒（不含）
-   *
-   * @generated from field: int64 end_ms = 2 [json_name = "end_ms"];
-   */
-  endMs: bigint;
-
-  /**
-   * 缺口内缺失格点数
-   *
-   * @generated from field: int32 missing_points = 3 [json_name = "missing_points"];
-   */
-  missingPoints: number;
-
-  /**
-   * 展示文案，如「10-29 06:00 – 09:15」
-   *
-   * @generated from field: string display = 4;
-   */
-  display: string;
-
-  /**
-   * 跳转数据管理补录深链（可选；无可空）
-   *
-   * @generated from field: string backfill_href = 5 [json_name = "backfill_href"];
-   */
-  backfillHref: string;
+  q: string;
 };
 
 /**
- * Describes the message fusion.ai.proto.workbench.GapInterval.
- * Use `create(GapIntervalSchema)` to create a new message.
+ * Describes the message fusion.ai.proto.workbench.ListWorkbenchSitesRequest.
+ * Use `create(ListWorkbenchSitesRequestSchema)` to create a new message.
  */
-export const GapIntervalSchema: GenMessage<GapInterval> = /*@__PURE__*/
+export const ListWorkbenchSitesRequestSchema: GenMessage<ListWorkbenchSitesRequest> = /*@__PURE__*/
   messageDesc(file_workbench_workbench_message, 0);
 
 /**
- * @generated from message fusion.ai.proto.workbench.CoveragePoint
+ * 下拉一项：按 site_id 聚合（一站多算法）。
+ *
+ * @generated from message fusion.ai.proto.workbench.WorkbenchSiteRow
  */
-export type CoveragePoint = Message<"fusion.ai.proto.workbench.CoveragePoint"> & {
+export type WorkbenchSiteRow = Message<"fusion.ai.proto.workbench.WorkbenchSiteRow"> & {
   /**
-   * 格点时间 Unix 毫秒
+   * @generated from field: string site_id = 1 [json_name = "site_id"];
+   */
+  siteId: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * 展示标签，如「光伏 2.4MW」；可由应用拼装。
    *
+   * @generated from field: repeated string tags = 3;
+   */
+  tags: string[];
+
+  /**
+   * 本站已开通的 module_id 列表。
+   *
+   * @generated from field: repeated string module_ids = 4 [json_name = "module_ids"];
+   */
+  moduleIds: string[];
+};
+
+/**
+ * Describes the message fusion.ai.proto.workbench.WorkbenchSiteRow.
+ * Use `create(WorkbenchSiteRowSchema)` to create a new message.
+ */
+export const WorkbenchSiteRowSchema: GenMessage<WorkbenchSiteRow> = /*@__PURE__*/
+  messageDesc(file_workbench_workbench_message, 1);
+
+/**
+ * @generated from message fusion.ai.proto.workbench.ListWorkbenchSitesResponse
+ */
+export type ListWorkbenchSitesResponse = Message<"fusion.ai.proto.workbench.ListWorkbenchSitesResponse"> & {
+  /**
+   * @generated from field: repeated fusion.ai.proto.workbench.WorkbenchSiteRow rows = 1;
+   */
+  rows: WorkbenchSiteRow[];
+};
+
+/**
+ * Describes the message fusion.ai.proto.workbench.ListWorkbenchSitesResponse.
+ * Use `create(ListWorkbenchSitesResponseSchema)` to create a new message.
+ */
+export const ListWorkbenchSitesResponseSchema: GenMessage<ListWorkbenchSitesResponse> = /*@__PURE__*/
+  messageDesc(file_workbench_workbench_message, 2);
+
+/**
+ * @generated from message fusion.ai.proto.workbench.GetWorkbenchDayRequest
+ */
+export type GetWorkbenchDayRequest = Message<"fusion.ai.proto.workbench.GetWorkbenchDayRequest"> & {
+  /**
+   * @generated from field: string site_id = 1 [json_name = "site_id"];
+   */
+  siteId: string;
+
+  /**
+   * pv_predict / load_predict / ess_predict；空则取该站第一个已开通算法。
+   *
+   * @generated from field: string module_id = 2 [json_name = "module_id"];
+   */
+  moduleId: string;
+
+  /**
+   * 评估日 YYYY-MM-DD；空则场站当地「今天」。
+   *
+   * @generated from field: string date = 3;
+   */
+  date: string;
+
+  /**
+   * 历史评估天数，默认 7，最大 31。
+   *
+   * @generated from field: int32 history_days = 4 [json_name = "history_days"];
+   */
+  historyDays: number;
+};
+
+/**
+ * Describes the message fusion.ai.proto.workbench.GetWorkbenchDayRequest.
+ * Use `create(GetWorkbenchDayRequestSchema)` to create a new message.
+ */
+export const GetWorkbenchDayRequestSchema: GenMessage<GetWorkbenchDayRequest> = /*@__PURE__*/
+  messageDesc(file_workbench_workbench_message, 3);
+
+/**
+ * 顶栏算法卡（未开通 enabled=false）。
+ *
+ * @generated from message fusion.ai.proto.workbench.WorkbenchModuleCard
+ */
+export type WorkbenchModuleCard = Message<"fusion.ai.proto.workbench.WorkbenchModuleCard"> & {
+  /**
+   * @generated from field: string module_id = 1 [json_name = "module_id"];
+   */
+  moduleId: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * forecast | strategy
+   *
+   * @generated from field: string kind = 3;
+   */
+  kind: string;
+
+  /**
+   * @generated from field: bool enabled = 4;
+   */
+  enabled: boolean;
+
+  /**
+   * 最近相关批次状态：succeeded / running / …
+   *
+   * @generated from field: string status = 5;
+   */
+  status: string;
+
+  /**
+   * @generated from field: string production_version = 6 [json_name = "production_version"];
+   */
+  productionVersion: string;
+
+  /**
+   * 主指标名：MAPE | 当日收益
+   *
+   * @generated from field: string headline_label = 7 [json_name = "headline_label"];
+   */
+  headlineLabel: string;
+
+  /**
+   * MAPE 为 0~1；收益为货币数值（元）。
+   *
+   * @generated from field: double headline_value = 8 [json_name = "headline_value"];
+   */
+  headlineValue: number;
+
+  /**
+   * @generated from field: bool has_headline = 9 [json_name = "has_headline"];
+   */
+  hasHeadline: boolean;
+
+  /**
+   * @generated from field: string batch_id = 10 [json_name = "batch_id"];
+   */
+  batchId: string;
+
+  /**
+   * 最近批次时间 RFC3339 或展示文案。
+   *
+   * @generated from field: string batch_at = 11 [json_name = "batch_at"];
+   */
+  batchAt: string;
+};
+
+/**
+ * Describes the message fusion.ai.proto.workbench.WorkbenchModuleCard.
+ * Use `create(WorkbenchModuleCardSchema)` to create a new message.
+ */
+export const WorkbenchModuleCardSchema: GenMessage<WorkbenchModuleCard> = /*@__PURE__*/
+  messageDesc(file_workbench_workbench_message, 4);
+
+/**
+ * 曲线一点。value 含义随 kind：功率 kW、电价、SOC% 等。
+ *
+ * @generated from message fusion.ai.proto.workbench.WorkbenchSeriesPoint
+ */
+export type WorkbenchSeriesPoint = Message<"fusion.ai.proto.workbench.WorkbenchSeriesPoint"> & {
+  /**
    * @generated from field: int64 ts_ms = 1 [json_name = "ts_ms"];
    */
   tsMs: bigint;
 
   /**
-   * 实测值；缺测时不填
-   *
-   * @generated from field: optional double value = 2;
+   * @generated from field: double value = 2;
    */
-  value?: number | undefined;
+  value: number;
 
   /**
-   * 该格点是否有数据
+   * forecast | actual | plan | exec | price | soc
    *
-   * @generated from field: bool present = 3;
+   * @generated from field: string kind = 3;
    */
-  present: boolean;
+  kind: string;
 };
 
 /**
- * Describes the message fusion.ai.proto.workbench.CoveragePoint.
- * Use `create(CoveragePointSchema)` to create a new message.
+ * Describes the message fusion.ai.proto.workbench.WorkbenchSeriesPoint.
+ * Use `create(WorkbenchSeriesPointSchema)` to create a new message.
  */
-export const CoveragePointSchema: GenMessage<CoveragePoint> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 1);
-
-/**
- * @generated from message fusion.ai.proto.workbench.CoverageBand
- */
-export type CoverageBand = Message<"fusion.ai.proto.workbench.CoverageBand"> & {
-  /**
-   * 序列类型：功率 / 天气
-   *
-   * @generated from field: fusion.ai.proto.workbench.CoverageSeriesKind kind = 1;
-   */
-  kind: CoverageSeriesKind;
-
-  /**
-   * 覆盖率 0~1（1=全覆盖）
-   *
-   * @generated from field: double coverage_ratio = 2 [json_name = "coverage_ratio"];
-   */
-  coverageRatio: number;
-
-  /**
-   * 检查格点分钟；功率侧原始入库为 5，展示可对齐评估步长
-   *
-   * @generated from field: int32 grid_min = 3 [json_name = "grid_min"];
-   */
-  gridMin: number;
-
-  /**
-   * 数据来源展示名，如「实发功率」「数值天气预报」
-   *
-   * @generated from field: string source_label = 4 [json_name = "source_label"];
-   */
-  sourceLabel: string;
-
-  /**
-   * 逐点覆盖（include_points=false 时可为空）
-   *
-   * @generated from field: repeated fusion.ai.proto.workbench.CoveragePoint points = 5;
-   */
-  points: CoveragePoint[];
-
-  /**
-   * 缺口列表
-   *
-   * @generated from field: repeated fusion.ai.proto.workbench.GapInterval gaps = 6;
-   */
-  gaps: GapInterval[];
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.CoverageBand.
- * Use `create(CoverageBandSchema)` to create a new message.
- */
-export const CoverageBandSchema: GenMessage<CoverageBand> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 2);
-
-/**
- * @generated from message fusion.ai.proto.workbench.DataReadyCheck
- */
-export type DataReadyCheck = Message<"fusion.ai.proto.workbench.DataReadyCheck"> & {
-  /**
-   * 场站 registration_id
-   *
-   * @generated from field: string registration_id = 1 [json_name = "registration_id"];
-   */
-  registrationId: string;
-
-  /**
-   * 评估日 YYYY-MM-DD（场站本地日历日）
-   *
-   * @generated from field: string eval_date = 2 [json_name = "eval_date"];
-   */
-  evalDate: string;
-
-  /**
-   * IANA 时区，如 Asia/Shanghai
-   *
-   * @generated from field: string timezone = 3;
-   */
-  timezone: string;
-
-  /**
-   * 就绪总览：PASS / WARN / FAIL
-   *
-   * @generated from field: fusion.ai.proto.workbench.ReadyCheckStatus status = 4;
-   */
-  status: ReadyCheckStatus;
-
-  /**
-   * 功率覆盖
-   *
-   * @generated from field: fusion.ai.proto.workbench.CoverageBand power = 5;
-   */
-  power?: CoverageBand | undefined;
-
-  /**
-   * 天气覆盖；仅光伏有值，负荷/储能可不填
-   *
-   * @generated from field: optional fusion.ai.proto.workbench.CoverageBand weather = 6;
-   */
-  weather?: CoverageBand | undefined;
-
-  /**
-   * 本次检查完成时间（UTC Timestamp）
-   *
-   * @generated from field: google.protobuf.Timestamp checked_at = 7 [json_name = "checked_at"];
-   */
-  checkedAt?: Timestamp | undefined;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.DataReadyCheck.
- * Use `create(DataReadyCheckSchema)` to create a new message.
- */
-export const DataReadyCheckSchema: GenMessage<DataReadyCheck> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 3);
-
-/**
- * @generated from message fusion.ai.proto.workbench.FusionModelView
- */
-export type FusionModelView = Message<"fusion.ai.proto.workbench.FusionModelView"> & {
-  /**
-   * 模型所属 registration；本期训练多为光伏通用模型常量
-   *
-   * @generated from field: string registration_id = 1 [json_name = "registration_id"];
-   */
-  registrationId: string;
-
-  /**
-   * 固定产物名，如 fusion-ai
-   *
-   * @generated from field: string model_key = 2 [json_name = "model_key"];
-   */
-  modelKey: string;
-
-  /**
-   * 模型版本号，如 v2026.10.29；无则空
-   *
-   * @generated from field: string version = 3;
-   */
-  version: string;
-
-  /**
-   * 卡片状态：READY / TRAINING / STALE / MISSING / FAILED
-   *
-   * @generated from field: fusion.ai.proto.workbench.ModelReadyStatus status = 4;
-   */
-  status: ModelReadyStatus;
-
-  /**
-   * 上次训练完成时间。带数值时区偏移的字符串，秒固定两位；etcd 缺秒（或缺分）时补 00。
-   * 例：2026-11-17T16:12:00+08:00
-   *
-   * @generated from field: optional string last_trained_at = 5 [json_name = "last_trained_at"];
-   */
-  lastTrainedAt?: string | undefined;
-
-  /**
-   * 产物 URI（可选）
-   *
-   * @generated from field: optional string artifact_uri = 6 [json_name = "artifact_uri"];
-   */
-  artifactUri?: string | undefined;
-
-  /**
-   * 当前训练任务 id；无任务时为空
-   *
-   * @generated from field: string current_train_job_id = 7 [json_name = "current_train_job_id"];
-   */
-  currentTrainJobId: string;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.FusionModelView.
- * Use `create(FusionModelViewSchema)` to create a new message.
- */
-export const FusionModelViewSchema: GenMessage<FusionModelView> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 4);
-
-/**
- * @generated from message fusion.ai.proto.workbench.TrainLogLine
- */
-export type TrainLogLine = Message<"fusion.ai.proto.workbench.TrainLogLine"> & {
-  /**
-   * 日志序号（单调递增；增量用 from_seq）
-   *
-   * @generated from field: int64 seq = 1;
-   */
-  seq: bigint;
-
-  /**
-   * 日志时间。带数值时区偏移，秒两位。例：2026-11-17T16:12:00+08:00
-   *
-   * @generated from field: string ts = 2;
-   */
-  ts: string;
-
-  /**
-   * 级别：info / warn / error 等
-   *
-   * @generated from field: string level = 3;
-   */
-  level: string;
-
-  /**
-   * 日志正文（超长已在算法侧截断）
-   *
-   * @generated from field: string line = 4;
-   */
-  line: string;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.TrainLogLine.
- * Use `create(TrainLogLineSchema)` to create a new message.
- */
-export const TrainLogLineSchema: GenMessage<TrainLogLine> = /*@__PURE__*/
+export const WorkbenchSeriesPointSchema: GenMessage<WorkbenchSeriesPoint> = /*@__PURE__*/
   messageDesc(file_workbench_workbench_message, 5);
 
 /**
- * TrainJobView 单次训练任务（含定长日志栈快照，LOG_CAP=200）。
+ * 预测类「当日效果」/历史行。
  *
- * @generated from message fusion.ai.proto.workbench.TrainJobView
+ * @generated from message fusion.ai.proto.workbench.ForecastEffect
  */
-export type TrainJobView = Message<"fusion.ai.proto.workbench.TrainJobView"> & {
+export type ForecastEffect = Message<"fusion.ai.proto.workbench.ForecastEffect"> & {
   /**
-   * 训练任务 id，如 tr-1001
+   * MAPE 0~1（门户 ×100 加 %）。
    *
-   * @generated from field: string job_id = 1 [json_name = "job_id"];
+   * @generated from field: double mape = 1;
    */
-  jobId: string;
+  mape: number;
 
   /**
-   * 模型 registration_id（本期多为通用模型常量）
+   * RMSE，kW。
    *
-   * @generated from field: string registration_id = 2 [json_name = "registration_id"];
+   * @generated from field: double rmse = 2;
    */
-  registrationId: string;
+  rmse: number;
 
   /**
-   * 整单状态：QUEUED / RUNNING / SUCCEEDED / FAILED
+   * 合格率 0~1（默认误差 < 10%）。
    *
-   * @generated from field: fusion.ai.proto.workbench.JobStatus status = 3;
+   * @generated from field: double pass_rate = 3 [json_name = "pass_rate"];
    */
-  status: JobStatus;
+  passRate: number;
 
   /**
-   * 开始时间。带数值时区偏移，秒两位；etcd 缺分/秒补 00
-   *
-   * @generated from field: optional string started_at = 4 [json_name = "started_at"];
+   * @generated from field: int32 n = 4;
    */
-  startedAt?: string | undefined;
+  n: number;
 
   /**
-   * 结束时间；未结束不填
+   * 可选：较上次文案，如「↓ 0.5% 较上次」。
    *
-   * @generated from field: optional string finished_at = 5 [json_name = "finished_at"];
+   * @generated from field: string trend_hint = 5 [json_name = "trend_hint"];
    */
-  finishedAt?: string | undefined;
-
-  /**
-   * 当前日志最大 seq（便于 WS 对账）
-   *
-   * @generated from field: int64 log_seq = 6 [json_name = "log_seq"];
-   */
-  logSeq: bigint;
-
-  /**
-   * 定长日志栈快照（尾新头旧；进页全量，之后靠 logs_appended）
-   *
-   * @generated from field: repeated fusion.ai.proto.workbench.TrainLogLine logs = 7;
-   */
-  logs: TrainLogLine[];
+  trendHint: string;
 };
 
 /**
- * Describes the message fusion.ai.proto.workbench.TrainJobView.
- * Use `create(TrainJobViewSchema)` to create a new message.
+ * Describes the message fusion.ai.proto.workbench.ForecastEffect.
+ * Use `create(ForecastEffectSchema)` to create a new message.
  */
-export const TrainJobViewSchema: GenMessage<TrainJobView> = /*@__PURE__*/
+export const ForecastEffectSchema: GenMessage<ForecastEffect> = /*@__PURE__*/
   messageDesc(file_workbench_workbench_message, 6);
 
 /**
- * PredictJobView 单次预测任务。
- * stages 键（固定五步）：data_ready | model_loaded | infer | persist | compare_refresh
+ * 储能策略类效果。
  *
- * @generated from message fusion.ai.proto.workbench.PredictJobView
+ * @generated from message fusion.ai.proto.workbench.StrategyEffect
  */
-export type PredictJobView = Message<"fusion.ai.proto.workbench.PredictJobView"> & {
+export type StrategyEffect = Message<"fusion.ai.proto.workbench.StrategyEffect"> & {
   /**
-   * 预测任务 id，如 pd-8291
-   *
-   * @generated from field: string job_id = 1 [json_name = "job_id"];
+   * @generated from field: double plan_revenue = 1 [json_name = "plan_revenue"];
    */
-  jobId: string;
+  planRevenue: number;
 
   /**
-   * 场站 registration_id
+   * @generated from field: double actual_revenue = 2 [json_name = "actual_revenue"];
+   */
+  actualRevenue: number;
+
+  /**
+   * 执行偏差 0~1。
    *
-   * @generated from field: string registration_id = 2 [json_name = "registration_id"];
+   * @generated from field: double exec_deviation = 3 [json_name = "exec_deviation"];
+   */
+  execDeviation: number;
+
+  /**
+   * 实际/计划收益。
+   *
+   * @generated from field: double complete_rate = 4 [json_name = "complete_rate"];
+   */
+  completeRate: number;
+};
+
+/**
+ * Describes the message fusion.ai.proto.workbench.StrategyEffect.
+ * Use `create(StrategyEffectSchema)` to create a new message.
+ */
+export const StrategyEffectSchema: GenMessage<StrategyEffect> = /*@__PURE__*/
+  messageDesc(file_workbench_workbench_message, 7);
+
+/**
+ * 「输入数据」一行。
+ *
+ * @generated from message fusion.ai.proto.workbench.WorkbenchInput
+ */
+export type WorkbenchInput = Message<"fusion.ai.proto.workbench.WorkbenchInput"> & {
+  /**
+   * 数据项：pv_power / weather_fc / …
+   *
+   * @generated from field: string item = 1;
+   */
+  item: string;
+
+  /**
+   * @generated from field: string label = 2;
+   */
+  label: string;
+
+  /**
+   * 完整率 0~1。
+   *
+   * @generated from field: double rate = 3;
+   */
+  rate: number;
+
+  /**
+   * complete | partial | missing
+   *
+   * @generated from field: string status = 4;
+   */
+  status: string;
+};
+
+/**
+ * Describes the message fusion.ai.proto.workbench.WorkbenchInput.
+ * Use `create(WorkbenchInputSchema)` to create a new message.
+ */
+export const WorkbenchInputSchema: GenMessage<WorkbenchInput> = /*@__PURE__*/
+  messageDesc(file_workbench_workbench_message, 8);
+
+/**
+ * 「历史评估」一行。
+ *
+ * @generated from message fusion.ai.proto.workbench.WorkbenchHistoryRow
+ */
+export type WorkbenchHistoryRow = Message<"fusion.ai.proto.workbench.WorkbenchHistoryRow"> & {
+  /**
+   * @generated from field: string date = 1;
+   */
+  date: string;
+
+  /**
+   * @generated from field: string model_version = 2 [json_name = "model_version"];
+   */
+  modelVersion: string;
+
+  /**
+   * @generated from field: fusion.ai.proto.workbench.ForecastEffect forecast = 3;
+   */
+  forecast?: ForecastEffect | undefined;
+
+  /**
+   * @generated from field: fusion.ai.proto.workbench.StrategyEffect strategy = 4;
+   */
+  strategy?: StrategyEffect | undefined;
+};
+
+/**
+ * Describes the message fusion.ai.proto.workbench.WorkbenchHistoryRow.
+ * Use `create(WorkbenchHistoryRowSchema)` to create a new message.
+ */
+export const WorkbenchHistoryRowSchema: GenMessage<WorkbenchHistoryRow> = /*@__PURE__*/
+  messageDesc(file_workbench_workbench_message, 9);
+
+/**
+ * @generated from message fusion.ai.proto.workbench.GetWorkbenchDayResponse
+ */
+export type GetWorkbenchDayResponse = Message<"fusion.ai.proto.workbench.GetWorkbenchDayResponse"> & {
+  /**
+   * @generated from field: string site_id = 1 [json_name = "site_id"];
+   */
+  siteId: string;
+
+  /**
+   * @generated from field: string site_name = 2 [json_name = "site_name"];
+   */
+  siteName: string;
+
+  /**
+   * @generated from field: string module_id = 3 [json_name = "module_id"];
+   */
+  moduleId: string;
+
+  /**
+   * 当前算法对应 registration_id；「预测此场站」与场站参数详情用。
+   *
+   * @generated from field: string registration_id = 4 [json_name = "registration_id"];
    */
   registrationId: string;
 
   /**
-   * 整单状态：QUEUED / RUNNING / SUCCEEDED / FAILED
+   * 评估日 YYYY-MM-DD。
    *
-   * @generated from field: fusion.ai.proto.workbench.JobStatus status = 3;
+   * @generated from field: string date = 5;
    */
-  status: JobStatus;
+  date: string;
 
   /**
-   * 总进度 0~100
+   * forecast | strategy
    *
-   * @generated from field: int32 progress_pct = 4 [json_name = "progress_pct"];
+   * @generated from field: string kind = 6;
    */
-  progressPct: number;
+  kind: string;
 
   /**
-   * 当前步键，如 infer；与 stages 中 RUNNING 的那一步一致
-   *
-   * @generated from field: string stage = 5;
+   * @generated from field: repeated fusion.ai.proto.workbench.WorkbenchModuleCard cards = 7;
    */
-  stage: string;
+  cards: WorkbenchModuleCard[];
 
   /**
-   * 五步状态表；key=步名，value=StageStepStatus
+   * 曲线标题，如「光伏功率 · 预测 vs 实测」。
    *
-   * @generated from field: map<string, fusion.ai.proto.workbench.StageStepStatus> stages = 6;
+   * @generated from field: string chart_title = 8 [json_name = "chart_title"];
    */
-  stages: { [key: string]: StageStepStatus };
+  chartTitle: string;
 
   /**
-   * 评估日 / 预测锚定日 YYYY-MM-DD
-   *
-   * @generated from field: string eval_date = 7 [json_name = "eval_date"];
-   */
-  evalDate: string;
-
-  /**
-   * 相对评估日的偏移天数；0=当日
-   *
-   * @generated from field: int32 day_offset = 8 [json_name = "day_offset"];
-   */
-  dayOffset: number;
-
-  /**
-   * 预测步长（分钟）：5 / 15 / 30 / 60
-   *
    * @generated from field: int32 granularity_min = 9 [json_name = "granularity_min"];
    */
   granularityMin: number;
 
   /**
-   * 预测时长（小时），常见 24
+   * 如「15 分钟粒度 · 未来 24 小时」。
    *
-   * @generated from field: int32 horizon_hours = 10 [json_name = "horizon_hours"];
+   * @generated from field: string horizon_hint = 10 [json_name = "horizon_hint"];
    */
-  horizonHours: number;
+  horizonHint: string;
 
   /**
-   * 使用的模型 id / key，如 fusion-ai
-   *
-   * @generated from field: string model_id = 11 [json_name = "model_id"];
+   * @generated from field: string batch_id = 11 [json_name = "batch_id"];
    */
-  modelId: string;
+  batchId: string;
 
   /**
-   * 人类可读提示（失败原因或当前步说明）
-   *
-   * @generated from field: string message = 12;
+   * @generated from field: string model_version = 12 [json_name = "model_version"];
    */
-  message: string;
+  modelVersion: string;
 
   /**
-   * 开始时间。带数值时区偏移，秒两位；etcd 缺分/秒补 00
-   * 例：2026-11-17T16:12:00+08:00
-   *
-   * @generated from field: optional string started_at = 13 [json_name = "started_at"];
+   * @generated from field: repeated fusion.ai.proto.workbench.WorkbenchSeriesPoint points = 13;
    */
-  startedAt?: string | undefined;
+  points: WorkbenchSeriesPoint[];
 
   /**
-   * 结束时间；未结束不填
+   * kind=forecast 时填。
    *
-   * @generated from field: optional string finished_at = 14 [json_name = "finished_at"];
+   * @generated from field: fusion.ai.proto.workbench.ForecastEffect day_forecast = 14 [json_name = "day_forecast"];
    */
-  finishedAt?: string | undefined;
+  dayForecast?: ForecastEffect | undefined;
 
   /**
-   * 最近一次状态更新时间
+   * kind=strategy 时填。
    *
-   * @generated from field: optional string updated_at = 15 [json_name = "updated_at"];
+   * @generated from field: fusion.ai.proto.workbench.StrategyEffect day_strategy = 15 [json_name = "day_strategy"];
    */
-  updatedAt?: string | undefined;
+  dayStrategy?: StrategyEffect | undefined;
+
+  /**
+   * 缺数说明（不计入误差），可空。
+   *
+   * @generated from field: string gap_note = 16 [json_name = "gap_note"];
+   */
+  gapNote: string;
+
+  /**
+   * @generated from field: repeated fusion.ai.proto.workbench.WorkbenchInput inputs = 17;
+   */
+  inputs: WorkbenchInput[];
+
+  /**
+   * 含评估日在内向前 history_days 天；[0] 多为评估日。
+   *
+   * @generated from field: repeated fusion.ai.proto.workbench.WorkbenchHistoryRow history = 18;
+   */
+  history: WorkbenchHistoryRow[];
 };
 
 /**
- * Describes the message fusion.ai.proto.workbench.PredictJobView.
- * Use `create(PredictJobViewSchema)` to create a new message.
+ * Describes the message fusion.ai.proto.workbench.GetWorkbenchDayResponse.
+ * Use `create(GetWorkbenchDayResponseSchema)` to create a new message.
  */
-export const PredictJobViewSchema: GenMessage<PredictJobView> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 7);
-
-/**
- * @generated from message fusion.ai.proto.workbench.SeriesPoint
- */
-export type SeriesPoint = Message<"fusion.ai.proto.workbench.SeriesPoint"> & {
-  /**
-   * 点时间 Unix 毫秒
-   *
-   * @generated from field: int64 ts_ms = 1 [json_name = "ts_ms"];
-   */
-  tsMs: bigint;
-
-  /**
-   * 预测功率 kW；缺测不填
-   *
-   * @generated from field: optional double predicted_kw = 2 [json_name = "predicted_kw"];
-   */
-  predictedKw?: number | undefined;
-
-  /**
-   * 真实功率 kW；缺测不填
-   *
-   * @generated from field: optional double actual_kw = 3 [json_name = "actual_kw"];
-   */
-  actualKw?: number | undefined;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.SeriesPoint.
- * Use `create(SeriesPointSchema)` to create a new message.
- */
-export const SeriesPointSchema: GenMessage<SeriesPoint> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 8);
-
-/**
- * @generated from message fusion.ai.proto.workbench.EvalDaySeries
- */
-export type EvalDaySeries = Message<"fusion.ai.proto.workbench.EvalDaySeries"> & {
-  /**
-   * 场站 registration_id
-   *
-   * @generated from field: string registration_id = 1 [json_name = "registration_id"];
-   */
-  registrationId: string;
-
-  /**
-   * 评估日 YYYY-MM-DD
-   *
-   * @generated from field: string eval_date = 2 [json_name = "eval_date"];
-   */
-  evalDate: string;
-
-  /**
-   * IANA 时区
-   *
-   * @generated from field: string timezone = 3;
-   */
-  timezone: string;
-
-  /**
-   * 序列步长（分钟）
-   *
-   * @generated from field: int32 granularity_min = 4 [json_name = "granularity_min"];
-   */
-  granularityMin: number;
-
-  /**
-   * 模型 key
-   *
-   * @generated from field: string model_key = 5 [json_name = "model_key"];
-   */
-  modelKey: string;
-
-  /**
-   * 模型版本（可选）
-   *
-   * @generated from field: optional string model_version = 6 [json_name = "model_version"];
-   */
-  modelVersion?: string | undefined;
-
-  /**
-   * 预测 vs 真实点列
-   *
-   * @generated from field: repeated fusion.ai.proto.workbench.SeriesPoint points = 7;
-   */
-  points: SeriesPoint[];
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.EvalDaySeries.
- * Use `create(EvalDaySeriesSchema)` to create a new message.
- */
-export const EvalDaySeriesSchema: GenMessage<EvalDaySeries> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 9);
-
-/**
- * @generated from message fusion.ai.proto.workbench.EvalDayMetrics
- */
-export type EvalDayMetrics = Message<"fusion.ai.proto.workbench.EvalDayMetrics"> & {
-  /**
-   * 场站 registration_id
-   *
-   * @generated from field: string registration_id = 1 [json_name = "registration_id"];
-   */
-  registrationId: string;
-
-  /**
-   * 评估日 YYYY-MM-DD
-   *
-   * @generated from field: string eval_date = 2 [json_name = "eval_date"];
-   */
-  evalDate: string;
-
-  /**
-   * 模型 key
-   *
-   * @generated from field: string model_key = 3 [json_name = "model_key"];
-   */
-  modelKey: string;
-
-  /**
-   * 模型版本（可选）
-   *
-   * @generated from field: optional string model_version = 4 [json_name = "model_version"];
-   */
-  modelVersion?: string | undefined;
-
-  /**
-   * MAPE 百分比数值，如 8.23 表示 8.23%
-   *
-   * @generated from field: optional double mape = 5;
-   */
-  mape?: number | undefined;
-
-  /**
-   * RMSE（kW）
-   *
-   * @generated from field: optional double rmse = 6;
-   */
-  rmse?: number | undefined;
-
-  /**
-   * MAE（kW）
-   *
-   * @generated from field: optional double mae = 7;
-   */
-  mae?: number | undefined;
-
-  /**
-   * sMAPE 百分比数值
-   *
-   * @generated from field: optional double smape = 8;
-   */
-  smape?: number | undefined;
-
-  /**
-   * MAPE < 阈值点位占比，0~1
-   *
-   * @generated from field: optional double pass_rate = 9 [json_name = "pass_rate"];
-   */
-  passRate?: number | undefined;
-
-  /**
-   * 相对上一评估日 MAPE 差值（百分点），负为改善
-   *
-   * @generated from field: optional double mape_delta = 10 [json_name = "mape_delta"];
-   */
-  mapeDelta?: number | undefined;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.EvalDayMetrics.
- * Use `create(EvalDayMetricsSchema)` to create a new message.
- */
-export const EvalDayMetricsSchema: GenMessage<EvalDayMetrics> = /*@__PURE__*/
+export const GetWorkbenchDayResponseSchema: GenMessage<GetWorkbenchDayResponse> = /*@__PURE__*/
   messageDesc(file_workbench_workbench_message, 10);
 
 /**
- * @generated from message fusion.ai.proto.workbench.EvalDayMetricsRow
+ * @generated from message fusion.ai.proto.workbench.ListWorkbenchHistoryRequest
  */
-export type EvalDayMetricsRow = Message<"fusion.ai.proto.workbench.EvalDayMetricsRow"> & {
+export type ListWorkbenchHistoryRequest = Message<"fusion.ai.proto.workbench.ListWorkbenchHistoryRequest"> & {
   /**
-   * 评估日 YYYY-MM-DD
-   *
-   * @generated from field: string eval_date = 1 [json_name = "eval_date"];
+   * @generated from field: string site_id = 1 [json_name = "site_id"];
    */
-  evalDate: string;
+  siteId: string;
 
   /**
-   * MAPE 百分比数值
-   *
-   * @generated from field: optional double mape = 2;
+   * @generated from field: string module_id = 2 [json_name = "module_id"];
    */
-  mape?: number | undefined;
+  moduleId: string;
 
   /**
-   * RMSE（kW）
-   *
-   * @generated from field: optional double rmse = 3;
+   * @generated from field: string from = 3;
    */
-  rmse?: number | undefined;
+  from: string;
+
+  /**
+   * @generated from field: string to = 4;
+   */
+  to: string;
 };
 
 /**
- * Describes the message fusion.ai.proto.workbench.EvalDayMetricsRow.
- * Use `create(EvalDayMetricsRowSchema)` to create a new message.
+ * Describes the message fusion.ai.proto.workbench.ListWorkbenchHistoryRequest.
+ * Use `create(ListWorkbenchHistoryRequestSchema)` to create a new message.
  */
-export const EvalDayMetricsRowSchema: GenMessage<EvalDayMetricsRow> = /*@__PURE__*/
+export const ListWorkbenchHistoryRequestSchema: GenMessage<ListWorkbenchHistoryRequest> = /*@__PURE__*/
   messageDesc(file_workbench_workbench_message, 11);
 
 /**
- * @generated from message fusion.ai.proto.workbench.EvalDayMetricsPage
+ * @generated from message fusion.ai.proto.workbench.ListWorkbenchHistoryResponse
  */
-export type EvalDayMetricsPage = Message<"fusion.ai.proto.workbench.EvalDayMetricsPage"> & {
+export type ListWorkbenchHistoryResponse = Message<"fusion.ai.proto.workbench.ListWorkbenchHistoryResponse"> & {
   /**
-   * 历史评估行
-   *
-   * @generated from field: repeated fusion.ai.proto.workbench.EvalDayMetricsRow rows = 1;
+   * @generated from field: string site_id = 1 [json_name = "site_id"];
    */
-  rows: EvalDayMetricsRow[];
+  siteId: string;
 
   /**
-   * 总行数
-   *
-   * @generated from field: int32 total = 2;
+   * @generated from field: string module_id = 2 [json_name = "module_id"];
    */
-  total: number;
+  moduleId: string;
 
   /**
-   * 当前页（从 1 起）
-   *
-   * @generated from field: int32 page = 3;
+   * @generated from field: string kind = 3;
    */
-  page: number;
+  kind: string;
 
   /**
-   * 每页条数
-   *
-   * @generated from field: int32 page_size = 4 [json_name = "page_size"];
+   * @generated from field: repeated fusion.ai.proto.workbench.WorkbenchHistoryRow rows = 4;
    */
-  pageSize: number;
+  rows: WorkbenchHistoryRow[];
 };
 
 /**
- * Describes the message fusion.ai.proto.workbench.EvalDayMetricsPage.
- * Use `create(EvalDayMetricsPageSchema)` to create a new message.
+ * Describes the message fusion.ai.proto.workbench.ListWorkbenchHistoryResponse.
+ * Use `create(ListWorkbenchHistoryResponseSchema)` to create a new message.
  */
-export const EvalDayMetricsPageSchema: GenMessage<EvalDayMetricsPage> = /*@__PURE__*/
+export const ListWorkbenchHistoryResponseSchema: GenMessage<ListWorkbenchHistoryResponse> = /*@__PURE__*/
   messageDesc(file_workbench_workbench_message, 12);
-
-/**
- * @generated from message fusion.ai.proto.workbench.GetDataReadyCheckRequest
- */
-export type GetDataReadyCheckRequest = Message<"fusion.ai.proto.workbench.GetDataReadyCheckRequest"> & {
-  /**
-   * 场站 registration_id
-   *
-   * @generated from field: string registration_id = 1 [json_name = "registration_id"];
-   */
-  registrationId: string;
-
-  /**
-   * 评估日 YYYY-MM-DD；缺省为场站本地「今天」
-   *
-   * @generated from field: optional string eval_date = 2 [json_name = "eval_date"];
-   */
-  evalDate?: string | undefined;
-
-  /**
-   * 是否返回逐点覆盖序列；默认 true
-   *
-   * @generated from field: optional bool include_points = 3 [json_name = "include_points"];
-   */
-  includePoints?: boolean | undefined;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.GetDataReadyCheckRequest.
- * Use `create(GetDataReadyCheckRequestSchema)` to create a new message.
- */
-export const GetDataReadyCheckRequestSchema: GenMessage<GetDataReadyCheckRequest> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 13);
-
-/**
- * @generated from message fusion.ai.proto.workbench.GetDataReadyCheckResponse
- */
-export type GetDataReadyCheckResponse = Message<"fusion.ai.proto.workbench.GetDataReadyCheckResponse"> & {
-  /**
-   * 就绪检查结果
-   *
-   * @generated from field: fusion.ai.proto.workbench.DataReadyCheck check = 1;
-   */
-  check?: DataReadyCheck | undefined;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.GetDataReadyCheckResponse.
- * Use `create(GetDataReadyCheckResponseSchema)` to create a new message.
- */
-export const GetDataReadyCheckResponseSchema: GenMessage<GetDataReadyCheckResponse> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 14);
-
-/**
- * @generated from message fusion.ai.proto.workbench.GetFusionModelRequest
- */
-export type GetFusionModelRequest = Message<"fusion.ai.proto.workbench.GetFusionModelRequest"> & {
-  /**
-   * 模型 registration_id；空或 shared 时服务端解析为光伏通用模型
-   *
-   * @generated from field: string registration_id = 1 [json_name = "registration_id"];
-   */
-  registrationId: string;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.GetFusionModelRequest.
- * Use `create(GetFusionModelRequestSchema)` to create a new message.
- */
-export const GetFusionModelRequestSchema: GenMessage<GetFusionModelRequest> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 15);
-
-/**
- * @generated from message fusion.ai.proto.workbench.GetFusionModelResponse
- */
-export type GetFusionModelResponse = Message<"fusion.ai.proto.workbench.GetFusionModelResponse"> & {
-  /**
-   * 融合模型卡片
-   *
-   * @generated from field: fusion.ai.proto.workbench.FusionModelView model = 1;
-   */
-  model?: FusionModelView | undefined;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.GetFusionModelResponse.
- * Use `create(GetFusionModelResponseSchema)` to create a new message.
- */
-export const GetFusionModelResponseSchema: GenMessage<GetFusionModelResponse> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 16);
-
-/**
- * @generated from message fusion.ai.proto.workbench.CreateTrainJobRequest
- */
-export type CreateTrainJobRequest = Message<"fusion.ai.proto.workbench.CreateTrainJobRequest"> & {
-  /**
-   * 模型 registration_id；空或 shared → 光伏通用模型
-   *
-   * @generated from field: string registration_id = 1 [json_name = "registration_id"];
-   */
-  registrationId: string;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.CreateTrainJobRequest.
- * Use `create(CreateTrainJobRequestSchema)` to create a new message.
- */
-export const CreateTrainJobRequestSchema: GenMessage<CreateTrainJobRequest> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 17);
-
-/**
- * @generated from message fusion.ai.proto.workbench.CreateTrainJobResponse
- */
-export type CreateTrainJobResponse = Message<"fusion.ai.proto.workbench.CreateTrainJobResponse"> & {
-  /**
-   * 新训练任务 id
-   *
-   * @generated from field: string job_id = 1 [json_name = "job_id"];
-   */
-  jobId: string;
-
-  /**
-   * 受理后初始状态，一般为 QUEUED
-   *
-   * @generated from field: fusion.ai.proto.workbench.JobStatus status = 2;
-   */
-  status: JobStatus;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.CreateTrainJobResponse.
- * Use `create(CreateTrainJobResponseSchema)` to create a new message.
- */
-export const CreateTrainJobResponseSchema: GenMessage<CreateTrainJobResponse> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 18);
-
-/**
- * @generated from message fusion.ai.proto.workbench.CreatePredictJobRequest
- */
-export type CreatePredictJobRequest = Message<"fusion.ai.proto.workbench.CreatePredictJobRequest"> & {
-  /**
-   * 场站 registration_id（必填真实场站，不可用 shared）
-   *
-   * @generated from field: string registration_id = 1 [json_name = "registration_id"];
-   */
-  registrationId: string;
-
-  /**
-   * 评估日 / 预测锚定日 YYYY-MM-DD；缺省今天
-   *
-   * @generated from field: optional string eval_date = 2 [json_name = "eval_date"];
-   */
-  evalDate?: string | undefined;
-
-  /**
-   * 预测步长分钟；缺省按注册（优先 15）
-   *
-   * @generated from field: optional int32 granularity_min = 3 [json_name = "granularity_min"];
-   */
-  granularityMin?: number | undefined;
-
-  /**
-   * 预测时长小时；缺省 24
-   *
-   * @generated from field: optional int32 horizon_hours = 4 [json_name = "horizon_hours"];
-   */
-  horizonHours?: number | undefined;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.CreatePredictJobRequest.
- * Use `create(CreatePredictJobRequestSchema)` to create a new message.
- */
-export const CreatePredictJobRequestSchema: GenMessage<CreatePredictJobRequest> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 19);
-
-/**
- * @generated from message fusion.ai.proto.workbench.CreatePredictJobResponse
- */
-export type CreatePredictJobResponse = Message<"fusion.ai.proto.workbench.CreatePredictJobResponse"> & {
-  /**
-   * 新预测任务 id
-   *
-   * @generated from field: string job_id = 1 [json_name = "job_id"];
-   */
-  jobId: string;
-
-  /**
-   * 受理后初始状态，一般为 QUEUED
-   *
-   * @generated from field: fusion.ai.proto.workbench.JobStatus status = 2;
-   */
-  status: JobStatus;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.CreatePredictJobResponse.
- * Use `create(CreatePredictJobResponseSchema)` to create a new message.
- */
-export const CreatePredictJobResponseSchema: GenMessage<CreatePredictJobResponse> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 20);
-
-/**
- * GetTrainRequest 进页训练快照（current + 当前 job + 日志）。
- *
- * @generated from message fusion.ai.proto.workbench.GetTrainRequest
- */
-export type GetTrainRequest = Message<"fusion.ai.proto.workbench.GetTrainRequest"> & {
-  /**
-   * 模型 registration_id；空或 shared → 光伏通用模型
-   *
-   * @generated from field: string registration_id = 1 [json_name = "registration_id"];
-   */
-  registrationId: string;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.GetTrainRequest.
- * Use `create(GetTrainRequestSchema)` to create a new message.
- */
-export const GetTrainRequestSchema: GenMessage<GetTrainRequest> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 21);
-
-/**
- * GetTrainResponse 训练进页快照；无任务时 job 不填。之后进度靠 WS train/*，不要轮询。
- *
- * @generated from message fusion.ai.proto.workbench.GetTrainResponse
- */
-export type GetTrainResponse = Message<"fusion.ai.proto.workbench.GetTrainResponse"> & {
-  /**
-   * 模型 registration_id（已解析）
-   *
-   * @generated from field: string registration_id = 1 [json_name = "registration_id"];
-   */
-  registrationId: string;
-
-  /**
-   * 当前训练任务 id；无任务时为空
-   *
-   * @generated from field: string current_train_job_id = 2 [json_name = "current_train_job_id"];
-   */
-  currentTrainJobId: string;
-
-  /**
-   * 融合模型卡片（与 GetFusionModel 同结构，便于一页拉齐）
-   *
-   * @generated from field: optional fusion.ai.proto.workbench.FusionModelView model = 3;
-   */
-  model?: FusionModelView | undefined;
-
-  /**
-   * 当前训练 job 全量（含日志栈）；无任务时不填
-   *
-   * @generated from field: optional fusion.ai.proto.workbench.TrainJobView job = 4;
-   */
-  job?: TrainJobView | undefined;
-
-  /**
-   * 再次训练按钮是否可点。API 根据 model/job 状态派生，不写回 etcd。
-   * false=训练进行中（model=training 或 job=queued/running）；true=无任务或已终态（succeeded/failed/cancelled，可重试）。
-   * 约定：算法必须 finish_train；前端 disabled=!can_start_train。WS train/model_updated、train/job_updated 同名字段增量覆盖。
-   *
-   * @generated from field: bool can_start_train = 5 [json_name = "can_start_train"];
-   */
-  canStartTrain: boolean;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.GetTrainResponse.
- * Use `create(GetTrainResponseSchema)` to create a new message.
- */
-export const GetTrainResponseSchema: GenMessage<GetTrainResponse> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 22);
-
-/**
- * @generated from message fusion.ai.proto.workbench.GetPredictRequest
- */
-export type GetPredictRequest = Message<"fusion.ai.proto.workbench.GetPredictRequest"> & {
-  /**
-   * 场站 registration_id
-   *
-   * @generated from field: string registration_id = 1 [json_name = "registration_id"];
-   */
-  registrationId: string;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.GetPredictRequest.
- * Use `create(GetPredictRequestSchema)` to create a new message.
- */
-export const GetPredictRequestSchema: GenMessage<GetPredictRequest> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 23);
-
-/**
- * GetPredictResponse 预测进页快照；无任务时 job 不填。之后进度靠 WS predict/*，不要轮询。
- *
- * @generated from message fusion.ai.proto.workbench.GetPredictResponse
- */
-export type GetPredictResponse = Message<"fusion.ai.proto.workbench.GetPredictResponse"> & {
-  /**
-   * 场站 registration_id
-   *
-   * @generated from field: string registration_id = 1 [json_name = "registration_id"];
-   */
-  registrationId: string;
-
-  /**
-   * 当前预测任务 id；无任务时为空
-   *
-   * @generated from field: string current_predict_job_id = 2 [json_name = "current_predict_job_id"];
-   */
-  currentPredictJobId: string;
-
-  /**
-   * 当前 job 全量；无任务时不填
-   *
-   * @generated from field: optional fusion.ai.proto.workbench.PredictJobView job = 3;
-   */
-  job?: PredictJobView | undefined;
-
-  /**
-   * 触发预测按钮是否可点。API 根据 current job 状态派生，不写回 etcd。
-   * false=预测进行中（job=queued/running）；true=无任务或已终态（succeeded/failed/cancelled，失败也可重试）。
-   * 约定：算法必须 finish_predict；前端 disabled=!can_start_predict。WS predict/job_updated 同名字段增量覆盖。
-   *
-   * @generated from field: bool can_start_predict = 4 [json_name = "can_start_predict"];
-   */
-  canStartPredict: boolean;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.GetPredictResponse.
- * Use `create(GetPredictResponseSchema)` to create a new message.
- */
-export const GetPredictResponseSchema: GenMessage<GetPredictResponse> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 24);
-
-/**
- * @generated from message fusion.ai.proto.workbench.GetEvalDaySeriesRequest
- */
-export type GetEvalDaySeriesRequest = Message<"fusion.ai.proto.workbench.GetEvalDaySeriesRequest"> & {
-  /**
-   * 场站 registration_id
-   *
-   * @generated from field: string registration_id = 1 [json_name = "registration_id"];
-   */
-  registrationId: string;
-
-  /**
-   * 评估日 YYYY-MM-DD
-   *
-   * @generated from field: string eval_date = 2 [json_name = "eval_date"];
-   */
-  evalDate: string;
-
-  /**
-   * 步长分钟；缺省按注册
-   *
-   * @generated from field: optional int32 granularity_min = 3 [json_name = "granularity_min"];
-   */
-  granularityMin?: number | undefined;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.GetEvalDaySeriesRequest.
- * Use `create(GetEvalDaySeriesRequestSchema)` to create a new message.
- */
-export const GetEvalDaySeriesRequestSchema: GenMessage<GetEvalDaySeriesRequest> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 25);
-
-/**
- * @generated from message fusion.ai.proto.workbench.GetEvalDaySeriesResponse
- */
-export type GetEvalDaySeriesResponse = Message<"fusion.ai.proto.workbench.GetEvalDaySeriesResponse"> & {
-  /**
-   * 评估日曲线
-   *
-   * @generated from field: fusion.ai.proto.workbench.EvalDaySeries series = 1;
-   */
-  series?: EvalDaySeries | undefined;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.GetEvalDaySeriesResponse.
- * Use `create(GetEvalDaySeriesResponseSchema)` to create a new message.
- */
-export const GetEvalDaySeriesResponseSchema: GenMessage<GetEvalDaySeriesResponse> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 26);
-
-/**
- * @generated from message fusion.ai.proto.workbench.GetEvalDayMetricsRequest
- */
-export type GetEvalDayMetricsRequest = Message<"fusion.ai.proto.workbench.GetEvalDayMetricsRequest"> & {
-  /**
-   * 场站 registration_id
-   *
-   * @generated from field: string registration_id = 1 [json_name = "registration_id"];
-   */
-  registrationId: string;
-
-  /**
-   * 评估日 YYYY-MM-DD
-   *
-   * @generated from field: string eval_date = 2 [json_name = "eval_date"];
-   */
-  evalDate: string;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.GetEvalDayMetricsRequest.
- * Use `create(GetEvalDayMetricsRequestSchema)` to create a new message.
- */
-export const GetEvalDayMetricsRequestSchema: GenMessage<GetEvalDayMetricsRequest> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 27);
-
-/**
- * @generated from message fusion.ai.proto.workbench.GetEvalDayMetricsResponse
- */
-export type GetEvalDayMetricsResponse = Message<"fusion.ai.proto.workbench.GetEvalDayMetricsResponse"> & {
-  /**
-   * 单日 KPI
-   *
-   * @generated from field: fusion.ai.proto.workbench.EvalDayMetrics metrics = 1;
-   */
-  metrics?: EvalDayMetrics | undefined;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.GetEvalDayMetricsResponse.
- * Use `create(GetEvalDayMetricsResponseSchema)` to create a new message.
- */
-export const GetEvalDayMetricsResponseSchema: GenMessage<GetEvalDayMetricsResponse> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 28);
-
-/**
- * @generated from message fusion.ai.proto.workbench.ListEvalDailyMetricsRequest
- */
-export type ListEvalDailyMetricsRequest = Message<"fusion.ai.proto.workbench.ListEvalDailyMetricsRequest"> & {
-  /**
-   * 场站 registration_id
-   *
-   * @generated from field: string registration_id = 1 [json_name = "registration_id"];
-   */
-  registrationId: string;
-
-  /**
-   * 页码，从 1 起；缺省 1
-   *
-   * @generated from field: optional int32 page = 2;
-   */
-  page?: number | undefined;
-
-  /**
-   * 每页条数；缺省由服务端定
-   *
-   * @generated from field: optional int32 page_size = 3 [json_name = "page_size"];
-   */
-  pageSize?: number | undefined;
-
-  /**
-   * 含当日及以前；不可选未来
-   *
-   * @generated from field: optional string end_date = 4 [json_name = "end_date"];
-   */
-  endDate?: string | undefined;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.ListEvalDailyMetricsRequest.
- * Use `create(ListEvalDailyMetricsRequestSchema)` to create a new message.
- */
-export const ListEvalDailyMetricsRequestSchema: GenMessage<ListEvalDailyMetricsRequest> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 29);
-
-/**
- * @generated from message fusion.ai.proto.workbench.ListEvalDailyMetricsResponse
- */
-export type ListEvalDailyMetricsResponse = Message<"fusion.ai.proto.workbench.ListEvalDailyMetricsResponse"> & {
-  /**
-   * 分页结果
-   *
-   * @generated from field: fusion.ai.proto.workbench.EvalDayMetricsPage page = 1;
-   */
-  page?: EvalDayMetricsPage | undefined;
-};
-
-/**
- * Describes the message fusion.ai.proto.workbench.ListEvalDailyMetricsResponse.
- * Use `create(ListEvalDailyMetricsResponseSchema)` to create a new message.
- */
-export const ListEvalDailyMetricsResponseSchema: GenMessage<ListEvalDailyMetricsResponse> = /*@__PURE__*/
-  messageDesc(file_workbench_workbench_message, 30);
-
-/**
- * ReadyCheckStatus 今日数据就绪总览（左栏绿/黄/红）。
- *
- * @generated from enum fusion.ai.proto.workbench.ReadyCheckStatus
- */
-export enum ReadyCheckStatus {
-  /**
-   * 未设置 / 未知
-   *
-   * @generated from enum value: READY_CHECK_STATUS_UNSPECIFIED = 0;
-   */
-  UNSPECIFIED = 0,
-
-  /**
-   * 通过：覆盖足够，可训练/预测
-   *
-   * @generated from enum value: READY_CHECK_STATUS_PASS = 1;
-   */
-  PASS = 1,
-
-  /**
-   * 告警：有缺口或天气缺失，可继续但需关注
-   *
-   * @generated from enum value: READY_CHECK_STATUS_WARN = 2;
-   */
-  WARN = 2,
-
-  /**
-   * 失败：严重缺数或离线，不建议发起
-   *
-   * @generated from enum value: READY_CHECK_STATUS_FAIL = 3;
-   */
-  FAIL = 3,
-}
-
-/**
- * Describes the enum fusion.ai.proto.workbench.ReadyCheckStatus.
- */
-export const ReadyCheckStatusSchema: GenEnum<ReadyCheckStatus> = /*@__PURE__*/
-  enumDesc(file_workbench_workbench_message, 0);
-
-/**
- * CoverageSeriesKind 覆盖序列类型。
- *
- * @generated from enum fusion.ai.proto.workbench.CoverageSeriesKind
- */
-export enum CoverageSeriesKind {
-  /**
-   * 未设置
-   *
-   * @generated from enum value: COVERAGE_SERIES_KIND_UNSPECIFIED = 0;
-   */
-  UNSPECIFIED = 0,
-
-  /**
-   * 功率（实发）
-   *
-   * @generated from enum value: COVERAGE_SERIES_KIND_POWER = 1;
-   */
-  POWER = 1,
-
-  /**
-   * 天气（仅光伏）
-   *
-   * @generated from enum value: COVERAGE_SERIES_KIND_WEATHER = 2;
-   */
-  WEATHER = 2,
-}
-
-/**
- * Describes the enum fusion.ai.proto.workbench.CoverageSeriesKind.
- */
-export const CoverageSeriesKindSchema: GenEnum<CoverageSeriesKind> = /*@__PURE__*/
-  enumDesc(file_workbench_workbench_message, 1);
-
-/**
- * ModelReadyStatus 融合模型卡片状态（etcd model/current.status）。
- * 与算法写入字符串对应：ready / training / failed；stale/missing 由 API 推断。
- *
- * @generated from enum fusion.ai.proto.workbench.ModelReadyStatus
- */
-export enum ModelReadyStatus {
-  /**
-   * 未设置 / 未知
-   *
-   * @generated from enum value: MODEL_READY_STATUS_UNSPECIFIED = 0;
-   */
-  UNSPECIFIED = 0,
-
-  /**
-   * 可用：有产物，可发起预测
-   *
-   * @generated from enum value: MODEL_READY_STATUS_READY = 1;
-   */
-  READY = 1,
-
-  /**
-   * 训练中：current_train_job_id 指向进行中任务
-   *
-   * @generated from enum value: MODEL_READY_STATUS_TRAINING = 2;
-   */
-  TRAINING = 2,
-
-  /**
-   * 过期：有版本但建议重训（非算法直写，API 推断）
-   *
-   * @generated from enum value: MODEL_READY_STATUS_STALE = 3;
-   */
-  STALE = 3,
-
-  /**
-   * 缺失：尚无模型产物
-   *
-   * @generated from enum value: MODEL_READY_STATUS_MISSING = 4;
-   */
-  MISSING = 4,
-
-  /**
-   * 失败：最近一次训练失败（etcd status=failed）
-   *
-   * @generated from enum value: MODEL_READY_STATUS_FAILED = 5;
-   */
-  FAILED = 5,
-}
-
-/**
- * Describes the enum fusion.ai.proto.workbench.ModelReadyStatus.
- */
-export const ModelReadyStatusSchema: GenEnum<ModelReadyStatus> = /*@__PURE__*/
-  enumDesc(file_workbench_workbench_message, 2);
-
-/**
- * JobStatus 训练 / 预测整单状态（etcd train|predict job.status）。
- *
- * @generated from enum fusion.ai.proto.workbench.JobStatus
- */
-export enum JobStatus {
-  /**
-   * 未设置 / 未知
-   *
-   * @generated from enum value: JOB_STATUS_UNSPECIFIED = 0;
-   */
-  UNSPECIFIED = 0,
-
-  /**
-   * 已受理、排队中（Create* 成功后的初始态；算法随后写 running）
-   *
-   * @generated from enum value: JOB_STATUS_QUEUED = 1;
-   */
-  QUEUED = 1,
-
-  /**
-   * 执行中
-   *
-   * @generated from enum value: JOB_STATUS_RUNNING = 2;
-   */
-  RUNNING = 2,
-
-  /**
-   * 成功结束
-   *
-   * @generated from enum value: JOB_STATUS_SUCCEEDED = 3;
-   */
-  SUCCEEDED = 3,
-
-  /**
-   * 失败结束
-   *
-   * @generated from enum value: JOB_STATUS_FAILED = 4;
-   */
-  FAILED = 4,
-
-  /**
-   * 已取消（预留；本期算法可不写）
-   *
-   * @generated from enum value: JOB_STATUS_CANCELLED = 5;
-   */
-  CANCELLED = 5,
-}
-
-/**
- * Describes the enum fusion.ai.proto.workbench.JobStatus.
- */
-export const JobStatusSchema: GenEnum<JobStatus> = /*@__PURE__*/
-  enumDesc(file_workbench_workbench_message, 3);
-
-/**
- * StageStepStatus 预测五步每步状态（PredictJobView.stages 的 value）。
- * 同时最多一步为 RUNNING。
- *
- * @generated from enum fusion.ai.proto.workbench.StageStepStatus
- */
-export enum StageStepStatus {
-  /**
-   * 未设置 / 未知
-   *
-   * @generated from enum value: STAGE_STEP_STATUS_UNSPECIFIED = 0;
-   */
-  UNSPECIFIED = 0,
-
-  /**
-   * 未开始
-   *
-   * @generated from enum value: STAGE_STEP_STATUS_PENDING = 1;
-   */
-  PENDING = 1,
-
-  /**
-   * 进行中
-   *
-   * @generated from enum value: STAGE_STEP_STATUS_RUNNING = 2;
-   */
-  RUNNING = 2,
-
-  /**
-   * 已完成
-   *
-   * @generated from enum value: STAGE_STEP_STATUS_DONE = 3;
-   */
-  DONE = 3,
-
-  /**
-   * 本步失败（整单通常随之 FAILED）
-   *
-   * @generated from enum value: STAGE_STEP_STATUS_FAILED = 4;
-   */
-  FAILED = 4,
-}
-
-/**
- * Describes the enum fusion.ai.proto.workbench.StageStepStatus.
- */
-export const StageStepStatusSchema: GenEnum<StageStepStatus> = /*@__PURE__*/
-  enumDesc(file_workbench_workbench_message, 4);
 

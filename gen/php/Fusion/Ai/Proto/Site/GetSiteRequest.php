@@ -10,18 +10,14 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
- * Package message 场站注册-按场站ID查询场站消息请求定义
- *
  * Generated from protobuf message <code>fusion.ai.proto.site.GetSiteRequest</code>
  */
 class GetSiteRequest extends \Google\Protobuf\Internal\Message
 {
     /**
-     * 场站唯一 ID
-     *
-     * Generated from protobuf field <code>string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {</code>
+     * Generated from protobuf field <code>string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {</code>
      */
-    protected $site_id = '';
+    protected $registration_id = '';
 
     /**
      * Constructor.
@@ -29,8 +25,7 @@ class GetSiteRequest extends \Google\Protobuf\Internal\Message
      * @param array $data {
      *     Optional. Data for populating the Message object.
      *
-     *     @type string $site_id
-     *           场站唯一 ID
+     *     @type string $registration_id
      * }
      */
     public function __construct($data = null)
@@ -40,27 +35,23 @@ class GetSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 场站唯一 ID
-     *
-     * Generated from protobuf field <code>string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {</code>
+     * Generated from protobuf field <code>string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {</code>
      * @return string
      */
-    public function getSiteId()
+    public function getRegistrationId()
     {
-        return $this->site_id;
+        return $this->registration_id;
     }
 
     /**
-     * 场站唯一 ID
-     *
-     * Generated from protobuf field <code>string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {</code>
+     * Generated from protobuf field <code>string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {</code>
      * @param string $var
      * @return $this
      */
-    public function setSiteId(string $var)
+    public function setRegistrationId(string $var)
     {
         GPBUtil::checkString($var, true);
-        $this->site_id = $var;
+        $this->registration_id = $var;
 
         return $this;
     }

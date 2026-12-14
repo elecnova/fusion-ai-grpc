@@ -10,20 +10,18 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
- * 光伏功率数据明细
+ * timestamp 仍是 Unix 秒。服务端按场站粒度对齐。
  *
  * Generated from protobuf message <code>fusion.ai.proto.pv.PvPowerPoint</code>
  */
 class PvPowerPoint extends \Google\Protobuf\Internal\Message
 {
     /**
-     * 时间戳，Unix 秒级时间戳
-     *
      * Generated from protobuf field <code>int64 timestamp = 1 [json_name = "timestamp", (.buf.validate.field) = {</code>
      */
     protected $timestamp = 0;
     /**
-     * 实际光伏功率，单位 kW，允许为 0，精度小数点后 3 位
+     * 发电功率，kW。不允许为负。
      *
      * Generated from protobuf field <code>double pv = 2 [json_name = "pv", (.buf.validate.field) = {</code>
      */
@@ -36,9 +34,8 @@ class PvPowerPoint extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type int|string $timestamp
-     *           时间戳，Unix 秒级时间戳
      *     @type float $pv
-     *           实际光伏功率，单位 kW，允许为 0，精度小数点后 3 位
+     *           发电功率，kW。不允许为负。
      * }
      */
     public function __construct($data = null)
@@ -48,8 +45,6 @@ class PvPowerPoint extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 时间戳，Unix 秒级时间戳
-     *
      * Generated from protobuf field <code>int64 timestamp = 1 [json_name = "timestamp", (.buf.validate.field) = {</code>
      * @return int|string
      */
@@ -59,8 +54,6 @@ class PvPowerPoint extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 时间戳，Unix 秒级时间戳
-     *
      * Generated from protobuf field <code>int64 timestamp = 1 [json_name = "timestamp", (.buf.validate.field) = {</code>
      * @param int|string $var
      * @return $this
@@ -74,7 +67,7 @@ class PvPowerPoint extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 实际光伏功率，单位 kW，允许为 0，精度小数点后 3 位
+     * 发电功率，kW。不允许为负。
      *
      * Generated from protobuf field <code>double pv = 2 [json_name = "pv", (.buf.validate.field) = {</code>
      * @return float
@@ -85,7 +78,7 @@ class PvPowerPoint extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 实际光伏功率，单位 kW，允许为 0，精度小数点后 3 位
+     * 发电功率，kW。不允许为负。
      *
      * Generated from protobuf field <code>double pv = 2 [json_name = "pv", (.buf.validate.field) = {</code>
      * @param float $var

@@ -2,7 +2,7 @@
 // All rights reserved.
 //
 // Filename: workbench_service.proto
-// Description: 算法预测工作台 API — WorkbenchService（HTTP 前缀 /api/v2/workbench/）
+// Description: 门户「场站查看」
 //
 // http://www.sfere-elec.com/
 
@@ -27,45 +27,26 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	WorkbenchService_GetDataReadyCheck_FullMethodName    = "/fusion.ai.proto.workbench.WorkbenchService/GetDataReadyCheck"
-	WorkbenchService_GetFusionModel_FullMethodName       = "/fusion.ai.proto.workbench.WorkbenchService/GetFusionModel"
-	WorkbenchService_CreateTrainJob_FullMethodName       = "/fusion.ai.proto.workbench.WorkbenchService/CreateTrainJob"
-	WorkbenchService_GetTrain_FullMethodName             = "/fusion.ai.proto.workbench.WorkbenchService/GetTrain"
-	WorkbenchService_CreatePredictJob_FullMethodName     = "/fusion.ai.proto.workbench.WorkbenchService/CreatePredictJob"
-	WorkbenchService_GetPredict_FullMethodName           = "/fusion.ai.proto.workbench.WorkbenchService/GetPredict"
-	WorkbenchService_GetEvalDaySeries_FullMethodName     = "/fusion.ai.proto.workbench.WorkbenchService/GetEvalDaySeries"
-	WorkbenchService_GetEvalDayMetrics_FullMethodName    = "/fusion.ai.proto.workbench.WorkbenchService/GetEvalDayMetrics"
-	WorkbenchService_ListEvalDailyMetrics_FullMethodName = "/fusion.ai.proto.workbench.WorkbenchService/ListEvalDailyMetrics"
+	WorkbenchService_ListWorkbenchSites_FullMethodName   = "/fusion.ai.proto.workbench.WorkbenchService/ListWorkbenchSites"
+	WorkbenchService_GetWorkbenchDay_FullMethodName      = "/fusion.ai.proto.workbench.WorkbenchService/GetWorkbenchDay"
+	WorkbenchService_ListWorkbenchHistory_FullMethodName = "/fusion.ai.proto.workbench.WorkbenchService/ListWorkbenchHistory"
 )
 
 // WorkbenchServiceClient is the client API for WorkbenchService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// WorkbenchService 算法预测工作台 Portal 接口（与 /3rd-api 解耦）。
-// 失败统一 gRPC status + fusion-code。
-// 进度：进页 HTTP 拉快照，之后靠 WS 增量；不做 job 轮询。
+// 原型「场站查看」：场站下拉、算法卡、曲线、当日效果、输入数据、历史评估。
+// 场站参数详情仍用 SiteService.GetSite(registration_id)。
+// 「预测此场站」仍用 PredictionService.CreatePrediction(registration_ids=[…])。
+// 曲线/按日误差亦可走 PredictionService（能管云报表）；本页推荐一次拉 GetWorkbenchDay。
 type WorkbenchServiceClient interface {
-	// 左栏：今日数据就绪检查（功率/天气覆盖、缺口、重新检查）
-	GetDataReadyCheck(ctx context.Context, in *GetDataReadyCheckRequest, opts ...grpc.CallOption) (*GetDataReadyCheckResponse, error)
-	// 左栏：融合模型状态
-	GetFusionModel(ctx context.Context, in *GetFusionModelRequest, opts ...grpc.CallOption) (*GetFusionModelResponse, error)
-	// 左栏：再次训练
-	CreateTrainJob(ctx context.Context, in *CreateTrainJobRequest, opts ...grpc.CallOption) (*CreateTrainJobResponse, error)
-	// 左栏：进页训练快照（model + current_train_job_id + job/logs；无任务时 job 为空）
-	// 之后进度靠 WS train/*（model_updated / job_updated / logs_appended），不要轮询。
-	GetTrain(ctx context.Context, in *GetTrainRequest, opts ...grpc.CallOption) (*GetTrainResponse, error)
-	// 中栏：触发预测
-	CreatePredictJob(ctx context.Context, in *CreatePredictJobRequest, opts ...grpc.CallOption) (*CreatePredictJobResponse, error)
-	// 中栏：进页预测进度快照（current + 当前 job；无任务时 job 为空）
-	// 之后进度靠 WS predict/*，不要轮询。
-	GetPredict(ctx context.Context, in *GetPredictRequest, opts ...grpc.CallOption) (*GetPredictResponse, error)
-	// 中栏：评估日 预测 vs 真实 序列
-	GetEvalDaySeries(ctx context.Context, in *GetEvalDaySeriesRequest, opts ...grpc.CallOption) (*GetEvalDaySeriesResponse, error)
-	// 右栏：单日指标 KPI
-	GetEvalDayMetrics(ctx context.Context, in *GetEvalDayMetricsRequest, opts ...grpc.CallOption) (*GetEvalDayMetricsResponse, error)
-	// 右栏：历史评估按天列表（分页）
-	ListEvalDailyMetrics(ctx context.Context, in *ListEvalDailyMetricsRequest, opts ...grpc.CallOption) (*ListEvalDailyMetricsResponse, error)
+	// 顶栏场站下拉（按 site_id 聚合）。
+	ListWorkbenchSites(ctx context.Context, in *ListWorkbenchSitesRequest, opts ...grpc.CallOption) (*ListWorkbenchSitesResponse, error)
+	// 主区：评估日 + 当前算法的曲线 / 当日效果 / 输入 / 历史 + 全部算法卡。
+	GetWorkbenchDay(ctx context.Context, in *GetWorkbenchDayRequest, opts ...grpc.CallOption) (*GetWorkbenchDayResponse, error)
+	// 历史评估表单独刷新（可选；GetWorkbenchDay 已带默认近 N 天）。
+	ListWorkbenchHistory(ctx context.Context, in *ListWorkbenchHistoryRequest, opts ...grpc.CallOption) (*ListWorkbenchHistoryResponse, error)
 }
 
 type workbenchServiceClient struct {
@@ -76,90 +57,30 @@ func NewWorkbenchServiceClient(cc grpc.ClientConnInterface) WorkbenchServiceClie
 	return &workbenchServiceClient{cc}
 }
 
-func (c *workbenchServiceClient) GetDataReadyCheck(ctx context.Context, in *GetDataReadyCheckRequest, opts ...grpc.CallOption) (*GetDataReadyCheckResponse, error) {
+func (c *workbenchServiceClient) ListWorkbenchSites(ctx context.Context, in *ListWorkbenchSitesRequest, opts ...grpc.CallOption) (*ListWorkbenchSitesResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetDataReadyCheckResponse)
-	err := c.cc.Invoke(ctx, WorkbenchService_GetDataReadyCheck_FullMethodName, in, out, cOpts...)
+	out := new(ListWorkbenchSitesResponse)
+	err := c.cc.Invoke(ctx, WorkbenchService_ListWorkbenchSites_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *workbenchServiceClient) GetFusionModel(ctx context.Context, in *GetFusionModelRequest, opts ...grpc.CallOption) (*GetFusionModelResponse, error) {
+func (c *workbenchServiceClient) GetWorkbenchDay(ctx context.Context, in *GetWorkbenchDayRequest, opts ...grpc.CallOption) (*GetWorkbenchDayResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetFusionModelResponse)
-	err := c.cc.Invoke(ctx, WorkbenchService_GetFusionModel_FullMethodName, in, out, cOpts...)
+	out := new(GetWorkbenchDayResponse)
+	err := c.cc.Invoke(ctx, WorkbenchService_GetWorkbenchDay_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *workbenchServiceClient) CreateTrainJob(ctx context.Context, in *CreateTrainJobRequest, opts ...grpc.CallOption) (*CreateTrainJobResponse, error) {
+func (c *workbenchServiceClient) ListWorkbenchHistory(ctx context.Context, in *ListWorkbenchHistoryRequest, opts ...grpc.CallOption) (*ListWorkbenchHistoryResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CreateTrainJobResponse)
-	err := c.cc.Invoke(ctx, WorkbenchService_CreateTrainJob_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *workbenchServiceClient) GetTrain(ctx context.Context, in *GetTrainRequest, opts ...grpc.CallOption) (*GetTrainResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetTrainResponse)
-	err := c.cc.Invoke(ctx, WorkbenchService_GetTrain_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *workbenchServiceClient) CreatePredictJob(ctx context.Context, in *CreatePredictJobRequest, opts ...grpc.CallOption) (*CreatePredictJobResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CreatePredictJobResponse)
-	err := c.cc.Invoke(ctx, WorkbenchService_CreatePredictJob_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *workbenchServiceClient) GetPredict(ctx context.Context, in *GetPredictRequest, opts ...grpc.CallOption) (*GetPredictResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetPredictResponse)
-	err := c.cc.Invoke(ctx, WorkbenchService_GetPredict_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *workbenchServiceClient) GetEvalDaySeries(ctx context.Context, in *GetEvalDaySeriesRequest, opts ...grpc.CallOption) (*GetEvalDaySeriesResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetEvalDaySeriesResponse)
-	err := c.cc.Invoke(ctx, WorkbenchService_GetEvalDaySeries_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *workbenchServiceClient) GetEvalDayMetrics(ctx context.Context, in *GetEvalDayMetricsRequest, opts ...grpc.CallOption) (*GetEvalDayMetricsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetEvalDayMetricsResponse)
-	err := c.cc.Invoke(ctx, WorkbenchService_GetEvalDayMetrics_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *workbenchServiceClient) ListEvalDailyMetrics(ctx context.Context, in *ListEvalDailyMetricsRequest, opts ...grpc.CallOption) (*ListEvalDailyMetricsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListEvalDailyMetricsResponse)
-	err := c.cc.Invoke(ctx, WorkbenchService_ListEvalDailyMetrics_FullMethodName, in, out, cOpts...)
+	out := new(ListWorkbenchHistoryResponse)
+	err := c.cc.Invoke(ctx, WorkbenchService_ListWorkbenchHistory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -170,30 +91,17 @@ func (c *workbenchServiceClient) ListEvalDailyMetrics(ctx context.Context, in *L
 // All implementations must embed UnimplementedWorkbenchServiceServer
 // for forward compatibility.
 //
-// WorkbenchService 算法预测工作台 Portal 接口（与 /3rd-api 解耦）。
-// 失败统一 gRPC status + fusion-code。
-// 进度：进页 HTTP 拉快照，之后靠 WS 增量；不做 job 轮询。
+// 原型「场站查看」：场站下拉、算法卡、曲线、当日效果、输入数据、历史评估。
+// 场站参数详情仍用 SiteService.GetSite(registration_id)。
+// 「预测此场站」仍用 PredictionService.CreatePrediction(registration_ids=[…])。
+// 曲线/按日误差亦可走 PredictionService（能管云报表）；本页推荐一次拉 GetWorkbenchDay。
 type WorkbenchServiceServer interface {
-	// 左栏：今日数据就绪检查（功率/天气覆盖、缺口、重新检查）
-	GetDataReadyCheck(context.Context, *GetDataReadyCheckRequest) (*GetDataReadyCheckResponse, error)
-	// 左栏：融合模型状态
-	GetFusionModel(context.Context, *GetFusionModelRequest) (*GetFusionModelResponse, error)
-	// 左栏：再次训练
-	CreateTrainJob(context.Context, *CreateTrainJobRequest) (*CreateTrainJobResponse, error)
-	// 左栏：进页训练快照（model + current_train_job_id + job/logs；无任务时 job 为空）
-	// 之后进度靠 WS train/*（model_updated / job_updated / logs_appended），不要轮询。
-	GetTrain(context.Context, *GetTrainRequest) (*GetTrainResponse, error)
-	// 中栏：触发预测
-	CreatePredictJob(context.Context, *CreatePredictJobRequest) (*CreatePredictJobResponse, error)
-	// 中栏：进页预测进度快照（current + 当前 job；无任务时 job 为空）
-	// 之后进度靠 WS predict/*，不要轮询。
-	GetPredict(context.Context, *GetPredictRequest) (*GetPredictResponse, error)
-	// 中栏：评估日 预测 vs 真实 序列
-	GetEvalDaySeries(context.Context, *GetEvalDaySeriesRequest) (*GetEvalDaySeriesResponse, error)
-	// 右栏：单日指标 KPI
-	GetEvalDayMetrics(context.Context, *GetEvalDayMetricsRequest) (*GetEvalDayMetricsResponse, error)
-	// 右栏：历史评估按天列表（分页）
-	ListEvalDailyMetrics(context.Context, *ListEvalDailyMetricsRequest) (*ListEvalDailyMetricsResponse, error)
+	// 顶栏场站下拉（按 site_id 聚合）。
+	ListWorkbenchSites(context.Context, *ListWorkbenchSitesRequest) (*ListWorkbenchSitesResponse, error)
+	// 主区：评估日 + 当前算法的曲线 / 当日效果 / 输入 / 历史 + 全部算法卡。
+	GetWorkbenchDay(context.Context, *GetWorkbenchDayRequest) (*GetWorkbenchDayResponse, error)
+	// 历史评估表单独刷新（可选；GetWorkbenchDay 已带默认近 N 天）。
+	ListWorkbenchHistory(context.Context, *ListWorkbenchHistoryRequest) (*ListWorkbenchHistoryResponse, error)
 	mustEmbedUnimplementedWorkbenchServiceServer()
 }
 
@@ -204,32 +112,14 @@ type WorkbenchServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedWorkbenchServiceServer struct{}
 
-func (UnimplementedWorkbenchServiceServer) GetDataReadyCheck(context.Context, *GetDataReadyCheckRequest) (*GetDataReadyCheckResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetDataReadyCheck not implemented")
+func (UnimplementedWorkbenchServiceServer) ListWorkbenchSites(context.Context, *ListWorkbenchSitesRequest) (*ListWorkbenchSitesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListWorkbenchSites not implemented")
 }
-func (UnimplementedWorkbenchServiceServer) GetFusionModel(context.Context, *GetFusionModelRequest) (*GetFusionModelResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetFusionModel not implemented")
+func (UnimplementedWorkbenchServiceServer) GetWorkbenchDay(context.Context, *GetWorkbenchDayRequest) (*GetWorkbenchDayResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetWorkbenchDay not implemented")
 }
-func (UnimplementedWorkbenchServiceServer) CreateTrainJob(context.Context, *CreateTrainJobRequest) (*CreateTrainJobResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CreateTrainJob not implemented")
-}
-func (UnimplementedWorkbenchServiceServer) GetTrain(context.Context, *GetTrainRequest) (*GetTrainResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetTrain not implemented")
-}
-func (UnimplementedWorkbenchServiceServer) CreatePredictJob(context.Context, *CreatePredictJobRequest) (*CreatePredictJobResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CreatePredictJob not implemented")
-}
-func (UnimplementedWorkbenchServiceServer) GetPredict(context.Context, *GetPredictRequest) (*GetPredictResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetPredict not implemented")
-}
-func (UnimplementedWorkbenchServiceServer) GetEvalDaySeries(context.Context, *GetEvalDaySeriesRequest) (*GetEvalDaySeriesResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetEvalDaySeries not implemented")
-}
-func (UnimplementedWorkbenchServiceServer) GetEvalDayMetrics(context.Context, *GetEvalDayMetricsRequest) (*GetEvalDayMetricsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetEvalDayMetrics not implemented")
-}
-func (UnimplementedWorkbenchServiceServer) ListEvalDailyMetrics(context.Context, *ListEvalDailyMetricsRequest) (*ListEvalDailyMetricsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListEvalDailyMetrics not implemented")
+func (UnimplementedWorkbenchServiceServer) ListWorkbenchHistory(context.Context, *ListWorkbenchHistoryRequest) (*ListWorkbenchHistoryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListWorkbenchHistory not implemented")
 }
 func (UnimplementedWorkbenchServiceServer) mustEmbedUnimplementedWorkbenchServiceServer() {}
 func (UnimplementedWorkbenchServiceServer) testEmbeddedByValue()                          {}
@@ -252,164 +142,56 @@ func RegisterWorkbenchServiceServer(s grpc.ServiceRegistrar, srv WorkbenchServic
 	s.RegisterService(&WorkbenchService_ServiceDesc, srv)
 }
 
-func _WorkbenchService_GetDataReadyCheck_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetDataReadyCheckRequest)
+func _WorkbenchService_ListWorkbenchSites_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListWorkbenchSitesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(WorkbenchServiceServer).GetDataReadyCheck(ctx, in)
+		return srv.(WorkbenchServiceServer).ListWorkbenchSites(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: WorkbenchService_GetDataReadyCheck_FullMethodName,
+		FullMethod: WorkbenchService_ListWorkbenchSites_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(WorkbenchServiceServer).GetDataReadyCheck(ctx, req.(*GetDataReadyCheckRequest))
+		return srv.(WorkbenchServiceServer).ListWorkbenchSites(ctx, req.(*ListWorkbenchSitesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _WorkbenchService_GetFusionModel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetFusionModelRequest)
+func _WorkbenchService_GetWorkbenchDay_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetWorkbenchDayRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(WorkbenchServiceServer).GetFusionModel(ctx, in)
+		return srv.(WorkbenchServiceServer).GetWorkbenchDay(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: WorkbenchService_GetFusionModel_FullMethodName,
+		FullMethod: WorkbenchService_GetWorkbenchDay_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(WorkbenchServiceServer).GetFusionModel(ctx, req.(*GetFusionModelRequest))
+		return srv.(WorkbenchServiceServer).GetWorkbenchDay(ctx, req.(*GetWorkbenchDayRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _WorkbenchService_CreateTrainJob_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateTrainJobRequest)
+func _WorkbenchService_ListWorkbenchHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListWorkbenchHistoryRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(WorkbenchServiceServer).CreateTrainJob(ctx, in)
+		return srv.(WorkbenchServiceServer).ListWorkbenchHistory(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: WorkbenchService_CreateTrainJob_FullMethodName,
+		FullMethod: WorkbenchService_ListWorkbenchHistory_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(WorkbenchServiceServer).CreateTrainJob(ctx, req.(*CreateTrainJobRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _WorkbenchService_GetTrain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetTrainRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(WorkbenchServiceServer).GetTrain(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: WorkbenchService_GetTrain_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(WorkbenchServiceServer).GetTrain(ctx, req.(*GetTrainRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _WorkbenchService_CreatePredictJob_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreatePredictJobRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(WorkbenchServiceServer).CreatePredictJob(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: WorkbenchService_CreatePredictJob_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(WorkbenchServiceServer).CreatePredictJob(ctx, req.(*CreatePredictJobRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _WorkbenchService_GetPredict_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetPredictRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(WorkbenchServiceServer).GetPredict(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: WorkbenchService_GetPredict_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(WorkbenchServiceServer).GetPredict(ctx, req.(*GetPredictRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _WorkbenchService_GetEvalDaySeries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetEvalDaySeriesRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(WorkbenchServiceServer).GetEvalDaySeries(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: WorkbenchService_GetEvalDaySeries_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(WorkbenchServiceServer).GetEvalDaySeries(ctx, req.(*GetEvalDaySeriesRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _WorkbenchService_GetEvalDayMetrics_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetEvalDayMetricsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(WorkbenchServiceServer).GetEvalDayMetrics(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: WorkbenchService_GetEvalDayMetrics_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(WorkbenchServiceServer).GetEvalDayMetrics(ctx, req.(*GetEvalDayMetricsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _WorkbenchService_ListEvalDailyMetrics_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListEvalDailyMetricsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(WorkbenchServiceServer).ListEvalDailyMetrics(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: WorkbenchService_ListEvalDailyMetrics_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(WorkbenchServiceServer).ListEvalDailyMetrics(ctx, req.(*ListEvalDailyMetricsRequest))
+		return srv.(WorkbenchServiceServer).ListWorkbenchHistory(ctx, req.(*ListWorkbenchHistoryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -422,40 +204,16 @@ var WorkbenchService_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*WorkbenchServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "GetDataReadyCheck",
-			Handler:    _WorkbenchService_GetDataReadyCheck_Handler,
+			MethodName: "ListWorkbenchSites",
+			Handler:    _WorkbenchService_ListWorkbenchSites_Handler,
 		},
 		{
-			MethodName: "GetFusionModel",
-			Handler:    _WorkbenchService_GetFusionModel_Handler,
+			MethodName: "GetWorkbenchDay",
+			Handler:    _WorkbenchService_GetWorkbenchDay_Handler,
 		},
 		{
-			MethodName: "CreateTrainJob",
-			Handler:    _WorkbenchService_CreateTrainJob_Handler,
-		},
-		{
-			MethodName: "GetTrain",
-			Handler:    _WorkbenchService_GetTrain_Handler,
-		},
-		{
-			MethodName: "CreatePredictJob",
-			Handler:    _WorkbenchService_CreatePredictJob_Handler,
-		},
-		{
-			MethodName: "GetPredict",
-			Handler:    _WorkbenchService_GetPredict_Handler,
-		},
-		{
-			MethodName: "GetEvalDaySeries",
-			Handler:    _WorkbenchService_GetEvalDaySeries_Handler,
-		},
-		{
-			MethodName: "GetEvalDayMetrics",
-			Handler:    _WorkbenchService_GetEvalDayMetrics_Handler,
-		},
-		{
-			MethodName: "ListEvalDailyMetrics",
-			Handler:    _WorkbenchService_ListEvalDailyMetrics_Handler,
+			MethodName: "ListWorkbenchHistory",
+			Handler:    _WorkbenchService_ListWorkbenchHistory_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

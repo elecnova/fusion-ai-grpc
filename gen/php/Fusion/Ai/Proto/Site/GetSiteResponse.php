@@ -10,42 +10,36 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
- * 按 site_id 查询响应：registrations 为列表，成功时 0~3 条（无注册为空数组，非 error）
- *
  * Generated from protobuf message <code>fusion.ai.proto.site.GetSiteResponse</code>
  */
 class GetSiteResponse extends \Google\Protobuf\Internal\Message
 {
     /**
-     * 处理状态：success 成功，error 失败
-     *
-     * Generated from protobuf field <code>string state = 1 [json_name = "state", (.buf.validate.field) = {</code>
+     * Generated from protobuf field <code>.fusion.ai.proto.site.SiteRow site = 1 [json_name = "site"];</code>
      */
-    protected $state = '';
+    protected $site = null;
     /**
-     * 五位业务码：成功 00000，异常见场景码表
-     *
-     * Generated from protobuf field <code>string code = 2 [json_name = "code", (.buf.validate.field) = {</code>
+     * Generated from protobuf field <code>string schema = 2 [json_name = "schema"];</code>
      */
-    protected $code = '';
+    protected $schema = '';
     /**
-     * 本次操作结果说明
+     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
      *
-     * Generated from protobuf field <code>string message = 3 [json_name = "message", (.buf.validate.field) = {</code>
+     * Generated from protobuf field <code>map<string, double> params = 3 [json_name = "params"];</code>
      */
-    protected $message = '';
+    private $params;
     /**
-     * 查询的场站 ID
-     *
-     * Generated from protobuf field <code>string site_id = 4 [json_name = "site_id", (.buf.validate.field) = {</code>
+     * Generated from protobuf field <code>.fusion.ai.proto.site.PullConfig pull_config = 4 [json_name = "pull_config"];</code>
      */
-    protected $site_id = '';
+    protected $pull_config = null;
     /**
-     * 该场站下有效注册列表（至多 pv_prediction / load_prediction / ess_prediction 三条）
-     *
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.site.SiteRegistration registrations = 5 [json_name = "registrations", (.buf.validate.field) = {</code>
+     * Generated from protobuf field <code>string created_at = 5 [json_name = "created_at"];</code>
      */
-    private $registrations;
+    protected $created_at = '';
+    /**
+     * Generated from protobuf field <code>string updated_at = 6 [json_name = "updated_at"];</code>
+     */
+    protected $updated_at = '';
 
     /**
      * Constructor.
@@ -53,16 +47,13 @@ class GetSiteResponse extends \Google\Protobuf\Internal\Message
      * @param array $data {
      *     Optional. Data for populating the Message object.
      *
-     *     @type string $state
-     *           处理状态：success 成功，error 失败
-     *     @type string $code
-     *           五位业务码：成功 00000，异常见场景码表
-     *     @type string $message
-     *           本次操作结果说明
-     *     @type string $site_id
-     *           查询的场站 ID
-     *     @type \Fusion\Ai\Proto\Site\SiteRegistration[] $registrations
-     *           该场站下有效注册列表（至多 pv_prediction / load_prediction / ess_prediction 三条）
+     *     @type \Fusion\Ai\Proto\Site\SiteRow $site
+     *     @type string $schema
+     *     @type array|\Google\Protobuf\Internal\MapField $params
+     *           算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+     *     @type \Fusion\Ai\Proto\Site\PullConfig $pull_config
+     *     @type string $created_at
+     *     @type string $updated_at
      * }
      */
     public function __construct($data = null)
@@ -72,131 +63,155 @@ class GetSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 处理状态：success 成功，error 失败
-     *
-     * Generated from protobuf field <code>string state = 1 [json_name = "state", (.buf.validate.field) = {</code>
-     * @return string
+     * Generated from protobuf field <code>.fusion.ai.proto.site.SiteRow site = 1 [json_name = "site"];</code>
+     * @return \Fusion\Ai\Proto\Site\SiteRow|null
      */
-    public function getState()
+    public function getSite()
     {
-        return $this->state;
+        return $this->site;
+    }
+
+    public function hasSite()
+    {
+        return isset($this->site);
+    }
+
+    public function clearSite()
+    {
+        unset($this->site);
     }
 
     /**
-     * 处理状态：success 成功，error 失败
-     *
-     * Generated from protobuf field <code>string state = 1 [json_name = "state", (.buf.validate.field) = {</code>
-     * @param string $var
+     * Generated from protobuf field <code>.fusion.ai.proto.site.SiteRow site = 1 [json_name = "site"];</code>
+     * @param \Fusion\Ai\Proto\Site\SiteRow $var
      * @return $this
      */
-    public function setState(string $var)
+    public function setSite(\Fusion\Ai\Proto\Site\SiteRow|null $var)
     {
-        GPBUtil::checkString($var, true);
-        $this->state = $var;
+        $this->site = $var;
 
         return $this;
     }
 
     /**
-     * 五位业务码：成功 00000，异常见场景码表
-     *
-     * Generated from protobuf field <code>string code = 2 [json_name = "code", (.buf.validate.field) = {</code>
+     * Generated from protobuf field <code>string schema = 2 [json_name = "schema"];</code>
      * @return string
      */
-    public function getCode()
+    public function getSchema()
     {
-        return $this->code;
+        return $this->schema;
     }
 
     /**
-     * 五位业务码：成功 00000，异常见场景码表
-     *
-     * Generated from protobuf field <code>string code = 2 [json_name = "code", (.buf.validate.field) = {</code>
+     * Generated from protobuf field <code>string schema = 2 [json_name = "schema"];</code>
      * @param string $var
      * @return $this
      */
-    public function setCode(string $var)
+    public function setSchema(string $var)
     {
         GPBUtil::checkString($var, true);
-        $this->code = $var;
+        $this->schema = $var;
 
         return $this;
     }
 
     /**
-     * 本次操作结果说明
+     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
      *
-     * Generated from protobuf field <code>string message = 3 [json_name = "message", (.buf.validate.field) = {</code>
-     * @return string
+     * Generated from protobuf field <code>map<string, double> params = 3 [json_name = "params"];</code>
+     * @return \Google\Protobuf\Internal\MapField
      */
-    public function getMessage()
+    public function getParams()
     {
-        return $this->message;
+        return $this->params;
     }
 
     /**
-     * 本次操作结果说明
+     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
      *
-     * Generated from protobuf field <code>string message = 3 [json_name = "message", (.buf.validate.field) = {</code>
-     * @param string $var
+     * Generated from protobuf field <code>map<string, double> params = 3 [json_name = "params"];</code>
+     * @param array|\Google\Protobuf\Internal\MapField $var
      * @return $this
      */
-    public function setMessage(string $var)
+    public function setParams(array|\Google\Protobuf\Internal\MapField $var)
     {
-        GPBUtil::checkString($var, true);
-        $this->message = $var;
+        $arr = GPBUtil::checkMapField($var, \Google\Protobuf\Internal\GPBType::STRING, \Google\Protobuf\Internal\GPBType::DOUBLE);
+        $this->params = $arr;
 
         return $this;
     }
 
     /**
-     * 查询的场站 ID
-     *
-     * Generated from protobuf field <code>string site_id = 4 [json_name = "site_id", (.buf.validate.field) = {</code>
-     * @return string
+     * Generated from protobuf field <code>.fusion.ai.proto.site.PullConfig pull_config = 4 [json_name = "pull_config"];</code>
+     * @return \Fusion\Ai\Proto\Site\PullConfig|null
      */
-    public function getSiteId()
+    public function getPullConfig()
     {
-        return $this->site_id;
+        return $this->pull_config;
+    }
+
+    public function hasPullConfig()
+    {
+        return isset($this->pull_config);
+    }
+
+    public function clearPullConfig()
+    {
+        unset($this->pull_config);
     }
 
     /**
-     * 查询的场站 ID
-     *
-     * Generated from protobuf field <code>string site_id = 4 [json_name = "site_id", (.buf.validate.field) = {</code>
-     * @param string $var
+     * Generated from protobuf field <code>.fusion.ai.proto.site.PullConfig pull_config = 4 [json_name = "pull_config"];</code>
+     * @param \Fusion\Ai\Proto\Site\PullConfig $var
      * @return $this
      */
-    public function setSiteId(string $var)
+    public function setPullConfig(\Fusion\Ai\Proto\Site\PullConfig|null $var)
     {
-        GPBUtil::checkString($var, true);
-        $this->site_id = $var;
+        $this->pull_config = $var;
 
         return $this;
     }
 
     /**
-     * 该场站下有效注册列表（至多 pv_prediction / load_prediction / ess_prediction 三条）
-     *
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.site.SiteRegistration registrations = 5 [json_name = "registrations", (.buf.validate.field) = {</code>
-     * @return RepeatedField<\Fusion\Ai\Proto\Site\SiteRegistration>
+     * Generated from protobuf field <code>string created_at = 5 [json_name = "created_at"];</code>
+     * @return string
      */
-    public function getRegistrations()
+    public function getCreatedAt()
     {
-        return $this->registrations;
+        return $this->created_at;
     }
 
     /**
-     * 该场站下有效注册列表（至多 pv_prediction / load_prediction / ess_prediction 三条）
-     *
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.site.SiteRegistration registrations = 5 [json_name = "registrations", (.buf.validate.field) = {</code>
-     * @param \Fusion\Ai\Proto\Site\SiteRegistration[] $var
+     * Generated from protobuf field <code>string created_at = 5 [json_name = "created_at"];</code>
+     * @param string $var
      * @return $this
      */
-    public function setRegistrations(array|RepeatedField $var)
+    public function setCreatedAt(string $var)
     {
-        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Fusion\Ai\Proto\Site\SiteRegistration::class);
-        $this->registrations = $arr;
+        GPBUtil::checkString($var, true);
+        $this->created_at = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>string updated_at = 6 [json_name = "updated_at"];</code>
+     * @return string
+     */
+    public function getUpdatedAt()
+    {
+        return $this->updated_at;
+    }
+
+    /**
+     * Generated from protobuf field <code>string updated_at = 6 [json_name = "updated_at"];</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setUpdatedAt(string $var)
+    {
+        GPBUtil::checkString($var, true);
+        $this->updated_at = $var;
 
         return $this;
     }

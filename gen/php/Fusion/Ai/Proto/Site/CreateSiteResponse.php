@@ -10,48 +10,44 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
- * Package message 场站注册-首次注册消息响应定义
- *
  * Generated from protobuf message <code>fusion.ai.proto.site.CreateSiteResponse</code>
  */
 class CreateSiteResponse extends \Google\Protobuf\Internal\Message
 {
     /**
-     * 处理状态：success 成功，error 失败
-     *
      * Generated from protobuf field <code>string state = 1 [json_name = "state", (.buf.validate.field) = {</code>
      */
     protected $state = '';
     /**
-     * 五位业务码：成功为 00000，异常对应场景码表
-     *
      * Generated from protobuf field <code>string code = 2 [json_name = "code", (.buf.validate.field) = {</code>
      */
     protected $code = '';
     /**
-     * 处理结果说明，客户端不得依赖提示文字判断业务结果
-     *
      * Generated from protobuf field <code>string message = 3 [json_name = "message", (.buf.validate.field) = {</code>
      */
     protected $message = '';
     /**
-     * 算法业务注册唯一标识，首次注册由算法服务生成
-     *
      * Generated from protobuf field <code>string registration_id = 4 [json_name = "registration_id", (.buf.validate.field) = {</code>
      */
     protected $registration_id = '';
     /**
-     * 创建时间，带时区的 ISO 8601 格式，创建后保持不变
-     *
      * Generated from protobuf field <code>string created_at = 5 [json_name = "created_at", (.buf.validate.field) = {</code>
      */
     protected $created_at = '';
     /**
-     * 更新时间，带时区的 ISO 8601 格式，配置实际更新后刷新
-     *
      * Generated from protobuf field <code>string updated_at = 6 [json_name = "updated_at", (.buf.validate.field) = {</code>
      */
     protected $updated_at = '';
+    /**
+     * false 表示这条 site_id + service_type 已经登记过，本次没有改字段。
+     *
+     * Generated from protobuf field <code>bool created = 7 [json_name = "created"];</code>
+     */
+    protected $created = false;
+    /**
+     * Generated from protobuf field <code>int64 params_revision = 8 [json_name = "params_revision"];</code>
+     */
+    protected $params_revision = 0;
 
     /**
      * Constructor.
@@ -60,17 +56,14 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type string $state
-     *           处理状态：success 成功，error 失败
      *     @type string $code
-     *           五位业务码：成功为 00000，异常对应场景码表
      *     @type string $message
-     *           处理结果说明，客户端不得依赖提示文字判断业务结果
      *     @type string $registration_id
-     *           算法业务注册唯一标识，首次注册由算法服务生成
      *     @type string $created_at
-     *           创建时间，带时区的 ISO 8601 格式，创建后保持不变
      *     @type string $updated_at
-     *           更新时间，带时区的 ISO 8601 格式，配置实际更新后刷新
+     *     @type bool $created
+     *           false 表示这条 site_id + service_type 已经登记过，本次没有改字段。
+     *     @type int|string $params_revision
      * }
      */
     public function __construct($data = null)
@@ -80,8 +73,6 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 处理状态：success 成功，error 失败
-     *
      * Generated from protobuf field <code>string state = 1 [json_name = "state", (.buf.validate.field) = {</code>
      * @return string
      */
@@ -91,8 +82,6 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 处理状态：success 成功，error 失败
-     *
      * Generated from protobuf field <code>string state = 1 [json_name = "state", (.buf.validate.field) = {</code>
      * @param string $var
      * @return $this
@@ -106,8 +95,6 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 五位业务码：成功为 00000，异常对应场景码表
-     *
      * Generated from protobuf field <code>string code = 2 [json_name = "code", (.buf.validate.field) = {</code>
      * @return string
      */
@@ -117,8 +104,6 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 五位业务码：成功为 00000，异常对应场景码表
-     *
      * Generated from protobuf field <code>string code = 2 [json_name = "code", (.buf.validate.field) = {</code>
      * @param string $var
      * @return $this
@@ -132,8 +117,6 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 处理结果说明，客户端不得依赖提示文字判断业务结果
-     *
      * Generated from protobuf field <code>string message = 3 [json_name = "message", (.buf.validate.field) = {</code>
      * @return string
      */
@@ -143,8 +126,6 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 处理结果说明，客户端不得依赖提示文字判断业务结果
-     *
      * Generated from protobuf field <code>string message = 3 [json_name = "message", (.buf.validate.field) = {</code>
      * @param string $var
      * @return $this
@@ -158,8 +139,6 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 算法业务注册唯一标识，首次注册由算法服务生成
-     *
      * Generated from protobuf field <code>string registration_id = 4 [json_name = "registration_id", (.buf.validate.field) = {</code>
      * @return string
      */
@@ -169,8 +148,6 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 算法业务注册唯一标识，首次注册由算法服务生成
-     *
      * Generated from protobuf field <code>string registration_id = 4 [json_name = "registration_id", (.buf.validate.field) = {</code>
      * @param string $var
      * @return $this
@@ -184,8 +161,6 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 创建时间，带时区的 ISO 8601 格式，创建后保持不变
-     *
      * Generated from protobuf field <code>string created_at = 5 [json_name = "created_at", (.buf.validate.field) = {</code>
      * @return string
      */
@@ -195,8 +170,6 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 创建时间，带时区的 ISO 8601 格式，创建后保持不变
-     *
      * Generated from protobuf field <code>string created_at = 5 [json_name = "created_at", (.buf.validate.field) = {</code>
      * @param string $var
      * @return $this
@@ -210,8 +183,6 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 更新时间，带时区的 ISO 8601 格式，配置实际更新后刷新
-     *
      * Generated from protobuf field <code>string updated_at = 6 [json_name = "updated_at", (.buf.validate.field) = {</code>
      * @return string
      */
@@ -221,8 +192,6 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 更新时间，带时区的 ISO 8601 格式，配置实际更新后刷新
-     *
      * Generated from protobuf field <code>string updated_at = 6 [json_name = "updated_at", (.buf.validate.field) = {</code>
      * @param string $var
      * @return $this
@@ -231,6 +200,53 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkString($var, true);
         $this->updated_at = $var;
+
+        return $this;
+    }
+
+    /**
+     * false 表示这条 site_id + service_type 已经登记过，本次没有改字段。
+     *
+     * Generated from protobuf field <code>bool created = 7 [json_name = "created"];</code>
+     * @return bool
+     */
+    public function getCreated()
+    {
+        return $this->created;
+    }
+
+    /**
+     * false 表示这条 site_id + service_type 已经登记过，本次没有改字段。
+     *
+     * Generated from protobuf field <code>bool created = 7 [json_name = "created"];</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setCreated(bool $var)
+    {
+        $this->created = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>int64 params_revision = 8 [json_name = "params_revision"];</code>
+     * @return int|string
+     */
+    public function getParamsRevision()
+    {
+        return $this->params_revision;
+    }
+
+    /**
+     * Generated from protobuf field <code>int64 params_revision = 8 [json_name = "params_revision"];</code>
+     * @param int|string $var
+     * @return $this
+     */
+    public function setParamsRevision(int|string $var)
+    {
+        GPBUtil::checkInt64($var);
+        $this->params_revision = $var;
 
         return $this;
     }

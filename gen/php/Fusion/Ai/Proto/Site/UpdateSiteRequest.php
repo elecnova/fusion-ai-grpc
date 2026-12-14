@@ -10,88 +10,78 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
+ * 部分更新。只处理请求里出现的字段。site_id 和 service_type 不能改。
+ *
  * Generated from protobuf message <code>fusion.ai.proto.site.UpdateSiteRequest</code>
  */
 class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
 {
     /**
-     * 用于定位记录，不修改该标识
-     *
      * Generated from protobuf field <code>string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {</code>
      */
     protected $registration_id = '';
     /**
-     * 场站显示名称
-     *
      * Generated from protobuf field <code>optional string site_name = 2 [json_name = "site_name", (.buf.validate.field) = {</code>
      */
     protected $site_name = null;
     /**
-     * 场站时区，如 Asia/Shanghai
-     *
      * Generated from protobuf field <code>optional string timezone = 3 [json_name = "timezone", (.buf.validate.field) = {</code>
      */
     protected $timezone = null;
     /**
-     * 场站经度，单位：度
-     *
      * Generated from protobuf field <code>optional double longitude = 4 [json_name = "longitude", (.buf.validate.field) = {</code>
      */
     protected $longitude = null;
     /**
-     * 场站纬度，单位：度
-     *
      * Generated from protobuf field <code>optional double latitude = 5 [json_name = "latitude", (.buf.validate.field) = {</code>
      */
     protected $latitude = null;
     /**
-     * 光伏组件倾角，单位：度
-     *
      * Generated from protobuf field <code>optional double tilt_deg = 6 [json_name = "tilt_deg", (.buf.validate.field) = {</code>
      */
     protected $tilt_deg = null;
     /**
-     * 光伏组件方位角，单位：度
-     *
      * Generated from protobuf field <code>optional double azimuth_deg = 7 [json_name = "azimuth_deg", (.buf.validate.field) = {</code>
      */
     protected $azimuth_deg = null;
     /**
-     * 光伏额定功率，单位：kW；非适用业务可不提供
-     *
      * Generated from protobuf field <code>optional double rated_p = 8 [json_name = "rated_p", (.buf.validate.field) = {</code>
      */
     protected $rated_p = null;
     /**
-     * 支持的预测步长，单位分钟，可选 5、15、30、60（出现该字段即表示更新整表，含空数组）
+     * 出现时整表替换，且只能有一项：5、15 或 60。
      *
      * Generated from protobuf field <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = {</code>
      */
     private $granularity;
     /**
-     * 数据源类型：1-pull，2-push，3-file
-     *
      * Generated from protobuf field <code>optional int32 data_source = 10 [json_name = "data_source", (.buf.validate.field) = {</code>
      */
     protected $data_source = null;
     /**
-     * 数据源地址或路径，返回时不得暴露凭据
-     *
-     * Generated from protobuf field <code>optional string source_attr = 11 [json_name = "source_attr", (.buf.validate.field) = {</code>
-     */
-    protected $source_attr = null;
-    /**
-     * 运行类型：1-预测，2-训练
-     *
-     * Generated from protobuf field <code>optional int32 operation = 12 [json_name = "operation", (.buf.validate.field) = {</code>
-     */
-    protected $operation = null;
-    /**
-     * 已保存历史天数；无值时不补默认值
-     *
      * Generated from protobuf field <code>optional int32 hisdays = 13 [json_name = "hisdays", (.buf.validate.field) = {</code>
      */
     protected $hisdays = null;
+    /**
+     * Generated from protobuf field <code>optional string region_code = 14 [json_name = "region_code", (.buf.validate.field) = {</code>
+     */
+    protected $region_code = null;
+    /**
+     * 出现时整体替换。改成 pull 时必须带。
+     *
+     * Generated from protobuf field <code>.fusion.ai.proto.site.PullConfig pull_config = 15 [json_name = "pull_config"];</code>
+     */
+    protected $pull_config = null;
+    /**
+     * Generated from protobuf field <code>optional double transformer_kva = 16 [json_name = "transformer_kva", (.buf.validate.field) = {</code>
+     */
+    protected $transformer_kva = null;
+    /**
+     * 与当前参数修订号不一致时拒绝本次更新。
+     *
+     * Generated from protobuf field <code>optional int64 expected_revision = 17 [json_name = "expected_revision", (.buf.validate.field) = {</code>
+     */
+    protected $expected_revision = null;
 
     /**
      * Constructor.
@@ -100,31 +90,23 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type string $registration_id
-     *           用于定位记录，不修改该标识
      *     @type string $site_name
-     *           场站显示名称
      *     @type string $timezone
-     *           场站时区，如 Asia/Shanghai
      *     @type float $longitude
-     *           场站经度，单位：度
      *     @type float $latitude
-     *           场站纬度，单位：度
      *     @type float $tilt_deg
-     *           光伏组件倾角，单位：度
      *     @type float $azimuth_deg
-     *           光伏组件方位角，单位：度
      *     @type float $rated_p
-     *           光伏额定功率，单位：kW；非适用业务可不提供
      *     @type int[] $granularity
-     *           支持的预测步长，单位分钟，可选 5、15、30、60（出现该字段即表示更新整表，含空数组）
+     *           出现时整表替换，且只能有一项：5、15 或 60。
      *     @type int $data_source
-     *           数据源类型：1-pull，2-push，3-file
-     *     @type string $source_attr
-     *           数据源地址或路径，返回时不得暴露凭据
-     *     @type int $operation
-     *           运行类型：1-预测，2-训练
      *     @type int $hisdays
-     *           已保存历史天数；无值时不补默认值
+     *     @type string $region_code
+     *     @type \Fusion\Ai\Proto\Site\PullConfig $pull_config
+     *           出现时整体替换。改成 pull 时必须带。
+     *     @type float $transformer_kva
+     *     @type int|string $expected_revision
+     *           与当前参数修订号不一致时拒绝本次更新。
      * }
      */
     public function __construct($data = null)
@@ -134,8 +116,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 用于定位记录，不修改该标识
-     *
      * Generated from protobuf field <code>string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {</code>
      * @return string
      */
@@ -145,8 +125,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 用于定位记录，不修改该标识
-     *
      * Generated from protobuf field <code>string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {</code>
      * @param string $var
      * @return $this
@@ -160,8 +138,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 场站显示名称
-     *
      * Generated from protobuf field <code>optional string site_name = 2 [json_name = "site_name", (.buf.validate.field) = {</code>
      * @return string
      */
@@ -181,8 +157,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 场站显示名称
-     *
      * Generated from protobuf field <code>optional string site_name = 2 [json_name = "site_name", (.buf.validate.field) = {</code>
      * @param string $var
      * @return $this
@@ -196,8 +170,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 场站时区，如 Asia/Shanghai
-     *
      * Generated from protobuf field <code>optional string timezone = 3 [json_name = "timezone", (.buf.validate.field) = {</code>
      * @return string
      */
@@ -217,8 +189,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 场站时区，如 Asia/Shanghai
-     *
      * Generated from protobuf field <code>optional string timezone = 3 [json_name = "timezone", (.buf.validate.field) = {</code>
      * @param string $var
      * @return $this
@@ -232,8 +202,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 场站经度，单位：度
-     *
      * Generated from protobuf field <code>optional double longitude = 4 [json_name = "longitude", (.buf.validate.field) = {</code>
      * @return float
      */
@@ -253,8 +221,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 场站经度，单位：度
-     *
      * Generated from protobuf field <code>optional double longitude = 4 [json_name = "longitude", (.buf.validate.field) = {</code>
      * @param float $var
      * @return $this
@@ -267,8 +233,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 场站纬度，单位：度
-     *
      * Generated from protobuf field <code>optional double latitude = 5 [json_name = "latitude", (.buf.validate.field) = {</code>
      * @return float
      */
@@ -288,8 +252,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 场站纬度，单位：度
-     *
      * Generated from protobuf field <code>optional double latitude = 5 [json_name = "latitude", (.buf.validate.field) = {</code>
      * @param float $var
      * @return $this
@@ -302,8 +264,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 光伏组件倾角，单位：度
-     *
      * Generated from protobuf field <code>optional double tilt_deg = 6 [json_name = "tilt_deg", (.buf.validate.field) = {</code>
      * @return float
      */
@@ -323,8 +283,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 光伏组件倾角，单位：度
-     *
      * Generated from protobuf field <code>optional double tilt_deg = 6 [json_name = "tilt_deg", (.buf.validate.field) = {</code>
      * @param float $var
      * @return $this
@@ -337,8 +295,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 光伏组件方位角，单位：度
-     *
      * Generated from protobuf field <code>optional double azimuth_deg = 7 [json_name = "azimuth_deg", (.buf.validate.field) = {</code>
      * @return float
      */
@@ -358,8 +314,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 光伏组件方位角，单位：度
-     *
      * Generated from protobuf field <code>optional double azimuth_deg = 7 [json_name = "azimuth_deg", (.buf.validate.field) = {</code>
      * @param float $var
      * @return $this
@@ -372,8 +326,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 光伏额定功率，单位：kW；非适用业务可不提供
-     *
      * Generated from protobuf field <code>optional double rated_p = 8 [json_name = "rated_p", (.buf.validate.field) = {</code>
      * @return float
      */
@@ -393,8 +345,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 光伏额定功率，单位：kW；非适用业务可不提供
-     *
      * Generated from protobuf field <code>optional double rated_p = 8 [json_name = "rated_p", (.buf.validate.field) = {</code>
      * @param float $var
      * @return $this
@@ -407,7 +357,7 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 支持的预测步长，单位分钟，可选 5、15、30、60（出现该字段即表示更新整表，含空数组）
+     * 出现时整表替换，且只能有一项：5、15 或 60。
      *
      * Generated from protobuf field <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = {</code>
      * @return RepeatedField<int>
@@ -418,7 +368,7 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 支持的预测步长，单位分钟，可选 5、15、30、60（出现该字段即表示更新整表，含空数组）
+     * 出现时整表替换，且只能有一项：5、15 或 60。
      *
      * Generated from protobuf field <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = {</code>
      * @param int[] $var
@@ -433,8 +383,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 数据源类型：1-pull，2-push，3-file
-     *
      * Generated from protobuf field <code>optional int32 data_source = 10 [json_name = "data_source", (.buf.validate.field) = {</code>
      * @return int
      */
@@ -454,8 +402,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 数据源类型：1-pull，2-push，3-file
-     *
      * Generated from protobuf field <code>optional int32 data_source = 10 [json_name = "data_source", (.buf.validate.field) = {</code>
      * @param int $var
      * @return $this
@@ -469,80 +415,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 数据源地址或路径，返回时不得暴露凭据
-     *
-     * Generated from protobuf field <code>optional string source_attr = 11 [json_name = "source_attr", (.buf.validate.field) = {</code>
-     * @return string
-     */
-    public function getSourceAttr()
-    {
-        return isset($this->source_attr) ? $this->source_attr : '';
-    }
-
-    public function hasSourceAttr()
-    {
-        return isset($this->source_attr);
-    }
-
-    public function clearSourceAttr()
-    {
-        unset($this->source_attr);
-    }
-
-    /**
-     * 数据源地址或路径，返回时不得暴露凭据
-     *
-     * Generated from protobuf field <code>optional string source_attr = 11 [json_name = "source_attr", (.buf.validate.field) = {</code>
-     * @param string $var
-     * @return $this
-     */
-    public function setSourceAttr(string $var)
-    {
-        GPBUtil::checkString($var, true);
-        $this->source_attr = $var;
-
-        return $this;
-    }
-
-    /**
-     * 运行类型：1-预测，2-训练
-     *
-     * Generated from protobuf field <code>optional int32 operation = 12 [json_name = "operation", (.buf.validate.field) = {</code>
-     * @return int
-     */
-    public function getOperation()
-    {
-        return isset($this->operation) ? $this->operation : 0;
-    }
-
-    public function hasOperation()
-    {
-        return isset($this->operation);
-    }
-
-    public function clearOperation()
-    {
-        unset($this->operation);
-    }
-
-    /**
-     * 运行类型：1-预测，2-训练
-     *
-     * Generated from protobuf field <code>optional int32 operation = 12 [json_name = "operation", (.buf.validate.field) = {</code>
-     * @param int $var
-     * @return $this
-     */
-    public function setOperation(int $var)
-    {
-        GPBUtil::checkInt32($var);
-        $this->operation = $var;
-
-        return $this;
-    }
-
-    /**
-     * 已保存历史天数；无值时不补默认值
-     *
      * Generated from protobuf field <code>optional int32 hisdays = 13 [json_name = "hisdays", (.buf.validate.field) = {</code>
      * @return int
      */
@@ -562,8 +434,6 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 已保存历史天数；无值时不补默认值
-     *
      * Generated from protobuf field <code>optional int32 hisdays = 13 [json_name = "hisdays", (.buf.validate.field) = {</code>
      * @param int $var
      * @return $this
@@ -572,6 +442,140 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkInt32($var);
         $this->hisdays = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>optional string region_code = 14 [json_name = "region_code", (.buf.validate.field) = {</code>
+     * @return string
+     */
+    public function getRegionCode()
+    {
+        return isset($this->region_code) ? $this->region_code : '';
+    }
+
+    public function hasRegionCode()
+    {
+        return isset($this->region_code);
+    }
+
+    public function clearRegionCode()
+    {
+        unset($this->region_code);
+    }
+
+    /**
+     * Generated from protobuf field <code>optional string region_code = 14 [json_name = "region_code", (.buf.validate.field) = {</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setRegionCode(string $var)
+    {
+        GPBUtil::checkString($var, true);
+        $this->region_code = $var;
+
+        return $this;
+    }
+
+    /**
+     * 出现时整体替换。改成 pull 时必须带。
+     *
+     * Generated from protobuf field <code>.fusion.ai.proto.site.PullConfig pull_config = 15 [json_name = "pull_config"];</code>
+     * @return \Fusion\Ai\Proto\Site\PullConfig|null
+     */
+    public function getPullConfig()
+    {
+        return $this->pull_config;
+    }
+
+    public function hasPullConfig()
+    {
+        return isset($this->pull_config);
+    }
+
+    public function clearPullConfig()
+    {
+        unset($this->pull_config);
+    }
+
+    /**
+     * 出现时整体替换。改成 pull 时必须带。
+     *
+     * Generated from protobuf field <code>.fusion.ai.proto.site.PullConfig pull_config = 15 [json_name = "pull_config"];</code>
+     * @param \Fusion\Ai\Proto\Site\PullConfig $var
+     * @return $this
+     */
+    public function setPullConfig(\Fusion\Ai\Proto\Site\PullConfig|null $var)
+    {
+        $this->pull_config = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>optional double transformer_kva = 16 [json_name = "transformer_kva", (.buf.validate.field) = {</code>
+     * @return float
+     */
+    public function getTransformerKva()
+    {
+        return isset($this->transformer_kva) ? $this->transformer_kva : 0.0;
+    }
+
+    public function hasTransformerKva()
+    {
+        return isset($this->transformer_kva);
+    }
+
+    public function clearTransformerKva()
+    {
+        unset($this->transformer_kva);
+    }
+
+    /**
+     * Generated from protobuf field <code>optional double transformer_kva = 16 [json_name = "transformer_kva", (.buf.validate.field) = {</code>
+     * @param float $var
+     * @return $this
+     */
+    public function setTransformerKva(float $var)
+    {
+        $this->transformer_kva = $var;
+
+        return $this;
+    }
+
+    /**
+     * 与当前参数修订号不一致时拒绝本次更新。
+     *
+     * Generated from protobuf field <code>optional int64 expected_revision = 17 [json_name = "expected_revision", (.buf.validate.field) = {</code>
+     * @return int|string
+     */
+    public function getExpectedRevision()
+    {
+        return isset($this->expected_revision) ? $this->expected_revision : GPBUtil::compatibleInt64(0, '0');
+    }
+
+    public function hasExpectedRevision()
+    {
+        return isset($this->expected_revision);
+    }
+
+    public function clearExpectedRevision()
+    {
+        unset($this->expected_revision);
+    }
+
+    /**
+     * 与当前参数修订号不一致时拒绝本次更新。
+     *
+     * Generated from protobuf field <code>optional int64 expected_revision = 17 [json_name = "expected_revision", (.buf.validate.field) = {</code>
+     * @param int|string $var
+     * @return $this
+     */
+    public function setExpectedRevision(int|string $var)
+    {
+        GPBUtil::checkInt64($var);
+        $this->expected_revision = $var;
 
         return $this;
     }

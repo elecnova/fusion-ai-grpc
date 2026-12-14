@@ -10,16 +10,12 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
- * 光伏历史实际功率数据
- *
  * Generated from protobuf message <code>fusion.ai.proto.pv.PvPowerData</code>
  */
 class PvPowerData extends \Google\Protobuf\Internal\Message
 {
     /**
-     * 光伏历史实际功率列表
-     *
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.pv.PvPowerPoint pv_list = 1 [json_name = "pv_list"];</code>
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.pv.PvPowerPoint pv_list = 1 [json_name = "pv_list", (.buf.validate.field) = {</code>
      */
     private $pv_list;
 
@@ -30,7 +26,6 @@ class PvPowerData extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type \Fusion\Ai\Proto\Pv\PvPowerPoint[] $pv_list
-     *           光伏历史实际功率列表
      * }
      */
     public function __construct($data = null)
@@ -40,9 +35,7 @@ class PvPowerData extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 光伏历史实际功率列表
-     *
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.pv.PvPowerPoint pv_list = 1 [json_name = "pv_list"];</code>
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.pv.PvPowerPoint pv_list = 1 [json_name = "pv_list", (.buf.validate.field) = {</code>
      * @return RepeatedField<\Fusion\Ai\Proto\Pv\PvPowerPoint>
      */
     public function getPvList()
@@ -51,9 +44,7 @@ class PvPowerData extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 光伏历史实际功率列表
-     *
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.pv.PvPowerPoint pv_list = 1 [json_name = "pv_list"];</code>
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.pv.PvPowerPoint pv_list = 1 [json_name = "pv_list", (.buf.validate.field) = {</code>
      * @param \Fusion\Ai\Proto\Pv\PvPowerPoint[] $var
      * @return $this
      */

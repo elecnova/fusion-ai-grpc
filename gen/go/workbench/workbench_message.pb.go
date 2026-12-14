@@ -2,7 +2,7 @@
 // All rights reserved.
 //
 // Filename: workbench_message.proto
-// Description: 算法预测工作台读模型与写请求（Portal /api/v2/workbench/）
+// Description: 门户「场站查看」消息
 //
 // http://www.sfere-elec.com/
 
@@ -18,7 +18,6 @@ import (
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -31,339 +30,28 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// ReadyCheckStatus 今日数据就绪总览（左栏绿/黄/红）。
-type ReadyCheckStatus int32
-
-const (
-	// 未设置 / 未知
-	ReadyCheckStatus_READY_CHECK_STATUS_UNSPECIFIED ReadyCheckStatus = 0
-	// 通过：覆盖足够，可训练/预测
-	ReadyCheckStatus_READY_CHECK_STATUS_PASS ReadyCheckStatus = 1
-	// 告警：有缺口或天气缺失，可继续但需关注
-	ReadyCheckStatus_READY_CHECK_STATUS_WARN ReadyCheckStatus = 2
-	// 失败：严重缺数或离线，不建议发起
-	ReadyCheckStatus_READY_CHECK_STATUS_FAIL ReadyCheckStatus = 3
-)
-
-// Enum value maps for ReadyCheckStatus.
-var (
-	ReadyCheckStatus_name = map[int32]string{
-		0: "READY_CHECK_STATUS_UNSPECIFIED",
-		1: "READY_CHECK_STATUS_PASS",
-		2: "READY_CHECK_STATUS_WARN",
-		3: "READY_CHECK_STATUS_FAIL",
-	}
-	ReadyCheckStatus_value = map[string]int32{
-		"READY_CHECK_STATUS_UNSPECIFIED": 0,
-		"READY_CHECK_STATUS_PASS":        1,
-		"READY_CHECK_STATUS_WARN":        2,
-		"READY_CHECK_STATUS_FAIL":        3,
-	}
-)
-
-func (x ReadyCheckStatus) Enum() *ReadyCheckStatus {
-	p := new(ReadyCheckStatus)
-	*p = x
-	return p
-}
-
-func (x ReadyCheckStatus) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (ReadyCheckStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_workbench_workbench_message_proto_enumTypes[0].Descriptor()
-}
-
-func (ReadyCheckStatus) Type() protoreflect.EnumType {
-	return &file_workbench_workbench_message_proto_enumTypes[0]
-}
-
-func (x ReadyCheckStatus) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use ReadyCheckStatus.Descriptor instead.
-func (ReadyCheckStatus) EnumDescriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{0}
-}
-
-// CoverageSeriesKind 覆盖序列类型。
-type CoverageSeriesKind int32
-
-const (
-	// 未设置
-	CoverageSeriesKind_COVERAGE_SERIES_KIND_UNSPECIFIED CoverageSeriesKind = 0
-	// 功率（实发）
-	CoverageSeriesKind_COVERAGE_SERIES_KIND_POWER CoverageSeriesKind = 1
-	// 天气（仅光伏）
-	CoverageSeriesKind_COVERAGE_SERIES_KIND_WEATHER CoverageSeriesKind = 2
-)
-
-// Enum value maps for CoverageSeriesKind.
-var (
-	CoverageSeriesKind_name = map[int32]string{
-		0: "COVERAGE_SERIES_KIND_UNSPECIFIED",
-		1: "COVERAGE_SERIES_KIND_POWER",
-		2: "COVERAGE_SERIES_KIND_WEATHER",
-	}
-	CoverageSeriesKind_value = map[string]int32{
-		"COVERAGE_SERIES_KIND_UNSPECIFIED": 0,
-		"COVERAGE_SERIES_KIND_POWER":       1,
-		"COVERAGE_SERIES_KIND_WEATHER":     2,
-	}
-)
-
-func (x CoverageSeriesKind) Enum() *CoverageSeriesKind {
-	p := new(CoverageSeriesKind)
-	*p = x
-	return p
-}
-
-func (x CoverageSeriesKind) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (CoverageSeriesKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_workbench_workbench_message_proto_enumTypes[1].Descriptor()
-}
-
-func (CoverageSeriesKind) Type() protoreflect.EnumType {
-	return &file_workbench_workbench_message_proto_enumTypes[1]
-}
-
-func (x CoverageSeriesKind) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use CoverageSeriesKind.Descriptor instead.
-func (CoverageSeriesKind) EnumDescriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{1}
-}
-
-// ModelReadyStatus 融合模型卡片状态（etcd model/current.status）。
-// 与算法写入字符串对应：ready / training / failed；stale/missing 由 API 推断。
-type ModelReadyStatus int32
-
-const (
-	// 未设置 / 未知
-	ModelReadyStatus_MODEL_READY_STATUS_UNSPECIFIED ModelReadyStatus = 0
-	// 可用：有产物，可发起预测
-	ModelReadyStatus_MODEL_READY_STATUS_READY ModelReadyStatus = 1
-	// 训练中：current_train_job_id 指向进行中任务
-	ModelReadyStatus_MODEL_READY_STATUS_TRAINING ModelReadyStatus = 2
-	// 过期：有版本但建议重训（非算法直写，API 推断）
-	ModelReadyStatus_MODEL_READY_STATUS_STALE ModelReadyStatus = 3
-	// 缺失：尚无模型产物
-	ModelReadyStatus_MODEL_READY_STATUS_MISSING ModelReadyStatus = 4
-	// 失败：最近一次训练失败（etcd status=failed）
-	ModelReadyStatus_MODEL_READY_STATUS_FAILED ModelReadyStatus = 5
-)
-
-// Enum value maps for ModelReadyStatus.
-var (
-	ModelReadyStatus_name = map[int32]string{
-		0: "MODEL_READY_STATUS_UNSPECIFIED",
-		1: "MODEL_READY_STATUS_READY",
-		2: "MODEL_READY_STATUS_TRAINING",
-		3: "MODEL_READY_STATUS_STALE",
-		4: "MODEL_READY_STATUS_MISSING",
-		5: "MODEL_READY_STATUS_FAILED",
-	}
-	ModelReadyStatus_value = map[string]int32{
-		"MODEL_READY_STATUS_UNSPECIFIED": 0,
-		"MODEL_READY_STATUS_READY":       1,
-		"MODEL_READY_STATUS_TRAINING":    2,
-		"MODEL_READY_STATUS_STALE":       3,
-		"MODEL_READY_STATUS_MISSING":     4,
-		"MODEL_READY_STATUS_FAILED":      5,
-	}
-)
-
-func (x ModelReadyStatus) Enum() *ModelReadyStatus {
-	p := new(ModelReadyStatus)
-	*p = x
-	return p
-}
-
-func (x ModelReadyStatus) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (ModelReadyStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_workbench_workbench_message_proto_enumTypes[2].Descriptor()
-}
-
-func (ModelReadyStatus) Type() protoreflect.EnumType {
-	return &file_workbench_workbench_message_proto_enumTypes[2]
-}
-
-func (x ModelReadyStatus) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use ModelReadyStatus.Descriptor instead.
-func (ModelReadyStatus) EnumDescriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{2}
-}
-
-// JobStatus 训练 / 预测整单状态（etcd train|predict job.status）。
-type JobStatus int32
-
-const (
-	// 未设置 / 未知
-	JobStatus_JOB_STATUS_UNSPECIFIED JobStatus = 0
-	// 已受理、排队中（Create* 成功后的初始态；算法随后写 running）
-	JobStatus_JOB_STATUS_QUEUED JobStatus = 1
-	// 执行中
-	JobStatus_JOB_STATUS_RUNNING JobStatus = 2
-	// 成功结束
-	JobStatus_JOB_STATUS_SUCCEEDED JobStatus = 3
-	// 失败结束
-	JobStatus_JOB_STATUS_FAILED JobStatus = 4
-	// 已取消（预留；本期算法可不写）
-	JobStatus_JOB_STATUS_CANCELLED JobStatus = 5
-)
-
-// Enum value maps for JobStatus.
-var (
-	JobStatus_name = map[int32]string{
-		0: "JOB_STATUS_UNSPECIFIED",
-		1: "JOB_STATUS_QUEUED",
-		2: "JOB_STATUS_RUNNING",
-		3: "JOB_STATUS_SUCCEEDED",
-		4: "JOB_STATUS_FAILED",
-		5: "JOB_STATUS_CANCELLED",
-	}
-	JobStatus_value = map[string]int32{
-		"JOB_STATUS_UNSPECIFIED": 0,
-		"JOB_STATUS_QUEUED":      1,
-		"JOB_STATUS_RUNNING":     2,
-		"JOB_STATUS_SUCCEEDED":   3,
-		"JOB_STATUS_FAILED":      4,
-		"JOB_STATUS_CANCELLED":   5,
-	}
-)
-
-func (x JobStatus) Enum() *JobStatus {
-	p := new(JobStatus)
-	*p = x
-	return p
-}
-
-func (x JobStatus) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (JobStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_workbench_workbench_message_proto_enumTypes[3].Descriptor()
-}
-
-func (JobStatus) Type() protoreflect.EnumType {
-	return &file_workbench_workbench_message_proto_enumTypes[3]
-}
-
-func (x JobStatus) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use JobStatus.Descriptor instead.
-func (JobStatus) EnumDescriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{3}
-}
-
-// StageStepStatus 预测五步每步状态（PredictJobView.stages 的 value）。
-// 同时最多一步为 RUNNING。
-type StageStepStatus int32
-
-const (
-	// 未设置 / 未知
-	StageStepStatus_STAGE_STEP_STATUS_UNSPECIFIED StageStepStatus = 0
-	// 未开始
-	StageStepStatus_STAGE_STEP_STATUS_PENDING StageStepStatus = 1
-	// 进行中
-	StageStepStatus_STAGE_STEP_STATUS_RUNNING StageStepStatus = 2
-	// 已完成
-	StageStepStatus_STAGE_STEP_STATUS_DONE StageStepStatus = 3
-	// 本步失败（整单通常随之 FAILED）
-	StageStepStatus_STAGE_STEP_STATUS_FAILED StageStepStatus = 4
-)
-
-// Enum value maps for StageStepStatus.
-var (
-	StageStepStatus_name = map[int32]string{
-		0: "STAGE_STEP_STATUS_UNSPECIFIED",
-		1: "STAGE_STEP_STATUS_PENDING",
-		2: "STAGE_STEP_STATUS_RUNNING",
-		3: "STAGE_STEP_STATUS_DONE",
-		4: "STAGE_STEP_STATUS_FAILED",
-	}
-	StageStepStatus_value = map[string]int32{
-		"STAGE_STEP_STATUS_UNSPECIFIED": 0,
-		"STAGE_STEP_STATUS_PENDING":     1,
-		"STAGE_STEP_STATUS_RUNNING":     2,
-		"STAGE_STEP_STATUS_DONE":        3,
-		"STAGE_STEP_STATUS_FAILED":      4,
-	}
-)
-
-func (x StageStepStatus) Enum() *StageStepStatus {
-	p := new(StageStepStatus)
-	*p = x
-	return p
-}
-
-func (x StageStepStatus) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (StageStepStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_workbench_workbench_message_proto_enumTypes[4].Descriptor()
-}
-
-func (StageStepStatus) Type() protoreflect.EnumType {
-	return &file_workbench_workbench_message_proto_enumTypes[4]
-}
-
-func (x StageStepStatus) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use StageStepStatus.Descriptor instead.
-func (StageStepStatus) EnumDescriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{4}
-}
-
-type GapInterval struct {
+type ListWorkbenchSitesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 缺口起点 Unix 毫秒；闭开区间 [start_ms, end_ms)
-	StartMs int64 `protobuf:"varint,1,opt,name=start_ms,proto3" json:"start_ms,omitempty"`
-	// 缺口终点 Unix 毫秒（不含）
-	EndMs int64 `protobuf:"varint,2,opt,name=end_ms,proto3" json:"end_ms,omitempty"`
-	// 缺口内缺失格点数
-	MissingPoints int32 `protobuf:"varint,3,opt,name=missing_points,proto3" json:"missing_points,omitempty"`
-	// 展示文案，如「10-29 06:00 – 09:15」
-	Display string `protobuf:"bytes,4,opt,name=display,proto3" json:"display,omitempty"`
-	// 跳转数据管理补录深链（可选；无可空）
-	BackfillHref  string `protobuf:"bytes,5,opt,name=backfill_href,proto3" json:"backfill_href,omitempty"`
+	// 关键词匹配 site_id / name；可空。
+	Q             string `protobuf:"bytes,1,opt,name=q,proto3" json:"q,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GapInterval) Reset() {
-	*x = GapInterval{}
+func (x *ListWorkbenchSitesRequest) Reset() {
+	*x = ListWorkbenchSitesRequest{}
 	mi := &file_workbench_workbench_message_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GapInterval) String() string {
+func (x *ListWorkbenchSitesRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GapInterval) ProtoMessage() {}
+func (*ListWorkbenchSitesRequest) ProtoMessage() {}
 
-func (x *GapInterval) ProtoReflect() protoreflect.Message {
+func (x *ListWorkbenchSitesRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_workbench_workbench_message_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -375,72 +63,45 @@ func (x *GapInterval) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GapInterval.ProtoReflect.Descriptor instead.
-func (*GapInterval) Descriptor() ([]byte, []int) {
+// Deprecated: Use ListWorkbenchSitesRequest.ProtoReflect.Descriptor instead.
+func (*ListWorkbenchSitesRequest) Descriptor() ([]byte, []int) {
 	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *GapInterval) GetStartMs() int64 {
+func (x *ListWorkbenchSitesRequest) GetQ() string {
 	if x != nil {
-		return x.StartMs
-	}
-	return 0
-}
-
-func (x *GapInterval) GetEndMs() int64 {
-	if x != nil {
-		return x.EndMs
-	}
-	return 0
-}
-
-func (x *GapInterval) GetMissingPoints() int32 {
-	if x != nil {
-		return x.MissingPoints
-	}
-	return 0
-}
-
-func (x *GapInterval) GetDisplay() string {
-	if x != nil {
-		return x.Display
+		return x.Q
 	}
 	return ""
 }
 
-func (x *GapInterval) GetBackfillHref() string {
-	if x != nil {
-		return x.BackfillHref
-	}
-	return ""
-}
-
-type CoveragePoint struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 格点时间 Unix 毫秒
-	TsMs int64 `protobuf:"varint,1,opt,name=ts_ms,proto3" json:"ts_ms,omitempty"`
-	// 实测值；缺测时不填
-	Value *float64 `protobuf:"fixed64,2,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	// 该格点是否有数据
-	Present       bool `protobuf:"varint,3,opt,name=present,proto3" json:"present,omitempty"`
+// 下拉一项：按 site_id 聚合（一站多算法）。
+type WorkbenchSiteRow struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	SiteId string                 `protobuf:"bytes,1,opt,name=site_id,proto3" json:"site_id,omitempty"`
+	Name   string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 展示标签，如「光伏 2.4MW」；可由应用拼装。
+	Tags []string `protobuf:"bytes,3,rep,name=tags,proto3" json:"tags,omitempty"`
+	// 本站已开通的 module_id 列表。
+	ModuleIds     []string `protobuf:"bytes,4,rep,name=module_ids,proto3" json:"module_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *CoveragePoint) Reset() {
-	*x = CoveragePoint{}
+func (x *WorkbenchSiteRow) Reset() {
+	*x = WorkbenchSiteRow{}
 	mi := &file_workbench_workbench_message_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *CoveragePoint) String() string {
+func (x *WorkbenchSiteRow) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*CoveragePoint) ProtoMessage() {}
+func (*WorkbenchSiteRow) ProtoMessage() {}
 
-func (x *CoveragePoint) ProtoReflect() protoreflect.Message {
+func (x *WorkbenchSiteRow) ProtoReflect() protoreflect.Message {
 	mi := &file_workbench_workbench_message_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -452,64 +113,60 @@ func (x *CoveragePoint) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use CoveragePoint.ProtoReflect.Descriptor instead.
-func (*CoveragePoint) Descriptor() ([]byte, []int) {
+// Deprecated: Use WorkbenchSiteRow.ProtoReflect.Descriptor instead.
+func (*WorkbenchSiteRow) Descriptor() ([]byte, []int) {
 	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *CoveragePoint) GetTsMs() int64 {
+func (x *WorkbenchSiteRow) GetSiteId() string {
 	if x != nil {
-		return x.TsMs
+		return x.SiteId
 	}
-	return 0
+	return ""
 }
 
-func (x *CoveragePoint) GetValue() float64 {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return 0
-}
-
-func (x *CoveragePoint) GetPresent() bool {
+func (x *WorkbenchSiteRow) GetName() string {
 	if x != nil {
-		return x.Present
+		return x.Name
 	}
-	return false
+	return ""
 }
 
-type CoverageBand struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 序列类型：功率 / 天气
-	Kind CoverageSeriesKind `protobuf:"varint,1,opt,name=kind,proto3,enum=fusion.ai.proto.workbench.CoverageSeriesKind" json:"kind,omitempty"`
-	// 覆盖率 0~1（1=全覆盖）
-	CoverageRatio float64 `protobuf:"fixed64,2,opt,name=coverage_ratio,proto3" json:"coverage_ratio,omitempty"`
-	// 检查格点分钟；功率侧原始入库为 5，展示可对齐评估步长
-	GridMin int32 `protobuf:"varint,3,opt,name=grid_min,proto3" json:"grid_min,omitempty"`
-	// 数据来源展示名，如「实发功率」「数值天气预报」
-	SourceLabel string `protobuf:"bytes,4,opt,name=source_label,proto3" json:"source_label,omitempty"`
-	// 逐点覆盖（include_points=false 时可为空）
-	Points []*CoveragePoint `protobuf:"bytes,5,rep,name=points,proto3" json:"points,omitempty"`
-	// 缺口列表
-	Gaps          []*GapInterval `protobuf:"bytes,6,rep,name=gaps,proto3" json:"gaps,omitempty"`
+func (x *WorkbenchSiteRow) GetTags() []string {
+	if x != nil {
+		return x.Tags
+	}
+	return nil
+}
+
+func (x *WorkbenchSiteRow) GetModuleIds() []string {
+	if x != nil {
+		return x.ModuleIds
+	}
+	return nil
+}
+
+type ListWorkbenchSitesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Rows          []*WorkbenchSiteRow    `protobuf:"bytes,1,rep,name=rows,proto3" json:"rows,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *CoverageBand) Reset() {
-	*x = CoverageBand{}
+func (x *ListWorkbenchSitesResponse) Reset() {
+	*x = ListWorkbenchSitesResponse{}
 	mi := &file_workbench_workbench_message_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *CoverageBand) String() string {
+func (x *ListWorkbenchSitesResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*CoverageBand) ProtoMessage() {}
+func (*ListWorkbenchSitesResponse) ProtoMessage() {}
 
-func (x *CoverageBand) ProtoReflect() protoreflect.Message {
+func (x *ListWorkbenchSitesResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_workbench_workbench_message_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -521,1048 +178,46 @@ func (x *CoverageBand) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use CoverageBand.ProtoReflect.Descriptor instead.
-func (*CoverageBand) Descriptor() ([]byte, []int) {
+// Deprecated: Use ListWorkbenchSitesResponse.ProtoReflect.Descriptor instead.
+func (*ListWorkbenchSitesResponse) Descriptor() ([]byte, []int) {
 	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *CoverageBand) GetKind() CoverageSeriesKind {
-	if x != nil {
-		return x.Kind
-	}
-	return CoverageSeriesKind_COVERAGE_SERIES_KIND_UNSPECIFIED
-}
-
-func (x *CoverageBand) GetCoverageRatio() float64 {
-	if x != nil {
-		return x.CoverageRatio
-	}
-	return 0
-}
-
-func (x *CoverageBand) GetGridMin() int32 {
-	if x != nil {
-		return x.GridMin
-	}
-	return 0
-}
-
-func (x *CoverageBand) GetSourceLabel() string {
-	if x != nil {
-		return x.SourceLabel
-	}
-	return ""
-}
-
-func (x *CoverageBand) GetPoints() []*CoveragePoint {
-	if x != nil {
-		return x.Points
-	}
-	return nil
-}
-
-func (x *CoverageBand) GetGaps() []*GapInterval {
-	if x != nil {
-		return x.Gaps
-	}
-	return nil
-}
-
-type DataReadyCheck struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 场站 registration_id
-	RegistrationId string `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	// 评估日 YYYY-MM-DD（场站本地日历日）
-	EvalDate string `protobuf:"bytes,2,opt,name=eval_date,proto3" json:"eval_date,omitempty"`
-	// IANA 时区，如 Asia/Shanghai
-	Timezone string `protobuf:"bytes,3,opt,name=timezone,proto3" json:"timezone,omitempty"`
-	// 就绪总览：PASS / WARN / FAIL
-	Status ReadyCheckStatus `protobuf:"varint,4,opt,name=status,proto3,enum=fusion.ai.proto.workbench.ReadyCheckStatus" json:"status,omitempty"`
-	// 功率覆盖
-	Power *CoverageBand `protobuf:"bytes,5,opt,name=power,proto3" json:"power,omitempty"`
-	// 天气覆盖；仅光伏有值，负荷/储能可不填
-	Weather *CoverageBand `protobuf:"bytes,6,opt,name=weather,proto3,oneof" json:"weather,omitempty"`
-	// 本次检查完成时间（UTC Timestamp）
-	CheckedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=checked_at,proto3" json:"checked_at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DataReadyCheck) Reset() {
-	*x = DataReadyCheck{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DataReadyCheck) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DataReadyCheck) ProtoMessage() {}
-
-func (x *DataReadyCheck) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DataReadyCheck.ProtoReflect.Descriptor instead.
-func (*DataReadyCheck) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *DataReadyCheck) GetRegistrationId() string {
-	if x != nil {
-		return x.RegistrationId
-	}
-	return ""
-}
-
-func (x *DataReadyCheck) GetEvalDate() string {
-	if x != nil {
-		return x.EvalDate
-	}
-	return ""
-}
-
-func (x *DataReadyCheck) GetTimezone() string {
-	if x != nil {
-		return x.Timezone
-	}
-	return ""
-}
-
-func (x *DataReadyCheck) GetStatus() ReadyCheckStatus {
-	if x != nil {
-		return x.Status
-	}
-	return ReadyCheckStatus_READY_CHECK_STATUS_UNSPECIFIED
-}
-
-func (x *DataReadyCheck) GetPower() *CoverageBand {
-	if x != nil {
-		return x.Power
-	}
-	return nil
-}
-
-func (x *DataReadyCheck) GetWeather() *CoverageBand {
-	if x != nil {
-		return x.Weather
-	}
-	return nil
-}
-
-func (x *DataReadyCheck) GetCheckedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CheckedAt
-	}
-	return nil
-}
-
-type FusionModelView struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 模型所属 registration；本期训练多为光伏通用模型常量
-	RegistrationId string `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	// 固定产物名，如 fusion-ai
-	ModelKey string `protobuf:"bytes,2,opt,name=model_key,proto3" json:"model_key,omitempty"`
-	// 模型版本号，如 v2026.10.29；无则空
-	Version string `protobuf:"bytes,3,opt,name=version,proto3" json:"version,omitempty"`
-	// 卡片状态：READY / TRAINING / STALE / MISSING / FAILED
-	Status ModelReadyStatus `protobuf:"varint,4,opt,name=status,proto3,enum=fusion.ai.proto.workbench.ModelReadyStatus" json:"status,omitempty"`
-	// 上次训练完成时间。带数值时区偏移的字符串，秒固定两位；etcd 缺秒（或缺分）时补 00。
-	// 例：2026-11-17T16:12:00+08:00
-	LastTrainedAt *string `protobuf:"bytes,5,opt,name=last_trained_at,proto3,oneof" json:"last_trained_at,omitempty"`
-	// 产物 URI（可选）
-	ArtifactUri *string `protobuf:"bytes,6,opt,name=artifact_uri,proto3,oneof" json:"artifact_uri,omitempty"`
-	// 当前训练任务 id；无任务时为空
-	CurrentTrainJobId string `protobuf:"bytes,7,opt,name=current_train_job_id,proto3" json:"current_train_job_id,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
-}
-
-func (x *FusionModelView) Reset() {
-	*x = FusionModelView{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *FusionModelView) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*FusionModelView) ProtoMessage() {}
-
-func (x *FusionModelView) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use FusionModelView.ProtoReflect.Descriptor instead.
-func (*FusionModelView) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *FusionModelView) GetRegistrationId() string {
-	if x != nil {
-		return x.RegistrationId
-	}
-	return ""
-}
-
-func (x *FusionModelView) GetModelKey() string {
-	if x != nil {
-		return x.ModelKey
-	}
-	return ""
-}
-
-func (x *FusionModelView) GetVersion() string {
-	if x != nil {
-		return x.Version
-	}
-	return ""
-}
-
-func (x *FusionModelView) GetStatus() ModelReadyStatus {
-	if x != nil {
-		return x.Status
-	}
-	return ModelReadyStatus_MODEL_READY_STATUS_UNSPECIFIED
-}
-
-func (x *FusionModelView) GetLastTrainedAt() string {
-	if x != nil && x.LastTrainedAt != nil {
-		return *x.LastTrainedAt
-	}
-	return ""
-}
-
-func (x *FusionModelView) GetArtifactUri() string {
-	if x != nil && x.ArtifactUri != nil {
-		return *x.ArtifactUri
-	}
-	return ""
-}
-
-func (x *FusionModelView) GetCurrentTrainJobId() string {
-	if x != nil {
-		return x.CurrentTrainJobId
-	}
-	return ""
-}
-
-type TrainLogLine struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 日志序号（单调递增；增量用 from_seq）
-	Seq int64 `protobuf:"varint,1,opt,name=seq,proto3" json:"seq,omitempty"`
-	// 日志时间。带数值时区偏移，秒两位。例：2026-11-17T16:12:00+08:00
-	Ts string `protobuf:"bytes,2,opt,name=ts,proto3" json:"ts,omitempty"`
-	// 级别：info / warn / error 等
-	Level string `protobuf:"bytes,3,opt,name=level,proto3" json:"level,omitempty"`
-	// 日志正文（超长已在算法侧截断）
-	Line          string `protobuf:"bytes,4,opt,name=line,proto3" json:"line,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TrainLogLine) Reset() {
-	*x = TrainLogLine{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TrainLogLine) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TrainLogLine) ProtoMessage() {}
-
-func (x *TrainLogLine) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TrainLogLine.ProtoReflect.Descriptor instead.
-func (*TrainLogLine) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *TrainLogLine) GetSeq() int64 {
-	if x != nil {
-		return x.Seq
-	}
-	return 0
-}
-
-func (x *TrainLogLine) GetTs() string {
-	if x != nil {
-		return x.Ts
-	}
-	return ""
-}
-
-func (x *TrainLogLine) GetLevel() string {
-	if x != nil {
-		return x.Level
-	}
-	return ""
-}
-
-func (x *TrainLogLine) GetLine() string {
-	if x != nil {
-		return x.Line
-	}
-	return ""
-}
-
-// TrainJobView 单次训练任务（含定长日志栈快照，LOG_CAP=200）。
-type TrainJobView struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 训练任务 id，如 tr-1001
-	JobId string `protobuf:"bytes,1,opt,name=job_id,proto3" json:"job_id,omitempty"`
-	// 模型 registration_id（本期多为通用模型常量）
-	RegistrationId string `protobuf:"bytes,2,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	// 整单状态：QUEUED / RUNNING / SUCCEEDED / FAILED
-	Status JobStatus `protobuf:"varint,3,opt,name=status,proto3,enum=fusion.ai.proto.workbench.JobStatus" json:"status,omitempty"`
-	// 开始时间。带数值时区偏移，秒两位；etcd 缺分/秒补 00
-	StartedAt *string `protobuf:"bytes,4,opt,name=started_at,proto3,oneof" json:"started_at,omitempty"`
-	// 结束时间；未结束不填
-	FinishedAt *string `protobuf:"bytes,5,opt,name=finished_at,proto3,oneof" json:"finished_at,omitempty"`
-	// 当前日志最大 seq（便于 WS 对账）
-	LogSeq int64 `protobuf:"varint,6,opt,name=log_seq,proto3" json:"log_seq,omitempty"`
-	// 定长日志栈快照（尾新头旧；进页全量，之后靠 logs_appended）
-	Logs          []*TrainLogLine `protobuf:"bytes,7,rep,name=logs,proto3" json:"logs,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TrainJobView) Reset() {
-	*x = TrainJobView{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TrainJobView) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TrainJobView) ProtoMessage() {}
-
-func (x *TrainJobView) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TrainJobView.ProtoReflect.Descriptor instead.
-func (*TrainJobView) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *TrainJobView) GetJobId() string {
-	if x != nil {
-		return x.JobId
-	}
-	return ""
-}
-
-func (x *TrainJobView) GetRegistrationId() string {
-	if x != nil {
-		return x.RegistrationId
-	}
-	return ""
-}
-
-func (x *TrainJobView) GetStatus() JobStatus {
-	if x != nil {
-		return x.Status
-	}
-	return JobStatus_JOB_STATUS_UNSPECIFIED
-}
-
-func (x *TrainJobView) GetStartedAt() string {
-	if x != nil && x.StartedAt != nil {
-		return *x.StartedAt
-	}
-	return ""
-}
-
-func (x *TrainJobView) GetFinishedAt() string {
-	if x != nil && x.FinishedAt != nil {
-		return *x.FinishedAt
-	}
-	return ""
-}
-
-func (x *TrainJobView) GetLogSeq() int64 {
-	if x != nil {
-		return x.LogSeq
-	}
-	return 0
-}
-
-func (x *TrainJobView) GetLogs() []*TrainLogLine {
-	if x != nil {
-		return x.Logs
-	}
-	return nil
-}
-
-// PredictJobView 单次预测任务。
-// stages 键（固定五步）：data_ready | model_loaded | infer | persist | compare_refresh
-type PredictJobView struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 预测任务 id，如 pd-8291
-	JobId string `protobuf:"bytes,1,opt,name=job_id,proto3" json:"job_id,omitempty"`
-	// 场站 registration_id
-	RegistrationId string `protobuf:"bytes,2,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	// 整单状态：QUEUED / RUNNING / SUCCEEDED / FAILED
-	Status JobStatus `protobuf:"varint,3,opt,name=status,proto3,enum=fusion.ai.proto.workbench.JobStatus" json:"status,omitempty"`
-	// 总进度 0~100
-	ProgressPct int32 `protobuf:"varint,4,opt,name=progress_pct,proto3" json:"progress_pct,omitempty"`
-	// 当前步键，如 infer；与 stages 中 RUNNING 的那一步一致
-	Stage string `protobuf:"bytes,5,opt,name=stage,proto3" json:"stage,omitempty"`
-	// 五步状态表；key=步名，value=StageStepStatus
-	Stages map[string]StageStepStatus `protobuf:"bytes,6,rep,name=stages,proto3" json:"stages,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value,enum=fusion.ai.proto.workbench.StageStepStatus"`
-	// 评估日 / 预测锚定日 YYYY-MM-DD
-	EvalDate string `protobuf:"bytes,7,opt,name=eval_date,proto3" json:"eval_date,omitempty"`
-	// 相对评估日的偏移天数；0=当日
-	DayOffset int32 `protobuf:"varint,8,opt,name=day_offset,proto3" json:"day_offset,omitempty"`
-	// 预测步长（分钟）：5 / 15 / 30 / 60
-	GranularityMin int32 `protobuf:"varint,9,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
-	// 预测时长（小时），常见 24
-	HorizonHours int32 `protobuf:"varint,10,opt,name=horizon_hours,proto3" json:"horizon_hours,omitempty"`
-	// 使用的模型 id / key，如 fusion-ai
-	ModelId string `protobuf:"bytes,11,opt,name=model_id,proto3" json:"model_id,omitempty"`
-	// 人类可读提示（失败原因或当前步说明）
-	Message string `protobuf:"bytes,12,opt,name=message,proto3" json:"message,omitempty"`
-	// 开始时间。带数值时区偏移，秒两位；etcd 缺分/秒补 00
-	// 例：2026-11-17T16:12:00+08:00
-	StartedAt *string `protobuf:"bytes,13,opt,name=started_at,proto3,oneof" json:"started_at,omitempty"`
-	// 结束时间；未结束不填
-	FinishedAt *string `protobuf:"bytes,14,opt,name=finished_at,proto3,oneof" json:"finished_at,omitempty"`
-	// 最近一次状态更新时间
-	UpdatedAt     *string `protobuf:"bytes,15,opt,name=updated_at,proto3,oneof" json:"updated_at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PredictJobView) Reset() {
-	*x = PredictJobView{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PredictJobView) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PredictJobView) ProtoMessage() {}
-
-func (x *PredictJobView) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PredictJobView.ProtoReflect.Descriptor instead.
-func (*PredictJobView) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *PredictJobView) GetJobId() string {
-	if x != nil {
-		return x.JobId
-	}
-	return ""
-}
-
-func (x *PredictJobView) GetRegistrationId() string {
-	if x != nil {
-		return x.RegistrationId
-	}
-	return ""
-}
-
-func (x *PredictJobView) GetStatus() JobStatus {
-	if x != nil {
-		return x.Status
-	}
-	return JobStatus_JOB_STATUS_UNSPECIFIED
-}
-
-func (x *PredictJobView) GetProgressPct() int32 {
-	if x != nil {
-		return x.ProgressPct
-	}
-	return 0
-}
-
-func (x *PredictJobView) GetStage() string {
-	if x != nil {
-		return x.Stage
-	}
-	return ""
-}
-
-func (x *PredictJobView) GetStages() map[string]StageStepStatus {
-	if x != nil {
-		return x.Stages
-	}
-	return nil
-}
-
-func (x *PredictJobView) GetEvalDate() string {
-	if x != nil {
-		return x.EvalDate
-	}
-	return ""
-}
-
-func (x *PredictJobView) GetDayOffset() int32 {
-	if x != nil {
-		return x.DayOffset
-	}
-	return 0
-}
-
-func (x *PredictJobView) GetGranularityMin() int32 {
-	if x != nil {
-		return x.GranularityMin
-	}
-	return 0
-}
-
-func (x *PredictJobView) GetHorizonHours() int32 {
-	if x != nil {
-		return x.HorizonHours
-	}
-	return 0
-}
-
-func (x *PredictJobView) GetModelId() string {
-	if x != nil {
-		return x.ModelId
-	}
-	return ""
-}
-
-func (x *PredictJobView) GetMessage() string {
-	if x != nil {
-		return x.Message
-	}
-	return ""
-}
-
-func (x *PredictJobView) GetStartedAt() string {
-	if x != nil && x.StartedAt != nil {
-		return *x.StartedAt
-	}
-	return ""
-}
-
-func (x *PredictJobView) GetFinishedAt() string {
-	if x != nil && x.FinishedAt != nil {
-		return *x.FinishedAt
-	}
-	return ""
-}
-
-func (x *PredictJobView) GetUpdatedAt() string {
-	if x != nil && x.UpdatedAt != nil {
-		return *x.UpdatedAt
-	}
-	return ""
-}
-
-type SeriesPoint struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 点时间 Unix 毫秒
-	TsMs int64 `protobuf:"varint,1,opt,name=ts_ms,proto3" json:"ts_ms,omitempty"`
-	// 预测功率 kW；缺测不填
-	PredictedKw *float64 `protobuf:"fixed64,2,opt,name=predicted_kw,proto3,oneof" json:"predicted_kw,omitempty"`
-	// 真实功率 kW；缺测不填
-	ActualKw      *float64 `protobuf:"fixed64,3,opt,name=actual_kw,proto3,oneof" json:"actual_kw,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SeriesPoint) Reset() {
-	*x = SeriesPoint{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SeriesPoint) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SeriesPoint) ProtoMessage() {}
-
-func (x *SeriesPoint) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SeriesPoint.ProtoReflect.Descriptor instead.
-func (*SeriesPoint) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *SeriesPoint) GetTsMs() int64 {
-	if x != nil {
-		return x.TsMs
-	}
-	return 0
-}
-
-func (x *SeriesPoint) GetPredictedKw() float64 {
-	if x != nil && x.PredictedKw != nil {
-		return *x.PredictedKw
-	}
-	return 0
-}
-
-func (x *SeriesPoint) GetActualKw() float64 {
-	if x != nil && x.ActualKw != nil {
-		return *x.ActualKw
-	}
-	return 0
-}
-
-type EvalDaySeries struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 场站 registration_id
-	RegistrationId string `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	// 评估日 YYYY-MM-DD
-	EvalDate string `protobuf:"bytes,2,opt,name=eval_date,proto3" json:"eval_date,omitempty"`
-	// IANA 时区
-	Timezone string `protobuf:"bytes,3,opt,name=timezone,proto3" json:"timezone,omitempty"`
-	// 序列步长（分钟）
-	GranularityMin int32 `protobuf:"varint,4,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
-	// 模型 key
-	ModelKey string `protobuf:"bytes,5,opt,name=model_key,proto3" json:"model_key,omitempty"`
-	// 模型版本（可选）
-	ModelVersion *string `protobuf:"bytes,6,opt,name=model_version,proto3,oneof" json:"model_version,omitempty"`
-	// 预测 vs 真实点列
-	Points        []*SeriesPoint `protobuf:"bytes,7,rep,name=points,proto3" json:"points,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *EvalDaySeries) Reset() {
-	*x = EvalDaySeries{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EvalDaySeries) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EvalDaySeries) ProtoMessage() {}
-
-func (x *EvalDaySeries) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EvalDaySeries.ProtoReflect.Descriptor instead.
-func (*EvalDaySeries) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *EvalDaySeries) GetRegistrationId() string {
-	if x != nil {
-		return x.RegistrationId
-	}
-	return ""
-}
-
-func (x *EvalDaySeries) GetEvalDate() string {
-	if x != nil {
-		return x.EvalDate
-	}
-	return ""
-}
-
-func (x *EvalDaySeries) GetTimezone() string {
-	if x != nil {
-		return x.Timezone
-	}
-	return ""
-}
-
-func (x *EvalDaySeries) GetGranularityMin() int32 {
-	if x != nil {
-		return x.GranularityMin
-	}
-	return 0
-}
-
-func (x *EvalDaySeries) GetModelKey() string {
-	if x != nil {
-		return x.ModelKey
-	}
-	return ""
-}
-
-func (x *EvalDaySeries) GetModelVersion() string {
-	if x != nil && x.ModelVersion != nil {
-		return *x.ModelVersion
-	}
-	return ""
-}
-
-func (x *EvalDaySeries) GetPoints() []*SeriesPoint {
-	if x != nil {
-		return x.Points
-	}
-	return nil
-}
-
-type EvalDayMetrics struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 场站 registration_id
-	RegistrationId string `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	// 评估日 YYYY-MM-DD
-	EvalDate string `protobuf:"bytes,2,opt,name=eval_date,proto3" json:"eval_date,omitempty"`
-	// 模型 key
-	ModelKey string `protobuf:"bytes,3,opt,name=model_key,proto3" json:"model_key,omitempty"`
-	// 模型版本（可选）
-	ModelVersion *string `protobuf:"bytes,4,opt,name=model_version,proto3,oneof" json:"model_version,omitempty"`
-	// MAPE 百分比数值，如 8.23 表示 8.23%
-	Mape *float64 `protobuf:"fixed64,5,opt,name=mape,proto3,oneof" json:"mape,omitempty"`
-	// RMSE（kW）
-	Rmse *float64 `protobuf:"fixed64,6,opt,name=rmse,proto3,oneof" json:"rmse,omitempty"`
-	// MAE（kW）
-	Mae *float64 `protobuf:"fixed64,7,opt,name=mae,proto3,oneof" json:"mae,omitempty"`
-	// sMAPE 百分比数值
-	Smape *float64 `protobuf:"fixed64,8,opt,name=smape,proto3,oneof" json:"smape,omitempty"`
-	// MAPE < 阈值点位占比，0~1
-	PassRate *float64 `protobuf:"fixed64,9,opt,name=pass_rate,proto3,oneof" json:"pass_rate,omitempty"`
-	// 相对上一评估日 MAPE 差值（百分点），负为改善
-	MapeDelta     *float64 `protobuf:"fixed64,10,opt,name=mape_delta,proto3,oneof" json:"mape_delta,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *EvalDayMetrics) Reset() {
-	*x = EvalDayMetrics{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EvalDayMetrics) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EvalDayMetrics) ProtoMessage() {}
-
-func (x *EvalDayMetrics) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EvalDayMetrics.ProtoReflect.Descriptor instead.
-func (*EvalDayMetrics) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *EvalDayMetrics) GetRegistrationId() string {
-	if x != nil {
-		return x.RegistrationId
-	}
-	return ""
-}
-
-func (x *EvalDayMetrics) GetEvalDate() string {
-	if x != nil {
-		return x.EvalDate
-	}
-	return ""
-}
-
-func (x *EvalDayMetrics) GetModelKey() string {
-	if x != nil {
-		return x.ModelKey
-	}
-	return ""
-}
-
-func (x *EvalDayMetrics) GetModelVersion() string {
-	if x != nil && x.ModelVersion != nil {
-		return *x.ModelVersion
-	}
-	return ""
-}
-
-func (x *EvalDayMetrics) GetMape() float64 {
-	if x != nil && x.Mape != nil {
-		return *x.Mape
-	}
-	return 0
-}
-
-func (x *EvalDayMetrics) GetRmse() float64 {
-	if x != nil && x.Rmse != nil {
-		return *x.Rmse
-	}
-	return 0
-}
-
-func (x *EvalDayMetrics) GetMae() float64 {
-	if x != nil && x.Mae != nil {
-		return *x.Mae
-	}
-	return 0
-}
-
-func (x *EvalDayMetrics) GetSmape() float64 {
-	if x != nil && x.Smape != nil {
-		return *x.Smape
-	}
-	return 0
-}
-
-func (x *EvalDayMetrics) GetPassRate() float64 {
-	if x != nil && x.PassRate != nil {
-		return *x.PassRate
-	}
-	return 0
-}
-
-func (x *EvalDayMetrics) GetMapeDelta() float64 {
-	if x != nil && x.MapeDelta != nil {
-		return *x.MapeDelta
-	}
-	return 0
-}
-
-type EvalDayMetricsRow struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 评估日 YYYY-MM-DD
-	EvalDate string `protobuf:"bytes,1,opt,name=eval_date,proto3" json:"eval_date,omitempty"`
-	// MAPE 百分比数值
-	Mape *float64 `protobuf:"fixed64,2,opt,name=mape,proto3,oneof" json:"mape,omitempty"`
-	// RMSE（kW）
-	Rmse          *float64 `protobuf:"fixed64,3,opt,name=rmse,proto3,oneof" json:"rmse,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *EvalDayMetricsRow) Reset() {
-	*x = EvalDayMetricsRow{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EvalDayMetricsRow) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EvalDayMetricsRow) ProtoMessage() {}
-
-func (x *EvalDayMetricsRow) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[11]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EvalDayMetricsRow.ProtoReflect.Descriptor instead.
-func (*EvalDayMetricsRow) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{11}
-}
-
-func (x *EvalDayMetricsRow) GetEvalDate() string {
-	if x != nil {
-		return x.EvalDate
-	}
-	return ""
-}
-
-func (x *EvalDayMetricsRow) GetMape() float64 {
-	if x != nil && x.Mape != nil {
-		return *x.Mape
-	}
-	return 0
-}
-
-func (x *EvalDayMetricsRow) GetRmse() float64 {
-	if x != nil && x.Rmse != nil {
-		return *x.Rmse
-	}
-	return 0
-}
-
-type EvalDayMetricsPage struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 历史评估行
-	Rows []*EvalDayMetricsRow `protobuf:"bytes,1,rep,name=rows,proto3" json:"rows,omitempty"`
-	// 总行数
-	Total int32 `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
-	// 当前页（从 1 起）
-	Page int32 `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
-	// 每页条数
-	PageSize      int32 `protobuf:"varint,4,opt,name=page_size,proto3" json:"page_size,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *EvalDayMetricsPage) Reset() {
-	*x = EvalDayMetricsPage{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[12]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EvalDayMetricsPage) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EvalDayMetricsPage) ProtoMessage() {}
-
-func (x *EvalDayMetricsPage) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[12]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EvalDayMetricsPage.ProtoReflect.Descriptor instead.
-func (*EvalDayMetricsPage) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{12}
-}
-
-func (x *EvalDayMetricsPage) GetRows() []*EvalDayMetricsRow {
+func (x *ListWorkbenchSitesResponse) GetRows() []*WorkbenchSiteRow {
 	if x != nil {
 		return x.Rows
 	}
 	return nil
 }
 
-func (x *EvalDayMetricsPage) GetTotal() int32 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *EvalDayMetricsPage) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *EvalDayMetricsPage) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-type GetDataReadyCheckRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 场站 registration_id
-	RegistrationId string `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	// 评估日 YYYY-MM-DD；缺省为场站本地「今天」
-	EvalDate *string `protobuf:"bytes,2,opt,name=eval_date,proto3,oneof" json:"eval_date,omitempty"`
-	// 是否返回逐点覆盖序列；默认 true
-	IncludePoints *bool `protobuf:"varint,3,opt,name=include_points,proto3,oneof" json:"include_points,omitempty"`
+type GetWorkbenchDayRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	SiteId string                 `protobuf:"bytes,1,opt,name=site_id,proto3" json:"site_id,omitempty"`
+	// pv_predict / load_predict / ess_predict；空则取该站第一个已开通算法。
+	ModuleId string `protobuf:"bytes,2,opt,name=module_id,proto3" json:"module_id,omitempty"`
+	// 评估日 YYYY-MM-DD；空则场站当地「今天」。
+	Date string `protobuf:"bytes,3,opt,name=date,proto3" json:"date,omitempty"`
+	// 历史评估天数，默认 7，最大 31。
+	HistoryDays   int32 `protobuf:"varint,4,opt,name=history_days,proto3" json:"history_days,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetDataReadyCheckRequest) Reset() {
-	*x = GetDataReadyCheckRequest{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[13]
+func (x *GetWorkbenchDayRequest) Reset() {
+	*x = GetWorkbenchDayRequest{}
+	mi := &file_workbench_workbench_message_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetDataReadyCheckRequest) String() string {
+func (x *GetWorkbenchDayRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetDataReadyCheckRequest) ProtoMessage() {}
+func (*GetWorkbenchDayRequest) ProtoMessage() {}
 
-func (x *GetDataReadyCheckRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[13]
+func (x *GetWorkbenchDayRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_workbench_workbench_message_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1573,295 +228,195 @@ func (x *GetDataReadyCheckRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetDataReadyCheckRequest.ProtoReflect.Descriptor instead.
-func (*GetDataReadyCheckRequest) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{13}
+// Deprecated: Use GetWorkbenchDayRequest.ProtoReflect.Descriptor instead.
+func (*GetWorkbenchDayRequest) Descriptor() ([]byte, []int) {
+	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *GetDataReadyCheckRequest) GetRegistrationId() string {
+func (x *GetWorkbenchDayRequest) GetSiteId() string {
 	if x != nil {
-		return x.RegistrationId
+		return x.SiteId
 	}
 	return ""
 }
 
-func (x *GetDataReadyCheckRequest) GetEvalDate() string {
-	if x != nil && x.EvalDate != nil {
-		return *x.EvalDate
+func (x *GetWorkbenchDayRequest) GetModuleId() string {
+	if x != nil {
+		return x.ModuleId
 	}
 	return ""
 }
 
-func (x *GetDataReadyCheckRequest) GetIncludePoints() bool {
-	if x != nil && x.IncludePoints != nil {
-		return *x.IncludePoints
+func (x *GetWorkbenchDayRequest) GetDate() string {
+	if x != nil {
+		return x.Date
+	}
+	return ""
+}
+
+func (x *GetWorkbenchDayRequest) GetHistoryDays() int32 {
+	if x != nil {
+		return x.HistoryDays
+	}
+	return 0
+}
+
+// 顶栏算法卡（未开通 enabled=false）。
+type WorkbenchModuleCard struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	ModuleId string                 `protobuf:"bytes,1,opt,name=module_id,proto3" json:"module_id,omitempty"`
+	Name     string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// forecast | strategy
+	Kind    string `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
+	Enabled bool   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	// 最近相关批次状态：succeeded / running / …
+	Status            string `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
+	ProductionVersion string `protobuf:"bytes,6,opt,name=production_version,proto3" json:"production_version,omitempty"`
+	// 主指标名：MAPE | 当日收益
+	HeadlineLabel string `protobuf:"bytes,7,opt,name=headline_label,proto3" json:"headline_label,omitempty"`
+	// MAPE 为 0~1；收益为货币数值（元）。
+	HeadlineValue float64 `protobuf:"fixed64,8,opt,name=headline_value,proto3" json:"headline_value,omitempty"`
+	HasHeadline   bool    `protobuf:"varint,9,opt,name=has_headline,proto3" json:"has_headline,omitempty"`
+	BatchId       string  `protobuf:"bytes,10,opt,name=batch_id,proto3" json:"batch_id,omitempty"`
+	// 最近批次时间 RFC3339 或展示文案。
+	BatchAt       string `protobuf:"bytes,11,opt,name=batch_at,proto3" json:"batch_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkbenchModuleCard) Reset() {
+	*x = WorkbenchModuleCard{}
+	mi := &file_workbench_workbench_message_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkbenchModuleCard) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkbenchModuleCard) ProtoMessage() {}
+
+func (x *WorkbenchModuleCard) ProtoReflect() protoreflect.Message {
+	mi := &file_workbench_workbench_message_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkbenchModuleCard.ProtoReflect.Descriptor instead.
+func (*WorkbenchModuleCard) Descriptor() ([]byte, []int) {
+	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *WorkbenchModuleCard) GetModuleId() string {
+	if x != nil {
+		return x.ModuleId
+	}
+	return ""
+}
+
+func (x *WorkbenchModuleCard) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *WorkbenchModuleCard) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *WorkbenchModuleCard) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
 	}
 	return false
 }
 
-type GetDataReadyCheckResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 就绪检查结果
-	Check         *DataReadyCheck `protobuf:"bytes,1,opt,name=check,proto3" json:"check,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetDataReadyCheckResponse) Reset() {
-	*x = GetDataReadyCheckResponse{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[14]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetDataReadyCheckResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetDataReadyCheckResponse) ProtoMessage() {}
-
-func (x *GetDataReadyCheckResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[14]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetDataReadyCheckResponse.ProtoReflect.Descriptor instead.
-func (*GetDataReadyCheckResponse) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{14}
-}
-
-func (x *GetDataReadyCheckResponse) GetCheck() *DataReadyCheck {
-	if x != nil {
-		return x.Check
-	}
-	return nil
-}
-
-type GetFusionModelRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 模型 registration_id；空或 shared 时服务端解析为光伏通用模型
-	RegistrationId string `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *GetFusionModelRequest) Reset() {
-	*x = GetFusionModelRequest{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[15]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetFusionModelRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetFusionModelRequest) ProtoMessage() {}
-
-func (x *GetFusionModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[15]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetFusionModelRequest.ProtoReflect.Descriptor instead.
-func (*GetFusionModelRequest) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{15}
-}
-
-func (x *GetFusionModelRequest) GetRegistrationId() string {
-	if x != nil {
-		return x.RegistrationId
-	}
-	return ""
-}
-
-type GetFusionModelResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 融合模型卡片
-	Model         *FusionModelView `protobuf:"bytes,1,opt,name=model,proto3" json:"model,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetFusionModelResponse) Reset() {
-	*x = GetFusionModelResponse{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[16]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetFusionModelResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetFusionModelResponse) ProtoMessage() {}
-
-func (x *GetFusionModelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[16]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetFusionModelResponse.ProtoReflect.Descriptor instead.
-func (*GetFusionModelResponse) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{16}
-}
-
-func (x *GetFusionModelResponse) GetModel() *FusionModelView {
-	if x != nil {
-		return x.Model
-	}
-	return nil
-}
-
-type CreateTrainJobRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 模型 registration_id；空或 shared → 光伏通用模型
-	RegistrationId string `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *CreateTrainJobRequest) Reset() {
-	*x = CreateTrainJobRequest{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[17]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CreateTrainJobRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CreateTrainJobRequest) ProtoMessage() {}
-
-func (x *CreateTrainJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[17]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CreateTrainJobRequest.ProtoReflect.Descriptor instead.
-func (*CreateTrainJobRequest) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{17}
-}
-
-func (x *CreateTrainJobRequest) GetRegistrationId() string {
-	if x != nil {
-		return x.RegistrationId
-	}
-	return ""
-}
-
-type CreateTrainJobResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 新训练任务 id
-	JobId string `protobuf:"bytes,1,opt,name=job_id,proto3" json:"job_id,omitempty"`
-	// 受理后初始状态，一般为 QUEUED
-	Status        JobStatus `protobuf:"varint,2,opt,name=status,proto3,enum=fusion.ai.proto.workbench.JobStatus" json:"status,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CreateTrainJobResponse) Reset() {
-	*x = CreateTrainJobResponse{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[18]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CreateTrainJobResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CreateTrainJobResponse) ProtoMessage() {}
-
-func (x *CreateTrainJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[18]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CreateTrainJobResponse.ProtoReflect.Descriptor instead.
-func (*CreateTrainJobResponse) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{18}
-}
-
-func (x *CreateTrainJobResponse) GetJobId() string {
-	if x != nil {
-		return x.JobId
-	}
-	return ""
-}
-
-func (x *CreateTrainJobResponse) GetStatus() JobStatus {
+func (x *WorkbenchModuleCard) GetStatus() string {
 	if x != nil {
 		return x.Status
 	}
-	return JobStatus_JOB_STATUS_UNSPECIFIED
+	return ""
 }
 
-type CreatePredictJobRequest struct {
+func (x *WorkbenchModuleCard) GetProductionVersion() string {
+	if x != nil {
+		return x.ProductionVersion
+	}
+	return ""
+}
+
+func (x *WorkbenchModuleCard) GetHeadlineLabel() string {
+	if x != nil {
+		return x.HeadlineLabel
+	}
+	return ""
+}
+
+func (x *WorkbenchModuleCard) GetHeadlineValue() float64 {
+	if x != nil {
+		return x.HeadlineValue
+	}
+	return 0
+}
+
+func (x *WorkbenchModuleCard) GetHasHeadline() bool {
+	if x != nil {
+		return x.HasHeadline
+	}
+	return false
+}
+
+func (x *WorkbenchModuleCard) GetBatchId() string {
+	if x != nil {
+		return x.BatchId
+	}
+	return ""
+}
+
+func (x *WorkbenchModuleCard) GetBatchAt() string {
+	if x != nil {
+		return x.BatchAt
+	}
+	return ""
+}
+
+// 曲线一点。value 含义随 kind：功率 kW、电价、SOC% 等。
+type WorkbenchSeriesPoint struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 场站 registration_id（必填真实场站，不可用 shared）
-	RegistrationId string `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	// 评估日 / 预测锚定日 YYYY-MM-DD；缺省今天
-	EvalDate *string `protobuf:"bytes,2,opt,name=eval_date,proto3,oneof" json:"eval_date,omitempty"`
-	// 预测步长分钟；缺省按注册（优先 15）
-	GranularityMin *int32 `protobuf:"varint,3,opt,name=granularity_min,proto3,oneof" json:"granularity_min,omitempty"`
-	// 预测时长小时；缺省 24
-	HorizonHours  *int32 `protobuf:"varint,4,opt,name=horizon_hours,proto3,oneof" json:"horizon_hours,omitempty"`
+	TsMs  int64                  `protobuf:"varint,1,opt,name=ts_ms,proto3" json:"ts_ms,omitempty"`
+	Value float64                `protobuf:"fixed64,2,opt,name=value,proto3" json:"value,omitempty"`
+	// forecast | actual | plan | exec | price | soc
+	Kind          string `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *CreatePredictJobRequest) Reset() {
-	*x = CreatePredictJobRequest{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[19]
+func (x *WorkbenchSeriesPoint) Reset() {
+	*x = WorkbenchSeriesPoint{}
+	mi := &file_workbench_workbench_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *CreatePredictJobRequest) String() string {
+func (x *WorkbenchSeriesPoint) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*CreatePredictJobRequest) ProtoMessage() {}
+func (*WorkbenchSeriesPoint) ProtoMessage() {}
 
-func (x *CreatePredictJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[19]
+func (x *WorkbenchSeriesPoint) ProtoReflect() protoreflect.Message {
+	mi := &file_workbench_workbench_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1872,64 +427,63 @@ func (x *CreatePredictJobRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use CreatePredictJobRequest.ProtoReflect.Descriptor instead.
-func (*CreatePredictJobRequest) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{19}
+// Deprecated: Use WorkbenchSeriesPoint.ProtoReflect.Descriptor instead.
+func (*WorkbenchSeriesPoint) Descriptor() ([]byte, []int) {
+	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *CreatePredictJobRequest) GetRegistrationId() string {
+func (x *WorkbenchSeriesPoint) GetTsMs() int64 {
 	if x != nil {
-		return x.RegistrationId
-	}
-	return ""
-}
-
-func (x *CreatePredictJobRequest) GetEvalDate() string {
-	if x != nil && x.EvalDate != nil {
-		return *x.EvalDate
-	}
-	return ""
-}
-
-func (x *CreatePredictJobRequest) GetGranularityMin() int32 {
-	if x != nil && x.GranularityMin != nil {
-		return *x.GranularityMin
+		return x.TsMs
 	}
 	return 0
 }
 
-func (x *CreatePredictJobRequest) GetHorizonHours() int32 {
-	if x != nil && x.HorizonHours != nil {
-		return *x.HorizonHours
+func (x *WorkbenchSeriesPoint) GetValue() float64 {
+	if x != nil {
+		return x.Value
 	}
 	return 0
 }
 
-type CreatePredictJobResponse struct {
+func (x *WorkbenchSeriesPoint) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+// 预测类「当日效果」/历史行。
+type ForecastEffect struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 新预测任务 id
-	JobId string `protobuf:"bytes,1,opt,name=job_id,proto3" json:"job_id,omitempty"`
-	// 受理后初始状态，一般为 QUEUED
-	Status        JobStatus `protobuf:"varint,2,opt,name=status,proto3,enum=fusion.ai.proto.workbench.JobStatus" json:"status,omitempty"`
+	// MAPE 0~1（门户 ×100 加 %）。
+	Mape float64 `protobuf:"fixed64,1,opt,name=mape,proto3" json:"mape,omitempty"`
+	// RMSE，kW。
+	Rmse float64 `protobuf:"fixed64,2,opt,name=rmse,proto3" json:"rmse,omitempty"`
+	// 合格率 0~1（默认误差 < 10%）。
+	PassRate float64 `protobuf:"fixed64,3,opt,name=pass_rate,proto3" json:"pass_rate,omitempty"`
+	N        int32   `protobuf:"varint,4,opt,name=n,proto3" json:"n,omitempty"`
+	// 可选：较上次文案，如「↓ 0.5% 较上次」。
+	TrendHint     string `protobuf:"bytes,5,opt,name=trend_hint,proto3" json:"trend_hint,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *CreatePredictJobResponse) Reset() {
-	*x = CreatePredictJobResponse{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[20]
+func (x *ForecastEffect) Reset() {
+	*x = ForecastEffect{}
+	mi := &file_workbench_workbench_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *CreatePredictJobResponse) String() string {
+func (x *ForecastEffect) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*CreatePredictJobResponse) ProtoMessage() {}
+func (*ForecastEffect) ProtoMessage() {}
 
-func (x *CreatePredictJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[20]
+func (x *ForecastEffect) ProtoReflect() protoreflect.Message {
+	mi := &file_workbench_workbench_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1940,105 +494,215 @@ func (x *CreatePredictJobResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use CreatePredictJobResponse.ProtoReflect.Descriptor instead.
-func (*CreatePredictJobResponse) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{20}
+// Deprecated: Use ForecastEffect.ProtoReflect.Descriptor instead.
+func (*ForecastEffect) Descriptor() ([]byte, []int) {
+	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{6}
 }
 
-func (x *CreatePredictJobResponse) GetJobId() string {
+func (x *ForecastEffect) GetMape() float64 {
 	if x != nil {
-		return x.JobId
+		return x.Mape
+	}
+	return 0
+}
+
+func (x *ForecastEffect) GetRmse() float64 {
+	if x != nil {
+		return x.Rmse
+	}
+	return 0
+}
+
+func (x *ForecastEffect) GetPassRate() float64 {
+	if x != nil {
+		return x.PassRate
+	}
+	return 0
+}
+
+func (x *ForecastEffect) GetN() int32 {
+	if x != nil {
+		return x.N
+	}
+	return 0
+}
+
+func (x *ForecastEffect) GetTrendHint() string {
+	if x != nil {
+		return x.TrendHint
 	}
 	return ""
 }
 
-func (x *CreatePredictJobResponse) GetStatus() JobStatus {
+// 储能策略类效果。
+type StrategyEffect struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PlanRevenue   float64                `protobuf:"fixed64,1,opt,name=plan_revenue,proto3" json:"plan_revenue,omitempty"`
+	ActualRevenue float64                `protobuf:"fixed64,2,opt,name=actual_revenue,proto3" json:"actual_revenue,omitempty"`
+	// 执行偏差 0~1。
+	ExecDeviation float64 `protobuf:"fixed64,3,opt,name=exec_deviation,proto3" json:"exec_deviation,omitempty"`
+	// 实际/计划收益。
+	CompleteRate  float64 `protobuf:"fixed64,4,opt,name=complete_rate,proto3" json:"complete_rate,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StrategyEffect) Reset() {
+	*x = StrategyEffect{}
+	mi := &file_workbench_workbench_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StrategyEffect) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StrategyEffect) ProtoMessage() {}
+
+func (x *StrategyEffect) ProtoReflect() protoreflect.Message {
+	mi := &file_workbench_workbench_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StrategyEffect.ProtoReflect.Descriptor instead.
+func (*StrategyEffect) Descriptor() ([]byte, []int) {
+	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *StrategyEffect) GetPlanRevenue() float64 {
+	if x != nil {
+		return x.PlanRevenue
+	}
+	return 0
+}
+
+func (x *StrategyEffect) GetActualRevenue() float64 {
+	if x != nil {
+		return x.ActualRevenue
+	}
+	return 0
+}
+
+func (x *StrategyEffect) GetExecDeviation() float64 {
+	if x != nil {
+		return x.ExecDeviation
+	}
+	return 0
+}
+
+func (x *StrategyEffect) GetCompleteRate() float64 {
+	if x != nil {
+		return x.CompleteRate
+	}
+	return 0
+}
+
+// 「输入数据」一行。
+type WorkbenchInput struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据项：pv_power / weather_fc / …
+	Item  string `protobuf:"bytes,1,opt,name=item,proto3" json:"item,omitempty"`
+	Label string `protobuf:"bytes,2,opt,name=label,proto3" json:"label,omitempty"`
+	// 完整率 0~1。
+	Rate float64 `protobuf:"fixed64,3,opt,name=rate,proto3" json:"rate,omitempty"`
+	// complete | partial | missing
+	Status        string `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkbenchInput) Reset() {
+	*x = WorkbenchInput{}
+	mi := &file_workbench_workbench_message_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkbenchInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkbenchInput) ProtoMessage() {}
+
+func (x *WorkbenchInput) ProtoReflect() protoreflect.Message {
+	mi := &file_workbench_workbench_message_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkbenchInput.ProtoReflect.Descriptor instead.
+func (*WorkbenchInput) Descriptor() ([]byte, []int) {
+	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *WorkbenchInput) GetItem() string {
+	if x != nil {
+		return x.Item
+	}
+	return ""
+}
+
+func (x *WorkbenchInput) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+func (x *WorkbenchInput) GetRate() float64 {
+	if x != nil {
+		return x.Rate
+	}
+	return 0
+}
+
+func (x *WorkbenchInput) GetStatus() string {
 	if x != nil {
 		return x.Status
 	}
-	return JobStatus_JOB_STATUS_UNSPECIFIED
-}
-
-// GetTrainRequest 进页训练快照（current + 当前 job + 日志）。
-type GetTrainRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 模型 registration_id；空或 shared → 光伏通用模型
-	RegistrationId string `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *GetTrainRequest) Reset() {
-	*x = GetTrainRequest{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[21]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetTrainRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetTrainRequest) ProtoMessage() {}
-
-func (x *GetTrainRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[21]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetTrainRequest.ProtoReflect.Descriptor instead.
-func (*GetTrainRequest) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{21}
-}
-
-func (x *GetTrainRequest) GetRegistrationId() string {
-	if x != nil {
-		return x.RegistrationId
-	}
 	return ""
 }
 
-// GetTrainResponse 训练进页快照；无任务时 job 不填。之后进度靠 WS train/*，不要轮询。
-type GetTrainResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 模型 registration_id（已解析）
-	RegistrationId string `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	// 当前训练任务 id；无任务时为空
-	CurrentTrainJobId string `protobuf:"bytes,2,opt,name=current_train_job_id,proto3" json:"current_train_job_id,omitempty"`
-	// 融合模型卡片（与 GetFusionModel 同结构，便于一页拉齐）
-	Model *FusionModelView `protobuf:"bytes,3,opt,name=model,proto3,oneof" json:"model,omitempty"`
-	// 当前训练 job 全量（含日志栈）；无任务时不填
-	Job *TrainJobView `protobuf:"bytes,4,opt,name=job,proto3,oneof" json:"job,omitempty"`
-	// 再次训练按钮是否可点。API 根据 model/job 状态派生，不写回 etcd。
-	// false=训练进行中（model=training 或 job=queued/running）；true=无任务或已终态（succeeded/failed/cancelled，可重试）。
-	// 约定：算法必须 finish_train；前端 disabled=!can_start_train。WS train/model_updated、train/job_updated 同名字段增量覆盖。
-	CanStartTrain bool `protobuf:"varint,5,opt,name=can_start_train,proto3" json:"can_start_train,omitempty"`
+// 「历史评估」一行。
+type WorkbenchHistoryRow struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Date          string                 `protobuf:"bytes,1,opt,name=date,proto3" json:"date,omitempty"`
+	ModelVersion  string                 `protobuf:"bytes,2,opt,name=model_version,proto3" json:"model_version,omitempty"`
+	Forecast      *ForecastEffect        `protobuf:"bytes,3,opt,name=forecast,proto3" json:"forecast,omitempty"`
+	Strategy      *StrategyEffect        `protobuf:"bytes,4,opt,name=strategy,proto3" json:"strategy,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetTrainResponse) Reset() {
-	*x = GetTrainResponse{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[22]
+func (x *WorkbenchHistoryRow) Reset() {
+	*x = WorkbenchHistoryRow{}
+	mi := &file_workbench_workbench_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetTrainResponse) String() string {
+func (x *WorkbenchHistoryRow) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetTrainResponse) ProtoMessage() {}
+func (*WorkbenchHistoryRow) ProtoMessage() {}
 
-func (x *GetTrainResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[22]
+func (x *WorkbenchHistoryRow) ProtoReflect() protoreflect.Message {
+	mi := &file_workbench_workbench_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2049,69 +713,87 @@ func (x *GetTrainResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetTrainResponse.ProtoReflect.Descriptor instead.
-func (*GetTrainResponse) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{22}
+// Deprecated: Use WorkbenchHistoryRow.ProtoReflect.Descriptor instead.
+func (*WorkbenchHistoryRow) Descriptor() ([]byte, []int) {
+	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{9}
 }
 
-func (x *GetTrainResponse) GetRegistrationId() string {
+func (x *WorkbenchHistoryRow) GetDate() string {
 	if x != nil {
-		return x.RegistrationId
+		return x.Date
 	}
 	return ""
 }
 
-func (x *GetTrainResponse) GetCurrentTrainJobId() string {
+func (x *WorkbenchHistoryRow) GetModelVersion() string {
 	if x != nil {
-		return x.CurrentTrainJobId
+		return x.ModelVersion
 	}
 	return ""
 }
 
-func (x *GetTrainResponse) GetModel() *FusionModelView {
+func (x *WorkbenchHistoryRow) GetForecast() *ForecastEffect {
 	if x != nil {
-		return x.Model
+		return x.Forecast
 	}
 	return nil
 }
 
-func (x *GetTrainResponse) GetJob() *TrainJobView {
+func (x *WorkbenchHistoryRow) GetStrategy() *StrategyEffect {
 	if x != nil {
-		return x.Job
+		return x.Strategy
 	}
 	return nil
 }
 
-func (x *GetTrainResponse) GetCanStartTrain() bool {
-	if x != nil {
-		return x.CanStartTrain
-	}
-	return false
+type GetWorkbenchDayResponse struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	SiteId   string                 `protobuf:"bytes,1,opt,name=site_id,proto3" json:"site_id,omitempty"`
+	SiteName string                 `protobuf:"bytes,2,opt,name=site_name,proto3" json:"site_name,omitempty"`
+	ModuleId string                 `protobuf:"bytes,3,opt,name=module_id,proto3" json:"module_id,omitempty"`
+	// 当前算法对应 registration_id；「预测此场站」与场站参数详情用。
+	RegistrationId string `protobuf:"bytes,4,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
+	// 评估日 YYYY-MM-DD。
+	Date string `protobuf:"bytes,5,opt,name=date,proto3" json:"date,omitempty"`
+	// forecast | strategy
+	Kind  string                 `protobuf:"bytes,6,opt,name=kind,proto3" json:"kind,omitempty"`
+	Cards []*WorkbenchModuleCard `protobuf:"bytes,7,rep,name=cards,proto3" json:"cards,omitempty"`
+	// 曲线标题，如「光伏功率 · 预测 vs 实测」。
+	ChartTitle     string `protobuf:"bytes,8,opt,name=chart_title,proto3" json:"chart_title,omitempty"`
+	GranularityMin int32  `protobuf:"varint,9,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
+	// 如「15 分钟粒度 · 未来 24 小时」。
+	HorizonHint  string                  `protobuf:"bytes,10,opt,name=horizon_hint,proto3" json:"horizon_hint,omitempty"`
+	BatchId      string                  `protobuf:"bytes,11,opt,name=batch_id,proto3" json:"batch_id,omitempty"`
+	ModelVersion string                  `protobuf:"bytes,12,opt,name=model_version,proto3" json:"model_version,omitempty"`
+	Points       []*WorkbenchSeriesPoint `protobuf:"bytes,13,rep,name=points,proto3" json:"points,omitempty"`
+	// kind=forecast 时填。
+	DayForecast *ForecastEffect `protobuf:"bytes,14,opt,name=day_forecast,proto3" json:"day_forecast,omitempty"`
+	// kind=strategy 时填。
+	DayStrategy *StrategyEffect `protobuf:"bytes,15,opt,name=day_strategy,proto3" json:"day_strategy,omitempty"`
+	// 缺数说明（不计入误差），可空。
+	GapNote string            `protobuf:"bytes,16,opt,name=gap_note,proto3" json:"gap_note,omitempty"`
+	Inputs  []*WorkbenchInput `protobuf:"bytes,17,rep,name=inputs,proto3" json:"inputs,omitempty"`
+	// 含评估日在内向前 history_days 天；[0] 多为评估日。
+	History       []*WorkbenchHistoryRow `protobuf:"bytes,18,rep,name=history,proto3" json:"history,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
-type GetPredictRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 场站 registration_id
-	RegistrationId string `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *GetPredictRequest) Reset() {
-	*x = GetPredictRequest{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[23]
+func (x *GetWorkbenchDayResponse) Reset() {
+	*x = GetWorkbenchDayResponse{}
+	mi := &file_workbench_workbench_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetPredictRequest) String() string {
+func (x *GetWorkbenchDayResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetPredictRequest) ProtoMessage() {}
+func (*GetWorkbenchDayResponse) ProtoMessage() {}
 
-func (x *GetPredictRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[23]
+func (x *GetWorkbenchDayResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_workbench_workbench_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2122,329 +804,162 @@ func (x *GetPredictRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetPredictRequest.ProtoReflect.Descriptor instead.
-func (*GetPredictRequest) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{23}
+// Deprecated: Use GetWorkbenchDayResponse.ProtoReflect.Descriptor instead.
+func (*GetWorkbenchDayResponse) Descriptor() ([]byte, []int) {
+	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{10}
 }
 
-func (x *GetPredictRequest) GetRegistrationId() string {
+func (x *GetWorkbenchDayResponse) GetSiteId() string {
+	if x != nil {
+		return x.SiteId
+	}
+	return ""
+}
+
+func (x *GetWorkbenchDayResponse) GetSiteName() string {
+	if x != nil {
+		return x.SiteName
+	}
+	return ""
+}
+
+func (x *GetWorkbenchDayResponse) GetModuleId() string {
+	if x != nil {
+		return x.ModuleId
+	}
+	return ""
+}
+
+func (x *GetWorkbenchDayResponse) GetRegistrationId() string {
 	if x != nil {
 		return x.RegistrationId
 	}
 	return ""
 }
 
-// GetPredictResponse 预测进页快照；无任务时 job 不填。之后进度靠 WS predict/*，不要轮询。
-type GetPredictResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 场站 registration_id
-	RegistrationId string `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	// 当前预测任务 id；无任务时为空
-	CurrentPredictJobId string `protobuf:"bytes,2,opt,name=current_predict_job_id,proto3" json:"current_predict_job_id,omitempty"`
-	// 当前 job 全量；无任务时不填
-	Job *PredictJobView `protobuf:"bytes,3,opt,name=job,proto3,oneof" json:"job,omitempty"`
-	// 触发预测按钮是否可点。API 根据 current job 状态派生，不写回 etcd。
-	// false=预测进行中（job=queued/running）；true=无任务或已终态（succeeded/failed/cancelled，失败也可重试）。
-	// 约定：算法必须 finish_predict；前端 disabled=!can_start_predict。WS predict/job_updated 同名字段增量覆盖。
-	CanStartPredict bool `protobuf:"varint,4,opt,name=can_start_predict,proto3" json:"can_start_predict,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
-}
-
-func (x *GetPredictResponse) Reset() {
-	*x = GetPredictResponse{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[24]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetPredictResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetPredictResponse) ProtoMessage() {}
-
-func (x *GetPredictResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[24]
+func (x *GetWorkbenchDayResponse) GetDate() string {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetPredictResponse.ProtoReflect.Descriptor instead.
-func (*GetPredictResponse) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{24}
-}
-
-func (x *GetPredictResponse) GetRegistrationId() string {
-	if x != nil {
-		return x.RegistrationId
+		return x.Date
 	}
 	return ""
 }
 
-func (x *GetPredictResponse) GetCurrentPredictJobId() string {
+func (x *GetWorkbenchDayResponse) GetKind() string {
 	if x != nil {
-		return x.CurrentPredictJobId
+		return x.Kind
 	}
 	return ""
 }
 
-func (x *GetPredictResponse) GetJob() *PredictJobView {
+func (x *GetWorkbenchDayResponse) GetCards() []*WorkbenchModuleCard {
 	if x != nil {
-		return x.Job
+		return x.Cards
 	}
 	return nil
 }
 
-func (x *GetPredictResponse) GetCanStartPredict() bool {
+func (x *GetWorkbenchDayResponse) GetChartTitle() string {
 	if x != nil {
-		return x.CanStartPredict
-	}
-	return false
-}
-
-type GetEvalDaySeriesRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 场站 registration_id
-	RegistrationId string `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	// 评估日 YYYY-MM-DD
-	EvalDate string `protobuf:"bytes,2,opt,name=eval_date,proto3" json:"eval_date,omitempty"`
-	// 步长分钟；缺省按注册
-	GranularityMin *int32 `protobuf:"varint,3,opt,name=granularity_min,proto3,oneof" json:"granularity_min,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *GetEvalDaySeriesRequest) Reset() {
-	*x = GetEvalDaySeriesRequest{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[25]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetEvalDaySeriesRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetEvalDaySeriesRequest) ProtoMessage() {}
-
-func (x *GetEvalDaySeriesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[25]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetEvalDaySeriesRequest.ProtoReflect.Descriptor instead.
-func (*GetEvalDaySeriesRequest) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{25}
-}
-
-func (x *GetEvalDaySeriesRequest) GetRegistrationId() string {
-	if x != nil {
-		return x.RegistrationId
+		return x.ChartTitle
 	}
 	return ""
 }
 
-func (x *GetEvalDaySeriesRequest) GetEvalDate() string {
+func (x *GetWorkbenchDayResponse) GetGranularityMin() int32 {
 	if x != nil {
-		return x.EvalDate
-	}
-	return ""
-}
-
-func (x *GetEvalDaySeriesRequest) GetGranularityMin() int32 {
-	if x != nil && x.GranularityMin != nil {
-		return *x.GranularityMin
+		return x.GranularityMin
 	}
 	return 0
 }
 
-type GetEvalDaySeriesResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 评估日曲线
-	Series        *EvalDaySeries `protobuf:"bytes,1,opt,name=series,proto3" json:"series,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetEvalDaySeriesResponse) Reset() {
-	*x = GetEvalDaySeriesResponse{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[26]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetEvalDaySeriesResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetEvalDaySeriesResponse) ProtoMessage() {}
-
-func (x *GetEvalDaySeriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[26]
+func (x *GetWorkbenchDayResponse) GetHorizonHint() string {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
+		return x.HorizonHint
 	}
-	return mi.MessageOf(x)
+	return ""
 }
 
-// Deprecated: Use GetEvalDaySeriesResponse.ProtoReflect.Descriptor instead.
-func (*GetEvalDaySeriesResponse) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{26}
-}
-
-func (x *GetEvalDaySeriesResponse) GetSeries() *EvalDaySeries {
+func (x *GetWorkbenchDayResponse) GetBatchId() string {
 	if x != nil {
-		return x.Series
+		return x.BatchId
+	}
+	return ""
+}
+
+func (x *GetWorkbenchDayResponse) GetModelVersion() string {
+	if x != nil {
+		return x.ModelVersion
+	}
+	return ""
+}
+
+func (x *GetWorkbenchDayResponse) GetPoints() []*WorkbenchSeriesPoint {
+	if x != nil {
+		return x.Points
 	}
 	return nil
 }
 
-type GetEvalDayMetricsRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 场站 registration_id
-	RegistrationId string `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	// 评估日 YYYY-MM-DD
-	EvalDate      string `protobuf:"bytes,2,opt,name=eval_date,proto3" json:"eval_date,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetEvalDayMetricsRequest) Reset() {
-	*x = GetEvalDayMetricsRequest{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[27]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetEvalDayMetricsRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetEvalDayMetricsRequest) ProtoMessage() {}
-
-func (x *GetEvalDayMetricsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[27]
+func (x *GetWorkbenchDayResponse) GetDayForecast() *ForecastEffect {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetEvalDayMetricsRequest.ProtoReflect.Descriptor instead.
-func (*GetEvalDayMetricsRequest) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{27}
-}
-
-func (x *GetEvalDayMetricsRequest) GetRegistrationId() string {
-	if x != nil {
-		return x.RegistrationId
-	}
-	return ""
-}
-
-func (x *GetEvalDayMetricsRequest) GetEvalDate() string {
-	if x != nil {
-		return x.EvalDate
-	}
-	return ""
-}
-
-type GetEvalDayMetricsResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 单日 KPI
-	Metrics       *EvalDayMetrics `protobuf:"bytes,1,opt,name=metrics,proto3" json:"metrics,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetEvalDayMetricsResponse) Reset() {
-	*x = GetEvalDayMetricsResponse{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[28]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetEvalDayMetricsResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetEvalDayMetricsResponse) ProtoMessage() {}
-
-func (x *GetEvalDayMetricsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[28]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetEvalDayMetricsResponse.ProtoReflect.Descriptor instead.
-func (*GetEvalDayMetricsResponse) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{28}
-}
-
-func (x *GetEvalDayMetricsResponse) GetMetrics() *EvalDayMetrics {
-	if x != nil {
-		return x.Metrics
+		return x.DayForecast
 	}
 	return nil
 }
 
-type ListEvalDailyMetricsRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 场站 registration_id
-	RegistrationId string `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
-	// 页码，从 1 起；缺省 1
-	Page *int32 `protobuf:"varint,2,opt,name=page,proto3,oneof" json:"page,omitempty"`
-	// 每页条数；缺省由服务端定
-	PageSize *int32 `protobuf:"varint,3,opt,name=page_size,proto3,oneof" json:"page_size,omitempty"`
-	// 含当日及以前；不可选未来
-	EndDate       *string `protobuf:"bytes,4,opt,name=end_date,proto3,oneof" json:"end_date,omitempty"`
+func (x *GetWorkbenchDayResponse) GetDayStrategy() *StrategyEffect {
+	if x != nil {
+		return x.DayStrategy
+	}
+	return nil
+}
+
+func (x *GetWorkbenchDayResponse) GetGapNote() string {
+	if x != nil {
+		return x.GapNote
+	}
+	return ""
+}
+
+func (x *GetWorkbenchDayResponse) GetInputs() []*WorkbenchInput {
+	if x != nil {
+		return x.Inputs
+	}
+	return nil
+}
+
+func (x *GetWorkbenchDayResponse) GetHistory() []*WorkbenchHistoryRow {
+	if x != nil {
+		return x.History
+	}
+	return nil
+}
+
+type ListWorkbenchHistoryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SiteId        string                 `protobuf:"bytes,1,opt,name=site_id,proto3" json:"site_id,omitempty"`
+	ModuleId      string                 `protobuf:"bytes,2,opt,name=module_id,proto3" json:"module_id,omitempty"`
+	From          string                 `protobuf:"bytes,3,opt,name=from,proto3" json:"from,omitempty"`
+	To            string                 `protobuf:"bytes,4,opt,name=to,proto3" json:"to,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ListEvalDailyMetricsRequest) Reset() {
-	*x = ListEvalDailyMetricsRequest{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[29]
+func (x *ListWorkbenchHistoryRequest) Reset() {
+	*x = ListWorkbenchHistoryRequest{}
+	mi := &file_workbench_workbench_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ListEvalDailyMetricsRequest) String() string {
+func (x *ListWorkbenchHistoryRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ListEvalDailyMetricsRequest) ProtoMessage() {}
+func (*ListWorkbenchHistoryRequest) ProtoMessage() {}
 
-func (x *ListEvalDailyMetricsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[29]
+func (x *ListWorkbenchHistoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_workbench_workbench_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2455,62 +970,64 @@ func (x *ListEvalDailyMetricsRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ListEvalDailyMetricsRequest.ProtoReflect.Descriptor instead.
-func (*ListEvalDailyMetricsRequest) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{29}
+// Deprecated: Use ListWorkbenchHistoryRequest.ProtoReflect.Descriptor instead.
+func (*ListWorkbenchHistoryRequest) Descriptor() ([]byte, []int) {
+	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{11}
 }
 
-func (x *ListEvalDailyMetricsRequest) GetRegistrationId() string {
+func (x *ListWorkbenchHistoryRequest) GetSiteId() string {
 	if x != nil {
-		return x.RegistrationId
+		return x.SiteId
 	}
 	return ""
 }
 
-func (x *ListEvalDailyMetricsRequest) GetPage() int32 {
-	if x != nil && x.Page != nil {
-		return *x.Page
-	}
-	return 0
-}
-
-func (x *ListEvalDailyMetricsRequest) GetPageSize() int32 {
-	if x != nil && x.PageSize != nil {
-		return *x.PageSize
-	}
-	return 0
-}
-
-func (x *ListEvalDailyMetricsRequest) GetEndDate() string {
-	if x != nil && x.EndDate != nil {
-		return *x.EndDate
+func (x *ListWorkbenchHistoryRequest) GetModuleId() string {
+	if x != nil {
+		return x.ModuleId
 	}
 	return ""
 }
 
-type ListEvalDailyMetricsResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 分页结果
-	Page          *EvalDayMetricsPage `protobuf:"bytes,1,opt,name=page,proto3" json:"page,omitempty"`
+func (x *ListWorkbenchHistoryRequest) GetFrom() string {
+	if x != nil {
+		return x.From
+	}
+	return ""
+}
+
+func (x *ListWorkbenchHistoryRequest) GetTo() string {
+	if x != nil {
+		return x.To
+	}
+	return ""
+}
+
+type ListWorkbenchHistoryResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SiteId        string                 `protobuf:"bytes,1,opt,name=site_id,proto3" json:"site_id,omitempty"`
+	ModuleId      string                 `protobuf:"bytes,2,opt,name=module_id,proto3" json:"module_id,omitempty"`
+	Kind          string                 `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
+	Rows          []*WorkbenchHistoryRow `protobuf:"bytes,4,rep,name=rows,proto3" json:"rows,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ListEvalDailyMetricsResponse) Reset() {
-	*x = ListEvalDailyMetricsResponse{}
-	mi := &file_workbench_workbench_message_proto_msgTypes[30]
+func (x *ListWorkbenchHistoryResponse) Reset() {
+	*x = ListWorkbenchHistoryResponse{}
+	mi := &file_workbench_workbench_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ListEvalDailyMetricsResponse) String() string {
+func (x *ListWorkbenchHistoryResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ListEvalDailyMetricsResponse) ProtoMessage() {}
+func (*ListWorkbenchHistoryResponse) ProtoMessage() {}
 
-func (x *ListEvalDailyMetricsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_workbench_workbench_message_proto_msgTypes[30]
+func (x *ListWorkbenchHistoryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_workbench_workbench_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2521,14 +1038,35 @@ func (x *ListEvalDailyMetricsResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ListEvalDailyMetricsResponse.ProtoReflect.Descriptor instead.
-func (*ListEvalDailyMetricsResponse) Descriptor() ([]byte, []int) {
-	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{30}
+// Deprecated: Use ListWorkbenchHistoryResponse.ProtoReflect.Descriptor instead.
+func (*ListWorkbenchHistoryResponse) Descriptor() ([]byte, []int) {
+	return file_workbench_workbench_message_proto_rawDescGZIP(), []int{12}
 }
 
-func (x *ListEvalDailyMetricsResponse) GetPage() *EvalDayMetricsPage {
+func (x *ListWorkbenchHistoryResponse) GetSiteId() string {
 	if x != nil {
-		return x.Page
+		return x.SiteId
+	}
+	return ""
+}
+
+func (x *ListWorkbenchHistoryResponse) GetModuleId() string {
+	if x != nil {
+		return x.ModuleId
+	}
+	return ""
+}
+
+func (x *ListWorkbenchHistoryResponse) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *ListWorkbenchHistoryResponse) GetRows() []*WorkbenchHistoryRow {
+	if x != nil {
+		return x.Rows
 	}
 	return nil
 }
@@ -2537,245 +1075,93 @@ var File_workbench_workbench_message_proto protoreflect.FileDescriptor
 
 const file_workbench_workbench_message_proto_rawDesc = "" +
 	"\n" +
-	"!workbench/workbench_message.proto\x12\x19fusion.ai.proto.workbench\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa9\x01\n" +
-	"\vGapInterval\x12\x1a\n" +
-	"\bstart_ms\x18\x01 \x01(\x03R\bstart_ms\x12\x16\n" +
-	"\x06end_ms\x18\x02 \x01(\x03R\x06end_ms\x12&\n" +
-	"\x0emissing_points\x18\x03 \x01(\x05R\x0emissing_points\x12\x18\n" +
-	"\adisplay\x18\x04 \x01(\tR\adisplay\x12$\n" +
-	"\rbackfill_href\x18\x05 \x01(\tR\rbackfill_href\"d\n" +
-	"\rCoveragePoint\x12\x14\n" +
-	"\x05ts_ms\x18\x01 \x01(\x03R\x05ts_ms\x12\x19\n" +
-	"\x05value\x18\x02 \x01(\x01H\x00R\x05value\x88\x01\x01\x12\x18\n" +
-	"\apresent\x18\x03 \x01(\bR\apresentB\b\n" +
-	"\x06_value\"\xb7\x02\n" +
-	"\fCoverageBand\x12A\n" +
-	"\x04kind\x18\x01 \x01(\x0e2-.fusion.ai.proto.workbench.CoverageSeriesKindR\x04kind\x12&\n" +
-	"\x0ecoverage_ratio\x18\x02 \x01(\x01R\x0ecoverage_ratio\x12\x1a\n" +
-	"\bgrid_min\x18\x03 \x01(\x05R\bgrid_min\x12\"\n" +
-	"\fsource_label\x18\x04 \x01(\tR\fsource_label\x12@\n" +
-	"\x06points\x18\x05 \x03(\v2(.fusion.ai.proto.workbench.CoveragePointR\x06points\x12:\n" +
-	"\x04gaps\x18\x06 \x03(\v2&.fusion.ai.proto.workbench.GapIntervalR\x04gaps\"\x88\x03\n" +
-	"\x0eDataReadyCheck\x12(\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tR\x0fregistration_id\x12\x1c\n" +
-	"\teval_date\x18\x02 \x01(\tR\teval_date\x12\x1a\n" +
-	"\btimezone\x18\x03 \x01(\tR\btimezone\x12C\n" +
-	"\x06status\x18\x04 \x01(\x0e2+.fusion.ai.proto.workbench.ReadyCheckStatusR\x06status\x12=\n" +
-	"\x05power\x18\x05 \x01(\v2'.fusion.ai.proto.workbench.CoverageBandR\x05power\x12F\n" +
-	"\aweather\x18\x06 \x01(\v2'.fusion.ai.proto.workbench.CoverageBandH\x00R\aweather\x88\x01\x01\x12:\n" +
+	"!workbench/workbench_message.proto\x12\x19fusion.ai.proto.workbench\x1a\x1bbuf/validate/validate.proto\")\n" +
+	"\x19ListWorkbenchSitesRequest\x12\f\n" +
+	"\x01q\x18\x01 \x01(\tR\x01q\"t\n" +
+	"\x10WorkbenchSiteRow\x12\x18\n" +
+	"\asite_id\x18\x01 \x01(\tR\asite_id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
+	"\x04tags\x18\x03 \x03(\tR\x04tags\x12\x1e\n" +
 	"\n" +
-	"checked_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"checked_atB\n" +
+	"module_ids\x18\x04 \x03(\tR\n" +
+	"module_ids\"]\n" +
+	"\x1aListWorkbenchSitesResponse\x12?\n" +
+	"\x04rows\x18\x01 \x03(\v2+.fusion.ai.proto.workbench.WorkbenchSiteRowR\x04rows\"\xc4\x01\n" +
+	"\x16GetWorkbenchDayRequest\x12!\n" +
+	"\asite_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\asite_id\x12\x1c\n" +
+	"\tmodule_id\x18\x02 \x01(\tR\tmodule_id\x12:\n" +
+	"\x04date\x18\x03 \x01(\tB&\xbaH#r!2\x1f^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\x04date\x12-\n" +
+	"\fhistory_days\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18\x1f(\x00R\fhistory_days\"\xe9\x02\n" +
+	"\x13WorkbenchModuleCard\x12\x1c\n" +
+	"\tmodule_id\x18\x01 \x01(\tR\tmodule_id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\x12\x18\n" +
+	"\aenabled\x18\x04 \x01(\bR\aenabled\x12\x16\n" +
+	"\x06status\x18\x05 \x01(\tR\x06status\x12.\n" +
+	"\x12production_version\x18\x06 \x01(\tR\x12production_version\x12&\n" +
+	"\x0eheadline_label\x18\a \x01(\tR\x0eheadline_label\x12&\n" +
+	"\x0eheadline_value\x18\b \x01(\x01R\x0eheadline_value\x12\"\n" +
+	"\fhas_headline\x18\t \x01(\bR\fhas_headline\x12\x1a\n" +
+	"\bbatch_id\x18\n" +
+	" \x01(\tR\bbatch_id\x12\x1a\n" +
+	"\bbatch_at\x18\v \x01(\tR\bbatch_at\"V\n" +
+	"\x14WorkbenchSeriesPoint\x12\x14\n" +
+	"\x05ts_ms\x18\x01 \x01(\x03R\x05ts_ms\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x01R\x05value\x12\x12\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\"\x84\x01\n" +
+	"\x0eForecastEffect\x12\x12\n" +
+	"\x04mape\x18\x01 \x01(\x01R\x04mape\x12\x12\n" +
+	"\x04rmse\x18\x02 \x01(\x01R\x04rmse\x12\x1c\n" +
+	"\tpass_rate\x18\x03 \x01(\x01R\tpass_rate\x12\f\n" +
+	"\x01n\x18\x04 \x01(\x05R\x01n\x12\x1e\n" +
 	"\n" +
-	"\b_weather\"\xe9\x02\n" +
-	"\x0fFusionModelView\x12(\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tR\x0fregistration_id\x12\x1c\n" +
-	"\tmodel_key\x18\x02 \x01(\tR\tmodel_key\x12\x18\n" +
-	"\aversion\x18\x03 \x01(\tR\aversion\x12C\n" +
-	"\x06status\x18\x04 \x01(\x0e2+.fusion.ai.proto.workbench.ModelReadyStatusR\x06status\x12-\n" +
-	"\x0flast_trained_at\x18\x05 \x01(\tH\x00R\x0flast_trained_at\x88\x01\x01\x12'\n" +
-	"\fartifact_uri\x18\x06 \x01(\tH\x01R\fartifact_uri\x88\x01\x01\x122\n" +
-	"\x14current_train_job_id\x18\a \x01(\tR\x14current_train_job_idB\x12\n" +
-	"\x10_last_trained_atB\x0f\n" +
-	"\r_artifact_uri\"Z\n" +
-	"\fTrainLogLine\x12\x10\n" +
-	"\x03seq\x18\x01 \x01(\x03R\x03seq\x12\x0e\n" +
-	"\x02ts\x18\x02 \x01(\tR\x02ts\x12\x14\n" +
-	"\x05level\x18\x03 \x01(\tR\x05level\x12\x12\n" +
-	"\x04line\x18\x04 \x01(\tR\x04line\"\xd0\x02\n" +
-	"\fTrainJobView\x12\x16\n" +
-	"\x06job_id\x18\x01 \x01(\tR\x06job_id\x12(\n" +
-	"\x0fregistration_id\x18\x02 \x01(\tR\x0fregistration_id\x12<\n" +
-	"\x06status\x18\x03 \x01(\x0e2$.fusion.ai.proto.workbench.JobStatusR\x06status\x12#\n" +
-	"\n" +
-	"started_at\x18\x04 \x01(\tH\x00R\n" +
-	"started_at\x88\x01\x01\x12%\n" +
-	"\vfinished_at\x18\x05 \x01(\tH\x01R\vfinished_at\x88\x01\x01\x12\x18\n" +
-	"\alog_seq\x18\x06 \x01(\x03R\alog_seq\x12;\n" +
-	"\x04logs\x18\a \x03(\v2'.fusion.ai.proto.workbench.TrainLogLineR\x04logsB\r\n" +
-	"\v_started_atB\x0e\n" +
-	"\f_finished_at\"\xe3\x05\n" +
-	"\x0ePredictJobView\x12\x16\n" +
-	"\x06job_id\x18\x01 \x01(\tR\x06job_id\x12(\n" +
-	"\x0fregistration_id\x18\x02 \x01(\tR\x0fregistration_id\x12<\n" +
-	"\x06status\x18\x03 \x01(\x0e2$.fusion.ai.proto.workbench.JobStatusR\x06status\x12\"\n" +
-	"\fprogress_pct\x18\x04 \x01(\x05R\fprogress_pct\x12\x14\n" +
-	"\x05stage\x18\x05 \x01(\tR\x05stage\x12M\n" +
-	"\x06stages\x18\x06 \x03(\v25.fusion.ai.proto.workbench.PredictJobView.StagesEntryR\x06stages\x12\x1c\n" +
-	"\teval_date\x18\a \x01(\tR\teval_date\x12\x1e\n" +
-	"\n" +
-	"day_offset\x18\b \x01(\x05R\n" +
-	"day_offset\x12(\n" +
-	"\x0fgranularity_min\x18\t \x01(\x05R\x0fgranularity_min\x12$\n" +
-	"\rhorizon_hours\x18\n" +
-	" \x01(\x05R\rhorizon_hours\x12\x1a\n" +
-	"\bmodel_id\x18\v \x01(\tR\bmodel_id\x12\x18\n" +
-	"\amessage\x18\f \x01(\tR\amessage\x12#\n" +
-	"\n" +
-	"started_at\x18\r \x01(\tH\x00R\n" +
-	"started_at\x88\x01\x01\x12%\n" +
-	"\vfinished_at\x18\x0e \x01(\tH\x01R\vfinished_at\x88\x01\x01\x12#\n" +
-	"\n" +
-	"updated_at\x18\x0f \x01(\tH\x02R\n" +
-	"updated_at\x88\x01\x01\x1ae\n" +
-	"\vStagesEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12@\n" +
-	"\x05value\x18\x02 \x01(\x0e2*.fusion.ai.proto.workbench.StageStepStatusR\x05value:\x028\x01B\r\n" +
-	"\v_started_atB\x0e\n" +
-	"\f_finished_atB\r\n" +
-	"\v_updated_at\"\x8e\x01\n" +
-	"\vSeriesPoint\x12\x14\n" +
-	"\x05ts_ms\x18\x01 \x01(\x03R\x05ts_ms\x12'\n" +
-	"\fpredicted_kw\x18\x02 \x01(\x01H\x00R\fpredicted_kw\x88\x01\x01\x12!\n" +
-	"\tactual_kw\x18\x03 \x01(\x01H\x01R\tactual_kw\x88\x01\x01B\x0f\n" +
-	"\r_predicted_kwB\f\n" +
-	"\n" +
-	"_actual_kw\"\xb8\x02\n" +
-	"\rEvalDaySeries\x12(\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tR\x0fregistration_id\x12\x1c\n" +
-	"\teval_date\x18\x02 \x01(\tR\teval_date\x12\x1a\n" +
-	"\btimezone\x18\x03 \x01(\tR\btimezone\x12(\n" +
-	"\x0fgranularity_min\x18\x04 \x01(\x05R\x0fgranularity_min\x12\x1c\n" +
-	"\tmodel_key\x18\x05 \x01(\tR\tmodel_key\x12)\n" +
-	"\rmodel_version\x18\x06 \x01(\tH\x00R\rmodel_version\x88\x01\x01\x12>\n" +
-	"\x06points\x18\a \x03(\v2&.fusion.ai.proto.workbench.SeriesPointR\x06pointsB\x10\n" +
-	"\x0e_model_version\"\xa0\x03\n" +
-	"\x0eEvalDayMetrics\x12(\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tR\x0fregistration_id\x12\x1c\n" +
-	"\teval_date\x18\x02 \x01(\tR\teval_date\x12\x1c\n" +
-	"\tmodel_key\x18\x03 \x01(\tR\tmodel_key\x12)\n" +
-	"\rmodel_version\x18\x04 \x01(\tH\x00R\rmodel_version\x88\x01\x01\x12\x17\n" +
-	"\x04mape\x18\x05 \x01(\x01H\x01R\x04mape\x88\x01\x01\x12\x17\n" +
-	"\x04rmse\x18\x06 \x01(\x01H\x02R\x04rmse\x88\x01\x01\x12\x15\n" +
-	"\x03mae\x18\a \x01(\x01H\x03R\x03mae\x88\x01\x01\x12\x19\n" +
-	"\x05smape\x18\b \x01(\x01H\x04R\x05smape\x88\x01\x01\x12!\n" +
-	"\tpass_rate\x18\t \x01(\x01H\x05R\tpass_rate\x88\x01\x01\x12#\n" +
-	"\n" +
-	"mape_delta\x18\n" +
-	" \x01(\x01H\x06R\n" +
-	"mape_delta\x88\x01\x01B\x10\n" +
-	"\x0e_model_versionB\a\n" +
-	"\x05_mapeB\a\n" +
-	"\x05_rmseB\x06\n" +
-	"\x04_maeB\b\n" +
-	"\x06_smapeB\f\n" +
-	"\n" +
-	"_pass_rateB\r\n" +
-	"\v_mape_delta\"u\n" +
-	"\x11EvalDayMetricsRow\x12\x1c\n" +
-	"\teval_date\x18\x01 \x01(\tR\teval_date\x12\x17\n" +
-	"\x04mape\x18\x02 \x01(\x01H\x00R\x04mape\x88\x01\x01\x12\x17\n" +
-	"\x04rmse\x18\x03 \x01(\x01H\x01R\x04rmse\x88\x01\x01B\a\n" +
-	"\x05_mapeB\a\n" +
-	"\x05_rmse\"\x9e\x01\n" +
-	"\x12EvalDayMetricsPage\x12@\n" +
-	"\x04rows\x18\x01 \x03(\v2,.fusion.ai.proto.workbench.EvalDayMetricsRowR\x04rows\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x05R\x05total\x12\x12\n" +
-	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1c\n" +
-	"\tpage_size\x18\x04 \x01(\x05R\tpage_size\"\xe5\x01\n" +
-	"\x18GetDataReadyCheckRequest\x123\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x0fregistration_id\x12F\n" +
-	"\teval_date\x18\x02 \x01(\tB#\xbaH r\x1e2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$H\x00R\teval_date\x88\x01\x01\x12+\n" +
-	"\x0einclude_points\x18\x03 \x01(\bH\x01R\x0einclude_points\x88\x01\x01B\f\n" +
-	"\n" +
-	"_eval_dateB\x11\n" +
-	"\x0f_include_points\"\\\n" +
-	"\x19GetDataReadyCheckResponse\x12?\n" +
-	"\x05check\x18\x01 \x01(\v2).fusion.ai.proto.workbench.DataReadyCheckR\x05check\"L\n" +
-	"\x15GetFusionModelRequest\x123\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x0fregistration_id\"Z\n" +
-	"\x16GetFusionModelResponse\x12@\n" +
-	"\x05model\x18\x01 \x01(\v2*.fusion.ai.proto.workbench.FusionModelViewR\x05model\"L\n" +
-	"\x15CreateTrainJobRequest\x123\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x0fregistration_id\"n\n" +
-	"\x16CreateTrainJobResponse\x12\x16\n" +
-	"\x06job_id\x18\x01 \x01(\tR\x06job_id\x12<\n" +
-	"\x06status\x18\x02 \x01(\x0e2$.fusion.ai.proto.workbench.JobStatusR\x06status\"\xbf\x02\n" +
-	"\x17CreatePredictJobRequest\x123\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x0fregistration_id\x12F\n" +
-	"\teval_date\x18\x02 \x01(\tB#\xbaH r\x1e2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$H\x00R\teval_date\x88\x01\x01\x12<\n" +
-	"\x0fgranularity_min\x18\x03 \x01(\x05B\r\xbaH\n" +
-	"\x1a\b0\x050\x0f0\x1e0<H\x01R\x0fgranularity_min\x88\x01\x01\x125\n" +
-	"\rhorizon_hours\x18\x04 \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xa8\x01(\x01H\x02R\rhorizon_hours\x88\x01\x01B\f\n" +
-	"\n" +
-	"_eval_dateB\x12\n" +
-	"\x10_granularity_minB\x10\n" +
-	"\x0e_horizon_hours\"p\n" +
-	"\x18CreatePredictJobResponse\x12\x16\n" +
-	"\x06job_id\x18\x01 \x01(\tR\x06job_id\x12<\n" +
-	"\x06status\x18\x02 \x01(\x0e2$.fusion.ai.proto.workbench.JobStatusR\x06status\"F\n" +
-	"\x0fGetTrainRequest\x123\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x0fregistration_id\"\xb3\x02\n" +
-	"\x10GetTrainResponse\x12(\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tR\x0fregistration_id\x122\n" +
-	"\x14current_train_job_id\x18\x02 \x01(\tR\x14current_train_job_id\x12E\n" +
-	"\x05model\x18\x03 \x01(\v2*.fusion.ai.proto.workbench.FusionModelViewH\x00R\x05model\x88\x01\x01\x12>\n" +
-	"\x03job\x18\x04 \x01(\v2'.fusion.ai.proto.workbench.TrainJobViewH\x01R\x03job\x88\x01\x01\x12(\n" +
-	"\x0fcan_start_train\x18\x05 \x01(\bR\x0fcan_start_trainB\b\n" +
-	"\x06_modelB\x06\n" +
-	"\x04_job\"H\n" +
-	"\x11GetPredictRequest\x123\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x0fregistration_id\"\xee\x01\n" +
-	"\x12GetPredictResponse\x12(\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tR\x0fregistration_id\x126\n" +
-	"\x16current_predict_job_id\x18\x02 \x01(\tR\x16current_predict_job_id\x12@\n" +
-	"\x03job\x18\x03 \x01(\v2).fusion.ai.proto.workbench.PredictJobViewH\x00R\x03job\x88\x01\x01\x12,\n" +
-	"\x11can_start_predict\x18\x04 \x01(\bR\x11can_start_predictB\x06\n" +
-	"\x04_job\"\xe3\x01\n" +
-	"\x17GetEvalDaySeriesRequest\x123\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x0fregistration_id\x12A\n" +
-	"\teval_date\x18\x02 \x01(\tB#\xbaH r\x1e2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\teval_date\x12<\n" +
-	"\x0fgranularity_min\x18\x03 \x01(\x05B\r\xbaH\n" +
-	"\x1a\b0\x050\x0f0\x1e0<H\x00R\x0fgranularity_min\x88\x01\x01B\x12\n" +
-	"\x10_granularity_min\"\\\n" +
-	"\x18GetEvalDaySeriesResponse\x12@\n" +
-	"\x06series\x18\x01 \x01(\v2(.fusion.ai.proto.workbench.EvalDaySeriesR\x06series\"\x92\x01\n" +
-	"\x18GetEvalDayMetricsRequest\x123\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x0fregistration_id\x12A\n" +
-	"\teval_date\x18\x02 \x01(\tB#\xbaH r\x1e2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\teval_date\"`\n" +
-	"\x19GetEvalDayMetricsResponse\x12C\n" +
-	"\ametrics\x18\x01 \x01(\v2).fusion.ai.proto.workbench.EvalDayMetricsR\ametrics\"\xf8\x01\n" +
-	"\x1bListEvalDailyMetricsRequest\x123\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x0fregistration_id\x12\x17\n" +
-	"\x04page\x18\x02 \x01(\x05H\x00R\x04page\x88\x01\x01\x12!\n" +
-	"\tpage_size\x18\x03 \x01(\x05H\x01R\tpage_size\x88\x01\x01\x12D\n" +
-	"\bend_date\x18\x04 \x01(\tB#\xbaH r\x1e2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$H\x02R\bend_date\x88\x01\x01B\a\n" +
-	"\x05_pageB\f\n" +
-	"\n" +
-	"_page_sizeB\v\n" +
-	"\t_end_date\"a\n" +
-	"\x1cListEvalDailyMetricsResponse\x12A\n" +
-	"\x04page\x18\x01 \x01(\v2-.fusion.ai.proto.workbench.EvalDayMetricsPageR\x04page*\x8d\x01\n" +
-	"\x10ReadyCheckStatus\x12\"\n" +
-	"\x1eREADY_CHECK_STATUS_UNSPECIFIED\x10\x00\x12\x1b\n" +
-	"\x17READY_CHECK_STATUS_PASS\x10\x01\x12\x1b\n" +
-	"\x17READY_CHECK_STATUS_WARN\x10\x02\x12\x1b\n" +
-	"\x17READY_CHECK_STATUS_FAIL\x10\x03*|\n" +
-	"\x12CoverageSeriesKind\x12$\n" +
-	" COVERAGE_SERIES_KIND_UNSPECIFIED\x10\x00\x12\x1e\n" +
-	"\x1aCOVERAGE_SERIES_KIND_POWER\x10\x01\x12 \n" +
-	"\x1cCOVERAGE_SERIES_KIND_WEATHER\x10\x02*\xd2\x01\n" +
-	"\x10ModelReadyStatus\x12\"\n" +
-	"\x1eMODEL_READY_STATUS_UNSPECIFIED\x10\x00\x12\x1c\n" +
-	"\x18MODEL_READY_STATUS_READY\x10\x01\x12\x1f\n" +
-	"\x1bMODEL_READY_STATUS_TRAINING\x10\x02\x12\x1c\n" +
-	"\x18MODEL_READY_STATUS_STALE\x10\x03\x12\x1e\n" +
-	"\x1aMODEL_READY_STATUS_MISSING\x10\x04\x12\x1d\n" +
-	"\x19MODEL_READY_STATUS_FAILED\x10\x05*\xa1\x01\n" +
-	"\tJobStatus\x12\x1a\n" +
-	"\x16JOB_STATUS_UNSPECIFIED\x10\x00\x12\x15\n" +
-	"\x11JOB_STATUS_QUEUED\x10\x01\x12\x16\n" +
-	"\x12JOB_STATUS_RUNNING\x10\x02\x12\x18\n" +
-	"\x14JOB_STATUS_SUCCEEDED\x10\x03\x12\x15\n" +
-	"\x11JOB_STATUS_FAILED\x10\x04\x12\x18\n" +
-	"\x14JOB_STATUS_CANCELLED\x10\x05*\xac\x01\n" +
-	"\x0fStageStepStatus\x12!\n" +
-	"\x1dSTAGE_STEP_STATUS_UNSPECIFIED\x10\x00\x12\x1d\n" +
-	"\x19STAGE_STEP_STATUS_PENDING\x10\x01\x12\x1d\n" +
-	"\x19STAGE_STEP_STATUS_RUNNING\x10\x02\x12\x1a\n" +
-	"\x16STAGE_STEP_STATUS_DONE\x10\x03\x12\x1c\n" +
-	"\x18STAGE_STEP_STATUS_FAILED\x10\x04B\xe3\x01\n" +
+	"trend_hint\x18\x05 \x01(\tR\n" +
+	"trend_hint\"\xaa\x01\n" +
+	"\x0eStrategyEffect\x12\"\n" +
+	"\fplan_revenue\x18\x01 \x01(\x01R\fplan_revenue\x12&\n" +
+	"\x0eactual_revenue\x18\x02 \x01(\x01R\x0eactual_revenue\x12&\n" +
+	"\x0eexec_deviation\x18\x03 \x01(\x01R\x0eexec_deviation\x12$\n" +
+	"\rcomplete_rate\x18\x04 \x01(\x01R\rcomplete_rate\"f\n" +
+	"\x0eWorkbenchInput\x12\x12\n" +
+	"\x04item\x18\x01 \x01(\tR\x04item\x12\x14\n" +
+	"\x05label\x18\x02 \x01(\tR\x05label\x12\x12\n" +
+	"\x04rate\x18\x03 \x01(\x01R\x04rate\x12\x16\n" +
+	"\x06status\x18\x04 \x01(\tR\x06status\"\xdd\x01\n" +
+	"\x13WorkbenchHistoryRow\x12\x12\n" +
+	"\x04date\x18\x01 \x01(\tR\x04date\x12$\n" +
+	"\rmodel_version\x18\x02 \x01(\tR\rmodel_version\x12E\n" +
+	"\bforecast\x18\x03 \x01(\v2).fusion.ai.proto.workbench.ForecastEffectR\bforecast\x12E\n" +
+	"\bstrategy\x18\x04 \x01(\v2).fusion.ai.proto.workbench.StrategyEffectR\bstrategy\"\xc9\x06\n" +
+	"\x17GetWorkbenchDayResponse\x12\x18\n" +
+	"\asite_id\x18\x01 \x01(\tR\asite_id\x12\x1c\n" +
+	"\tsite_name\x18\x02 \x01(\tR\tsite_name\x12\x1c\n" +
+	"\tmodule_id\x18\x03 \x01(\tR\tmodule_id\x12(\n" +
+	"\x0fregistration_id\x18\x04 \x01(\tR\x0fregistration_id\x12\x12\n" +
+	"\x04date\x18\x05 \x01(\tR\x04date\x12\x12\n" +
+	"\x04kind\x18\x06 \x01(\tR\x04kind\x12D\n" +
+	"\x05cards\x18\a \x03(\v2..fusion.ai.proto.workbench.WorkbenchModuleCardR\x05cards\x12 \n" +
+	"\vchart_title\x18\b \x01(\tR\vchart_title\x12(\n" +
+	"\x0fgranularity_min\x18\t \x01(\x05R\x0fgranularity_min\x12\"\n" +
+	"\fhorizon_hint\x18\n" +
+	" \x01(\tR\fhorizon_hint\x12\x1a\n" +
+	"\bbatch_id\x18\v \x01(\tR\bbatch_id\x12$\n" +
+	"\rmodel_version\x18\f \x01(\tR\rmodel_version\x12G\n" +
+	"\x06points\x18\r \x03(\v2/.fusion.ai.proto.workbench.WorkbenchSeriesPointR\x06points\x12M\n" +
+	"\fday_forecast\x18\x0e \x01(\v2).fusion.ai.proto.workbench.ForecastEffectR\fday_forecast\x12M\n" +
+	"\fday_strategy\x18\x0f \x01(\v2).fusion.ai.proto.workbench.StrategyEffectR\fday_strategy\x12\x1a\n" +
+	"\bgap_note\x18\x10 \x01(\tR\bgap_note\x12A\n" +
+	"\x06inputs\x18\x11 \x03(\v2).fusion.ai.proto.workbench.WorkbenchInputR\x06inputs\x12H\n" +
+	"\ahistory\x18\x12 \x03(\v2..fusion.ai.proto.workbench.WorkbenchHistoryRowR\ahistory\"\xd5\x01\n" +
+	"\x1bListWorkbenchHistoryRequest\x12!\n" +
+	"\asite_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\asite_id\x12%\n" +
+	"\tmodule_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\tmodule_id\x127\n" +
+	"\x04from\x18\x03 \x01(\tB#\xbaH r\x1e2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\x04from\x123\n" +
+	"\x02to\x18\x04 \x01(\tB#\xbaH r\x1e2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\x02to\"\xae\x01\n" +
+	"\x1cListWorkbenchHistoryResponse\x12\x18\n" +
+	"\asite_id\x18\x01 \x01(\tR\asite_id\x12\x1c\n" +
+	"\tmodule_id\x18\x02 \x01(\tR\tmodule_id\x12\x12\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\x12B\n" +
+	"\x04rows\x18\x04 \x03(\v2..fusion.ai.proto.workbench.WorkbenchHistoryRowR\x04rowsB\xe3\x01\n" +
 	"\x1dcom.fusion.ai.proto.workbenchB\x15WorkbenchMessageProtoP\x01Z#fusion.ai.proto.workbench;workbench\xa2\x02\x04FAPW\xaa\x02\x19Fusion.Ai.Proto.Workbench\xca\x02\x19Fusion\\Ai\\Proto\\Workbench\xe2\x02%Fusion\\Ai\\Proto\\Workbench\\GPBMetadata\xea\x02\x1cFusion::Ai::Proto::Workbenchb\x06proto3"
 
 var (
@@ -2790,79 +1176,38 @@ func file_workbench_workbench_message_proto_rawDescGZIP() []byte {
 	return file_workbench_workbench_message_proto_rawDescData
 }
 
-var file_workbench_workbench_message_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_workbench_workbench_message_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
+var file_workbench_workbench_message_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_workbench_workbench_message_proto_goTypes = []any{
-	(ReadyCheckStatus)(0),                // 0: fusion.ai.proto.workbench.ReadyCheckStatus
-	(CoverageSeriesKind)(0),              // 1: fusion.ai.proto.workbench.CoverageSeriesKind
-	(ModelReadyStatus)(0),                // 2: fusion.ai.proto.workbench.ModelReadyStatus
-	(JobStatus)(0),                       // 3: fusion.ai.proto.workbench.JobStatus
-	(StageStepStatus)(0),                 // 4: fusion.ai.proto.workbench.StageStepStatus
-	(*GapInterval)(nil),                  // 5: fusion.ai.proto.workbench.GapInterval
-	(*CoveragePoint)(nil),                // 6: fusion.ai.proto.workbench.CoveragePoint
-	(*CoverageBand)(nil),                 // 7: fusion.ai.proto.workbench.CoverageBand
-	(*DataReadyCheck)(nil),               // 8: fusion.ai.proto.workbench.DataReadyCheck
-	(*FusionModelView)(nil),              // 9: fusion.ai.proto.workbench.FusionModelView
-	(*TrainLogLine)(nil),                 // 10: fusion.ai.proto.workbench.TrainLogLine
-	(*TrainJobView)(nil),                 // 11: fusion.ai.proto.workbench.TrainJobView
-	(*PredictJobView)(nil),               // 12: fusion.ai.proto.workbench.PredictJobView
-	(*SeriesPoint)(nil),                  // 13: fusion.ai.proto.workbench.SeriesPoint
-	(*EvalDaySeries)(nil),                // 14: fusion.ai.proto.workbench.EvalDaySeries
-	(*EvalDayMetrics)(nil),               // 15: fusion.ai.proto.workbench.EvalDayMetrics
-	(*EvalDayMetricsRow)(nil),            // 16: fusion.ai.proto.workbench.EvalDayMetricsRow
-	(*EvalDayMetricsPage)(nil),           // 17: fusion.ai.proto.workbench.EvalDayMetricsPage
-	(*GetDataReadyCheckRequest)(nil),     // 18: fusion.ai.proto.workbench.GetDataReadyCheckRequest
-	(*GetDataReadyCheckResponse)(nil),    // 19: fusion.ai.proto.workbench.GetDataReadyCheckResponse
-	(*GetFusionModelRequest)(nil),        // 20: fusion.ai.proto.workbench.GetFusionModelRequest
-	(*GetFusionModelResponse)(nil),       // 21: fusion.ai.proto.workbench.GetFusionModelResponse
-	(*CreateTrainJobRequest)(nil),        // 22: fusion.ai.proto.workbench.CreateTrainJobRequest
-	(*CreateTrainJobResponse)(nil),       // 23: fusion.ai.proto.workbench.CreateTrainJobResponse
-	(*CreatePredictJobRequest)(nil),      // 24: fusion.ai.proto.workbench.CreatePredictJobRequest
-	(*CreatePredictJobResponse)(nil),     // 25: fusion.ai.proto.workbench.CreatePredictJobResponse
-	(*GetTrainRequest)(nil),              // 26: fusion.ai.proto.workbench.GetTrainRequest
-	(*GetTrainResponse)(nil),             // 27: fusion.ai.proto.workbench.GetTrainResponse
-	(*GetPredictRequest)(nil),            // 28: fusion.ai.proto.workbench.GetPredictRequest
-	(*GetPredictResponse)(nil),           // 29: fusion.ai.proto.workbench.GetPredictResponse
-	(*GetEvalDaySeriesRequest)(nil),      // 30: fusion.ai.proto.workbench.GetEvalDaySeriesRequest
-	(*GetEvalDaySeriesResponse)(nil),     // 31: fusion.ai.proto.workbench.GetEvalDaySeriesResponse
-	(*GetEvalDayMetricsRequest)(nil),     // 32: fusion.ai.proto.workbench.GetEvalDayMetricsRequest
-	(*GetEvalDayMetricsResponse)(nil),    // 33: fusion.ai.proto.workbench.GetEvalDayMetricsResponse
-	(*ListEvalDailyMetricsRequest)(nil),  // 34: fusion.ai.proto.workbench.ListEvalDailyMetricsRequest
-	(*ListEvalDailyMetricsResponse)(nil), // 35: fusion.ai.proto.workbench.ListEvalDailyMetricsResponse
-	nil,                                  // 36: fusion.ai.proto.workbench.PredictJobView.StagesEntry
-	(*timestamppb.Timestamp)(nil),        // 37: google.protobuf.Timestamp
+	(*ListWorkbenchSitesRequest)(nil),    // 0: fusion.ai.proto.workbench.ListWorkbenchSitesRequest
+	(*WorkbenchSiteRow)(nil),             // 1: fusion.ai.proto.workbench.WorkbenchSiteRow
+	(*ListWorkbenchSitesResponse)(nil),   // 2: fusion.ai.proto.workbench.ListWorkbenchSitesResponse
+	(*GetWorkbenchDayRequest)(nil),       // 3: fusion.ai.proto.workbench.GetWorkbenchDayRequest
+	(*WorkbenchModuleCard)(nil),          // 4: fusion.ai.proto.workbench.WorkbenchModuleCard
+	(*WorkbenchSeriesPoint)(nil),         // 5: fusion.ai.proto.workbench.WorkbenchSeriesPoint
+	(*ForecastEffect)(nil),               // 6: fusion.ai.proto.workbench.ForecastEffect
+	(*StrategyEffect)(nil),               // 7: fusion.ai.proto.workbench.StrategyEffect
+	(*WorkbenchInput)(nil),               // 8: fusion.ai.proto.workbench.WorkbenchInput
+	(*WorkbenchHistoryRow)(nil),          // 9: fusion.ai.proto.workbench.WorkbenchHistoryRow
+	(*GetWorkbenchDayResponse)(nil),      // 10: fusion.ai.proto.workbench.GetWorkbenchDayResponse
+	(*ListWorkbenchHistoryRequest)(nil),  // 11: fusion.ai.proto.workbench.ListWorkbenchHistoryRequest
+	(*ListWorkbenchHistoryResponse)(nil), // 12: fusion.ai.proto.workbench.ListWorkbenchHistoryResponse
 }
 var file_workbench_workbench_message_proto_depIdxs = []int32{
-	1,  // 0: fusion.ai.proto.workbench.CoverageBand.kind:type_name -> fusion.ai.proto.workbench.CoverageSeriesKind
-	6,  // 1: fusion.ai.proto.workbench.CoverageBand.points:type_name -> fusion.ai.proto.workbench.CoveragePoint
-	5,  // 2: fusion.ai.proto.workbench.CoverageBand.gaps:type_name -> fusion.ai.proto.workbench.GapInterval
-	0,  // 3: fusion.ai.proto.workbench.DataReadyCheck.status:type_name -> fusion.ai.proto.workbench.ReadyCheckStatus
-	7,  // 4: fusion.ai.proto.workbench.DataReadyCheck.power:type_name -> fusion.ai.proto.workbench.CoverageBand
-	7,  // 5: fusion.ai.proto.workbench.DataReadyCheck.weather:type_name -> fusion.ai.proto.workbench.CoverageBand
-	37, // 6: fusion.ai.proto.workbench.DataReadyCheck.checked_at:type_name -> google.protobuf.Timestamp
-	2,  // 7: fusion.ai.proto.workbench.FusionModelView.status:type_name -> fusion.ai.proto.workbench.ModelReadyStatus
-	3,  // 8: fusion.ai.proto.workbench.TrainJobView.status:type_name -> fusion.ai.proto.workbench.JobStatus
-	10, // 9: fusion.ai.proto.workbench.TrainJobView.logs:type_name -> fusion.ai.proto.workbench.TrainLogLine
-	3,  // 10: fusion.ai.proto.workbench.PredictJobView.status:type_name -> fusion.ai.proto.workbench.JobStatus
-	36, // 11: fusion.ai.proto.workbench.PredictJobView.stages:type_name -> fusion.ai.proto.workbench.PredictJobView.StagesEntry
-	13, // 12: fusion.ai.proto.workbench.EvalDaySeries.points:type_name -> fusion.ai.proto.workbench.SeriesPoint
-	16, // 13: fusion.ai.proto.workbench.EvalDayMetricsPage.rows:type_name -> fusion.ai.proto.workbench.EvalDayMetricsRow
-	8,  // 14: fusion.ai.proto.workbench.GetDataReadyCheckResponse.check:type_name -> fusion.ai.proto.workbench.DataReadyCheck
-	9,  // 15: fusion.ai.proto.workbench.GetFusionModelResponse.model:type_name -> fusion.ai.proto.workbench.FusionModelView
-	3,  // 16: fusion.ai.proto.workbench.CreateTrainJobResponse.status:type_name -> fusion.ai.proto.workbench.JobStatus
-	3,  // 17: fusion.ai.proto.workbench.CreatePredictJobResponse.status:type_name -> fusion.ai.proto.workbench.JobStatus
-	9,  // 18: fusion.ai.proto.workbench.GetTrainResponse.model:type_name -> fusion.ai.proto.workbench.FusionModelView
-	11, // 19: fusion.ai.proto.workbench.GetTrainResponse.job:type_name -> fusion.ai.proto.workbench.TrainJobView
-	12, // 20: fusion.ai.proto.workbench.GetPredictResponse.job:type_name -> fusion.ai.proto.workbench.PredictJobView
-	14, // 21: fusion.ai.proto.workbench.GetEvalDaySeriesResponse.series:type_name -> fusion.ai.proto.workbench.EvalDaySeries
-	15, // 22: fusion.ai.proto.workbench.GetEvalDayMetricsResponse.metrics:type_name -> fusion.ai.proto.workbench.EvalDayMetrics
-	17, // 23: fusion.ai.proto.workbench.ListEvalDailyMetricsResponse.page:type_name -> fusion.ai.proto.workbench.EvalDayMetricsPage
-	4,  // 24: fusion.ai.proto.workbench.PredictJobView.StagesEntry.value:type_name -> fusion.ai.proto.workbench.StageStepStatus
-	25, // [25:25] is the sub-list for method output_type
-	25, // [25:25] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	1,  // 0: fusion.ai.proto.workbench.ListWorkbenchSitesResponse.rows:type_name -> fusion.ai.proto.workbench.WorkbenchSiteRow
+	6,  // 1: fusion.ai.proto.workbench.WorkbenchHistoryRow.forecast:type_name -> fusion.ai.proto.workbench.ForecastEffect
+	7,  // 2: fusion.ai.proto.workbench.WorkbenchHistoryRow.strategy:type_name -> fusion.ai.proto.workbench.StrategyEffect
+	4,  // 3: fusion.ai.proto.workbench.GetWorkbenchDayResponse.cards:type_name -> fusion.ai.proto.workbench.WorkbenchModuleCard
+	5,  // 4: fusion.ai.proto.workbench.GetWorkbenchDayResponse.points:type_name -> fusion.ai.proto.workbench.WorkbenchSeriesPoint
+	6,  // 5: fusion.ai.proto.workbench.GetWorkbenchDayResponse.day_forecast:type_name -> fusion.ai.proto.workbench.ForecastEffect
+	7,  // 6: fusion.ai.proto.workbench.GetWorkbenchDayResponse.day_strategy:type_name -> fusion.ai.proto.workbench.StrategyEffect
+	8,  // 7: fusion.ai.proto.workbench.GetWorkbenchDayResponse.inputs:type_name -> fusion.ai.proto.workbench.WorkbenchInput
+	9,  // 8: fusion.ai.proto.workbench.GetWorkbenchDayResponse.history:type_name -> fusion.ai.proto.workbench.WorkbenchHistoryRow
+	9,  // 9: fusion.ai.proto.workbench.ListWorkbenchHistoryResponse.rows:type_name -> fusion.ai.proto.workbench.WorkbenchHistoryRow
+	10, // [10:10] is the sub-list for method output_type
+	10, // [10:10] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_workbench_workbench_message_proto_init() }
@@ -2870,34 +1215,18 @@ func file_workbench_workbench_message_proto_init() {
 	if File_workbench_workbench_message_proto != nil {
 		return
 	}
-	file_workbench_workbench_message_proto_msgTypes[1].OneofWrappers = []any{}
-	file_workbench_workbench_message_proto_msgTypes[3].OneofWrappers = []any{}
-	file_workbench_workbench_message_proto_msgTypes[4].OneofWrappers = []any{}
-	file_workbench_workbench_message_proto_msgTypes[6].OneofWrappers = []any{}
-	file_workbench_workbench_message_proto_msgTypes[7].OneofWrappers = []any{}
-	file_workbench_workbench_message_proto_msgTypes[8].OneofWrappers = []any{}
-	file_workbench_workbench_message_proto_msgTypes[9].OneofWrappers = []any{}
-	file_workbench_workbench_message_proto_msgTypes[10].OneofWrappers = []any{}
-	file_workbench_workbench_message_proto_msgTypes[11].OneofWrappers = []any{}
-	file_workbench_workbench_message_proto_msgTypes[13].OneofWrappers = []any{}
-	file_workbench_workbench_message_proto_msgTypes[19].OneofWrappers = []any{}
-	file_workbench_workbench_message_proto_msgTypes[22].OneofWrappers = []any{}
-	file_workbench_workbench_message_proto_msgTypes[24].OneofWrappers = []any{}
-	file_workbench_workbench_message_proto_msgTypes[25].OneofWrappers = []any{}
-	file_workbench_workbench_message_proto_msgTypes[29].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_workbench_workbench_message_proto_rawDesc), len(file_workbench_workbench_message_proto_rawDesc)),
-			NumEnums:      5,
-			NumMessages:   32,
+			NumEnums:      0,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_workbench_workbench_message_proto_goTypes,
 		DependencyIndexes: file_workbench_workbench_message_proto_depIdxs,
-		EnumInfos:         file_workbench_workbench_message_proto_enumTypes,
 		MessageInfos:      file_workbench_workbench_message_proto_msgTypes,
 	}.Build()
 	File_workbench_workbench_message_proto = out.File

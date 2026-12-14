@@ -2,7 +2,7 @@
 // All rights reserved.
 //
 // Filename: workbench_service.proto
-// Description: 算法预测工作台 API — WorkbenchService（HTTP 前缀 /api/v2/workbench/）
+// Description: 门户「场站查看」
 //
 // http://www.sfere-elec.com/
 
@@ -14,114 +14,53 @@ import type { GenFile, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_google_api_annotations } from "../google/api/annotations_pb";
 import { file_google_api_client } from "../google/api/client_pb";
-import type { CreatePredictJobRequestSchema, CreatePredictJobResponseSchema, CreateTrainJobRequestSchema, CreateTrainJobResponseSchema, GetDataReadyCheckRequestSchema, GetDataReadyCheckResponseSchema, GetEvalDayMetricsRequestSchema, GetEvalDayMetricsResponseSchema, GetEvalDaySeriesRequestSchema, GetEvalDaySeriesResponseSchema, GetFusionModelRequestSchema, GetFusionModelResponseSchema, GetPredictRequestSchema, GetPredictResponseSchema, GetTrainRequestSchema, GetTrainResponseSchema, ListEvalDailyMetricsRequestSchema, ListEvalDailyMetricsResponseSchema } from "./workbench_message_pb";
+import type { GetWorkbenchDayRequestSchema, GetWorkbenchDayResponseSchema, ListWorkbenchHistoryRequestSchema, ListWorkbenchHistoryResponseSchema, ListWorkbenchSitesRequestSchema, ListWorkbenchSitesResponseSchema } from "./workbench_message_pb";
 import { file_workbench_workbench_message } from "./workbench_message_pb";
 
 /**
  * Describes the file workbench/workbench_service.proto.
  */
 export const file_workbench_workbench_service: GenFile = /*@__PURE__*/
-  fileDesc("CiF3b3JrYmVuY2gvd29ya2JlbmNoX3NlcnZpY2UucHJvdG8SGWZ1c2lvbi5haS5wcm90by53b3JrYmVuY2gyrQ8KEFdvcmtiZW5jaFNlcnZpY2US1wEKEUdldERhdGFSZWFkeUNoZWNrEjMuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5HZXREYXRhUmVhZHlDaGVja1JlcXVlc3QaNC5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLkdldERhdGFSZWFkeUNoZWNrUmVzcG9uc2UiV9pBD3JlZ2lzdHJhdGlvbl9pZILT5JMCPxI9L2FwaS92Mi93b3JrYmVuY2gvcmVnaXN0cmF0aW9ucy97cmVnaXN0cmF0aW9uX2lkfS9yZWFkeS1jaGVjaxLIAQoOR2V0RnVzaW9uTW9kZWwSMC5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLkdldEZ1c2lvbk1vZGVsUmVxdWVzdBoxLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guR2V0RnVzaW9uTW9kZWxSZXNwb25zZSJR2kEPcmVnaXN0cmF0aW9uX2lkgtPkkwI5EjcvYXBpL3YyL3dvcmtiZW5jaC9yZWdpc3RyYXRpb25zL3tyZWdpc3RyYXRpb25faWR9L21vZGVsEtABCg5DcmVhdGVUcmFpbkpvYhIwLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guQ3JlYXRlVHJhaW5Kb2JSZXF1ZXN0GjEuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5DcmVhdGVUcmFpbkpvYlJlc3BvbnNlIlnaQQ9yZWdpc3RyYXRpb25faWSC0+STAkE6ASoiPC9hcGkvdjIvd29ya2JlbmNoL3JlZ2lzdHJhdGlvbnMve3JlZ2lzdHJhdGlvbl9pZH0vdHJhaW4vam9icxK2AQoIR2V0VHJhaW4SKi5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLkdldFRyYWluUmVxdWVzdBorLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guR2V0VHJhaW5SZXNwb25zZSJR2kEPcmVnaXN0cmF0aW9uX2lkgtPkkwI5EjcvYXBpL3YyL3dvcmtiZW5jaC9yZWdpc3RyYXRpb25zL3tyZWdpc3RyYXRpb25faWR9L3RyYWluEtgBChBDcmVhdGVQcmVkaWN0Sm9iEjIuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5DcmVhdGVQcmVkaWN0Sm9iUmVxdWVzdBozLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guQ3JlYXRlUHJlZGljdEpvYlJlc3BvbnNlIlvaQQ9yZWdpc3RyYXRpb25faWSC0+STAkM6ASoiPi9hcGkvdjIvd29ya2JlbmNoL3JlZ2lzdHJhdGlvbnMve3JlZ2lzdHJhdGlvbl9pZH0vcHJlZGljdC9qb2JzEr4BCgpHZXRQcmVkaWN0EiwuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5HZXRQcmVkaWN0UmVxdWVzdBotLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guR2V0UHJlZGljdFJlc3BvbnNlIlPaQQ9yZWdpc3RyYXRpb25faWSC0+STAjsSOS9hcGkvdjIvd29ya2JlbmNoL3JlZ2lzdHJhdGlvbnMve3JlZ2lzdHJhdGlvbl9pZH0vcHJlZGljdBLvAQoQR2V0RXZhbERheVNlcmllcxIyLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guR2V0RXZhbERheVNlcmllc1JlcXVlc3QaMy5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLkdldEV2YWxEYXlTZXJpZXNSZXNwb25zZSJy2kEZcmVnaXN0cmF0aW9uX2lkLGV2YWxfZGF0ZYLT5JMCUBJOL2FwaS92Mi93b3JrYmVuY2gvcmVnaXN0cmF0aW9ucy97cmVnaXN0cmF0aW9uX2lkfS9ldmFsLWRheXMve2V2YWxfZGF0ZX0vc2VyaWVzEvMBChFHZXRFdmFsRGF5TWV0cmljcxIzLmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guR2V0RXZhbERheU1ldHJpY3NSZXF1ZXN0GjQuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5HZXRFdmFsRGF5TWV0cmljc1Jlc3BvbnNlInPaQRlyZWdpc3RyYXRpb25faWQsZXZhbF9kYXRlgtPkkwJREk8vYXBpL3YyL3dvcmtiZW5jaC9yZWdpc3RyYXRpb25zL3tyZWdpc3RyYXRpb25faWR9L2V2YWwtZGF5cy97ZXZhbF9kYXRlfS9tZXRyaWNzEt4BChRMaXN0RXZhbERhaWx5TWV0cmljcxI2LmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guTGlzdEV2YWxEYWlseU1ldHJpY3NSZXF1ZXN0GjcuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5MaXN0RXZhbERhaWx5TWV0cmljc1Jlc3BvbnNlIlXaQQ9yZWdpc3RyYXRpb25faWSC0+STAj0SOy9hcGkvdjIvd29ya2JlbmNoL3JlZ2lzdHJhdGlvbnMve3JlZ2lzdHJhdGlvbl9pZH0vZXZhbC1kYXlzGgPKQQBC4wEKHWNvbS5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoQhVXb3JrYmVuY2hTZXJ2aWNlUHJvdG9QAVojZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaDt3b3JrYmVuY2iiAgRGQVBXqgIZRnVzaW9uLkFpLlByb3RvLldvcmtiZW5jaMoCGUZ1c2lvblxBaVxQcm90b1xXb3JrYmVuY2jiAiVGdXNpb25cQWlcUHJvdG9cV29ya2JlbmNoXEdQQk1ldGFkYXRh6gIcRnVzaW9uOjpBaTo6UHJvdG86OldvcmtiZW5jaGIGcHJvdG8z", [file_google_api_annotations, file_google_api_client, file_workbench_workbench_message]);
+  fileDesc("CiF3b3JrYmVuY2gvd29ya2JlbmNoX3NlcnZpY2UucHJvdG8SGWZ1c2lvbi5haS5wcm90by53b3JrYmVuY2gyigQKEFdvcmtiZW5jaFNlcnZpY2USpgEKEkxpc3RXb3JrYmVuY2hTaXRlcxI0LmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guTGlzdFdvcmtiZW5jaFNpdGVzUmVxdWVzdBo1LmZ1c2lvbi5haS5wcm90by53b3JrYmVuY2guTGlzdFdvcmtiZW5jaFNpdGVzUmVzcG9uc2UiI9pBASqC0+STAhkSFy9hcGkvdjIvd29ya2JlbmNoL3NpdGVzEpsBCg9HZXRXb3JrYmVuY2hEYXkSMS5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLkdldFdvcmtiZW5jaERheVJlcXVlc3QaMi5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLkdldFdvcmtiZW5jaERheVJlc3BvbnNlIiHaQQEqgtPkkwIXEhUvYXBpL3YyL3dvcmtiZW5jaC9kYXkSrgEKFExpc3RXb3JrYmVuY2hIaXN0b3J5EjYuZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaC5MaXN0V29ya2JlbmNoSGlzdG9yeVJlcXVlc3QaNy5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoLkxpc3RXb3JrYmVuY2hIaXN0b3J5UmVzcG9uc2UiJdpBASqC0+STAhsSGS9hcGkvdjIvd29ya2JlbmNoL2hpc3RvcnlC4wEKHWNvbS5mdXNpb24uYWkucHJvdG8ud29ya2JlbmNoQhVXb3JrYmVuY2hTZXJ2aWNlUHJvdG9QAVojZnVzaW9uLmFpLnByb3RvLndvcmtiZW5jaDt3b3JrYmVuY2iiAgRGQVBXqgIZRnVzaW9uLkFpLlByb3RvLldvcmtiZW5jaMoCGUZ1c2lvblxBaVxQcm90b1xXb3JrYmVuY2jiAiVGdXNpb25cQWlcUHJvdG9cV29ya2JlbmNoXEdQQk1ldGFkYXRh6gIcRnVzaW9uOjpBaTo6UHJvdG86OldvcmtiZW5jaGIGcHJvdG8z", [file_google_api_annotations, file_google_api_client, file_workbench_workbench_message]);
 
 /**
- * WorkbenchService 算法预测工作台 Portal 接口（与 /3rd-api 解耦）。
- * 失败统一 gRPC status + fusion-code。
- * 进度：进页 HTTP 拉快照，之后靠 WS 增量；不做 job 轮询。
+ * 原型「场站查看」：场站下拉、算法卡、曲线、当日效果、输入数据、历史评估。
+ * 场站参数详情仍用 SiteService.GetSite(registration_id)。
+ * 「预测此场站」仍用 PredictionService.CreatePrediction(registration_ids=[…])。
+ * 曲线/按日误差亦可走 PredictionService（能管云报表）；本页推荐一次拉 GetWorkbenchDay。
  *
  * @generated from service fusion.ai.proto.workbench.WorkbenchService
  */
 export const WorkbenchService: GenService<{
   /**
-   * 左栏：今日数据就绪检查（功率/天气覆盖、缺口、重新检查）
+   * 顶栏场站下拉（按 site_id 聚合）。
    *
-   * @generated from rpc fusion.ai.proto.workbench.WorkbenchService.GetDataReadyCheck
+   * @generated from rpc fusion.ai.proto.workbench.WorkbenchService.ListWorkbenchSites
    */
-  getDataReadyCheck: {
+  listWorkbenchSites: {
     methodKind: "unary";
-    input: typeof GetDataReadyCheckRequestSchema;
-    output: typeof GetDataReadyCheckResponseSchema;
+    input: typeof ListWorkbenchSitesRequestSchema;
+    output: typeof ListWorkbenchSitesResponseSchema;
   },
   /**
-   * 左栏：融合模型状态
+   * 主区：评估日 + 当前算法的曲线 / 当日效果 / 输入 / 历史 + 全部算法卡。
    *
-   * @generated from rpc fusion.ai.proto.workbench.WorkbenchService.GetFusionModel
+   * @generated from rpc fusion.ai.proto.workbench.WorkbenchService.GetWorkbenchDay
    */
-  getFusionModel: {
+  getWorkbenchDay: {
     methodKind: "unary";
-    input: typeof GetFusionModelRequestSchema;
-    output: typeof GetFusionModelResponseSchema;
+    input: typeof GetWorkbenchDayRequestSchema;
+    output: typeof GetWorkbenchDayResponseSchema;
   },
   /**
-   * 左栏：再次训练
+   * 历史评估表单独刷新（可选；GetWorkbenchDay 已带默认近 N 天）。
    *
-   * @generated from rpc fusion.ai.proto.workbench.WorkbenchService.CreateTrainJob
+   * @generated from rpc fusion.ai.proto.workbench.WorkbenchService.ListWorkbenchHistory
    */
-  createTrainJob: {
+  listWorkbenchHistory: {
     methodKind: "unary";
-    input: typeof CreateTrainJobRequestSchema;
-    output: typeof CreateTrainJobResponseSchema;
-  },
-  /**
-   * 左栏：进页训练快照（model + current_train_job_id + job/logs；无任务时 job 为空）
-   * 之后进度靠 WS train/*（model_updated / job_updated / logs_appended），不要轮询。
-   *
-   * @generated from rpc fusion.ai.proto.workbench.WorkbenchService.GetTrain
-   */
-  getTrain: {
-    methodKind: "unary";
-    input: typeof GetTrainRequestSchema;
-    output: typeof GetTrainResponseSchema;
-  },
-  /**
-   * 中栏：触发预测
-   *
-   * @generated from rpc fusion.ai.proto.workbench.WorkbenchService.CreatePredictJob
-   */
-  createPredictJob: {
-    methodKind: "unary";
-    input: typeof CreatePredictJobRequestSchema;
-    output: typeof CreatePredictJobResponseSchema;
-  },
-  /**
-   * 中栏：进页预测进度快照（current + 当前 job；无任务时 job 为空）
-   * 之后进度靠 WS predict/*，不要轮询。
-   *
-   * @generated from rpc fusion.ai.proto.workbench.WorkbenchService.GetPredict
-   */
-  getPredict: {
-    methodKind: "unary";
-    input: typeof GetPredictRequestSchema;
-    output: typeof GetPredictResponseSchema;
-  },
-  /**
-   * 中栏：评估日 预测 vs 真实 序列
-   *
-   * @generated from rpc fusion.ai.proto.workbench.WorkbenchService.GetEvalDaySeries
-   */
-  getEvalDaySeries: {
-    methodKind: "unary";
-    input: typeof GetEvalDaySeriesRequestSchema;
-    output: typeof GetEvalDaySeriesResponseSchema;
-  },
-  /**
-   * 右栏：单日指标 KPI
-   *
-   * @generated from rpc fusion.ai.proto.workbench.WorkbenchService.GetEvalDayMetrics
-   */
-  getEvalDayMetrics: {
-    methodKind: "unary";
-    input: typeof GetEvalDayMetricsRequestSchema;
-    output: typeof GetEvalDayMetricsResponseSchema;
-  },
-  /**
-   * 右栏：历史评估按天列表（分页）
-   *
-   * @generated from rpc fusion.ai.proto.workbench.WorkbenchService.ListEvalDailyMetrics
-   */
-  listEvalDailyMetrics: {
-    methodKind: "unary";
-    input: typeof ListEvalDailyMetricsRequestSchema;
-    output: typeof ListEvalDailyMetricsResponseSchema;
+    input: typeof ListWorkbenchHistoryRequestSchema;
+    output: typeof ListWorkbenchHistoryResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_workbench_workbench_service, 0);

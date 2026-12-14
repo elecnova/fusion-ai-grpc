@@ -10,21 +10,15 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
- * Package message 光伏预测数据上报消息定义
- *
  * Generated from protobuf message <code>fusion.ai.proto.pv.UploadPvDataRequest</code>
  */
 class UploadPvDataRequest extends \Google\Protobuf\Internal\Message
 {
     /**
-     * 算法业务注册唯一标识
-     *
      * Generated from protobuf field <code>string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {</code>
      */
     protected $registration_id = '';
     /**
-     * 光伏功率数据列表
-     *
      * Generated from protobuf field <code>.fusion.ai.proto.pv.PvPowerData data = 2 [json_name = "data"];</code>
      */
     protected $data = null;
@@ -36,9 +30,7 @@ class UploadPvDataRequest extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type string $registration_id
-     *           算法业务注册唯一标识
      *     @type \Fusion\Ai\Proto\Pv\PvPowerData $data
-     *           光伏功率数据列表
      * }
      */
     public function __construct($data = null)
@@ -48,8 +40,6 @@ class UploadPvDataRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 算法业务注册唯一标识
-     *
      * Generated from protobuf field <code>string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {</code>
      * @return string
      */
@@ -59,8 +49,6 @@ class UploadPvDataRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 算法业务注册唯一标识
-     *
      * Generated from protobuf field <code>string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {</code>
      * @param string $var
      * @return $this
@@ -74,8 +62,6 @@ class UploadPvDataRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 光伏功率数据列表
-     *
      * Generated from protobuf field <code>.fusion.ai.proto.pv.PvPowerData data = 2 [json_name = "data"];</code>
      * @return \Fusion\Ai\Proto\Pv\PvPowerData|null
      */
@@ -95,8 +81,6 @@ class UploadPvDataRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 光伏功率数据列表
-     *
      * Generated from protobuf field <code>.fusion.ai.proto.pv.PvPowerData data = 2 [json_name = "data"];</code>
      * @param \Fusion\Ai\Proto\Pv\PvPowerData $var
      * @return $this
