@@ -23,17 +23,11 @@ class GetPredictionSeriesResponse extends \Google\Protobuf\Internal\Message
      */
     protected $module_id = '';
     /**
-     * Generated from protobuf field <code>int32 granularity_min = 3 [json_name = "granularity_min"];</code>
+     * 每个选中的颗粒度一条曲线。
+     *
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
      */
-    protected $granularity_min = 0;
-    /**
-     * Generated from protobuf field <code>string measurement = 4 [json_name = "measurement"];</code>
-     */
-    protected $measurement = '';
-    /**
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    private $points;
+    private $series;
 
     /**
      * Constructor.
@@ -43,9 +37,8 @@ class GetPredictionSeriesResponse extends \Google\Protobuf\Internal\Message
      *
      *     @type string $site_id
      *     @type string $module_id
-     *     @type int $granularity_min
-     *     @type string $measurement
-     *     @type \Fusion\Ai\Proto\Prediction\SeriesPoint[] $points
+     *     @type \Fusion\Ai\Proto\Prediction\PredictionSeries[] $series
+     *           每个选中的颗粒度一条曲线。
      * }
      */
     public function __construct($data = null)
@@ -99,67 +92,27 @@ class GetPredictionSeriesResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>int32 granularity_min = 3 [json_name = "granularity_min"];</code>
-     * @return int
+     * 每个选中的颗粒度一条曲线。
+     *
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     * @return RepeatedField<\Fusion\Ai\Proto\Prediction\PredictionSeries>
      */
-    public function getGranularityMin()
+    public function getSeries()
     {
-        return $this->granularity_min;
+        return $this->series;
     }
 
     /**
-     * Generated from protobuf field <code>int32 granularity_min = 3 [json_name = "granularity_min"];</code>
-     * @param int $var
+     * 每个选中的颗粒度一条曲线。
+     *
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     * @param \Fusion\Ai\Proto\Prediction\PredictionSeries[] $var
      * @return $this
      */
-    public function setGranularityMin(int $var)
+    public function setSeries(array|RepeatedField $var)
     {
-        GPBUtil::checkInt32($var);
-        $this->granularity_min = $var;
-
-        return $this;
-    }
-
-    /**
-     * Generated from protobuf field <code>string measurement = 4 [json_name = "measurement"];</code>
-     * @return string
-     */
-    public function getMeasurement()
-    {
-        return $this->measurement;
-    }
-
-    /**
-     * Generated from protobuf field <code>string measurement = 4 [json_name = "measurement"];</code>
-     * @param string $var
-     * @return $this
-     */
-    public function setMeasurement(string $var)
-    {
-        GPBUtil::checkString($var, true);
-        $this->measurement = $var;
-
-        return $this;
-    }
-
-    /**
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     * @return RepeatedField<\Fusion\Ai\Proto\Prediction\SeriesPoint>
-     */
-    public function getPoints()
-    {
-        return $this->points;
-    }
-
-    /**
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     * @param \Fusion\Ai\Proto\Prediction\SeriesPoint[] $var
-     * @return $this
-     */
-    public function setPoints(array|RepeatedField $var)
-    {
-        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Fusion\Ai\Proto\Prediction\SeriesPoint::class);
-        $this->points = $arr;
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Fusion\Ai\Proto\Prediction\PredictionSeries::class);
+        $this->series = $arr;
 
         return $this;
     }

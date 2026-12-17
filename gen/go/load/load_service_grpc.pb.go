@@ -39,7 +39,7 @@ type LoadServiceClient interface {
 	// 推送负荷功率。只接受负荷注册，且接入方式为 push。负值保留。
 	UploadLoadData(ctx context.Context, in *UploadLoadDataRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// 查询负荷功率预测曲线。只接受负荷注册（service_type=load_prediction）。
-	// 读 Influx/过渡表 measurement=load_power_forecast_{5|15|60}m。
+	// 读 Influx/过渡表 measurement=load_power_forecast_{5|15|30|60}m。请求可多选颗粒度，响应按颗粒度分条。
 	QueryLoadForecast(ctx context.Context, in *QueryLoadForecastRequest, opts ...grpc.CallOption) (*QueryLoadForecastResponse, error)
 }
 
@@ -78,7 +78,7 @@ type LoadServiceServer interface {
 	// 推送负荷功率。只接受负荷注册，且接入方式为 push。负值保留。
 	UploadLoadData(context.Context, *UploadLoadDataRequest) (*emptypb.Empty, error)
 	// 查询负荷功率预测曲线。只接受负荷注册（service_type=load_prediction）。
-	// 读 Influx/过渡表 measurement=load_power_forecast_{5|15|60}m。
+	// 读 Influx/过渡表 measurement=load_power_forecast_{5|15|30|60}m。请求可多选颗粒度，响应按颗粒度分条。
 	QueryLoadForecast(context.Context, *QueryLoadForecastRequest) (*QueryLoadForecastResponse, error)
 	mustEmbedUnimplementedLoadServiceServer()
 }

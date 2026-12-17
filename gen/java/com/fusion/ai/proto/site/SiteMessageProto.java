@@ -100,129 +100,144 @@ public final class SiteMessageProto extends com.google.protobuf.GeneratedFile {
         "\007r\005\020\001\030\200\002R\nsource_ref\0222\n\016credential_ref\030\003" +
         " \001(\tB\n\272H\007r\005\020\001\030\200\002R\016credential_ref\022*\n\tdela" +
         "y_min\030\004 \001(\005B\007\272H\004\032\002(\000H\000R\tdelay_min\210\001\001B\014\n\n" +
-        "_delay_min\"\273\013\n\021CreateSiteRequest\022Y\n\014serv" +
-        "ice_type\030\001 \001(\tB5\272H2r0R\rpv_predictionR\017lo" +
-        "ad_predictionR\016ess_predictionR\014service_t" +
-        "ype\022#\n\007site_id\030\002 \001(\tB\t\272H\006r\004\020\001\030<R\007site_id" +
-        "\022\'\n\tsite_name\030\003 \001(\tB\t\272H\006r\004\020\001\030xR\tsite_nam" +
-        "e\022%\n\010timezone\030\004 \001(\tB\t\272H\006r\004\020\001\030@R\010timezone" +
-        "\0225\n\tlongitude\030\005 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200f@)\000\000\000\000" +
-        "\000\200f\300R\tlongitude\0223\n\010latitude\030\006 \001(\001B\027\272H\024\022\022" +
-        "\031\000\000\000\000\000\200V@)\000\000\000\000\000\200V\300R\010latitude\0228\n\010tilt_deg" +
-        "\030\007 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200V@)\000\000\000\000\000\000\000\000H\000R\010tilt_" +
-        "deg\210\001\001\022>\n\013azimuth_deg\030\010 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000" +
-        "\200v@)\000\000\000\000\000\000\000\000H\001R\013azimuth_deg\210\001\001\022-\n\007rated_" +
-        "p\030\t \001(\001B\016\272H\013\022\t!\000\000\000\000\000\000\000\000H\002R\007rated_p\210\001\001\0226\n" +
-        "\013granularity\030\n \003(\005B\024\272H\021\222\001\016\010\001\020\001\"\010\032\0060\0050\0170<" +
-        "R\013granularity\022+\n\013data_source\030\013 \001(\005B\t\272H\006\032" +
-        "\0040\0010\002R\013data_source\022&\n\007hisdays\030\016 \001(\005B\007\272H\004" +
-        "\032\002 \000H\003R\007hisdays\210\001\001\022I\n\013region_code\030\021 \001(\tB" +
-        "\"\272H\037r\0352\033^[A-Z]{2}(-[A-Z0-9]{1,3})?$H\004R\013r" +
-        "egion_code\210\001\001\022B\n\013pull_config\030\022 \001(\0132 .fus" +
-        "ion.ai.proto.site.PullConfigR\013pull_confi" +
-        "g\022=\n\017transformer_kva\030\023 \001(\001B\016\272H\013\022\t!\000\000\000\000\000\000" +
-        "\000\000H\005R\017transformer_kva\210\001\001:\301\003\272H\275\003\032{\n\027site." +
-        "create.pull_config\0220data_source \344\270\272 pull" +
-        " \346\227\266\345\277\205\351\241\273\346\217\220\344\276\233 pull_config\032.this.data_" +
-        "source != 1 || has(this.pull_config)\032\270\001\n" +
-        "\025site.create.pv_params\0223\345\205\211\344\274\217\347\231\273\350\256\260\351\234\200\350" +
-        "\246\201 rated_p\343\200\201tilt_deg\343\200\201azimuth_deg\032jthi" +
-        "s.service_type != \'pv_prediction\' || (ha" +
-        "s(this.rated_p) && has(this.tilt_deg) &&" +
-        " has(this.azimuth_deg))\032\202\001\n\027site.create." +
-        "load_params\022\"\350\264\237\350\215\267\347\231\273\350\256\260\351\234\200\350\246\201 transfor" +
-        "mer_kva\032Cthis.service_type != \'load_pred" +
-        "iction\' || has(this.transformer_kva)B\013\n\t" +
-        "_tilt_degB\016\n\014_azimuth_degB\n\n\010_rated_pB\n\n" +
-        "\010_hisdaysB\016\n\014_region_codeB\022\n\020_transforme" +
-        "r_kvaJ\004\010\014\020\rJ\004\010\r\020\016J\004\010\017\020\020J\004\010\020\020\021R\013source_at" +
-        "trR\toperationR\014created_timeR\013update_time" +
-        "\"\324\002\n\022CreateSiteResponse\022+\n\005state\030\001 \001(\tB\025" +
-        "\272H\022r\020R\007successR\005errorR\005state\022%\n\004code\030\002 \001" +
-        "(\tB\021\272H\016r\0142\n^[0-9]{5}$R\004code\022!\n\007message\030\003" +
-        " \001(\tB\007\272H\004r\002\020\001R\007message\0221\n\017registration_i" +
-        "d\030\004 \001(\tB\007\272H\004r\002\020\001R\017registration_id\022\'\n\ncre" +
-        "ated_at\030\005 \001(\tB\007\272H\004r\002\020\001R\ncreated_at\022\'\n\nup" +
-        "dated_at\030\006 \001(\tB\007\272H\004r\002\020\001R\nupdated_at\022\030\n\007c" +
-        "reated\030\007 \001(\010R\007created\022(\n\017params_revision" +
-        "\030\010 \001(\003R\017params_revision\"\262\010\n\021UpdateSiteRe" +
-        "quest\0221\n\017registration_id\030\001 \001(\tB\007\272H\004r\002\020\001R" +
-        "\017registration_id\022,\n\tsite_name\030\002 \001(\tB\t\272H\006" +
-        "r\004\020\001\030xH\000R\tsite_name\210\001\001\022*\n\010timezone\030\003 \001(\t" +
-        "B\t\272H\006r\004\020\001\030@H\001R\010timezone\210\001\001\022:\n\tlongitude\030" +
-        "\004 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200f@)\000\000\000\000\000\200f\300H\002R\tlongit" +
-        "ude\210\001\001\0228\n\010latitude\030\005 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200V@" +
-        ")\000\000\000\000\000\200V\300H\003R\010latitude\210\001\001\0228\n\010tilt_deg\030\006 \001" +
-        "(\001B\027\272H\024\022\022\031\000\000\000\000\000\200V@)\000\000\000\000\000\000\000\000H\004R\010tilt_deg\210" +
-        "\001\001\022>\n\013azimuth_deg\030\007 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200v@)" +
-        "\000\000\000\000\000\000\000\000H\005R\013azimuth_deg\210\001\001\022-\n\007rated_p\030\010 " +
-        "\001(\001B\016\272H\013\022\t!\000\000\000\000\000\000\000\000H\006R\007rated_p\210\001\001\0224\n\013gra" +
-        "nularity\030\t \003(\005B\022\272H\017\222\001\014\020\001\"\010\032\0060\0050\0170<R\013gran" +
-        "ularity\0220\n\013data_source\030\n \001(\005B\t\272H\006\032\0040\0010\002H" +
-        "\007R\013data_source\210\001\001\022&\n\007hisdays\030\r \001(\005B\007\272H\004\032" +
-        "\002 \000H\010R\007hisdays\210\001\001\022I\n\013region_code\030\016 \001(\tB\"" +
-        "\272H\037r\0352\033^[A-Z]{2}(-[A-Z0-9]{1,3})?$H\tR\013re" +
-        "gion_code\210\001\001\022B\n\013pull_config\030\017 \001(\0132 .fusi" +
-        "on.ai.proto.site.PullConfigR\013pull_config" +
-        "\022=\n\017transformer_kva\030\020 \001(\001B\016\272H\013\022\t!\000\000\000\000\000\000\000" +
-        "\000H\nR\017transformer_kva\210\001\001\022:\n\021expected_revi" +
-        "sion\030\021 \001(\003B\007\272H\004\"\002 \000H\013R\021expected_revision" +
-        "\210\001\001B\014\n\n_site_nameB\013\n\t_timezoneB\014\n\n_longi" +
-        "tudeB\013\n\t_latitudeB\013\n\t_tilt_degB\016\n\014_azimu" +
-        "th_degB\n\n\010_rated_pB\016\n\014_data_sourceB\n\n\010_h" +
-        "isdaysB\016\n\014_region_codeB\022\n\020_transformer_k" +
-        "vaB\024\n\022_expected_revisionJ\004\010\013\020\014J\004\010\014\020\rR\013so" +
-        "urce_attrR\toperation\"\221\002\n\022UpdateSiteRespo" +
-        "nse\022+\n\005state\030\001 \001(\tB\025\272H\022r\020R\007successR\005erro" +
-        "rR\005state\022%\n\004code\030\002 \001(\tB\021\272H\016r\0142\n^[0-9]{5}" +
-        "$R\004code\022!\n\007message\030\003 \001(\tB\007\272H\004r\002\020\001R\007messa" +
-        "ge\0221\n\017registration_id\030\004 \001(\tB\007\272H\004r\002\020\001R\017re" +
-        "gistration_id\022\'\n\nupdated_at\030\005 \001(\tB\007\272H\004r\002" +
-        "\020\001R\nupdated_at\022(\n\017params_revision\030\006 \001(\003R" +
-        "\017params_revision\"\337\003\n\020ListSitesRequest\022%\n" +
-        "\tmodule_id\030\001 \001(\tB\007\272H\004r\002\030@R\tmodule_id\022\026\n\006" +
-        "status\030\002 \001(\tR\006status\022 \n\013ingest_mode\030\003 \001(" +
-        "\tR\013ingest_mode\022\025\n\001q\030\004 \001(\tB\007\272H\004r\002\030xR\001q\022\033\n" +
-        "\004page\030\005 \001(\005B\007\272H\004\032\002(\000R\004page\022\'\n\tpage_size\030" +
-        "\006 \001(\005B\t\272H\006\032\004\030d(\000R\tpage_size:\214\002\272H\210\002\032\201\001\n\020s" +
-        "ite.list.status\022-status \345\217\252\350\203\275\346\230\257 active" +
-        "\343\200\201unregistered \346\210\226\347\251\272\032>this.status == \'" +
-        "\' || this.status in [\'active\', \'unregist" +
-        "ered\']\032\201\001\n\025site.list.ingest_mode\022(ingest" +
-        "_mode \345\217\252\350\203\275\346\230\257 push\343\200\201pull \346\210\226\347\251\272\032>this" +
-        ".ingest_mode == \'\' || this.ingest_mode i" +
-        "n [\'push\', \'pull\']\"\331\003\n\007SiteRow\022(\n\017regist" +
-        "ration_id\030\001 \001(\tR\017registration_id\022\030\n\007site" +
-        "_id\030\002 \001(\tR\007site_id\022\034\n\tsite_name\030\003 \001(\tR\ts" +
-        "ite_name\022\034\n\tmodule_id\030\004 \001(\tR\tmodule_id\022\032" +
-        "\n\010timezone\030\005 \001(\tR\010timezone\022 \n\013region_cod" +
-        "e\030\006 \001(\tR\013region_code\022 \n\013ingest_mode\030\007 \001(" +
-        "\tR\013ingest_mode\022\026\n\006status\030\010 \001(\tR\006status\022(" +
-        "\n\017granularity_min\030\t \001(\005R\017granularity_min" +
-        "\022\"\n\014history_days\030\n \001(\005R\014history_days\022(\n\017" +
-        "params_revision\030\013 \001(\003R\017params_revision\022$" +
-        "\n\rlast_point_at\030\014 \001(\tR\rlast_point_at\022\032\n\010" +
-        "latitude\030\r \001(\001R\010latitude\022\034\n\tlongitude\030\016 " +
-        "\001(\001R\tlongitude\"\216\001\n\021ListSitesResponse\0221\n\004" +
-        "rows\030\001 \003(\0132\035.fusion.ai.proto.site.SiteRo" +
-        "wR\004rows\022\024\n\005total\030\002 \001(\005R\005total\022\022\n\004page\030\003 " +
-        "\001(\005R\004page\022\034\n\tpage_size\030\004 \001(\005R\tpage_size\"" +
-        "C\n\016GetSiteRequest\0221\n\017registration_id\030\001 \001" +
-        "(\tB\007\272H\004r\002\020\001R\017registration_id\"\346\002\n\017GetSite" +
-        "Response\0221\n\004site\030\001 \001(\0132\035.fusion.ai.proto" +
-        ".site.SiteRowR\004site\022\026\n\006schema\030\002 \001(\tR\006sch" +
-        "ema\022I\n\006params\030\003 \003(\01321.fusion.ai.proto.si" +
-        "te.GetSiteResponse.ParamsEntryR\006params\022B" +
-        "\n\013pull_config\030\004 \001(\0132 .fusion.ai.proto.si" +
-        "te.PullConfigR\013pull_config\022\036\n\ncreated_at" +
-        "\030\005 \001(\tR\ncreated_at\022\036\n\nupdated_at\030\006 \001(\tR\n" +
-        "updated_at\0329\n\013ParamsEntry\022\020\n\003key\030\001 \001(\tR\003" +
-        "key\022\024\n\005value\030\002 \001(\001R\005value:\0028\001B\273\001\n\030com.fu" +
-        "sion.ai.proto.siteB\020SiteMessageProtoP\001Z\031" +
-        "fusion.ai.proto.site;site\242\002\004FAPS\252\002\024Fusio" +
-        "n.Ai.Proto.Site\312\002\024Fusion\\Ai\\Proto\\Site\342\002" +
-        " Fusion\\Ai\\Proto\\Site\\GPBMetadata\352\002\027Fusi" +
-        "on::Ai::Proto::Siteb\006proto3"
+        "_delay_min\"\320\013\n\021CreateSiteRequest\022d\n\014serv" +
+        "ice_type\030\001 \003(\tB@\272H=\222\001:\010\001\020\003\030\001\"2r0R\rpv_pre" +
+        "dictionR\017load_predictionR\016ess_prediction" +
+        "R\014service_type\022#\n\007site_id\030\002 \001(\tB\t\272H\006r\004\020\001" +
+        "\030<R\007site_id\022\'\n\tsite_name\030\003 \001(\tB\t\272H\006r\004\020\001\030" +
+        "xR\tsite_name\022%\n\010timezone\030\004 \001(\tB\t\272H\006r\004\020\001\030" +
+        "@R\010timezone\0225\n\tlongitude\030\005 \001(\001B\027\272H\024\022\022\031\000\000" +
+        "\000\000\000\200f@)\000\000\000\000\000\200f\300R\tlongitude\0223\n\010latitude\030\006" +
+        " \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200V@)\000\000\000\000\000\200V\300R\010latitude\022" +
+        "8\n\010tilt_deg\030\007 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200V@)\000\000\000\000\000\000" +
+        "\000\000H\000R\010tilt_deg\210\001\001\022>\n\013azimuth_deg\030\010 \001(\001B\027" +
+        "\272H\024\022\022\031\000\000\000\000\000\200v@)\000\000\000\000\000\000\000\000H\001R\013azimuth_deg\210\001" +
+        "\001\022-\n\007rated_p\030\t \001(\001B\016\272H\013\022\t!\000\000\000\000\000\000\000\000H\002R\007ra" +
+        "ted_p\210\001\001\022:\n\013granularity\030\n \003(\005B\030\272H\025\222\001\022\010\001\020" +
+        "\004\030\001\"\n\032\0100\0050\0170\0360<R\013granularity\022+\n\013data_sou" +
+        "rce\030\013 \001(\005B\t\272H\006\032\0040\0010\002R\013data_source\022&\n\007his" +
+        "days\030\016 \001(\005B\007\272H\004\032\002 \000H\003R\007hisdays\210\001\001\022I\n\013reg" +
+        "ion_code\030\021 \001(\tB\"\272H\037r\0352\033^[A-Z]{2}(-[A-Z0-" +
+        "9]{1,3})?$H\004R\013region_code\210\001\001\022B\n\013pull_con" +
+        "fig\030\022 \001(\0132 .fusion.ai.proto.site.PullCon" +
+        "figR\013pull_config\022=\n\017transformer_kva\030\023 \001(" +
+        "\001B\016\272H\013\022\t!\000\000\000\000\000\000\000\000H\005R\017transformer_kva\210\001\001:" +
+        "\307\003\272H\303\003\032{\n\027site.create.pull_config\0220data_" +
+        "source \344\270\272 pull \346\227\266\345\277\205\351\241\273\346\217\220\344\276\233 pull_con" +
+        "fig\032.this.data_source != 1 || has(this.p" +
+        "ull_config)\032\273\001\n\025site.create.pv_params\0223\345" +
+        "\205\211\344\274\217\347\231\273\350\256\260\351\234\200\350\246\201 rated_p\343\200\201tilt_deg\343\200\201a" +
+        "zimuth_deg\032m!(\'pv_prediction\' in this.se" +
+        "rvice_type) || (has(this.rated_p) && has" +
+        "(this.tilt_deg) && has(this.azimuth_deg)" +
+        ")\032\205\001\n\027site.create.load_params\022\"\350\264\237\350\215\267\347\231\273" +
+        "\350\256\260\351\234\200\350\246\201 transformer_kva\032F!(\'load_predi" +
+        "ction\' in this.service_type) || has(this" +
+        ".transformer_kva)B\013\n\t_tilt_degB\016\n\014_azimu" +
+        "th_degB\n\n\010_rated_pB\n\n\010_hisdaysB\016\n\014_regio" +
+        "n_codeB\022\n\020_transformer_kvaJ\004\010\014\020\rJ\004\010\r\020\016J\004" +
+        "\010\017\020\020J\004\010\020\020\021R\013source_attrR\toperationR\014crea" +
+        "ted_timeR\013update_time\"\324\002\n\022CreateSiteResp" +
+        "onse\022+\n\005state\030\001 \001(\tB\025\272H\022r\020R\007successR\005err" +
+        "orR\005state\022%\n\004code\030\002 \001(\tB\021\272H\016r\0142\n^[0-9]{5" +
+        "}$R\004code\022!\n\007message\030\003 \001(\tB\007\272H\004r\002\020\001R\007mess" +
+        "age\0221\n\017registration_id\030\004 \001(\tB\007\272H\004r\002\020\001R\017r" +
+        "egistration_id\022\'\n\ncreated_at\030\005 \001(\tB\007\272H\004r" +
+        "\002\020\001R\ncreated_at\022\'\n\nupdated_at\030\006 \001(\tB\007\272H\004" +
+        "r\002\020\001R\nupdated_at\022\030\n\007created\030\007 \001(\010R\007creat" +
+        "ed\022(\n\017params_revision\030\010 \001(\003R\017params_revi" +
+        "sion\"\344\014\n\021UpdateSiteRequest\0221\n\017registrati" +
+        "on_id\030\001 \001(\tB\007\272H\004r\002\020\001R\017registration_id\022,\n" +
+        "\tsite_name\030\002 \001(\tB\t\272H\006r\004\020\001\030xH\000R\tsite_name" +
+        "\210\001\001\022*\n\010timezone\030\003 \001(\tB\t\272H\006r\004\020\001\030@H\001R\010time" +
+        "zone\210\001\001\022:\n\tlongitude\030\004 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200" +
+        "f@)\000\000\000\000\000\200f\300H\002R\tlongitude\210\001\001\0228\n\010latitude\030" +
+        "\005 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200V@)\000\000\000\000\000\200V\300H\003R\010latitu" +
+        "de\210\001\001\0228\n\010tilt_deg\030\006 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200V@)" +
+        "\000\000\000\000\000\000\000\000H\004R\010tilt_deg\210\001\001\022>\n\013azimuth_deg\030\007" +
+        " \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200v@)\000\000\000\000\000\000\000\000H\005R\013azimuth" +
+        "_deg\210\001\001\022-\n\007rated_p\030\010 \001(\001B\016\272H\013\022\t!\000\000\000\000\000\000\000\000" +
+        "H\006R\007rated_p\210\001\001\0228\n\013granularity\030\t \003(\005B\026\272H\023" +
+        "\222\001\020\020\004\030\001\"\n\032\0100\0050\0170\0360<R\013granularity\0220\n\013data" +
+        "_source\030\n \001(\005B\t\272H\006\032\0040\0010\002H\007R\013data_source\210" +
+        "\001\001\022&\n\007hisdays\030\r \001(\005B\007\272H\004\032\002 \000H\010R\007hisdays\210" +
+        "\001\001\022I\n\013region_code\030\016 \001(\tB\"\272H\037r\0352\033^[A-Z]{2" +
+        "}(-[A-Z0-9]{1,3})?$H\tR\013region_code\210\001\001\022B\n" +
+        "\013pull_config\030\017 \001(\0132 .fusion.ai.proto.sit" +
+        "e.PullConfigR\013pull_config\022=\n\017transformer" +
+        "_kva\030\020 \001(\001B\016\272H\013\022\t!\000\000\000\000\000\000\000\000H\nR\017transforme" +
+        "r_kva\210\001\001\022:\n\021expected_revision\030\021 \001(\003B\007\272H\004" +
+        "\"\002 \000H\013R\021expected_revision\210\001\001\022b\n\014service_" +
+        "type\030\022 \003(\tB>\272H;\222\0018\020\003\030\001\"2r0R\rpv_predictio" +
+        "nR\017load_predictionR\016ess_predictionR\014serv" +
+        "ice_type:\307\003\272H\303\003\032\372\001\n\025site.update.pv_param" +
+        "s\022Q\346\234\254\346\254\241\346\224\271\346\210\220\345\214\205\345\220\253\345\205\211\344\274\217\346\227\266\357\274\214\351\234\200\350\246\201\345" +
+        "\220\214\346\227\266\345\270\246\344\270\212 rated_p\343\200\201tilt_deg\343\200\201azimuth" +
+        "_deg\032\215\001size(this.service_type) == 0 || !" +
+        "(\'pv_prediction\' in this.service_type) |" +
+        "| (has(this.rated_p) && has(this.tilt_de" +
+        "g) && has(this.azimuth_deg))\032\303\001\n\027site.up" +
+        "date.load_params\022@\346\234\254\346\254\241\346\224\271\346\210\220\345\214\205\345\220\253\350\264\237\350" +
+        "\215\267\346\227\266\357\274\214\351\234\200\350\246\201\345\220\214\346\227\266\345\270\246\344\270\212 transformer_k" +
+        "va\032fsize(this.service_type) == 0 || !(\'l" +
+        "oad_prediction\' in this.service_type) ||" +
+        " has(this.transformer_kva)B\014\n\n_site_name" +
+        "B\013\n\t_timezoneB\014\n\n_longitudeB\013\n\t_latitude" +
+        "B\013\n\t_tilt_degB\016\n\014_azimuth_degB\n\n\010_rated_" +
+        "pB\016\n\014_data_sourceB\n\n\010_hisdaysB\016\n\014_region" +
+        "_codeB\022\n\020_transformer_kvaB\024\n\022_expected_r" +
+        "evisionJ\004\010\013\020\014J\004\010\014\020\rR\013source_attrR\toperat" +
+        "ion\"\221\002\n\022UpdateSiteResponse\022+\n\005state\030\001 \001(" +
+        "\tB\025\272H\022r\020R\007successR\005errorR\005state\022%\n\004code\030" +
+        "\002 \001(\tB\021\272H\016r\0142\n^[0-9]{5}$R\004code\022!\n\007messag" +
+        "e\030\003 \001(\tB\007\272H\004r\002\020\001R\007message\0221\n\017registratio" +
+        "n_id\030\004 \001(\tB\007\272H\004r\002\020\001R\017registration_id\022\'\n\n" +
+        "updated_at\030\005 \001(\tB\007\272H\004r\002\020\001R\nupdated_at\022(\n" +
+        "\017params_revision\030\006 \001(\003R\017params_revision\"" +
+        "\337\003\n\020ListSitesRequest\022%\n\tmodule_id\030\001 \001(\tB" +
+        "\007\272H\004r\002\030@R\tmodule_id\022\026\n\006status\030\002 \001(\tR\006sta" +
+        "tus\022 \n\013ingest_mode\030\003 \001(\tR\013ingest_mode\022\025\n" +
+        "\001q\030\004 \001(\tB\007\272H\004r\002\030xR\001q\022\033\n\004page\030\005 \001(\005B\007\272H\004\032" +
+        "\002(\000R\004page\022\'\n\tpage_size\030\006 \001(\005B\t\272H\006\032\004\030d(\000R" +
+        "\tpage_size:\214\002\272H\210\002\032\201\001\n\020site.list.status\022-" +
+        "status \345\217\252\350\203\275\346\230\257 active\343\200\201unregistered \346" +
+        "\210\226\347\251\272\032>this.status == \'\' || this.status " +
+        "in [\'active\', \'unregistered\']\032\201\001\n\025site.l" +
+        "ist.ingest_mode\022(ingest_mode \345\217\252\350\203\275\346\230\257 p" +
+        "ush\343\200\201pull \346\210\226\347\251\272\032>this.ingest_mode == \'" +
+        "\' || this.ingest_mode in [\'push\', \'pull\'" +
+        "]\"\323\003\n\007SiteRow\022(\n\017registration_id\030\001 \001(\tR\017" +
+        "registration_id\022\030\n\007site_id\030\002 \001(\tR\007site_i" +
+        "d\022\034\n\tsite_name\030\003 \001(\tR\tsite_name\022\036\n\nmodul" +
+        "e_ids\030\004 \003(\tR\nmodule_ids\022\032\n\010timezone\030\005 \001(" +
+        "\tR\010timezone\022 \n\013region_code\030\006 \001(\tR\013region" +
+        "_code\022 \n\013ingest_mode\030\007 \001(\tR\013ingest_mode\022" +
+        "\026\n\006status\030\010 \001(\tR\006status\022 \n\013granularity\030\t" +
+        " \003(\005R\013granularity\022\"\n\014history_days\030\n \001(\005R" +
+        "\014history_days\022(\n\017params_revision\030\013 \001(\003R\017" +
+        "params_revision\022$\n\rlast_point_at\030\014 \001(\tR\r" +
+        "last_point_at\022\032\n\010latitude\030\r \001(\001R\010latitud" +
+        "e\022\034\n\tlongitude\030\016 \001(\001R\tlongitude\"\216\001\n\021List" +
+        "SitesResponse\0221\n\004rows\030\001 \003(\0132\035.fusion.ai." +
+        "proto.site.SiteRowR\004rows\022\024\n\005total\030\002 \001(\005R" +
+        "\005total\022\022\n\004page\030\003 \001(\005R\004page\022\034\n\tpage_size\030" +
+        "\004 \001(\005R\tpage_size\"C\n\016GetSiteRequest\0221\n\017re" +
+        "gistration_id\030\001 \001(\tB\007\272H\004r\002\020\001R\017registrati" +
+        "on_id\"\350\002\n\017GetSiteResponse\0221\n\004site\030\001 \001(\0132" +
+        "\035.fusion.ai.proto.site.SiteRowR\004site\022\030\n\007" +
+        "schemas\030\002 \003(\tR\007schemas\022I\n\006params\030\003 \003(\01321" +
+        ".fusion.ai.proto.site.GetSiteResponse.Pa" +
+        "ramsEntryR\006params\022B\n\013pull_config\030\004 \001(\0132 " +
+        ".fusion.ai.proto.site.PullConfigR\013pull_c" +
+        "onfig\022\036\n\ncreated_at\030\005 \001(\tR\ncreated_at\022\036\n" +
+        "\nupdated_at\030\006 \001(\tR\nupdated_at\0329\n\013ParamsE" +
+        "ntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\001R\005v" +
+        "alue:\0028\001B\273\001\n\030com.fusion.ai.proto.siteB\020S" +
+        "iteMessageProtoP\001Z\031fusion.ai.proto.site;" +
+        "site\242\002\004FAPS\252\002\024Fusion.Ai.Proto.Site\312\002\024Fus" +
+        "ion\\Ai\\Proto\\Site\342\002 Fusion\\Ai\\Proto\\Site" +
+        "\\GPBMetadata\352\002\027Fusion::Ai::Proto::Siteb\006" +
+        "proto3"
       };
       descriptor = com.google.protobuf.Descriptors.FileDescriptor
         .internalBuildGeneratedFileFrom(descriptorData,
@@ -257,7 +272,7 @@ public final class SiteMessageProto extends com.google.protobuf.GeneratedFile {
     internal_static_fusion_ai_proto_site_UpdateSiteRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_site_UpdateSiteRequest_descriptor,
-        new java.lang.String[] { "RegistrationId", "SiteName", "Timezone", "Longitude", "Latitude", "TiltDeg", "AzimuthDeg", "RatedP", "Granularity", "DataSource", "Hisdays", "RegionCode", "PullConfig", "TransformerKva", "ExpectedRevision", });
+        new java.lang.String[] { "RegistrationId", "SiteName", "Timezone", "Longitude", "Latitude", "TiltDeg", "AzimuthDeg", "RatedP", "Granularity", "DataSource", "Hisdays", "RegionCode", "PullConfig", "TransformerKva", "ExpectedRevision", "ServiceType", });
     internal_static_fusion_ai_proto_site_UpdateSiteResponse_descriptor =
       getDescriptor().getMessageType(4);
     internal_static_fusion_ai_proto_site_UpdateSiteResponse_fieldAccessorTable = new
@@ -275,7 +290,7 @@ public final class SiteMessageProto extends com.google.protobuf.GeneratedFile {
     internal_static_fusion_ai_proto_site_SiteRow_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_site_SiteRow_descriptor,
-        new java.lang.String[] { "RegistrationId", "SiteId", "SiteName", "ModuleId", "Timezone", "RegionCode", "IngestMode", "Status", "GranularityMin", "HistoryDays", "ParamsRevision", "LastPointAt", "Latitude", "Longitude", });
+        new java.lang.String[] { "RegistrationId", "SiteId", "SiteName", "ModuleIds", "Timezone", "RegionCode", "IngestMode", "Status", "Granularity", "HistoryDays", "ParamsRevision", "LastPointAt", "Latitude", "Longitude", });
     internal_static_fusion_ai_proto_site_ListSitesResponse_descriptor =
       getDescriptor().getMessageType(7);
     internal_static_fusion_ai_proto_site_ListSitesResponse_fieldAccessorTable = new
@@ -293,7 +308,7 @@ public final class SiteMessageProto extends com.google.protobuf.GeneratedFile {
     internal_static_fusion_ai_proto_site_GetSiteResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_site_GetSiteResponse_descriptor,
-        new java.lang.String[] { "Site", "Schema", "Params", "PullConfig", "CreatedAt", "UpdatedAt", });
+        new java.lang.String[] { "Site", "Schemas", "Params", "PullConfig", "CreatedAt", "UpdatedAt", });
     internal_static_fusion_ai_proto_site_GetSiteResponse_ParamsEntry_descriptor =
       internal_static_fusion_ai_proto_site_GetSiteResponse_descriptor.getNestedType(0);
     internal_static_fusion_ai_proto_site_GetSiteResponse_ParamsEntry_fieldAccessorTable = new

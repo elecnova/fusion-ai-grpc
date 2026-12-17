@@ -10,7 +10,10 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
- * 部分更新。只处理请求里出现的字段。site_id 和 service_type 不能改。
+ * 部分更新。只处理请求里出现的字段。site_id 不能改。
+ * service_type 不传、或传空列表，都不修改已有预测服务。
+ * 要增加或减少时，传修改后的完整非空列表。减掉的服务不再参与之后的预测，已有批次不改。
+ * 新列表里若有光伏或负荷，本次请求要带上对应必填参数。granularity 同样：不传或空列表不改。
  *
  * Generated from protobuf message <code>fusion.ai.proto.site.UpdateSiteRequest</code>
  */
@@ -49,7 +52,7 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
      */
     protected $rated_p = null;
     /**
-     * 出现时整表替换，且只能有一项：5、15 或 60。
+     * 出现时整表替换。可多选，每项只能是 5、15、30、60。
      *
      * Generated from protobuf field <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = {</code>
      */
@@ -82,6 +85,13 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>optional int64 expected_revision = 17 [json_name = "expected_revision", (.buf.validate.field) = {</code>
      */
     protected $expected_revision = null;
+    /**
+     * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+     * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+     *
+     * Generated from protobuf field <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = {</code>
+     */
+    private $service_type;
 
     /**
      * Constructor.
@@ -98,7 +108,7 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
      *     @type float $azimuth_deg
      *     @type float $rated_p
      *     @type int[] $granularity
-     *           出现时整表替换，且只能有一项：5、15 或 60。
+     *           出现时整表替换。可多选，每项只能是 5、15、30、60。
      *     @type int $data_source
      *     @type int $hisdays
      *     @type string $region_code
@@ -107,6 +117,9 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
      *     @type float $transformer_kva
      *     @type int|string $expected_revision
      *           与当前参数修订号不一致时拒绝本次更新。
+     *     @type string[] $service_type
+     *           与登记的 service_type 不是同一个字段，这里没有 min_items。
+     *           不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
      * }
      */
     public function __construct($data = null)
@@ -357,7 +370,7 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 出现时整表替换，且只能有一项：5、15 或 60。
+     * 出现时整表替换。可多选，每项只能是 5、15、30、60。
      *
      * Generated from protobuf field <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = {</code>
      * @return RepeatedField<int>
@@ -368,7 +381,7 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 出现时整表替换，且只能有一项：5、15 或 60。
+     * 出现时整表替换。可多选，每项只能是 5、15、30、60。
      *
      * Generated from protobuf field <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = {</code>
      * @param int[] $var
@@ -576,6 +589,34 @@ class UpdateSiteRequest extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkInt64($var);
         $this->expected_revision = $var;
+
+        return $this;
+    }
+
+    /**
+     * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+     * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+     *
+     * Generated from protobuf field <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = {</code>
+     * @return RepeatedField<string>
+     */
+    public function getServiceType()
+    {
+        return $this->service_type;
+    }
+
+    /**
+     * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+     * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+     *
+     * Generated from protobuf field <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = {</code>
+     * @param string[] $var
+     * @return $this
+     */
+    public function setServiceType(array|RepeatedField $var)
+    {
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::STRING);
+        $this->service_type = $arr;
 
         return $this;
     }

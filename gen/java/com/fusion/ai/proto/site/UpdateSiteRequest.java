@@ -7,7 +7,10 @@ package com.fusion.ai.proto.site;
 
 /**
  * <pre>
- * 部分更新。只处理请求里出现的字段。site_id 和 service_type 不能改。
+ * 部分更新。只处理请求里出现的字段。site_id 不能改。
+ * service_type 不传、或传空列表，都不修改已有预测服务。
+ * 要增加或减少时，传修改后的完整非空列表。减掉的服务不再参与之后的预测，已有批次不改。
+ * 新列表里若有光伏或负荷，本次请求要带上对应必填参数。granularity 同样：不传或空列表不改。
  * </pre>
  *
  * Protobuf type {@code fusion.ai.proto.site.UpdateSiteRequest}
@@ -37,6 +40,8 @@ private static final long serialVersionUID = 0L;
     timezone_ = "";
     granularity_ = emptyIntList();
     regionCode_ = "";
+    serviceType_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor
@@ -292,7 +297,7 @@ private static final long serialVersionUID = 0L;
       emptyIntList();
   /**
    * <pre>
-   * 出现时整表替换，且只能有一项：5、15 或 60。
+   * 出现时整表替换。可多选，每项只能是 5、15、30、60。
    * </pre>
    *
    * <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -305,7 +310,7 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * 出现时整表替换，且只能有一项：5、15 或 60。
+   * 出现时整表替换。可多选，每项只能是 5、15、30、60。
    * </pre>
    *
    * <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -316,7 +321,7 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * 出现时整表替换，且只能有一项：5、15 或 60。
+   * 出现时整表替换。可多选，每项只能是 5、15、30、60。
    * </pre>
    *
    * <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -505,6 +510,63 @@ private static final long serialVersionUID = 0L;
     return expectedRevision_;
   }
 
+  public static final int SERVICE_TYPE_FIELD_NUMBER = 18;
+  @SuppressWarnings("serial")
+  private com.google.protobuf.LazyStringArrayList serviceType_ =
+      com.google.protobuf.LazyStringArrayList.emptyList();
+  /**
+   * <pre>
+   * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+   * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+   * </pre>
+   *
+   * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @return A list containing the serviceType.
+   */
+  public com.google.protobuf.ProtocolStringList
+      getServiceTypeList() {
+    return serviceType_;
+  }
+  /**
+   * <pre>
+   * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+   * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+   * </pre>
+   *
+   * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @return The count of serviceType.
+   */
+  public int getServiceTypeCount() {
+    return serviceType_.size();
+  }
+  /**
+   * <pre>
+   * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+   * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+   * </pre>
+   *
+   * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @param index The index of the element to return.
+   * @return The serviceType at the given index.
+   */
+  public java.lang.String getServiceType(int index) {
+    return serviceType_.get(index);
+  }
+  /**
+   * <pre>
+   * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+   * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+   * </pre>
+   *
+   * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @param index The index of the value to return.
+   * @return The bytes of the serviceType at the given index.
+   */
+  public com.google.protobuf.ByteString
+      getServiceTypeBytes(int index) {
+    return serviceType_.getByteString(index);
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -568,6 +630,9 @@ private static final long serialVersionUID = 0L;
     }
     if (((bitField0_ & 0x00001000) != 0)) {
       output.writeInt64(17, expectedRevision_);
+    }
+    for (int i = 0; i < serviceType_.size(); i++) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 18, serviceType_.getRaw(i));
     }
     getUnknownFields().writeTo(output);
   }
@@ -638,6 +703,14 @@ private static final long serialVersionUID = 0L;
     if (((bitField0_ & 0x00001000) != 0)) {
       size += com.google.protobuf.CodedOutputStream
         .computeInt64Size(17, expectedRevision_);
+    }
+    {
+      int dataSize = 0;
+      for (int i = 0; i < serviceType_.size(); i++) {
+        dataSize += computeStringSizeNoTag(serviceType_.getRaw(i));
+      }
+      size += dataSize;
+      size += 2 * getServiceTypeList().size();
     }
     return size;
   }
@@ -738,6 +811,8 @@ private static final long serialVersionUID = 0L;
       if (getExpectedRevision()
           != other.getExpectedRevision()) return false;
     }
+    if (!getServiceTypeList()
+        .equals(other.getServiceTypeList())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -813,6 +888,10 @@ private static final long serialVersionUID = 0L;
       hash = (37 * hash) + EXPECTED_REVISION_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getExpectedRevision());
+    }
+    if (getServiceTypeCount() > 0) {
+      hash = (37 * hash) + SERVICE_TYPE_FIELD_NUMBER;
+      hash = (53 * hash) + getServiceTypeList().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -913,7 +992,10 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * 部分更新。只处理请求里出现的字段。site_id 和 service_type 不能改。
+   * 部分更新。只处理请求里出现的字段。site_id 不能改。
+   * service_type 不传、或传空列表，都不修改已有预测服务。
+   * 要增加或减少时，传修改后的完整非空列表。减掉的服务不再参与之后的预测，已有批次不改。
+   * 新列表里若有光伏或负荷，本次请求要带上对应必填参数。granularity 同样：不传或空列表不改。
    * </pre>
    *
    * Protobuf type {@code fusion.ai.proto.site.UpdateSiteRequest}
@@ -974,6 +1056,8 @@ private static final long serialVersionUID = 0L;
       }
       transformerKva_ = 0D;
       expectedRevision_ = 0L;
+      serviceType_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
       return this;
     }
 
@@ -1070,6 +1154,10 @@ private static final long serialVersionUID = 0L;
         granularity_.makeImmutable();
         result.granularity_ = granularity_;
       }
+      if (((from_bitField0_ & 0x00008000) != 0)) {
+        serviceType_.makeImmutable();
+        result.serviceType_ = serviceType_;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -1145,6 +1233,16 @@ private static final long serialVersionUID = 0L;
       }
       if (other.hasExpectedRevision()) {
         setExpectedRevision(other.getExpectedRevision());
+      }
+      if (!other.serviceType_.isEmpty()) {
+        if (serviceType_.isEmpty()) {
+          serviceType_ = other.serviceType_;
+          bitField0_ |= 0x00008000;
+        } else {
+          ensureServiceTypeIsMutable();
+          serviceType_.addAll(other.serviceType_);
+        }
+        onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -1256,6 +1354,11 @@ private static final long serialVersionUID = 0L;
               bitField0_ |= 0x00001000;
               break;
             } // case 136
+            case 146: {
+              ensureServiceTypeIsMutable();
+              serviceType_.add(input.readStringRequireUtf8());
+              break;
+            } // case 146
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -1712,7 +1815,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 出现时整表替换，且只能有一项：5、15 或 60。
+     * 出现时整表替换。可多选，每项只能是 5、15、30、60。
      * </pre>
      *
      * <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -1725,7 +1828,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 出现时整表替换，且只能有一项：5、15 或 60。
+     * 出现时整表替换。可多选，每项只能是 5、15、30、60。
      * </pre>
      *
      * <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -1736,7 +1839,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 出现时整表替换，且只能有一项：5、15 或 60。
+     * 出现时整表替换。可多选，每项只能是 5、15、30、60。
      * </pre>
      *
      * <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -1748,7 +1851,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 出现时整表替换，且只能有一项：5、15 或 60。
+     * 出现时整表替换。可多选，每项只能是 5、15、30、60。
      * </pre>
      *
      * <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -1767,7 +1870,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 出现时整表替换，且只能有一项：5、15 或 60。
+     * 出现时整表替换。可多选，每项只能是 5、15、30、60。
      * </pre>
      *
      * <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -1784,7 +1887,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 出现时整表替换，且只能有一项：5、15 或 60。
+     * 出现时整表替换。可多选，每项只能是 5、15、30、60。
      * </pre>
      *
      * <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -1802,7 +1905,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 出现时整表替换，且只能有一项：5、15 或 60。
+     * 出现时整表替换。可多选，每项只能是 5、15、30、60。
      * </pre>
      *
      * <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -2230,6 +2333,162 @@ private static final long serialVersionUID = 0L;
     public Builder clearExpectedRevision() {
       bitField0_ = (bitField0_ & ~0x00001000);
       expectedRevision_ = 0L;
+      onChanged();
+      return this;
+    }
+
+    private com.google.protobuf.LazyStringArrayList serviceType_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+    private void ensureServiceTypeIsMutable() {
+      if (!serviceType_.isModifiable()) {
+        serviceType_ = new com.google.protobuf.LazyStringArrayList(serviceType_);
+      }
+      bitField0_ |= 0x00008000;
+    }
+    /**
+     * <pre>
+     * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+     * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+     * </pre>
+     *
+     * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @return A list containing the serviceType.
+     */
+    public com.google.protobuf.ProtocolStringList
+        getServiceTypeList() {
+      serviceType_.makeImmutable();
+      return serviceType_;
+    }
+    /**
+     * <pre>
+     * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+     * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+     * </pre>
+     *
+     * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @return The count of serviceType.
+     */
+    public int getServiceTypeCount() {
+      return serviceType_.size();
+    }
+    /**
+     * <pre>
+     * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+     * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+     * </pre>
+     *
+     * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @param index The index of the element to return.
+     * @return The serviceType at the given index.
+     */
+    public java.lang.String getServiceType(int index) {
+      return serviceType_.get(index);
+    }
+    /**
+     * <pre>
+     * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+     * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+     * </pre>
+     *
+     * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the serviceType at the given index.
+     */
+    public com.google.protobuf.ByteString
+        getServiceTypeBytes(int index) {
+      return serviceType_.getByteString(index);
+    }
+    /**
+     * <pre>
+     * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+     * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+     * </pre>
+     *
+     * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @param index The index to set the value at.
+     * @param value The serviceType to set.
+     * @return This builder for chaining.
+     */
+    public Builder setServiceType(
+        int index, java.lang.String value) {
+      java.util.Objects.requireNonNull(value);
+      ensureServiceTypeIsMutable();
+      serviceType_.set(index, value);
+      bitField0_ |= 0x00008000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+     * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+     * </pre>
+     *
+     * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @param value The serviceType to add.
+     * @return This builder for chaining.
+     */
+    public Builder addServiceType(
+        java.lang.String value) {
+      java.util.Objects.requireNonNull(value);
+      ensureServiceTypeIsMutable();
+      serviceType_.add(value);
+      bitField0_ |= 0x00008000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+     * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+     * </pre>
+     *
+     * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @param values The serviceType to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAllServiceType(
+        java.lang.Iterable<java.lang.String> values) {
+      ensureServiceTypeIsMutable();
+      com.google.protobuf.AbstractMessageLite.Builder.addAll(
+          values, serviceType_);
+      bitField0_ |= 0x00008000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+     * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+     * </pre>
+     *
+     * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearServiceType() {
+      serviceType_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+      bitField0_ = (bitField0_ & ~0x00008000);;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+     * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+     * </pre>
+     *
+     * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @param value The bytes of the serviceType to add.
+     * @return This builder for chaining.
+     */
+    public Builder addServiceTypeBytes(
+        com.google.protobuf.ByteString value) {
+      java.util.Objects.requireNonNull(value);
+      checkByteStringIsUtf8(value);
+      ensureServiceTypeIsMutable();
+      serviceType_.add(value);
+      bitField0_ |= 0x00008000;
       onChanged();
       return this;
     }

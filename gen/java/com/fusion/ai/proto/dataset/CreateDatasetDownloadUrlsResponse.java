@@ -54,6 +54,10 @@ private static final long serialVersionUID = 0L;
   private com.google.protobuf.Internal.ProtobufList<com.fusion.ai.proto.dataset.DatasetDownloadUrl> files_ =
       emptyList(com.fusion.ai.proto.dataset.DatasetDownloadUrl.class);
   /**
+   * <pre>
+   * 只有一项：整个数据包的 zip。
+   * </pre>
+   *
    * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
    */
   @java.lang.Override
@@ -61,6 +65,10 @@ private static final long serialVersionUID = 0L;
     return files_;
   }
   /**
+   * <pre>
+   * 只有一项：整个数据包的 zip。
+   * </pre>
+   *
    * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
    */
   @java.lang.Override
@@ -69,6 +77,10 @@ private static final long serialVersionUID = 0L;
     return files_;
   }
   /**
+   * <pre>
+   * 只有一项：整个数据包的 zip。
+   * </pre>
+   *
    * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
    */
   @java.lang.Override
@@ -76,6 +88,10 @@ private static final long serialVersionUID = 0L;
     return files_.size();
   }
   /**
+   * <pre>
+   * 只有一项：整个数据包的 zip。
+   * </pre>
+   *
    * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
    */
   @java.lang.Override
@@ -83,6 +99,10 @@ private static final long serialVersionUID = 0L;
     return files_.get(index);
   }
   /**
+   * <pre>
+   * 只有一项：整个数据包的 zip。
+   * </pre>
+   *
    * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
    */
   @java.lang.Override
@@ -460,6 +480,10 @@ private static final long serialVersionUID = 0L;
         com.fusion.ai.proto.dataset.DatasetDownloadUrl, com.fusion.ai.proto.dataset.DatasetDownloadUrl.Builder, com.fusion.ai.proto.dataset.DatasetDownloadUrlOrBuilder> filesBuilder_;
 
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public java.util.List<com.fusion.ai.proto.dataset.DatasetDownloadUrl> getFilesList() {
@@ -471,6 +495,10 @@ private static final long serialVersionUID = 0L;
       }
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public int getFilesCount() {
@@ -481,6 +509,10 @@ private static final long serialVersionUID = 0L;
       }
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public com.fusion.ai.proto.dataset.DatasetDownloadUrl getFiles(int index) {
@@ -491,6 +523,10 @@ private static final long serialVersionUID = 0L;
       }
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public Builder setFiles(
@@ -508,6 +544,10 @@ private static final long serialVersionUID = 0L;
       return this;
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public Builder setFiles(
@@ -516,6 +556,10 @@ private static final long serialVersionUID = 0L;
       return setFiles(index, builderForValue.build());
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public Builder addFiles(com.fusion.ai.proto.dataset.DatasetDownloadUrl value) {
@@ -532,6 +576,10 @@ private static final long serialVersionUID = 0L;
       return this;
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public Builder addFiles(
@@ -549,6 +597,10 @@ private static final long serialVersionUID = 0L;
       return this;
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public Builder addFiles(
@@ -557,6 +609,10 @@ private static final long serialVersionUID = 0L;
       return addFiles(builderForValue.build());
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public Builder addFiles(
@@ -565,6 +621,10 @@ private static final long serialVersionUID = 0L;
       return addFiles(index, builderForValue.build());
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public Builder addAllFiles(
@@ -582,6 +642,10 @@ private static final long serialVersionUID = 0L;
       return this;
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public Builder clearFiles() {
@@ -595,6 +659,10 @@ private static final long serialVersionUID = 0L;
       return this;
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public Builder removeFiles(int index) {
@@ -611,6 +679,10 @@ private static final long serialVersionUID = 0L;
       return this;
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public com.fusion.ai.proto.dataset.DatasetDownloadUrl.Builder getFilesBuilder(
@@ -618,6 +690,10 @@ private static final long serialVersionUID = 0L;
       return internalGetFilesFieldBuilder().getBuilder(index);
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public com.fusion.ai.proto.dataset.DatasetDownloadUrlOrBuilder getFilesOrBuilder(
@@ -628,6 +704,10 @@ private static final long serialVersionUID = 0L;
       }
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public java.util.List<? extends com.fusion.ai.proto.dataset.DatasetDownloadUrlOrBuilder> 
@@ -640,6 +720,10 @@ private static final long serialVersionUID = 0L;
       }
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public com.fusion.ai.proto.dataset.DatasetDownloadUrl.Builder addFilesBuilder() {
@@ -649,6 +733,10 @@ private static final long serialVersionUID = 0L;
           com.fusion.ai.proto.dataset.DatasetDownloadUrl.getDefaultInstance());
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public com.fusion.ai.proto.dataset.DatasetDownloadUrl.Builder addFilesBuilder(
@@ -659,6 +747,10 @@ private static final long serialVersionUID = 0L;
           index, com.fusion.ai.proto.dataset.DatasetDownloadUrl.getDefaultInstance());
     }
     /**
+     * <pre>
+     * 只有一项：整个数据包的 zip。
+     * </pre>
+     *
      * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     public java.util.List<com.fusion.ai.proto.dataset.DatasetDownloadUrl.Builder> 

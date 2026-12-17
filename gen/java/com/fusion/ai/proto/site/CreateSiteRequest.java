@@ -7,10 +7,11 @@ package com.fusion.ai.proto.site;
 
 /**
  * <pre>
- * 首次登记。
- * service_type 一次只登记一个算法：pv_prediction / load_prediction / ess_prediction
+ * 首次登记。一个场站一条注册。
+ * service_type 可多选：pv_prediction / load_prediction / ess_prediction
  * （内部 module_id 对应 pv_predict / load_predict / ess_predict）。
- * 光伏要带 rated_p、tilt_deg、azimuth_deg。负荷要带 transformer_kva。储能本期无额外必填参数。
+ * 选了光伏要带 rated_p、tilt_deg、azimuth_deg。选了负荷要带 transformer_kva。储能本期无额外必填参数。
+ * granularity 可多选，每项只能是 5、15、30、60。
  * data_source = 1 时必须带 pull_config。
  * </pre>
  *
@@ -36,7 +37,8 @@ private static final long serialVersionUID = 0L;
     super(builder);
   }
   private CreateSiteRequest() {
-    serviceType_ = "";
+    serviceType_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
     siteId_ = "";
     siteName_ = "";
     timezone_ = "";
@@ -65,41 +67,55 @@ private static final long serialVersionUID = 0L;
   private int bitField0_;
   public static final int SERVICE_TYPE_FIELD_NUMBER = 1;
   @SuppressWarnings("serial")
-  private volatile java.lang.Object serviceType_ = "";
+  private com.google.protobuf.LazyStringArrayList serviceType_ =
+      com.google.protobuf.LazyStringArrayList.emptyList();
   /**
-   * <code>string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
-   * @return The serviceType.
+   * <pre>
+   * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+   * </pre>
+   *
+   * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @return A list containing the serviceType.
    */
-  @java.lang.Override
-  public java.lang.String getServiceType() {
-    java.lang.Object ref = serviceType_;
-    if (ref instanceof java.lang.String) {
-      return (java.lang.String) ref;
-    } else {
-      com.google.protobuf.ByteString bs = 
-          (com.google.protobuf.ByteString) ref;
-      java.lang.String s = bs.toStringUtf8();
-      serviceType_ = s;
-      return s;
-    }
+  public com.google.protobuf.ProtocolStringList
+      getServiceTypeList() {
+    return serviceType_;
   }
   /**
-   * <code>string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
-   * @return The bytes for serviceType.
+   * <pre>
+   * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+   * </pre>
+   *
+   * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @return The count of serviceType.
    */
-  @java.lang.Override
+  public int getServiceTypeCount() {
+    return serviceType_.size();
+  }
+  /**
+   * <pre>
+   * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+   * </pre>
+   *
+   * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @param index The index of the element to return.
+   * @return The serviceType at the given index.
+   */
+  public java.lang.String getServiceType(int index) {
+    return serviceType_.get(index);
+  }
+  /**
+   * <pre>
+   * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+   * </pre>
+   *
+   * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @param index The index of the value to return.
+   * @return The bytes of the serviceType at the given index.
+   */
   public com.google.protobuf.ByteString
-      getServiceTypeBytes() {
-    java.lang.Object ref = serviceType_;
-    if (ref instanceof java.lang.String) {
-      com.google.protobuf.ByteString b = 
-          com.google.protobuf.ByteString.copyFromUtf8(
-              (java.lang.String) ref);
-      serviceType_ = b;
-      return b;
-    } else {
-      return (com.google.protobuf.ByteString) ref;
-    }
+      getServiceTypeBytes(int index) {
+    return serviceType_.getByteString(index);
   }
 
   public static final int SITE_ID_FIELD_NUMBER = 2;
@@ -304,7 +320,7 @@ private static final long serialVersionUID = 0L;
       emptyIntList();
   /**
    * <pre>
-   * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+   * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
    * </pre>
    *
    * <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -317,7 +333,7 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+   * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
    * </pre>
    *
    * <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -328,7 +344,7 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+   * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
    * </pre>
    *
    * <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -509,8 +525,8 @@ private static final long serialVersionUID = 0L;
   public void writeTo(com.google.protobuf.CodedOutputStream output)
                       throws java.io.IOException {
     getSerializedSize();
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(serviceType_)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 1, serviceType_);
+    for (int i = 0; i < serviceType_.size(); i++) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 1, serviceType_.getRaw(i));
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(siteId_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 2, siteId_);
@@ -562,8 +578,13 @@ private static final long serialVersionUID = 0L;
   }
   private int computeSerializedSize_0() {
     int size = 0;
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(serviceType_)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(1, serviceType_);
+    {
+      int dataSize = 0;
+      for (int i = 0; i < serviceType_.size(); i++) {
+        dataSize += computeStringSizeNoTag(serviceType_.getRaw(i));
+      }
+      size += dataSize;
+      size += 1 * getServiceTypeList().size();
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(siteId_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(2, siteId_);
@@ -651,8 +672,8 @@ private static final long serialVersionUID = 0L;
     }
     com.fusion.ai.proto.site.CreateSiteRequest other = (com.fusion.ai.proto.site.CreateSiteRequest) obj;
 
-    if (!getServiceType()
-        .equals(other.getServiceType())) return false;
+    if (!getServiceTypeList()
+        .equals(other.getServiceTypeList())) return false;
     if (!getSiteId()
         .equals(other.getSiteId())) return false;
     if (!getSiteName()
@@ -719,8 +740,10 @@ private static final long serialVersionUID = 0L;
     }
     int hash = 41;
     hash = (19 * hash) + getDescriptor().hashCode();
-    hash = (37 * hash) + SERVICE_TYPE_FIELD_NUMBER;
-    hash = (53 * hash) + getServiceType().hashCode();
+    if (getServiceTypeCount() > 0) {
+      hash = (37 * hash) + SERVICE_TYPE_FIELD_NUMBER;
+      hash = (53 * hash) + getServiceTypeList().hashCode();
+    }
     hash = (37 * hash) + SITE_ID_FIELD_NUMBER;
     hash = (53 * hash) + getSiteId().hashCode();
     hash = (37 * hash) + SITE_NAME_FIELD_NUMBER;
@@ -870,10 +893,11 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * 首次登记。
-   * service_type 一次只登记一个算法：pv_prediction / load_prediction / ess_prediction
+   * 首次登记。一个场站一条注册。
+   * service_type 可多选：pv_prediction / load_prediction / ess_prediction
    * （内部 module_id 对应 pv_predict / load_predict / ess_predict）。
-   * 光伏要带 rated_p、tilt_deg、azimuth_deg。负荷要带 transformer_kva。储能本期无额外必填参数。
+   * 选了光伏要带 rated_p、tilt_deg、azimuth_deg。选了负荷要带 transformer_kva。储能本期无额外必填参数。
+   * granularity 可多选，每项只能是 5、15、30、60。
    * data_source = 1 时必须带 pull_config。
    * </pre>
    *
@@ -916,7 +940,8 @@ private static final long serialVersionUID = 0L;
     public Builder clear() {
       super.clear();
       bitField0_ = 0;
-      serviceType_ = "";
+      serviceType_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
       siteId_ = "";
       siteName_ = "";
       timezone_ = "";
@@ -1000,8 +1025,8 @@ private static final long serialVersionUID = 0L;
         to_bitField0_ |= 0x00000040;
       }
       if (((from_bitField0_ & 0x00000080) != 0)) {
+        serviceType_.makeImmutable();
         result.serviceType_ = serviceType_;
-        ;
       }
       if (((from_bitField0_ & 0x00000100) != 0)) {
         result.siteId_ = siteId_;
@@ -1046,9 +1071,14 @@ private static final long serialVersionUID = 0L;
 
     public Builder mergeFrom(com.fusion.ai.proto.site.CreateSiteRequest other) {
       if (other == com.fusion.ai.proto.site.CreateSiteRequest.getDefaultInstance()) return this;
-      if (!other.getServiceType().isEmpty()) {
-        serviceType_ = other.serviceType_;
-        bitField0_ |= 0x00000080;
+      if (!other.serviceType_.isEmpty()) {
+        if (serviceType_.isEmpty()) {
+          serviceType_ = other.serviceType_;
+          bitField0_ |= 0x00000080;
+        } else {
+          ensureServiceTypeIsMutable();
+          serviceType_.addAll(other.serviceType_);
+        }
         onChanged();
       }
       if (!other.getSiteId().isEmpty()) {
@@ -1134,8 +1164,8 @@ private static final long serialVersionUID = 0L;
               done = true;
               break;
             case 10: {
-              serviceType_ = input.readStringRequireUtf8();
-              bitField0_ |= 0x00000080;
+              ensureServiceTypeIsMutable();
+              serviceType_.add(input.readStringRequireUtf8());
               break;
             } // case 10
             case 18: {
@@ -1236,73 +1266,148 @@ private static final long serialVersionUID = 0L;
     }
     private int bitField0_;
 
-    private java.lang.Object serviceType_ = "";
-    /**
-     * <code>string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
-     * @return The serviceType.
-     */
-    public java.lang.String getServiceType() {
-      java.lang.Object ref = serviceType_;
-      if (!(ref instanceof java.lang.String)) {
-        com.google.protobuf.ByteString bs =
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        serviceType_ = s;
-        return s;
-      } else {
-        return (java.lang.String) ref;
+    private com.google.protobuf.LazyStringArrayList serviceType_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+    private void ensureServiceTypeIsMutable() {
+      if (!serviceType_.isModifiable()) {
+        serviceType_ = new com.google.protobuf.LazyStringArrayList(serviceType_);
       }
+      bitField0_ |= 0x00000080;
     }
     /**
-     * <code>string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
-     * @return The bytes for serviceType.
+     * <pre>
+     * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+     * </pre>
+     *
+     * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @return A list containing the serviceType.
+     */
+    public com.google.protobuf.ProtocolStringList
+        getServiceTypeList() {
+      serviceType_.makeImmutable();
+      return serviceType_;
+    }
+    /**
+     * <pre>
+     * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+     * </pre>
+     *
+     * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @return The count of serviceType.
+     */
+    public int getServiceTypeCount() {
+      return serviceType_.size();
+    }
+    /**
+     * <pre>
+     * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+     * </pre>
+     *
+     * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @param index The index of the element to return.
+     * @return The serviceType at the given index.
+     */
+    public java.lang.String getServiceType(int index) {
+      return serviceType_.get(index);
+    }
+    /**
+     * <pre>
+     * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+     * </pre>
+     *
+     * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the serviceType at the given index.
      */
     public com.google.protobuf.ByteString
-        getServiceTypeBytes() {
-      java.lang.Object ref = serviceType_;
-      if (ref instanceof String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        serviceType_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
+        getServiceTypeBytes(int index) {
+      return serviceType_.getByteString(index);
     }
     /**
-     * <code>string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * <pre>
+     * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+     * </pre>
+     *
+     * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @param index The index to set the value at.
      * @param value The serviceType to set.
      * @return This builder for chaining.
      */
     public Builder setServiceType(
-        java.lang.String value) {
+        int index, java.lang.String value) {
       java.util.Objects.requireNonNull(value);
-      serviceType_ = value;
+      ensureServiceTypeIsMutable();
+      serviceType_.set(index, value);
       bitField0_ |= 0x00000080;
       onChanged();
       return this;
     }
     /**
-     * <code>string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * <pre>
+     * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+     * </pre>
+     *
+     * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @param value The serviceType to add.
      * @return This builder for chaining.
      */
-    public Builder clearServiceType() {
-      serviceType_ = getDefaultInstance().getServiceType();
-      bitField0_ = (bitField0_ & ~0x00000080);
+    public Builder addServiceType(
+        java.lang.String value) {
+      java.util.Objects.requireNonNull(value);
+      ensureServiceTypeIsMutable();
+      serviceType_.add(value);
+      bitField0_ |= 0x00000080;
       onChanged();
       return this;
     }
     /**
-     * <code>string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
-     * @param value The bytes for serviceType to set.
+     * <pre>
+     * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+     * </pre>
+     *
+     * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @param values The serviceType to add.
      * @return This builder for chaining.
      */
-    public Builder setServiceTypeBytes(
+    public Builder addAllServiceType(
+        java.lang.Iterable<java.lang.String> values) {
+      ensureServiceTypeIsMutable();
+      com.google.protobuf.AbstractMessageLite.Builder.addAll(
+          values, serviceType_);
+      bitField0_ |= 0x00000080;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+     * </pre>
+     *
+     * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearServiceType() {
+      serviceType_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+      bitField0_ = (bitField0_ & ~0x00000080);;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+     * </pre>
+     *
+     * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+     * @param value The bytes of the serviceType to add.
+     * @return This builder for chaining.
+     */
+    public Builder addServiceTypeBytes(
         com.google.protobuf.ByteString value) {
       java.util.Objects.requireNonNull(value);
       checkByteStringIsUtf8(value);
-      serviceType_ = value;
+      ensureServiceTypeIsMutable();
+      serviceType_.add(value);
       bitField0_ |= 0x00000080;
       onChanged();
       return this;
@@ -1717,7 +1822,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+     * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
      * </pre>
      *
      * <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -1730,7 +1835,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+     * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
      * </pre>
      *
      * <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -1741,7 +1846,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+     * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
      * </pre>
      *
      * <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -1753,7 +1858,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+     * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
      * </pre>
      *
      * <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -1772,7 +1877,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+     * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
      * </pre>
      *
      * <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -1789,7 +1894,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+     * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
      * </pre>
      *
      * <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -1807,7 +1912,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+     * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
      * </pre>
      *
      * <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = { ... }</code>

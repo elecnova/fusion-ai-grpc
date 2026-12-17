@@ -39,7 +39,7 @@ type PvServiceClient interface {
 	// 推送光伏发电功率。只接受光伏注册，且接入方式为 push。
 	UploadPvData(ctx context.Context, in *UploadPvDataRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// 查询光伏功率预测曲线。只接受光伏注册（service_type=pv_prediction）。
-	// 读 Influx/过渡表 measurement=pv_power_forecast_{5|15|60}m。
+	// 读 Influx/过渡表 measurement=pv_power_forecast_{5|15|30|60}m。请求可多选颗粒度，响应按颗粒度分条。
 	QueryPvForecast(ctx context.Context, in *QueryPvForecastRequest, opts ...grpc.CallOption) (*QueryPvForecastResponse, error)
 }
 
@@ -78,7 +78,7 @@ type PvServiceServer interface {
 	// 推送光伏发电功率。只接受光伏注册，且接入方式为 push。
 	UploadPvData(context.Context, *UploadPvDataRequest) (*emptypb.Empty, error)
 	// 查询光伏功率预测曲线。只接受光伏注册（service_type=pv_prediction）。
-	// 读 Influx/过渡表 measurement=pv_power_forecast_{5|15|60}m。
+	// 读 Influx/过渡表 measurement=pv_power_forecast_{5|15|30|60}m。请求可多选颗粒度，响应按颗粒度分条。
 	QueryPvForecast(context.Context, *QueryPvForecastRequest) (*QueryPvForecastResponse, error)
 	mustEmbedUnimplementedPvServiceServer()
 }

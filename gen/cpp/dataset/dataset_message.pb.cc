@@ -2032,39 +2032,39 @@ constexpr GetDatasetResponse::ParseTableT_ GetDatasetResponse::_Internal::Genera
       {::_pbi::TcParser::MiniParse, {}},
       // .fusion.ai.proto.dataset.DatasetRow dataset = 1 [json_name = "dataset"];
       {::_pbi::TcParser::FastMcS1,
-       {10, 7, 0,
+       {10, 8, 0,
         PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.dataset_)}},
       // string schema = 2 [json_name = "schema"];
       {::_pbi::TcParser::FastUS1,
-       {18, 5, 0,
+       {18, 6, 0,
         PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.schema_)}},
-      // int32 granularity_min = 3 [json_name = "granularity_min"];
-      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(GetDatasetResponse, _impl_.granularity_min_), 8>(),
-       {24, 8, 0,
-        PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.granularity_min_)}},
+      // repeated int32 granularity = 3 [json_name = "granularity"];
+      {::_pbi::TcParser::FastV32P1,
+       {26, 0, 0,
+        PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.granularity_)}},
       // string error_message = 4 [json_name = "error_message"];
       {::_pbi::TcParser::FastUS1,
-       {34, 6, 0,
+       {34, 7, 0,
         PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.error_message_)}},
       // repeated .fusion.ai.proto.dataset.DatasetFile files = 5 [json_name = "files"];
       {::_pbi::TcParser::FastMcR1,
-       {42, 0, 1,
+       {42, 1, 1,
         PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.files_)}},
       // repeated .fusion.ai.proto.dataset.ItemCoverage coverage = 6 [json_name = "coverage"];
       {::_pbi::TcParser::FastMcR1,
-       {50, 1, 2,
+       {50, 2, 2,
         PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.coverage_)}},
       // repeated string sites_with_gap = 7 [json_name = "sites_with_gap"];
       {::_pbi::TcParser::FastUR1,
-       {58, 2, 0,
+       {58, 3, 0,
         PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.sites_with_gap_)}},
       // repeated .fusion.ai.proto.dataset.ExcludedSite excluded_sites = 8 [json_name = "excluded_sites"];
       {::_pbi::TcParser::FastMcR1,
-       {66, 3, 3,
+       {66, 4, 3,
         PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.excluded_sites_)}},
       // repeated .fusion.ai.proto.dataset.DatasetModelRef models = 9 [json_name = "models"];
       {::_pbi::TcParser::FastMcR1,
-       {74, 4, 4,
+       {74, 5, 4,
         PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.models_)}},
       {::_pbi::TcParser::MiniParse, {}},
       {::_pbi::TcParser::MiniParse, {}},
@@ -2076,23 +2076,23 @@ constexpr GetDatasetResponse::ParseTableT_ GetDatasetResponse::_Internal::Genera
       65535, 65535
     }}, {{
       // .fusion.ai.proto.dataset.DatasetRow dataset = 1 [json_name = "dataset"];
-      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.dataset_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvClassData)},
+      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.dataset_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvClassData)},
       // string schema = 2 [json_name = "schema"];
-      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.schema_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // int32 granularity_min = 3 [json_name = "granularity_min"];
-      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.granularity_min_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.schema_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // repeated int32 granularity = 3 [json_name = "granularity"];
+      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.granularity_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
       // string error_message = 4 [json_name = "error_message"];
-      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.error_message_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.error_message_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // repeated .fusion.ai.proto.dataset.DatasetFile files = 5 [json_name = "files"];
-      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.files_), _Internal::kHasBitsOffset + 0, 1, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
+      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.files_), _Internal::kHasBitsOffset + 1, 1, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
       // repeated .fusion.ai.proto.dataset.ItemCoverage coverage = 6 [json_name = "coverage"];
-      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.coverage_), _Internal::kHasBitsOffset + 1, 2, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
+      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.coverage_), _Internal::kHasBitsOffset + 2, 2, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
       // repeated string sites_with_gap = 7 [json_name = "sites_with_gap"];
-      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.sites_with_gap_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
+      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.sites_with_gap_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
       // repeated .fusion.ai.proto.dataset.ExcludedSite excluded_sites = 8 [json_name = "excluded_sites"];
-      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.excluded_sites_), _Internal::kHasBitsOffset + 3, 3, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
+      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.excluded_sites_), _Internal::kHasBitsOffset + 4, 3, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
       // repeated .fusion.ai.proto.dataset.DatasetModelRef models = 9 [json_name = "models"];
-      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.models_), _Internal::kHasBitsOffset + 4, 4, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
+      {PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.models_), _Internal::kHasBitsOffset + 5, 4, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
     }},
     {{
         {::_pbi::FieldAuxClassData(), &::fusion::ai::proto::dataset::DatasetRow_globals_},
@@ -2115,7 +2115,12 @@ constexpr GetDatasetResponse::ParseTableT_ GetDatasetResponse::_Internal::Genera
 inline constexpr GetDatasetResponse::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     ::_pbi::ConstantInitialized) noexcept
-      : files_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+      : granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::dataset::GetDatasetResponse,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::GetDatasetResponse, _impl_.granularity_)>()
+         }
+        ,
+        files_ { visibility, ::_pbi::InternalMetadataOffset::Build<
             ::fusion::ai::proto::dataset::GetDatasetResponse,
             PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::GetDatasetResponse, _impl_.files_)>()
          }
@@ -2146,8 +2151,7 @@ inline constexpr GetDatasetResponse::Impl_::Impl_(
         error_message_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
-        dataset_{nullptr},
-        granularity_min_{0} {}
+        dataset_{nullptr} {}
 
 template <typename>
 constexpr GetDatasetResponse::GetDatasetResponse(::_pbi::ConstantInitialized,
@@ -2462,22 +2466,22 @@ const ::uint32_t
         12, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::GetDatasetResponse, _impl_.dataset_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::GetDatasetResponse, _impl_.schema_),
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::GetDatasetResponse, _impl_.granularity_min_),
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::GetDatasetResponse, _impl_.granularity_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::GetDatasetResponse, _impl_.error_message_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::GetDatasetResponse, _impl_.files_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::GetDatasetResponse, _impl_.coverage_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::GetDatasetResponse, _impl_.sites_with_gap_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::GetDatasetResponse, _impl_.excluded_sites_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::GetDatasetResponse, _impl_.models_),
-        7,
-        5,
         8,
         6,
         0,
+        7,
         1,
         2,
         3,
         4,
+        5,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::CreateDatasetDownloadUrlsRequest, _impl_._has_bits_),
         4, // hasbit index offset
@@ -2609,33 +2613,33 @@ const char descriptor_table_protodef_dataset_2fdataset_5fmessage_2eproto[] ABSL_
     "\tR\006reason\022\030\n\007message\030\004 \001(\tR\007message\"Y\n\017D"
     "atasetModelRef\022\030\n\007version\030\001 \001(\tR\007version"
     "\022\024\n\005stage\030\002 \001(\tR\005stage\022\026\n\006metric\030\003 \001(\tR\006"
-    "metric\"\363\003\n\022GetDatasetResponse\022=\n\007dataset"
+    "metric\"\353\003\n\022GetDatasetResponse\022=\n\007dataset"
     "\030\001 \001(\0132#.fusion.ai.proto.dataset.Dataset"
-    "RowR\007dataset\022\026\n\006schema\030\002 \001(\tR\006schema\022(\n\017"
-    "granularity_min\030\003 \001(\005R\017granularity_min\022$"
-    "\n\rerror_message\030\004 \001(\tR\rerror_message\022:\n\005"
-    "files\030\005 \003(\0132$.fusion.ai.proto.dataset.Da"
-    "tasetFileR\005files\022A\n\010coverage\030\006 \003(\0132%.fus"
-    "ion.ai.proto.dataset.ItemCoverageR\010cover"
-    "age\022&\n\016sites_with_gap\030\007 \003(\tR\016sites_with_"
-    "gap\022M\n\016excluded_sites\030\010 \003(\0132%.fusion.ai."
-    "proto.dataset.ExcludedSiteR\016excluded_sit"
-    "es\022@\n\006models\030\t \003(\0132(.fusion.ai.proto.dat"
-    "aset.DatasetModelRefR\006models\"K\n CreateDa"
-    "tasetDownloadUrlsRequest\022\'\n\ndataset_id\030\001"
-    " \001(\tB\007\272H\004r\002\020\001R\ndataset_id\"Z\n\022DatasetDown"
-    "loadUrl\022\022\n\004path\030\001 \001(\tR\004path\022\020\n\003url\030\002 \001(\t"
-    "R\003url\022\036\n\nexpires_at\030\003 \001(\tR\nexpires_at\"f\n"
-    "!CreateDatasetDownloadUrlsResponse\022A\n\005fi"
-    "les\030\001 \003(\0132+.fusion.ai.proto.dataset.Data"
-    "setDownloadUrlR\005files\"\?\n\024DeleteDatasetRe"
-    "quest\022\'\n\ndataset_id\030\001 \001(\tB\007\272H\004r\002\020\001R\ndata"
-    "set_idB\323\001\n\033com.fusion.ai.proto.datasetB\023"
-    "DatasetMessageProtoP\001Z\037fusion.ai.proto.d"
-    "ataset;dataset\242\002\004FAPD\252\002\027Fusion.Ai.Proto."
-    "Dataset\312\002\027Fusion\\Ai\\Proto\\Dataset\342\002#Fusi"
-    "on\\Ai\\Proto\\Dataset\\GPBMetadata\352\002\032Fusion"
-    "::Ai::Proto::Datasetb\006proto3"
+    "RowR\007dataset\022\026\n\006schema\030\002 \001(\tR\006schema\022 \n\013"
+    "granularity\030\003 \003(\005R\013granularity\022$\n\rerror_"
+    "message\030\004 \001(\tR\rerror_message\022:\n\005files\030\005 "
+    "\003(\0132$.fusion.ai.proto.dataset.DatasetFil"
+    "eR\005files\022A\n\010coverage\030\006 \003(\0132%.fusion.ai.p"
+    "roto.dataset.ItemCoverageR\010coverage\022&\n\016s"
+    "ites_with_gap\030\007 \003(\tR\016sites_with_gap\022M\n\016e"
+    "xcluded_sites\030\010 \003(\0132%.fusion.ai.proto.da"
+    "taset.ExcludedSiteR\016excluded_sites\022@\n\006mo"
+    "dels\030\t \003(\0132(.fusion.ai.proto.dataset.Dat"
+    "asetModelRefR\006models\"K\n CreateDatasetDow"
+    "nloadUrlsRequest\022\'\n\ndataset_id\030\001 \001(\tB\007\272H"
+    "\004r\002\020\001R\ndataset_id\"Z\n\022DatasetDownloadUrl\022"
+    "\022\n\004path\030\001 \001(\tR\004path\022\020\n\003url\030\002 \001(\tR\003url\022\036\n"
+    "\nexpires_at\030\003 \001(\tR\nexpires_at\"f\n!CreateD"
+    "atasetDownloadUrlsResponse\022A\n\005files\030\001 \003("
+    "\0132+.fusion.ai.proto.dataset.DatasetDownl"
+    "oadUrlR\005files\"\?\n\024DeleteDatasetRequest\022\'\n"
+    "\ndataset_id\030\001 \001(\tB\007\272H\004r\002\020\001R\ndataset_idB\323"
+    "\001\n\033com.fusion.ai.proto.datasetB\023DatasetM"
+    "essageProtoP\001Z\037fusion.ai.proto.dataset;d"
+    "ataset\242\002\004FAPD\252\002\027Fusion.Ai.Proto.Dataset\312"
+    "\002\027Fusion\\Ai\\Proto\\Dataset\342\002#Fusion\\Ai\\Pr"
+    "oto\\Dataset\\GPBMetadata\352\002\032Fusion::Ai::Pr"
+    "oto::Datasetb\006proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_dataset_2fdataset_5fmessage_2eproto_deps[1] = {
@@ -2645,7 +2649,7 @@ static ::absl::once_flag descriptor_table_dataset_2fdataset_5fmessage_2eproto_on
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_dataset_2fdataset_5fmessage_2eproto = {
     false,
     false,
-    3668,
+    3660,
     descriptor_table_protodef_dataset_2fdataset_5fmessage_2eproto,
     "dataset/dataset_message.proto",
     &descriptor_table_dataset_2fdataset_5fmessage_2eproto_once,
@@ -6045,6 +6049,13 @@ PROTOBUF_NDEBUG_INLINE GetDatasetResponse::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
     [[maybe_unused]] const ::fusion::ai::proto::dataset::GetDatasetResponse& from_msg)
       : _has_bits_{from._has_bits_},
+        granularity_ {
+          visibility, ::_pbi::InternalMetadataOffset::Build<
+              ::fusion::ai::proto::dataset::GetDatasetResponse,
+              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::GetDatasetResponse, _impl_.granularity_)>()
+          , arena, from.granularity_
+        }
+        ,
         files_ {
           visibility, ::_pbi::InternalMetadataOffset::Build<
               ::fusion::ai::proto::dataset::GetDatasetResponse,
@@ -6097,17 +6108,21 @@ GetDatasetResponse::GetDatasetResponse(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
   ::uint32_t cached_has_bits = _impl_._has_bits_[0];
-  _impl_.dataset_ = (CheckHasBit(cached_has_bits, 0x00000080U))
+  _impl_.dataset_ = (CheckHasBit(cached_has_bits, 0x00000100U))
                  ? Super_::CopyConstruct(arena, *from._impl_.dataset_)
                  : nullptr;
-  _impl_.granularity_min_ = from._impl_.granularity_min_;
 
   // @@protoc_insertion_point(copy_constructor:fusion.ai.proto.dataset.GetDatasetResponse)
 }
 PROTOBUF_NDEBUG_INLINE GetDatasetResponse::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : files_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+      : granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::dataset::GetDatasetResponse,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::GetDatasetResponse, _impl_.granularity_)>()
+         }
+        ,
+        files_ { visibility, ::_pbi::InternalMetadataOffset::Build<
             ::fusion::ai::proto::dataset::GetDatasetResponse,
             PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::dataset::GetDatasetResponse, _impl_.files_)>()
          }
@@ -6137,12 +6152,7 @@ PROTOBUF_NDEBUG_INLINE GetDatasetResponse::Impl_::Impl_(
 
 inline void GetDatasetResponse::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
-  ::memset(reinterpret_cast<char*>(&_impl_) +
-               offsetof(Impl_, dataset_),
-           0,
-           offsetof(Impl_, granularity_min_) -
-               offsetof(Impl_, dataset_) +
-               sizeof(Impl_::granularity_min_));
+  _impl_.dataset_ = {};
 }
 GetDatasetResponse::~GetDatasetResponse() {
   // @@protoc_insertion_point(destructor:fusion.ai.proto.dataset.GetDatasetResponse)
@@ -6178,34 +6188,36 @@ void GetDatasetResponse::Clear(MessageLite& base) {
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._impl_.files_.Clear();
+      this_._impl_.granularity_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      this_._impl_.coverage_.Clear();
+      this_._impl_.files_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      this_._impl_.sites_with_gap_.Clear();
+      this_._impl_.coverage_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      this_._impl_.excluded_sites_.Clear();
+      this_._impl_.sites_with_gap_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      this_._impl_.models_.Clear();
+      this_._impl_.excluded_sites_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000020U)) {
-      this_._impl_.schema_.ClearNonDefaultToEmpty();
+      this_._impl_.models_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000040U)) {
-      this_._impl_.error_message_.ClearNonDefaultToEmpty();
+      this_._impl_.schema_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      this_._impl_.error_message_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       ABSL_DCHECK(this_._impl_.dataset_ != nullptr);
       this_._impl_.dataset_->Clear();
     }
   }
-  this_._impl_.granularity_min_ = 0;
   this_._impl_._has_bits_.Clear();
   this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -6228,7 +6240,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     // .fusion.ai.proto.dataset.DatasetRow dataset = 1 [json_name = "dataset"];
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       {
         auto* sub = this_._impl_.dataset_;
         target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
@@ -6237,7 +6249,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string schema = 2 [json_name = "schema"];
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       if (!this_._internal_schema().empty()) {
         const ::std::string& _s = this_._internal_schema();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -6246,17 +6258,19 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
 
-    // int32 granularity_min = 3 [json_name = "granularity_min"];
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
-      if (this_._internal_granularity_min() != 0) {
-        target =
-            ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<3>(
-                stream, this_._internal_granularity_min(), target);
+    // repeated int32 granularity = 3 [json_name = "granularity"];
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      {
+        int byte_size = this_._impl_._granularity_cached_byte_size_.Get();
+        if (byte_size > 0) {
+          target = stream->WriteInt32Packed(
+              3, this_._internal_granularity(), byte_size, target);
+        }
       }
     }
 
     // string error_message = 4 [json_name = "error_message"];
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (!this_._internal_error_message().empty()) {
         const ::std::string& _s = this_._internal_error_message();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -6266,7 +6280,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // repeated .fusion.ai.proto.dataset.DatasetFile files = 5 [json_name = "files"];
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       for (const auto& sub : this_._impl_.files_) {
         target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
             5, sub, sub.GetCachedSize(), target, stream);
@@ -6274,7 +6288,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // repeated .fusion.ai.proto.dataset.ItemCoverage coverage = 6 [json_name = "coverage"];
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       for (const auto& sub : this_._impl_.coverage_) {
         target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
             6, sub, sub.GetCachedSize(), target, stream);
@@ -6282,7 +6296,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // repeated string sites_with_gap = 7 [json_name = "sites_with_gap"];
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       for (const auto& s : this_._impl_.sites_with_gap_) {
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
             s.data(), static_cast<int>(s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.dataset.GetDatasetResponse.sites_with_gap");
@@ -6291,7 +6305,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // repeated .fusion.ai.proto.dataset.ExcludedSite excluded_sites = 8 [json_name = "excluded_sites"];
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       for (const auto& sub : this_._impl_.excluded_sites_) {
         target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
             8, sub, sub.GetCachedSize(), target, stream);
@@ -6299,7 +6313,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // repeated .fusion.ai.proto.dataset.DatasetModelRef models = 9 [json_name = "models"];
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       for (const auto& sub : this_._impl_.models_) {
         target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
             9, sub, sub.GetCachedSize(), target, stream);
@@ -6334,22 +6348,29 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // repeated .fusion.ai.proto.dataset.DatasetFile files = 5 [json_name = "files"];
+    // repeated int32 granularity = 3 [json_name = "granularity"];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size +=
+          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
+              this_._internal_granularity(), 1,
+              this_._impl_._granularity_cached_byte_size_);
+    }
+    // repeated .fusion.ai.proto.dataset.DatasetFile files = 5 [json_name = "files"];
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       total_size += 1UL * this_._internal_files_size();
       for (const auto& msg : this_._internal_files()) {
         total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
       }
     }
     // repeated .fusion.ai.proto.dataset.ItemCoverage coverage = 6 [json_name = "coverage"];
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       total_size += 1UL * this_._internal_coverage_size();
       for (const auto& msg : this_._internal_coverage()) {
         total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
       }
     }
     // repeated string sites_with_gap = 7 [json_name = "sites_with_gap"];
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (const ::google::protobuf::RepeatedPtrField<::std::string>& f = this_._impl_.sites_with_gap_;
           !f.empty()) {
         total_size += 1 * ::google::protobuf::internal::FromIntSize(f.size());
@@ -6359,44 +6380,37 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
     // repeated .fusion.ai.proto.dataset.ExcludedSite excluded_sites = 8 [json_name = "excluded_sites"];
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       total_size += 1UL * this_._internal_excluded_sites_size();
       for (const auto& msg : this_._internal_excluded_sites()) {
         total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
       }
     }
     // repeated .fusion.ai.proto.dataset.DatasetModelRef models = 9 [json_name = "models"];
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       total_size += 1UL * this_._internal_models_size();
       for (const auto& msg : this_._internal_models()) {
         total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
       }
     }
     // string schema = 2 [json_name = "schema"];
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       if (!this_._internal_schema().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_schema());
       }
     }
     // string error_message = 4 [json_name = "error_message"];
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (!this_._internal_error_message().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_error_message());
       }
     }
     // .fusion.ai.proto.dataset.DatasetRow dataset = 1 [json_name = "dataset"];
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       total_size +=
           1 + ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.dataset_);
-    }
-    // int32 granularity_min = 3 [json_name = "granularity_min"];
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
-      if (this_._internal_granularity_min() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-            this_._internal_granularity_min());
-      }
     }
   }
   return this_.MaybeComputeUnknownFieldsSize(total_size,
@@ -6422,45 +6436,48 @@ void GetDatasetResponse::MergeImpl(::google::protobuf::MessageLite& to_msg,
   cached_has_bits = from._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      this_._internal_mutable_granularity()->MergeFrom(from._internal_granularity());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       this_._internal_mutable_files()->InternalMergeFromWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), arena,
           from._internal_files());
     }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       this_._internal_mutable_coverage()->InternalMergeFromWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), arena,
           from._internal_coverage());
     }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       this_._internal_mutable_sites_with_gap()->InternalMergeFromWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), arena,
           from._internal_sites_with_gap());
     }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       this_._internal_mutable_excluded_sites()->InternalMergeFromWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), arena,
           from._internal_excluded_sites());
     }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       this_._internal_mutable_models()->InternalMergeFromWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), arena,
           from._internal_models());
     }
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       if (!from._internal_schema().empty()) {
         this_._internal_set_schema(from._internal_schema());
       } else if (this_._impl_.schema_.IsDefault()) {
         this_._internal_set_schema("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (!from._internal_error_message().empty()) {
         this_._internal_set_error_message(from._internal_error_message());
       } else if (this_._impl_.error_message_.IsDefault()) {
         this_._internal_set_error_message("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       ABSL_DCHECK(from._impl_.dataset_ != nullptr);
       {
         auto*& sub = this_._impl_.dataset_;
@@ -6469,11 +6486,6 @@ void GetDatasetResponse::MergeImpl(::google::protobuf::MessageLite& to_msg,
         } else {
           sub->MergeFrom(*from._impl_.dataset_);
         }
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
-      if (from._internal_granularity_min() != 0) {
-        this_._impl_.granularity_min_ = from._impl_.granularity_min_;
       }
     }
   }
@@ -6496,6 +6508,7 @@ void GetDatasetResponse::InternalSwap(GetDatasetResponse* PROTOBUF_RESTRICT PROT
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.granularity_.InternalSwap(&other->_impl_.granularity_);
   _impl_.files_.InternalSwap(&other->_impl_.files_);
   _impl_.coverage_.InternalSwap(&other->_impl_.coverage_);
   _impl_.sites_with_gap_.InternalSwap(&other->_impl_.sites_with_gap_);
@@ -6503,12 +6516,7 @@ void GetDatasetResponse::InternalSwap(GetDatasetResponse* PROTOBUF_RESTRICT PROT
   _impl_.models_.InternalSwap(&other->_impl_.models_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.schema_, &other->_impl_.schema_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.error_message_, &other->_impl_.error_message_, arena);
-  ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.granularity_min_)
-      + sizeof(GetDatasetResponse::_impl_.granularity_min_)
-      - PROTOBUF_FIELD_OFFSET(GetDatasetResponse, _impl_.dataset_)>(
-          reinterpret_cast<char*>(&_impl_.dataset_),
-          reinterpret_cast<char*>(&other->_impl_.dataset_));
+  swap(_impl_.dataset_, other->_impl_.dataset_);
 }
 
 ::google::protobuf::Metadata GetDatasetResponse::GetMetadata() const {

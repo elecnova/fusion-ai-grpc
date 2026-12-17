@@ -151,10 +151,33 @@ public interface GetWorkbenchDayResponseOrBuilder extends
       getChartTitleBytes();
 
   /**
-   * <code>int32 granularity_min = 9 [json_name = "granularity_min"];</code>
-   * @return The granularityMin.
+   * <pre>
+   * 本页曲线包含的颗粒度，每项是 5、15、30、60。一条曲线仍只属于一个颗粒度。
+   * </pre>
+   *
+   * <code>repeated int32 granularity = 9 [json_name = "granularity"];</code>
+   * @return A list containing the granularity.
    */
-  int getGranularityMin();
+  java.util.List<java.lang.Integer> getGranularityList();
+  /**
+   * <pre>
+   * 本页曲线包含的颗粒度，每项是 5、15、30、60。一条曲线仍只属于一个颗粒度。
+   * </pre>
+   *
+   * <code>repeated int32 granularity = 9 [json_name = "granularity"];</code>
+   * @return The count of granularity.
+   */
+  int getGranularityCount();
+  /**
+   * <pre>
+   * 本页曲线包含的颗粒度，每项是 5、15、30、60。一条曲线仍只属于一个颗粒度。
+   * </pre>
+   *
+   * <code>repeated int32 granularity = 9 [json_name = "granularity"];</code>
+   * @param index The index of the element to return.
+   * @return The granularity at the given index.
+   */
+  int getGranularity(int index);
 
   /**
    * <pre>

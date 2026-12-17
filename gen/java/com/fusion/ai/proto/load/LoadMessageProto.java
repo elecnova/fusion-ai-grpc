@@ -52,6 +52,11 @@ public final class LoadMessageProto extends com.google.protobuf.GeneratedFile {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_fusion_ai_proto_load_LoadForecastPoint_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_fusion_ai_proto_load_LoadForecastSeries_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_fusion_ai_proto_load_LoadForecastSeries_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
     internal_static_fusion_ai_proto_load_QueryLoadForecastResponse_descriptor;
   static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -77,26 +82,28 @@ public final class LoadMessageProto extends com.google.protobuf.GeneratedFile {
         "st\030\001 \003(\0132$.fusion.ai.proto.load.LoadPowe" +
         "rPointB\t\272H\006\222\001\003\020\210\'R\tload_list\"K\n\016LoadPowe" +
         "rPoint\022%\n\ttimestamp\030\001 \001(\003B\007\272H\004\"\002 \000R\ttime" +
-        "stamp\022\022\n\004load\030\002 \001(\001R\004load\"\316\001\n\030QueryLoadF" +
+        "stamp\022\022\n\004load\030\002 \001(\001R\004load\"\327\001\n\030QueryLoadF" +
         "orecastRequest\0223\n\017registration_id\030\001 \001(\tB" +
         "\t\272H\006r\004\020\001\030@R\017registration_id\022\'\n\nstart_tim" +
         "e\030\002 \001(\003B\007\272H\004\"\002 \000R\nstart_time\022#\n\010end_time" +
-        "\030\003 \001(\003B\007\272H\004\"\002 \000R\010end_time\022/\n\013granularity" +
-        "\030\004 \001(\005B\r\272H\n\032\0100\0000\0050\0170<R\013granularity\"E\n\021Lo" +
-        "adForecastPoint\022\034\n\ttimestamp\030\001 \001(\003R\ttime" +
-        "stamp\022\022\n\004load\030\002 \001(\001R\004load\"\204\002\n\031QueryLoadF" +
-        "orecastResponse\022(\n\017registration_id\030\001 \001(\t" +
-        "R\017registration_id\022\030\n\007site_id\030\002 \001(\tR\007site" +
-        "_id\022 \n\013granularity\030\003 \001(\005R\013granularity\022$\n" +
-        "\rmodel_version\030\004 \001(\tR\rmodel_version\022\032\n\010b" +
-        "atch_id\030\005 \001(\tR\010batch_id\022?\n\006points\030\006 \003(\0132" +
-        "\'.fusion.ai.proto.load.LoadForecastPoint" +
-        "R\006pointsB\273\001\n\030com.fusion.ai.proto.loadB\020L" +
-        "oadMessageProtoP\001Z\031fusion.ai.proto.load;" +
-        "load\242\002\004FAPL\252\002\024Fusion.Ai.Proto.Load\312\002\024Fus" +
-        "ion\\Ai\\Proto\\Load\342\002 Fusion\\Ai\\Proto\\Load" +
-        "\\GPBMetadata\352\002\027Fusion::Ai::Proto::Loadb\006" +
-        "proto3"
+        "\030\003 \001(\003B\007\272H\004\"\002 \000R\010end_time\0228\n\013granularity" +
+        "\030\004 \003(\005B\026\272H\023\222\001\020\020\004\030\001\"\n\032\0100\0050\0170\0360<R\013granular" +
+        "ity\"E\n\021LoadForecastPoint\022\034\n\ttimestamp\030\001 " +
+        "\001(\003R\ttimestamp\022\022\n\004load\030\002 \001(\001R\004load\"\271\001\n\022L" +
+        "oadForecastSeries\022 \n\013granularity\030\001 \001(\005R\013" +
+        "granularity\022$\n\rmodel_version\030\002 \001(\tR\rmode" +
+        "l_version\022\032\n\010batch_id\030\003 \001(\tR\010batch_id\022?\n" +
+        "\006points\030\004 \003(\0132\'.fusion.ai.proto.load.Loa" +
+        "dForecastPointR\006points\"\241\001\n\031QueryLoadFore" +
+        "castResponse\022(\n\017registration_id\030\001 \001(\tR\017r" +
+        "egistration_id\022\030\n\007site_id\030\002 \001(\tR\007site_id" +
+        "\022@\n\006series\030\003 \003(\0132(.fusion.ai.proto.load." +
+        "LoadForecastSeriesR\006seriesB\273\001\n\030com.fusio" +
+        "n.ai.proto.loadB\020LoadMessageProtoP\001Z\031fus" +
+        "ion.ai.proto.load;load\242\002\004FAPL\252\002\024Fusion.A" +
+        "i.Proto.Load\312\002\024Fusion\\Ai\\Proto\\Load\342\002 Fu" +
+        "sion\\Ai\\Proto\\Load\\GPBMetadata\352\002\027Fusion:" +
+        ":Ai::Proto::Loadb\006proto3"
       };
       descriptor = com.google.protobuf.Descriptors.FileDescriptor
         .internalBuildGeneratedFileFrom(descriptorData,
@@ -138,12 +145,18 @@ public final class LoadMessageProto extends com.google.protobuf.GeneratedFile {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_load_LoadForecastPoint_descriptor,
         new java.lang.String[] { "Timestamp", "Load", });
-    internal_static_fusion_ai_proto_load_QueryLoadForecastResponse_descriptor =
+    internal_static_fusion_ai_proto_load_LoadForecastSeries_descriptor =
       getDescriptor().getMessageType(5);
+    internal_static_fusion_ai_proto_load_LoadForecastSeries_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_fusion_ai_proto_load_LoadForecastSeries_descriptor,
+        new java.lang.String[] { "Granularity", "ModelVersion", "BatchId", "Points", });
+    internal_static_fusion_ai_proto_load_QueryLoadForecastResponse_descriptor =
+      getDescriptor().getMessageType(6);
     internal_static_fusion_ai_proto_load_QueryLoadForecastResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_load_QueryLoadForecastResponse_descriptor,
-        new java.lang.String[] { "RegistrationId", "SiteId", "Granularity", "ModelVersion", "BatchId", "Points", });
+        new java.lang.String[] { "RegistrationId", "SiteId", "Series", });
     descriptor.resolveAllFeaturesImmutable();
     com.buf.validate.ValidateProto.getDescriptor();
     com.google.protobuf.ExtensionRegistry registry =

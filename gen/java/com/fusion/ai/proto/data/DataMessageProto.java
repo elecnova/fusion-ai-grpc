@@ -165,52 +165,52 @@ public final class DataMessageProto extends com.google.protobuf.GeneratedFile {
         "B\013\272H\010\032\0060\0000\0070\036R\004days\"\204\001\n\nQualityGap\022\022\n\004it" +
         "em\030\001 \001(\tR\004item\022\022\n\004from\030\002 \001(\tR\004from\022\016\n\002to" +
         "\030\003 \001(\tR\002to\022&\n\016missing_points\030\004 \001(\005R\016miss" +
-        "ing_points\022\026\n\006reason\030\005 \001(\tR\006reason\"\257\003\n\022G" +
+        "ing_points\022\026\n\006reason\030\005 \001(\tR\006reason\"\247\003\n\022G" +
         "etQualityResponse\022(\n\017registration_id\030\001 \001" +
         "(\tR\017registration_id\022\030\n\007site_id\030\002 \001(\tR\007si" +
         "te_id\022\034\n\tsite_name\030\003 \001(\tR\tsite_name\022\034\n\tm" +
         "odule_id\030\004 \001(\tR\tmodule_id\022 \n\013ingest_mode" +
-        "\030\005 \001(\tR\013ingest_mode\022(\n\017granularity_min\030\006" +
-        " \001(\005R\017granularity_min\022\"\n\014history_days\030\007 " +
-        "\001(\005R\014history_days\022$\n\rlast_point_at\030\010 \001(\t" +
-        "R\rlast_point_at\022\024\n\005state\030\t \001(\tR\005state\0227\n" +
-        "\005items\030\n \003(\0132!.fusion.ai.proto.data.Qual" +
-        "ityItemR\005items\0224\n\004gaps\030\013 \003(\0132 .fusion.ai" +
-        ".proto.data.QualityGapR\004gaps\"\262\002\n\024ResyncW" +
-        "eatherRequest\0221\n\017registration_id\030\001 \001(\tB\007" +
-        "\272H\004r\002\020\001R\017registration_id\0222\n\004item\030\002 \001(\tB\036" +
-        "\272H\033r\031R\nweather_fcR\013weather_obsR\004item\0227\n\004" +
-        "from\030\003 \001(\tB#\272H r\0362\034^[0-9]{4}-[0-9]{2}-[0" +
-        "-9]{2}$R\004from\0223\n\002to\030\004 \001(\tB#\272H r\0362\034^[0-9]" +
-        "{4}-[0-9]{2}-[0-9]{2}$R\002to:E\272HB\032@\n\022data." +
-        "weather.range\022\024from \344\270\215\350\203\275\346\231\232\344\272\216 to\032\024thi" +
-        "s.from <= this.to\"j\n\025ResyncCalendarReque" +
-        "st\0221\n\017registration_id\030\001 \001(\tB\007\272H\004r\002\020\001R\017re" +
-        "gistration_id\022\036\n\004year\030\002 \001(\005B\n\272H\007\032\005\030\264\020(\000R" +
-        "\004year\"j\n\024RefreshStatusRequest\0221\n\017registr" +
-        "ation_id\030\001 \001(\tB\007\272H\004r\002\020\001R\017registration_id" +
-        "\022\037\n\004days\030\002 \001(\005B\013\272H\010\032\0060\0000\0070\036R\004days\"\306\002\n\025Re" +
-        "freshStatusResponse\022(\n\017registration_id\030\001" +
-        " \001(\tR\017registration_id\022\030\n\007site_id\030\002 \001(\tR\007" +
-        "site_id\022\034\n\tsite_name\030\003 \001(\tR\tsite_name\022 \n" +
-        "\013ingest_mode\030\004 \001(\tR\013ingest_mode\022\024\n\005state" +
-        "\030\005 \001(\tR\005state\022$\n\rlast_point_at\030\006 \001(\tR\rla" +
-        "st_point_at\0227\n\005items\030\007 \003(\0132!.fusion.ai.p" +
-        "roto.data.QualityItemR\005items\0224\n\004gaps\030\010 \003" +
-        "(\0132 .fusion.ai.proto.data.QualityGapR\004ga" +
-        "ps\"\374\001\n\024BackfillPowerRequest\0221\n\017registrat" +
-        "ion_id\030\001 \001(\tB\007\272H\004r\002\020\001R\017registration_id\0227" +
-        "\n\004from\030\002 \001(\tB#\272H r\0362\034^[0-9]{4}-[0-9]{2}-" +
-        "[0-9]{2}$R\004from\0223\n\002to\030\003 \001(\tB#\272H r\0362\034^[0-" +
-        "9]{4}-[0-9]{2}-[0-9]{2}$R\002to:C\272H@\032>\n\020dat" +
-        "a.power.range\022\024from \344\270\215\350\203\275\346\231\232\344\272\216 to\032\024thi" +
-        "s.from <= this.to\"+\n\021ActionJobResponse\022\026" +
-        "\n\006job_id\030\001 \001(\tR\006job_idB\273\001\n\030com.fusion.ai" +
-        ".proto.dataB\020DataMessageProtoP\001Z\031fusion." +
-        "ai.proto.data;data\242\002\004FAPD\252\002\024Fusion.Ai.Pr" +
-        "oto.Data\312\002\024Fusion\\Ai\\Proto\\Data\342\002 Fusion" +
-        "\\Ai\\Proto\\Data\\GPBMetadata\352\002\027Fusion::Ai:" +
-        ":Proto::Datab\006proto3"
+        "\030\005 \001(\tR\013ingest_mode\022 \n\013granularity\030\006 \003(\005" +
+        "R\013granularity\022\"\n\014history_days\030\007 \001(\005R\014his" +
+        "tory_days\022$\n\rlast_point_at\030\010 \001(\tR\rlast_p" +
+        "oint_at\022\024\n\005state\030\t \001(\tR\005state\0227\n\005items\030\n" +
+        " \003(\0132!.fusion.ai.proto.data.QualityItemR" +
+        "\005items\0224\n\004gaps\030\013 \003(\0132 .fusion.ai.proto.d" +
+        "ata.QualityGapR\004gaps\"\262\002\n\024ResyncWeatherRe" +
+        "quest\0221\n\017registration_id\030\001 \001(\tB\007\272H\004r\002\020\001R" +
+        "\017registration_id\0222\n\004item\030\002 \001(\tB\036\272H\033r\031R\nw" +
+        "eather_fcR\013weather_obsR\004item\0227\n\004from\030\003 \001" +
+        "(\tB#\272H r\0362\034^[0-9]{4}-[0-9]{2}-[0-9]{2}$R" +
+        "\004from\0223\n\002to\030\004 \001(\tB#\272H r\0362\034^[0-9]{4}-[0-9" +
+        "]{2}-[0-9]{2}$R\002to:E\272HB\032@\n\022data.weather." +
+        "range\022\024from \344\270\215\350\203\275\346\231\232\344\272\216 to\032\024this.from <" +
+        "= this.to\"j\n\025ResyncCalendarRequest\0221\n\017re" +
+        "gistration_id\030\001 \001(\tB\007\272H\004r\002\020\001R\017registrati" +
+        "on_id\022\036\n\004year\030\002 \001(\005B\n\272H\007\032\005\030\264\020(\000R\004year\"j\n" +
+        "\024RefreshStatusRequest\0221\n\017registration_id" +
+        "\030\001 \001(\tB\007\272H\004r\002\020\001R\017registration_id\022\037\n\004days" +
+        "\030\002 \001(\005B\013\272H\010\032\0060\0000\0070\036R\004days\"\306\002\n\025RefreshSta" +
+        "tusResponse\022(\n\017registration_id\030\001 \001(\tR\017re" +
+        "gistration_id\022\030\n\007site_id\030\002 \001(\tR\007site_id\022" +
+        "\034\n\tsite_name\030\003 \001(\tR\tsite_name\022 \n\013ingest_" +
+        "mode\030\004 \001(\tR\013ingest_mode\022\024\n\005state\030\005 \001(\tR\005" +
+        "state\022$\n\rlast_point_at\030\006 \001(\tR\rlast_point" +
+        "_at\0227\n\005items\030\007 \003(\0132!.fusion.ai.proto.dat" +
+        "a.QualityItemR\005items\0224\n\004gaps\030\010 \003(\0132 .fus" +
+        "ion.ai.proto.data.QualityGapR\004gaps\"\374\001\n\024B" +
+        "ackfillPowerRequest\0221\n\017registration_id\030\001" +
+        " \001(\tB\007\272H\004r\002\020\001R\017registration_id\0227\n\004from\030\002" +
+        " \001(\tB#\272H r\0362\034^[0-9]{4}-[0-9]{2}-[0-9]{2}" +
+        "$R\004from\0223\n\002to\030\003 \001(\tB#\272H r\0362\034^[0-9]{4}-[0" +
+        "-9]{2}-[0-9]{2}$R\002to:C\272H@\032>\n\020data.power." +
+        "range\022\024from \344\270\215\350\203\275\346\231\232\344\272\216 to\032\024this.from <" +
+        "= this.to\"+\n\021ActionJobResponse\022\026\n\006job_id" +
+        "\030\001 \001(\tR\006job_idB\273\001\n\030com.fusion.ai.proto.d" +
+        "ataB\020DataMessageProtoP\001Z\031fusion.ai.proto" +
+        ".data;data\242\002\004FAPD\252\002\024Fusion.Ai.Proto.Data" +
+        "\312\002\024Fusion\\Ai\\Proto\\Data\342\002 Fusion\\Ai\\Prot" +
+        "o\\Data\\GPBMetadata\352\002\027Fusion::Ai::Proto::" +
+        "Datab\006proto3"
       };
       descriptor = com.google.protobuf.Descriptors.FileDescriptor
         .internalBuildGeneratedFileFrom(descriptorData,
@@ -287,7 +287,7 @@ public final class DataMessageProto extends com.google.protobuf.GeneratedFile {
     internal_static_fusion_ai_proto_data_GetQualityResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_data_GetQualityResponse_descriptor,
-        new java.lang.String[] { "RegistrationId", "SiteId", "SiteName", "ModuleId", "IngestMode", "GranularityMin", "HistoryDays", "LastPointAt", "State", "Items", "Gaps", });
+        new java.lang.String[] { "RegistrationId", "SiteId", "SiteName", "ModuleId", "IngestMode", "Granularity", "HistoryDays", "LastPointAt", "State", "Items", "Gaps", });
     internal_static_fusion_ai_proto_data_ResyncWeatherRequest_descriptor =
       getDescriptor().getMessageType(11);
     internal_static_fusion_ai_proto_data_ResyncWeatherRequest_fieldAccessorTable = new

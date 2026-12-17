@@ -3572,6 +3572,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetDatasetResponse final : public :
 
   // accessors -------------------------------------------------------
   enum : int {
+    kGranularityFieldNumber = 3,
     kFilesFieldNumber = 5,
     kCoverageFieldNumber = 6,
     kSitesWithGapFieldNumber = 7,
@@ -3580,8 +3581,16 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetDatasetResponse final : public :
     kSchemaFieldNumber = 2,
     kErrorMessageFieldNumber = 4,
     kDatasetFieldNumber = 1,
-    kGranularityMinFieldNumber = 3,
   };
+  // repeated int32 granularity = 3 [json_name = "granularity"];
+  [[nodiscard]] int granularity_size() const;
+  void clear_granularity() ;
+  [[nodiscard]] ::int32_t granularity(int index) const;
+  void set_granularity(int index, ::int32_t value);
+  void add_granularity(::int32_t value);
+  [[nodiscard]] const ::google::protobuf::RepeatedField<::int32_t>& granularity()
+      const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_granularity();
   // repeated .fusion.ai.proto.dataset.DatasetFile files = 5 [json_name = "files"];
   [[nodiscard]] int files_size() const;
   void clear_files() ;
@@ -3663,10 +3672,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetDatasetResponse final : public :
   void set_allocated_dataset(::fusion::ai::proto::dataset::DatasetRow* PROTOBUF_NULLABLE value);
   void unsafe_arena_set_allocated_dataset(::fusion::ai::proto::dataset::DatasetRow* PROTOBUF_NULLABLE value);
   ::fusion::ai::proto::dataset::DatasetRow* PROTOBUF_NULLABLE unsafe_arena_release_dataset();
-  // int32 granularity_min = 3 [json_name = "granularity_min"];
-  void clear_granularity_min() ;
-  [[nodiscard]] ::int32_t granularity_min() const;
-  void set_granularity_min(::int32_t value);
   // @@protoc_insertion_point(class_scope:fusion.ai.proto.dataset.GetDatasetResponse)
  private:
   class _Internal;
@@ -3683,6 +3688,10 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetDatasetResponse final : public :
   using InternalArenaConstructable_ = void;
   using DestructorSkippable_ = void;
 
+  // repeated int32 granularity = 3 [json_name = "granularity"];
+  int _internal_granularity_size() const;
+  const ::google::protobuf::RepeatedField<::int32_t>& _internal_granularity() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_granularity();
   // repeated .fusion.ai.proto.dataset.DatasetFile files = 5 [json_name = "files"];
   int _internal_files_size() const;
   const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::dataset::DatasetFile>& _internal_files() const;
@@ -3714,9 +3723,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetDatasetResponse final : public :
   // .fusion.ai.proto.dataset.DatasetRow dataset = 1 [json_name = "dataset"];
   const ::fusion::ai::proto::dataset::DatasetRow& _internal_dataset() const;
   ::fusion::ai::proto::dataset::DatasetRow* PROTOBUF_NONNULL _internal_mutable_dataset();
-  // int32 granularity_min = 3 [json_name = "granularity_min"];
-  ::int32_t _internal_granularity_min() const;
-  void _internal_set_granularity_min(::int32_t value);
 
   struct Impl_ {
     inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
@@ -3730,6 +3736,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetDatasetResponse final : public :
         const GetDatasetResponse& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedField<::int32_t> granularity_;
     ::google::protobuf::RepeatedPtrField< ::fusion::ai::proto::dataset::DatasetFile > files_;
     ::google::protobuf::RepeatedPtrField< ::fusion::ai::proto::dataset::ItemCoverage > coverage_;
     ::google::protobuf::RepeatedPtrField<::std::string> sites_with_gap_;
@@ -3738,7 +3745,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetDatasetResponse final : public :
     ::google::protobuf::internal::ArenaStringPtr schema_;
     ::google::protobuf::internal::ArenaStringPtr error_message_;
     ::fusion::ai::proto::dataset::DatasetRow* PROTOBUF_NULLABLE dataset_;
-    ::int32_t granularity_min_;
+    ::google::protobuf::internal::CachedSize _granularity_cached_byte_size_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -6536,14 +6543,14 @@ inline void DatasetModelRef::set_allocated_metric(::std::string* PROTOBUF_NULLAB
 
 // .fusion.ai.proto.dataset.DatasetRow dataset = 1 [json_name = "dataset"];
 inline bool GetDatasetResponse::has_dataset() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000100U);
   PROTOBUF_ASSUME(!value || _impl_.dataset_ != nullptr);
   return value;
 }
 inline void GetDatasetResponse::clear_dataset() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.dataset_ != nullptr) _impl_.dataset_->Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
 }
 inline const ::fusion::ai::proto::dataset::DatasetRow& GetDatasetResponse::_internal_dataset() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -6562,16 +6569,16 @@ inline void GetDatasetResponse::unsafe_arena_set_allocated_dataset(
   }
   _impl_.dataset_ = reinterpret_cast<::fusion::ai::proto::dataset::DatasetRow*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:fusion.ai.proto.dataset.GetDatasetResponse.dataset)
 }
 inline ::fusion::ai::proto::dataset::DatasetRow* PROTOBUF_NULLABLE GetDatasetResponse::release_dataset() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
   ::fusion::ai::proto::dataset::DatasetRow* released = _impl_.dataset_;
   _impl_.dataset_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -6591,7 +6598,7 @@ inline ::fusion::ai::proto::dataset::DatasetRow* PROTOBUF_NULLABLE GetDatasetRes
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.dataset.GetDatasetResponse.dataset)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
   ::fusion::ai::proto::dataset::DatasetRow* temp = _impl_.dataset_;
   _impl_.dataset_ = nullptr;
   return temp;
@@ -6606,7 +6613,7 @@ inline ::fusion::ai::proto::dataset::DatasetRow* PROTOBUF_NONNULL GetDatasetResp
 }
 inline ::fusion::ai::proto::dataset::DatasetRow* PROTOBUF_NONNULL GetDatasetResponse::mutable_dataset()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   ::fusion::ai::proto::dataset::DatasetRow* _msg = _internal_mutable_dataset();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.dataset.GetDatasetResponse.dataset)
   return _msg;
@@ -6623,9 +6630,9 @@ inline void GetDatasetResponse::set_allocated_dataset(::fusion::ai::proto::datas
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
   }
 
   _impl_.dataset_ = reinterpret_cast<::fusion::ai::proto::dataset::DatasetRow*>(value);
@@ -6636,7 +6643,7 @@ inline void GetDatasetResponse::set_allocated_dataset(::fusion::ai::proto::datas
 inline void GetDatasetResponse::clear_schema() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.schema_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
 }
 inline const ::std::string& GetDatasetResponse::schema() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6646,13 +6653,13 @@ inline const ::std::string& GetDatasetResponse::schema() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetDatasetResponse::set_schema(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   _impl_.schema_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.dataset.GetDatasetResponse.schema)
 }
 inline ::std::string* PROTOBUF_NONNULL GetDatasetResponse::mutable_schema()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::std::string* _s = _internal_mutable_schema();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.dataset.GetDatasetResponse.schema)
   return _s;
@@ -6672,10 +6679,10 @@ inline ::std::string* PROTOBUF_NONNULL GetDatasetResponse::_internal_mutable_sch
 inline ::std::string* PROTOBUF_NULLABLE GetDatasetResponse::release_schema() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.dataset.GetDatasetResponse.schema)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000020U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000040U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   auto* released = _impl_.schema_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.schema_.Set("", *this);
@@ -6685,9 +6692,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetDatasetResponse::release_schema() {
 inline void GetDatasetResponse::set_allocated_schema(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   }
   _impl_.schema_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.schema_.IsDefault()) {
@@ -6696,35 +6703,62 @@ inline void GetDatasetResponse::set_allocated_schema(::std::string* PROTOBUF_NUL
   // @@protoc_insertion_point(field_set_allocated:fusion.ai.proto.dataset.GetDatasetResponse.schema)
 }
 
-// int32 granularity_min = 3 [json_name = "granularity_min"];
-inline void GetDatasetResponse::clear_granularity_min() {
+// repeated int32 granularity = 3 [json_name = "granularity"];
+inline int GetDatasetResponse::_internal_granularity_size() const {
+  return static_cast<int>(_internal_granularity().size());
+}
+inline int GetDatasetResponse::granularity_size() const {
+  return _internal_granularity_size();
+}
+inline void GetDatasetResponse::clear_granularity() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.granularity_min_ = 0;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  _impl_.granularity_.Clear();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
 }
-inline ::int32_t GetDatasetResponse::granularity_min() const {
-  // @@protoc_insertion_point(field_get:fusion.ai.proto.dataset.GetDatasetResponse.granularity_min)
-  return _internal_granularity_min();
+inline ::int32_t GetDatasetResponse::granularity(int index) const {
+  // @@protoc_insertion_point(field_get:fusion.ai.proto.dataset.GetDatasetResponse.granularity)
+  return _internal_granularity().Get(index);
 }
-inline void GetDatasetResponse::set_granularity_min(::int32_t value) {
-  _internal_set_granularity_min(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
-  // @@protoc_insertion_point(field_set:fusion.ai.proto.dataset.GetDatasetResponse.granularity_min)
+inline void GetDatasetResponse::set_granularity(int index, ::int32_t value) {
+  _internal_mutable_granularity()->Set(index, value);
+  // @@protoc_insertion_point(field_set:fusion.ai.proto.dataset.GetDatasetResponse.granularity)
 }
-inline ::int32_t GetDatasetResponse::_internal_granularity_min() const {
+inline void GetDatasetResponse::add_granularity(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_granularity()
+      ->InternalAddWithArena<const ::google::protobuf::MessageLite*>(
+          internal_visibility(), this, value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:fusion.ai.proto.dataset.GetDatasetResponse.granularity)
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>& GetDatasetResponse::granularity() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:fusion.ai.proto.dataset.GetDatasetResponse.granularity)
+  return _internal_granularity();
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL GetDatasetResponse::mutable_granularity()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.dataset.GetDatasetResponse.granularity)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_granularity();
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>&
+GetDatasetResponse::_internal_granularity() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.granularity_min_;
+  return _impl_.granularity_;
 }
-inline void GetDatasetResponse::_internal_set_granularity_min(::int32_t value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.granularity_min_ = value;
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL
+GetDatasetResponse::_internal_mutable_granularity() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.granularity_;
 }
 
 // string error_message = 4 [json_name = "error_message"];
 inline void GetDatasetResponse::clear_error_message() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.error_message_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
 }
 inline const ::std::string& GetDatasetResponse::error_message() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6734,13 +6768,13 @@ inline const ::std::string& GetDatasetResponse::error_message() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetDatasetResponse::set_error_message(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   _impl_.error_message_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.dataset.GetDatasetResponse.error_message)
 }
 inline ::std::string* PROTOBUF_NONNULL GetDatasetResponse::mutable_error_message()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   ::std::string* _s = _internal_mutable_error_message();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.dataset.GetDatasetResponse.error_message)
   return _s;
@@ -6760,10 +6794,10 @@ inline ::std::string* PROTOBUF_NONNULL GetDatasetResponse::_internal_mutable_err
 inline ::std::string* PROTOBUF_NULLABLE GetDatasetResponse::release_error_message() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.dataset.GetDatasetResponse.error_message)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000040U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000080U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
   auto* released = _impl_.error_message_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.error_message_.Set("", *this);
@@ -6773,9 +6807,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetDatasetResponse::release_error_messag
 inline void GetDatasetResponse::set_allocated_error_message(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
   }
   _impl_.error_message_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.error_message_.IsDefault()) {
@@ -6794,7 +6828,7 @@ inline int GetDatasetResponse::files_size() const {
 inline void GetDatasetResponse::clear_files() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.files_.Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
 }
 inline const ::fusion::ai::proto::dataset::DatasetFile& GetDatasetResponse::files(int index) const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6812,7 +6846,7 @@ inline ::fusion::ai::proto::dataset::DatasetFile* PROTOBUF_NONNULL GetDatasetRes
   ::fusion::ai::proto::dataset::DatasetFile* _add =
       _internal_mutable_files()->InternalAddWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), GetArena());
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   // @@protoc_insertion_point(field_add:fusion.ai.proto.dataset.GetDatasetResponse.files)
   return _add;
 }
@@ -6823,7 +6857,7 @@ inline const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::dataset::
 }
 inline ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::dataset::DatasetFile>* PROTOBUF_NONNULL
 GetDatasetResponse::mutable_files() ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.dataset.GetDatasetResponse.files)
   ::google::protobuf::internal::TSanWrite(&_impl_);
   return _internal_mutable_files();
@@ -6849,7 +6883,7 @@ inline int GetDatasetResponse::coverage_size() const {
 inline void GetDatasetResponse::clear_coverage() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.coverage_.Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
 }
 inline const ::fusion::ai::proto::dataset::ItemCoverage& GetDatasetResponse::coverage(int index) const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6867,7 +6901,7 @@ inline ::fusion::ai::proto::dataset::ItemCoverage* PROTOBUF_NONNULL GetDatasetRe
   ::fusion::ai::proto::dataset::ItemCoverage* _add =
       _internal_mutable_coverage()->InternalAddWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), GetArena());
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   // @@protoc_insertion_point(field_add:fusion.ai.proto.dataset.GetDatasetResponse.coverage)
   return _add;
 }
@@ -6878,7 +6912,7 @@ inline const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::dataset::
 }
 inline ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::dataset::ItemCoverage>* PROTOBUF_NONNULL
 GetDatasetResponse::mutable_coverage() ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.dataset.GetDatasetResponse.coverage)
   ::google::protobuf::internal::TSanWrite(&_impl_);
   return _internal_mutable_coverage();
@@ -6904,7 +6938,7 @@ inline int GetDatasetResponse::sites_with_gap_size() const {
 inline void GetDatasetResponse::clear_sites_with_gap() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.sites_with_gap_.Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
 }
 inline ::std::string* PROTOBUF_NONNULL GetDatasetResponse::add_sites_with_gap()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6912,7 +6946,7 @@ inline ::std::string* PROTOBUF_NONNULL GetDatasetResponse::add_sites_with_gap()
   ::std::string* _s =
       _internal_mutable_sites_with_gap()->InternalAddWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), GetArena());
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   // @@protoc_insertion_point(field_add_mutable:fusion.ai.proto.dataset.GetDatasetResponse.sites_with_gap)
   return _s;
 }
@@ -6940,7 +6974,7 @@ inline void GetDatasetResponse::add_sites_with_gap(Arg_&& value, Args_... args) 
       ::google::protobuf::MessageLite::internal_visibility(), GetArena(),
       *_internal_mutable_sites_with_gap(), ::std::forward<Arg_>(value),
       args... );
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   // @@protoc_insertion_point(field_add:fusion.ai.proto.dataset.GetDatasetResponse.sites_with_gap)
 }
 inline const ::google::protobuf::RepeatedPtrField<::std::string>& GetDatasetResponse::sites_with_gap()
@@ -6950,7 +6984,7 @@ inline const ::google::protobuf::RepeatedPtrField<::std::string>& GetDatasetResp
 }
 inline ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL
 GetDatasetResponse::mutable_sites_with_gap() ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.dataset.GetDatasetResponse.sites_with_gap)
   ::google::protobuf::internal::TSanWrite(&_impl_);
   return _internal_mutable_sites_with_gap();
@@ -6976,7 +7010,7 @@ inline int GetDatasetResponse::excluded_sites_size() const {
 inline void GetDatasetResponse::clear_excluded_sites() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.excluded_sites_.Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
 }
 inline const ::fusion::ai::proto::dataset::ExcludedSite& GetDatasetResponse::excluded_sites(int index) const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6994,7 +7028,7 @@ inline ::fusion::ai::proto::dataset::ExcludedSite* PROTOBUF_NONNULL GetDatasetRe
   ::fusion::ai::proto::dataset::ExcludedSite* _add =
       _internal_mutable_excluded_sites()->InternalAddWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), GetArena());
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   // @@protoc_insertion_point(field_add:fusion.ai.proto.dataset.GetDatasetResponse.excluded_sites)
   return _add;
 }
@@ -7005,7 +7039,7 @@ inline const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::dataset::
 }
 inline ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::dataset::ExcludedSite>* PROTOBUF_NONNULL
 GetDatasetResponse::mutable_excluded_sites() ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.dataset.GetDatasetResponse.excluded_sites)
   ::google::protobuf::internal::TSanWrite(&_impl_);
   return _internal_mutable_excluded_sites();
@@ -7031,7 +7065,7 @@ inline int GetDatasetResponse::models_size() const {
 inline void GetDatasetResponse::clear_models() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.models_.Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
 }
 inline const ::fusion::ai::proto::dataset::DatasetModelRef& GetDatasetResponse::models(int index) const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -7049,7 +7083,7 @@ inline ::fusion::ai::proto::dataset::DatasetModelRef* PROTOBUF_NONNULL GetDatase
   ::fusion::ai::proto::dataset::DatasetModelRef* _add =
       _internal_mutable_models()->InternalAddWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), GetArena());
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   // @@protoc_insertion_point(field_add:fusion.ai.proto.dataset.GetDatasetResponse.models)
   return _add;
 }
@@ -7060,7 +7094,7 @@ inline const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::dataset::
 }
 inline ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::dataset::DatasetModelRef>* PROTOBUF_NONNULL
 GetDatasetResponse::mutable_models() ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.dataset.GetDatasetResponse.models)
   ::google::protobuf::internal::TSanWrite(&_impl_);
   return _internal_mutable_models();

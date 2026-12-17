@@ -258,101 +258,101 @@ constexpr SiteRow::ParseTableT_ SiteRow::_Internal::GenerateParseTable(const ::_
       {::_pbi::TcParser::MiniParse, {}},
       // string registration_id = 1 [json_name = "registration_id"];
       {::_pbi::TcParser::FastUS1,
-       {10, 0, 0,
+       {10, 2, 0,
         PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.registration_id_)}},
       // string site_id = 2 [json_name = "site_id"];
       {::_pbi::TcParser::FastUS1,
-       {18, 1, 0,
+       {18, 3, 0,
         PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.site_id_)}},
       // string site_name = 3 [json_name = "site_name"];
       {::_pbi::TcParser::FastUS1,
-       {26, 2, 0,
+       {26, 4, 0,
         PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.site_name_)}},
-      // string module_id = 4 [json_name = "module_id"];
-      {::_pbi::TcParser::FastUS1,
-       {34, 3, 0,
-        PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.module_id_)}},
+      // repeated string module_ids = 4 [json_name = "module_ids"];
+      {::_pbi::TcParser::FastUR1,
+       {34, 0, 0,
+        PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.module_ids_)}},
       // string timezone = 5 [json_name = "timezone"];
       {::_pbi::TcParser::FastUS1,
-       {42, 4, 0,
+       {42, 5, 0,
         PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.timezone_)}},
       // string region_code = 6 [json_name = "region_code"];
       {::_pbi::TcParser::FastUS1,
-       {50, 5, 0,
+       {50, 6, 0,
         PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.region_code_)}},
       // string ingest_mode = 7 [json_name = "ingest_mode"];
       {::_pbi::TcParser::FastUS1,
-       {58, 6, 0,
+       {58, 7, 0,
         PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.ingest_mode_)}},
       // string status = 8 [json_name = "status"];
       {::_pbi::TcParser::FastUS1,
-       {66, 7, 0,
+       {66, 8, 0,
         PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.status_)}},
-      // int32 granularity_min = 9 [json_name = "granularity_min"];
-      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(SiteRow, _impl_.granularity_min_), 9>(),
-       {72, 9, 0,
-        PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.granularity_min_)}},
+      // repeated int32 granularity = 9 [json_name = "granularity"];
+      {::_pbi::TcParser::FastV32P1,
+       {74, 1, 0,
+        PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.granularity_)}},
       // int32 history_days = 10 [json_name = "history_days"];
-      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(SiteRow, _impl_.history_days_), 10>(),
-       {80, 10, 0,
+      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(SiteRow, _impl_.history_days_), 13>(),
+       {80, 13, 0,
         PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.history_days_)}},
       // int64 params_revision = 11 [json_name = "params_revision"];
-      {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(SiteRow, _impl_.params_revision_), 11>(),
-       {88, 11, 0,
+      {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(SiteRow, _impl_.params_revision_), 10>(),
+       {88, 10, 0,
         PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.params_revision_)}},
       // string last_point_at = 12 [json_name = "last_point_at"];
       {::_pbi::TcParser::FastUS1,
-       {98, 8, 0,
+       {98, 9, 0,
         PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.last_point_at_)}},
       // double latitude = 13 [json_name = "latitude"];
       {::_pbi::TcParser::FastF64S1,
-       {105, 12, 0,
+       {105, 11, 0,
         PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.latitude_)}},
       // double longitude = 14 [json_name = "longitude"];
       {::_pbi::TcParser::FastF64S1,
-       {113, 13, 0,
+       {113, 12, 0,
         PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.longitude_)}},
       {::_pbi::TcParser::MiniParse, {}},
     }}, {{
       65535, 65535
     }}, {{
       // string registration_id = 1 [json_name = "registration_id"];
-      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.registration_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.registration_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string site_id = 2 [json_name = "site_id"];
-      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.site_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.site_id_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string site_name = 3 [json_name = "site_name"];
-      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.site_name_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // string module_id = 4 [json_name = "module_id"];
-      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.module_id_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.site_name_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // repeated string module_ids = 4 [json_name = "module_ids"];
+      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.module_ids_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
       // string timezone = 5 [json_name = "timezone"];
-      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.timezone_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.timezone_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string region_code = 6 [json_name = "region_code"];
-      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.region_code_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.region_code_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string ingest_mode = 7 [json_name = "ingest_mode"];
-      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.ingest_mode_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.ingest_mode_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string status = 8 [json_name = "status"];
-      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.status_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // int32 granularity_min = 9 [json_name = "granularity_min"];
-      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.granularity_min_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.status_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // repeated int32 granularity = 9 [json_name = "granularity"];
+      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.granularity_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
       // int32 history_days = 10 [json_name = "history_days"];
-      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.history_days_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.history_days_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
       // int64 params_revision = 11 [json_name = "params_revision"];
-      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.params_revision_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
+      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.params_revision_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
       // string last_point_at = 12 [json_name = "last_point_at"];
-      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.last_point_at_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.last_point_at_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // double latitude = 13 [json_name = "latitude"];
-      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.latitude_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
+      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.latitude_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
       // double longitude = 14 [json_name = "longitude"];
-      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.longitude_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
+      {PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.longitude_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
     }},
     // no aux_entries
     {{
-      "\34\17\7\11\11\10\13\13\6\0\0\0\15\0\0\0"
+      "\34\17\7\11\12\10\13\13\6\0\0\0\15\0\0\0"
       "fusion.ai.proto.site.SiteRow"
       "registration_id"
       "site_id"
       "site_name"
-      "module_id"
+      "module_ids"
       "timezone"
       "region_code"
       "ingest_mode"
@@ -366,16 +366,23 @@ constexpr SiteRow::ParseTableT_ SiteRow::_Internal::GenerateParseTable(const ::_
 inline constexpr SiteRow::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     ::_pbi::ConstantInitialized) noexcept
-      : registration_id_(
+      : module_ids_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::site::SiteRow,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.module_ids_)>()
+         }
+        ,
+        granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::site::SiteRow,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.granularity_)>()
+         }
+        ,
+        registration_id_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         site_id_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         site_name_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        module_id_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         timezone_(
@@ -393,11 +400,10 @@ inline constexpr SiteRow::Impl_::Impl_(
         last_point_at_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
-        granularity_min_{0},
-        history_days_{0},
         params_revision_{::int64_t{0}},
         latitude_{0.},
-        longitude_{0.} {}
+        longitude_{0.},
+        history_days_{0} {}
 
 template <typename>
 constexpr SiteRow::SiteRow(::_pbi::ConstantInitialized,
@@ -1195,119 +1201,144 @@ constexpr UpdateSiteRequest::ParseTableT_ UpdateSiteRequest::_Internal::Generate
     {
       PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_._has_bits_),
       0, // no _extensions_
-      17, 120,  // max_field_number, fast_idx_mask
+      18, 248,  // max_field_number, fast_idx_mask
       offsetof(ParseTableT_, field_lookup_table),
-      4294839296,  // skipmap
+      4294708224,  // skipmap
       offsetof(ParseTableT_, field_entries),
-      15,  // num_field_entries
+      16,  // num_field_entries
       1,  // num_aux_entries
       offsetof(ParseTableT_, aux_entries),
       class_data,
       nullptr,  // post_loop_handler
       ::_pbi::TcParser::MpUnknownFields,  // fallback
     }, {{
-      // optional double transformer_kva = 16 [json_name = "transformer_kva", (.buf.validate.field) = {
-      {::_pbi::TcParser::FastF64S2,
-       {385, 13, 0,
-        PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.transformer_kva_)}},
+      {::_pbi::TcParser::MiniParse, {}},
       // string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {10, 1, 0,
+       {10, 2, 0,
         PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.registration_id_)}},
       // optional string site_name = 2 [json_name = "site_name", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {18, 2, 0,
+       {18, 3, 0,
         PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.site_name_)}},
       // optional string timezone = 3 [json_name = "timezone", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {26, 3, 0,
+       {26, 4, 0,
         PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.timezone_)}},
       // optional double longitude = 4 [json_name = "longitude", (.buf.validate.field) = {
       {::_pbi::TcParser::FastF64S1,
-       {33, 6, 0,
+       {33, 7, 0,
         PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.longitude_)}},
       // optional double latitude = 5 [json_name = "latitude", (.buf.validate.field) = {
       {::_pbi::TcParser::FastF64S1,
-       {41, 7, 0,
+       {41, 8, 0,
         PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.latitude_)}},
       // optional double tilt_deg = 6 [json_name = "tilt_deg", (.buf.validate.field) = {
       {::_pbi::TcParser::FastF64S1,
-       {49, 8, 0,
+       {49, 9, 0,
         PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.tilt_deg_)}},
       // optional double azimuth_deg = 7 [json_name = "azimuth_deg", (.buf.validate.field) = {
       {::_pbi::TcParser::FastF64S1,
-       {57, 9, 0,
+       {57, 10, 0,
         PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.azimuth_deg_)}},
       // optional double rated_p = 8 [json_name = "rated_p", (.buf.validate.field) = {
       {::_pbi::TcParser::FastF64S1,
-       {65, 10, 0,
+       {65, 11, 0,
         PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.rated_p_)}},
       // repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = {
       {::_pbi::TcParser::FastV32P1,
        {74, 0, 0,
         PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.granularity_)}},
       // optional int32 data_source = 10 [json_name = "data_source", (.buf.validate.field) = {
-      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(UpdateSiteRequest, _impl_.data_source_), 11>(),
-       {80, 11, 0,
+      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(UpdateSiteRequest, _impl_.data_source_), 12>(),
+       {80, 12, 0,
         PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.data_source_)}},
       {::_pbi::TcParser::MiniParse, {}},
       {::_pbi::TcParser::MiniParse, {}},
       // optional int32 hisdays = 13 [json_name = "hisdays", (.buf.validate.field) = {
-      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(UpdateSiteRequest, _impl_.hisdays_), 12>(),
-       {104, 12, 0,
+      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(UpdateSiteRequest, _impl_.hisdays_), 13>(),
+       {104, 13, 0,
         PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.hisdays_)}},
       // optional string region_code = 14 [json_name = "region_code", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {114, 4, 0,
+       {114, 5, 0,
         PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.region_code_)}},
       // .fusion.ai.proto.site.PullConfig pull_config = 15 [json_name = "pull_config"];
       {::_pbi::TcParser::FastMcS1,
-       {122, 5, 0,
+       {122, 6, 0,
         PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.pull_config_)}},
+      // optional double transformer_kva = 16 [json_name = "transformer_kva", (.buf.validate.field) = {
+      {::_pbi::TcParser::FastF64S2,
+       {385, 14, 0,
+        PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.transformer_kva_)}},
+      // optional int64 expected_revision = 17 [json_name = "expected_revision", (.buf.validate.field) = {
+      {::_pbi::TcParser::FastV64S2,
+       {392, 15, 0,
+        PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.expected_revision_)}},
+      // repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = {
+      {::_pbi::TcParser::FastUR2,
+       {402, 1, 0,
+        PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.service_type_)}},
+      {::_pbi::TcParser::MiniParse, {}},
+      {::_pbi::TcParser::MiniParse, {}},
+      {::_pbi::TcParser::MiniParse, {}},
+      {::_pbi::TcParser::MiniParse, {}},
+      {::_pbi::TcParser::MiniParse, {}},
+      {::_pbi::TcParser::MiniParse, {}},
+      {::_pbi::TcParser::MiniParse, {}},
+      {::_pbi::TcParser::MiniParse, {}},
+      {::_pbi::TcParser::MiniParse, {}},
+      {::_pbi::TcParser::MiniParse, {}},
+      {::_pbi::TcParser::MiniParse, {}},
+      {::_pbi::TcParser::MiniParse, {}},
+      {::_pbi::TcParser::MiniParse, {}},
     }}, {{
       65535, 65535
     }}, {{
       // string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.registration_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.registration_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // optional string site_name = 2 [json_name = "site_name", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.site_name_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.site_name_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // optional string timezone = 3 [json_name = "timezone", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.timezone_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.timezone_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // optional double longitude = 4 [json_name = "longitude", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.longitude_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
+      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.longitude_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
       // optional double latitude = 5 [json_name = "latitude", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.latitude_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
+      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.latitude_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
       // optional double tilt_deg = 6 [json_name = "tilt_deg", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.tilt_deg_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
+      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.tilt_deg_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
       // optional double azimuth_deg = 7 [json_name = "azimuth_deg", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.azimuth_deg_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
+      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.azimuth_deg_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
       // optional double rated_p = 8 [json_name = "rated_p", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.rated_p_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
+      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.rated_p_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
       // repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = {
       {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.granularity_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
       // optional int32 data_source = 10 [json_name = "data_source", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.data_source_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.data_source_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
       // optional int32 hisdays = 13 [json_name = "hisdays", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.hisdays_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.hisdays_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
       // optional string region_code = 14 [json_name = "region_code", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.region_code_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.region_code_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // .fusion.ai.proto.site.PullConfig pull_config = 15 [json_name = "pull_config"];
-      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.pull_config_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvClassData)},
+      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.pull_config_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvClassData)},
       // optional double transformer_kva = 16 [json_name = "transformer_kva", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.transformer_kva_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
+      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.transformer_kva_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
       // optional int64 expected_revision = 17 [json_name = "expected_revision", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.expected_revision_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
+      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.expected_revision_), _Internal::kHasBitsOffset + 15, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
+      // repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = {
+      {PROTOBUF_FIELD_OFFSET(UpdateSiteRequest, _impl_.service_type_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
     }},
     {{
         {::_pbi::FieldAuxClassData(), &::fusion::ai::proto::site::PullConfig_globals_},
     }},
     {{
-      "\46\17\11\10\0\0\0\0\0\0\0\0\13\0\0\0"
+      "\46\17\11\10\0\0\0\0\0\0\0\0\13\0\0\0\14\0\0\0\0\0\0\0"
       "fusion.ai.proto.site.UpdateSiteRequest"
       "registration_id"
       "site_name"
       "timezone"
       "region_code"
+      "service_type"
     }},
   };
 }
@@ -1319,6 +1350,11 @@ inline constexpr UpdateSiteRequest::Impl_::Impl_(
       : granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
             ::fusion::ai::proto::site::UpdateSiteRequest,
             PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::UpdateSiteRequest, _impl_.granularity_)>()
+         }
+        ,
+        service_type_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::site::UpdateSiteRequest,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::UpdateSiteRequest, _impl_.service_type_)>()
          }
         ,
         registration_id_(
@@ -1566,10 +1602,10 @@ constexpr GetSiteResponse::ParseTableT_ GetSiteResponse::_Internal::GeneratePars
       {::_pbi::TcParser::FastMcS1,
        {10, 3, 0,
         PROTOBUF_FIELD_OFFSET(GetSiteResponse, _impl_.site_)}},
-      // string schema = 2 [json_name = "schema"];
-      {::_pbi::TcParser::FastUS1,
+      // repeated string schemas = 2 [json_name = "schemas"];
+      {::_pbi::TcParser::FastUR1,
        {18, 0, 0,
-        PROTOBUF_FIELD_OFFSET(GetSiteResponse, _impl_.schema_)}},
+        PROTOBUF_FIELD_OFFSET(GetSiteResponse, _impl_.schemas_)}},
       // map<string, double> params = 3 [json_name = "params"];
       {::_pbi::TcParser::FastMiniParse1,
        {26, ::uint8_t{7},
@@ -1594,8 +1630,8 @@ constexpr GetSiteResponse::ParseTableT_ GetSiteResponse::_Internal::GeneratePars
     }}, {{
       // .fusion.ai.proto.site.SiteRow site = 1 [json_name = "site"];
       {PROTOBUF_FIELD_OFFSET(GetSiteResponse, _impl_.site_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvClassData)},
-      // string schema = 2 [json_name = "schema"];
-      {PROTOBUF_FIELD_OFFSET(GetSiteResponse, _impl_.schema_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // repeated string schemas = 2 [json_name = "schemas"];
+      {PROTOBUF_FIELD_OFFSET(GetSiteResponse, _impl_.schemas_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
       // map<string, double> params = 3 [json_name = "params"];
       {PROTOBUF_FIELD_OFFSET(GetSiteResponse, _impl_.params_), _Internal::kHasBitsOffset + 5, 2, (0 | ::_fl::kFcRepeated | ::_fl::kMap)},
       // .fusion.ai.proto.site.PullConfig pull_config = 4 [json_name = "pull_config"];
@@ -1612,9 +1648,9 @@ constexpr GetSiteResponse::ParseTableT_ GetSiteResponse::_Internal::GeneratePars
             1, 0, 9, 1, 0)},
     }},
     {{
-      "\44\0\6\6\0\12\12\0"
+      "\44\0\7\6\0\12\12\0"
       "fusion.ai.proto.site.GetSiteResponse"
-      "schema"
+      "schemas"
       "params"
       "created_at"
       "updated_at"
@@ -1626,9 +1662,11 @@ constexpr GetSiteResponse::ParseTableT_ GetSiteResponse::_Internal::GeneratePars
 inline constexpr GetSiteResponse::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     ::_pbi::ConstantInitialized) noexcept
-      : schema_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
+      : schemas_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::site::GetSiteResponse,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::GetSiteResponse, _impl_.schemas_)>()
+         }
+        ,
         created_at_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
@@ -1728,9 +1766,9 @@ constexpr CreateSiteRequest::ParseTableT_ CreateSiteRequest::_Internal::Generate
       ::_pbi::TcParser::MpUnknownFields,  // fallback
     }, {{
       {::_pbi::TcParser::MiniParse, {}},
-      // string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {
-      {::_pbi::TcParser::FastUS1,
-       {10, 1, 0,
+      // repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {
+      {::_pbi::TcParser::FastUR1,
+       {10, 0, 0,
         PROTOBUF_FIELD_OFFSET(CreateSiteRequest, _impl_.service_type_)}},
       // string site_id = 2 [json_name = "site_id", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
@@ -1766,7 +1804,7 @@ constexpr CreateSiteRequest::ParseTableT_ CreateSiteRequest::_Internal::Generate
         PROTOBUF_FIELD_OFFSET(CreateSiteRequest, _impl_.rated_p_)}},
       // repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = {
       {::_pbi::TcParser::FastV32P1,
-       {82, 0, 0,
+       {82, 1, 0,
         PROTOBUF_FIELD_OFFSET(CreateSiteRequest, _impl_.granularity_)}},
       // int32 data_source = 11 [json_name = "data_source", (.buf.validate.field) = {
       {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(CreateSiteRequest, _impl_.data_source_), 12>(),
@@ -1782,8 +1820,8 @@ constexpr CreateSiteRequest::ParseTableT_ CreateSiteRequest::_Internal::Generate
     }}, {{
       65535, 65535
     }}, {{
-      // string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(CreateSiteRequest, _impl_.service_type_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {
+      {PROTOBUF_FIELD_OFFSET(CreateSiteRequest, _impl_.service_type_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
       // string site_id = 2 [json_name = "site_id", (.buf.validate.field) = {
       {PROTOBUF_FIELD_OFFSET(CreateSiteRequest, _impl_.site_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string site_name = 3 [json_name = "site_name", (.buf.validate.field) = {
@@ -1801,7 +1839,7 @@ constexpr CreateSiteRequest::ParseTableT_ CreateSiteRequest::_Internal::Generate
       // optional double rated_p = 9 [json_name = "rated_p", (.buf.validate.field) = {
       {PROTOBUF_FIELD_OFFSET(CreateSiteRequest, _impl_.rated_p_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
       // repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(CreateSiteRequest, _impl_.granularity_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
+      {PROTOBUF_FIELD_OFFSET(CreateSiteRequest, _impl_.granularity_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
       // int32 data_source = 11 [json_name = "data_source", (.buf.validate.field) = {
       {PROTOBUF_FIELD_OFFSET(CreateSiteRequest, _impl_.data_source_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
       // optional int32 hisdays = 14 [json_name = "hisdays", (.buf.validate.field) = {
@@ -1832,14 +1870,16 @@ constexpr CreateSiteRequest::ParseTableT_ CreateSiteRequest::_Internal::Generate
 inline constexpr CreateSiteRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     ::_pbi::ConstantInitialized) noexcept
-      : granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+      : service_type_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::site::CreateSiteRequest,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::CreateSiteRequest, _impl_.service_type_)>()
+         }
+        ,
+        granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
             ::fusion::ai::proto::site::CreateSiteRequest,
             PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::CreateSiteRequest, _impl_.granularity_)>()
          }
         ,
-        service_type_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
         site_id_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
@@ -1954,7 +1994,7 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::CreateSiteRequest, _impl_.region_code_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::CreateSiteRequest, _impl_.pull_config_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::CreateSiteRequest, _impl_.transformer_kva_),
-        1,
+        0,
         2,
         3,
         4,
@@ -1963,7 +2003,7 @@ const ::uint32_t
         9,
         10,
         11,
-        0,
+        1,
         12,
         13,
         5,
@@ -1990,7 +2030,7 @@ const ::uint32_t
         6,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::UpdateSiteRequest, _impl_._has_bits_),
-        18, // hasbit index offset
+        19, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::UpdateSiteRequest, _impl_.registration_id_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::UpdateSiteRequest, _impl_.site_name_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::UpdateSiteRequest, _impl_.timezone_),
@@ -2006,21 +2046,23 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::UpdateSiteRequest, _impl_.pull_config_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::UpdateSiteRequest, _impl_.transformer_kva_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::UpdateSiteRequest, _impl_.expected_revision_),
-        1,
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::UpdateSiteRequest, _impl_.service_type_),
         2,
         3,
-        6,
+        4,
         7,
         8,
         9,
         10,
-        0,
         11,
+        0,
         12,
-        4,
-        5,
         13,
+        5,
+        6,
         14,
+        15,
+        1,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::UpdateSiteResponse, _impl_._has_bits_),
         9, // hasbit index offset
@@ -2057,31 +2099,31 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.registration_id_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.site_id_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.site_name_),
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.module_id_),
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.module_ids_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.timezone_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.region_code_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.ingest_mode_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.status_),
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.granularity_min_),
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.granularity_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.history_days_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.params_revision_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.last_point_at_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.latitude_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.longitude_),
-        0,
-        1,
         2,
         3,
         4,
+        0,
         5,
         6,
         7,
-        9,
-        10,
-        11,
         8,
-        12,
+        1,
         13,
+        10,
+        9,
+        11,
+        12,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::ListSitesResponse, _impl_._has_bits_),
         7, // hasbit index offset
@@ -2109,7 +2151,7 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::GetSiteResponse, _impl_._has_bits_),
         9, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::GetSiteResponse, _impl_.site_),
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::GetSiteResponse, _impl_.schema_),
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::GetSiteResponse, _impl_.schemas_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::GetSiteResponse, _impl_.params_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::GetSiteResponse, _impl_.pull_config_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::GetSiteResponse, _impl_.created_at_),
@@ -2128,13 +2170,13 @@ static const ::_pbi::MigrationSchema
         {11, sizeof(::fusion::ai::proto::site::CreateSiteRequest)},
         {44, sizeof(::fusion::ai::proto::site::CreateSiteResponse)},
         {63, sizeof(::fusion::ai::proto::site::UpdateSiteRequest)},
-        {96, sizeof(::fusion::ai::proto::site::UpdateSiteResponse)},
-        {111, sizeof(::fusion::ai::proto::site::ListSitesRequest)},
-        {126, sizeof(::fusion::ai::proto::site::SiteRow)},
-        {157, sizeof(::fusion::ai::proto::site::ListSitesResponse)},
-        {168, sizeof(::fusion::ai::proto::site::GetSiteRequest)},
-        {173, sizeof(::fusion::ai::proto::site::GetSiteResponse_ParamsEntry_DoNotUse)},
-        {180, sizeof(::fusion::ai::proto::site::GetSiteResponse)},
+        {98, sizeof(::fusion::ai::proto::site::UpdateSiteResponse)},
+        {113, sizeof(::fusion::ai::proto::site::ListSitesRequest)},
+        {128, sizeof(::fusion::ai::proto::site::SiteRow)},
+        {159, sizeof(::fusion::ai::proto::site::ListSitesResponse)},
+        {170, sizeof(::fusion::ai::proto::site::GetSiteRequest)},
+        {175, sizeof(::fusion::ai::proto::site::GetSiteResponse_ParamsEntry_DoNotUse)},
+        {182, sizeof(::fusion::ai::proto::site::GetSiteResponse)},
 };
 static const ::_pbi::MessageGlobalsBase* PROTOBUF_NONNULL const
     file_message_globals[] = {
@@ -2159,129 +2201,144 @@ const char descriptor_table_protodef_site_2fsite_5fmessage_2eproto[] ABSL_ATTRIB
     "\007r\005\020\001\030\200\002R\nsource_ref\0222\n\016credential_ref\030\003"
     " \001(\tB\n\272H\007r\005\020\001\030\200\002R\016credential_ref\022*\n\tdela"
     "y_min\030\004 \001(\005B\007\272H\004\032\002(\000H\000R\tdelay_min\210\001\001B\014\n\n"
-    "_delay_min\"\273\013\n\021CreateSiteRequest\022Y\n\014serv"
-    "ice_type\030\001 \001(\tB5\272H2r0R\rpv_predictionR\017lo"
-    "ad_predictionR\016ess_predictionR\014service_t"
-    "ype\022#\n\007site_id\030\002 \001(\tB\t\272H\006r\004\020\001\030<R\007site_id"
-    "\022\'\n\tsite_name\030\003 \001(\tB\t\272H\006r\004\020\001\030xR\tsite_nam"
-    "e\022%\n\010timezone\030\004 \001(\tB\t\272H\006r\004\020\001\030@R\010timezone"
-    "\0225\n\tlongitude\030\005 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200f@)\000\000\000\000"
-    "\000\200f\300R\tlongitude\0223\n\010latitude\030\006 \001(\001B\027\272H\024\022\022"
-    "\031\000\000\000\000\000\200V@)\000\000\000\000\000\200V\300R\010latitude\0228\n\010tilt_deg"
-    "\030\007 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200V@)\000\000\000\000\000\000\000\000H\000R\010tilt_"
-    "deg\210\001\001\022>\n\013azimuth_deg\030\010 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000"
-    "\200v@)\000\000\000\000\000\000\000\000H\001R\013azimuth_deg\210\001\001\022-\n\007rated_"
-    "p\030\t \001(\001B\016\272H\013\022\t!\000\000\000\000\000\000\000\000H\002R\007rated_p\210\001\001\0226\n"
-    "\013granularity\030\n \003(\005B\024\272H\021\222\001\016\010\001\020\001\"\010\032\0060\0050\0170<"
-    "R\013granularity\022+\n\013data_source\030\013 \001(\005B\t\272H\006\032"
-    "\0040\0010\002R\013data_source\022&\n\007hisdays\030\016 \001(\005B\007\272H\004"
-    "\032\002 \000H\003R\007hisdays\210\001\001\022I\n\013region_code\030\021 \001(\tB"
-    "\"\272H\037r\0352\033^[A-Z]{2}(-[A-Z0-9]{1,3})\?$H\004R\013r"
-    "egion_code\210\001\001\022B\n\013pull_config\030\022 \001(\0132 .fus"
-    "ion.ai.proto.site.PullConfigR\013pull_confi"
-    "g\022=\n\017transformer_kva\030\023 \001(\001B\016\272H\013\022\t!\000\000\000\000\000\000"
-    "\000\000H\005R\017transformer_kva\210\001\001:\301\003\272H\275\003\032{\n\027site."
-    "create.pull_config\0220data_source \344\270\272 pull"
-    " \346\227\266\345\277\205\351\241\273\346\217\220\344\276\233 pull_config\032.this.data_"
-    "source != 1 || has(this.pull_config)\032\270\001\n"
-    "\025site.create.pv_params\0223\345\205\211\344\274\217\347\231\273\350\256\260\351\234\200\350"
-    "\246\201 rated_p\343\200\201tilt_deg\343\200\201azimuth_deg\032jthi"
-    "s.service_type != \'pv_prediction\' || (ha"
-    "s(this.rated_p) && has(this.tilt_deg) &&"
-    " has(this.azimuth_deg))\032\202\001\n\027site.create."
-    "load_params\022\"\350\264\237\350\215\267\347\231\273\350\256\260\351\234\200\350\246\201 transfor"
-    "mer_kva\032Cthis.service_type != \'load_pred"
-    "iction\' || has(this.transformer_kva)B\013\n\t"
-    "_tilt_degB\016\n\014_azimuth_degB\n\n\010_rated_pB\n\n"
-    "\010_hisdaysB\016\n\014_region_codeB\022\n\020_transforme"
-    "r_kvaJ\004\010\014\020\rJ\004\010\r\020\016J\004\010\017\020\020J\004\010\020\020\021R\013source_at"
-    "trR\toperationR\014created_timeR\013update_time"
-    "\"\324\002\n\022CreateSiteResponse\022+\n\005state\030\001 \001(\tB\025"
-    "\272H\022r\020R\007successR\005errorR\005state\022%\n\004code\030\002 \001"
-    "(\tB\021\272H\016r\0142\n^[0-9]{5}$R\004code\022!\n\007message\030\003"
-    " \001(\tB\007\272H\004r\002\020\001R\007message\0221\n\017registration_i"
-    "d\030\004 \001(\tB\007\272H\004r\002\020\001R\017registration_id\022\'\n\ncre"
-    "ated_at\030\005 \001(\tB\007\272H\004r\002\020\001R\ncreated_at\022\'\n\nup"
-    "dated_at\030\006 \001(\tB\007\272H\004r\002\020\001R\nupdated_at\022\030\n\007c"
-    "reated\030\007 \001(\010R\007created\022(\n\017params_revision"
-    "\030\010 \001(\003R\017params_revision\"\262\010\n\021UpdateSiteRe"
-    "quest\0221\n\017registration_id\030\001 \001(\tB\007\272H\004r\002\020\001R"
-    "\017registration_id\022,\n\tsite_name\030\002 \001(\tB\t\272H\006"
-    "r\004\020\001\030xH\000R\tsite_name\210\001\001\022*\n\010timezone\030\003 \001(\t"
-    "B\t\272H\006r\004\020\001\030@H\001R\010timezone\210\001\001\022:\n\tlongitude\030"
-    "\004 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200f@)\000\000\000\000\000\200f\300H\002R\tlongit"
-    "ude\210\001\001\0228\n\010latitude\030\005 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200V@"
-    ")\000\000\000\000\000\200V\300H\003R\010latitude\210\001\001\0228\n\010tilt_deg\030\006 \001"
-    "(\001B\027\272H\024\022\022\031\000\000\000\000\000\200V@)\000\000\000\000\000\000\000\000H\004R\010tilt_deg\210"
-    "\001\001\022>\n\013azimuth_deg\030\007 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200v@)"
-    "\000\000\000\000\000\000\000\000H\005R\013azimuth_deg\210\001\001\022-\n\007rated_p\030\010 "
-    "\001(\001B\016\272H\013\022\t!\000\000\000\000\000\000\000\000H\006R\007rated_p\210\001\001\0224\n\013gra"
-    "nularity\030\t \003(\005B\022\272H\017\222\001\014\020\001\"\010\032\0060\0050\0170<R\013gran"
-    "ularity\0220\n\013data_source\030\n \001(\005B\t\272H\006\032\0040\0010\002H"
-    "\007R\013data_source\210\001\001\022&\n\007hisdays\030\r \001(\005B\007\272H\004\032"
-    "\002 \000H\010R\007hisdays\210\001\001\022I\n\013region_code\030\016 \001(\tB\""
-    "\272H\037r\0352\033^[A-Z]{2}(-[A-Z0-9]{1,3})\?$H\tR\013re"
-    "gion_code\210\001\001\022B\n\013pull_config\030\017 \001(\0132 .fusi"
-    "on.ai.proto.site.PullConfigR\013pull_config"
-    "\022=\n\017transformer_kva\030\020 \001(\001B\016\272H\013\022\t!\000\000\000\000\000\000\000"
-    "\000H\nR\017transformer_kva\210\001\001\022:\n\021expected_revi"
-    "sion\030\021 \001(\003B\007\272H\004\"\002 \000H\013R\021expected_revision"
-    "\210\001\001B\014\n\n_site_nameB\013\n\t_timezoneB\014\n\n_longi"
-    "tudeB\013\n\t_latitudeB\013\n\t_tilt_degB\016\n\014_azimu"
-    "th_degB\n\n\010_rated_pB\016\n\014_data_sourceB\n\n\010_h"
-    "isdaysB\016\n\014_region_codeB\022\n\020_transformer_k"
-    "vaB\024\n\022_expected_revisionJ\004\010\013\020\014J\004\010\014\020\rR\013so"
-    "urce_attrR\toperation\"\221\002\n\022UpdateSiteRespo"
-    "nse\022+\n\005state\030\001 \001(\tB\025\272H\022r\020R\007successR\005erro"
-    "rR\005state\022%\n\004code\030\002 \001(\tB\021\272H\016r\0142\n^[0-9]{5}"
-    "$R\004code\022!\n\007message\030\003 \001(\tB\007\272H\004r\002\020\001R\007messa"
-    "ge\0221\n\017registration_id\030\004 \001(\tB\007\272H\004r\002\020\001R\017re"
-    "gistration_id\022\'\n\nupdated_at\030\005 \001(\tB\007\272H\004r\002"
-    "\020\001R\nupdated_at\022(\n\017params_revision\030\006 \001(\003R"
-    "\017params_revision\"\337\003\n\020ListSitesRequest\022%\n"
-    "\tmodule_id\030\001 \001(\tB\007\272H\004r\002\030@R\tmodule_id\022\026\n\006"
-    "status\030\002 \001(\tR\006status\022 \n\013ingest_mode\030\003 \001("
-    "\tR\013ingest_mode\022\025\n\001q\030\004 \001(\tB\007\272H\004r\002\030xR\001q\022\033\n"
-    "\004page\030\005 \001(\005B\007\272H\004\032\002(\000R\004page\022\'\n\tpage_size\030"
-    "\006 \001(\005B\t\272H\006\032\004\030d(\000R\tpage_size:\214\002\272H\210\002\032\201\001\n\020s"
-    "ite.list.status\022-status \345\217\252\350\203\275\346\230\257 active"
-    "\343\200\201unregistered \346\210\226\347\251\272\032>this.status == \'"
-    "\' || this.status in [\'active\', \'unregist"
-    "ered\']\032\201\001\n\025site.list.ingest_mode\022(ingest"
-    "_mode \345\217\252\350\203\275\346\230\257 push\343\200\201pull \346\210\226\347\251\272\032>this"
-    ".ingest_mode == \'\' || this.ingest_mode i"
-    "n [\'push\', \'pull\']\"\331\003\n\007SiteRow\022(\n\017regist"
-    "ration_id\030\001 \001(\tR\017registration_id\022\030\n\007site"
-    "_id\030\002 \001(\tR\007site_id\022\034\n\tsite_name\030\003 \001(\tR\ts"
-    "ite_name\022\034\n\tmodule_id\030\004 \001(\tR\tmodule_id\022\032"
-    "\n\010timezone\030\005 \001(\tR\010timezone\022 \n\013region_cod"
-    "e\030\006 \001(\tR\013region_code\022 \n\013ingest_mode\030\007 \001("
-    "\tR\013ingest_mode\022\026\n\006status\030\010 \001(\tR\006status\022("
-    "\n\017granularity_min\030\t \001(\005R\017granularity_min"
-    "\022\"\n\014history_days\030\n \001(\005R\014history_days\022(\n\017"
-    "params_revision\030\013 \001(\003R\017params_revision\022$"
-    "\n\rlast_point_at\030\014 \001(\tR\rlast_point_at\022\032\n\010"
-    "latitude\030\r \001(\001R\010latitude\022\034\n\tlongitude\030\016 "
-    "\001(\001R\tlongitude\"\216\001\n\021ListSitesResponse\0221\n\004"
-    "rows\030\001 \003(\0132\035.fusion.ai.proto.site.SiteRo"
-    "wR\004rows\022\024\n\005total\030\002 \001(\005R\005total\022\022\n\004page\030\003 "
-    "\001(\005R\004page\022\034\n\tpage_size\030\004 \001(\005R\tpage_size\""
-    "C\n\016GetSiteRequest\0221\n\017registration_id\030\001 \001"
-    "(\tB\007\272H\004r\002\020\001R\017registration_id\"\346\002\n\017GetSite"
-    "Response\0221\n\004site\030\001 \001(\0132\035.fusion.ai.proto"
-    ".site.SiteRowR\004site\022\026\n\006schema\030\002 \001(\tR\006sch"
-    "ema\022I\n\006params\030\003 \003(\01321.fusion.ai.proto.si"
-    "te.GetSiteResponse.ParamsEntryR\006params\022B"
-    "\n\013pull_config\030\004 \001(\0132 .fusion.ai.proto.si"
-    "te.PullConfigR\013pull_config\022\036\n\ncreated_at"
-    "\030\005 \001(\tR\ncreated_at\022\036\n\nupdated_at\030\006 \001(\tR\n"
-    "updated_at\0329\n\013ParamsEntry\022\020\n\003key\030\001 \001(\tR\003"
-    "key\022\024\n\005value\030\002 \001(\001R\005value:\0028\001B\273\001\n\030com.fu"
-    "sion.ai.proto.siteB\020SiteMessageProtoP\001Z\031"
-    "fusion.ai.proto.site;site\242\002\004FAPS\252\002\024Fusio"
-    "n.Ai.Proto.Site\312\002\024Fusion\\Ai\\Proto\\Site\342\002"
-    " Fusion\\Ai\\Proto\\Site\\GPBMetadata\352\002\027Fusi"
-    "on::Ai::Proto::Siteb\006proto3"
+    "_delay_min\"\320\013\n\021CreateSiteRequest\022d\n\014serv"
+    "ice_type\030\001 \003(\tB@\272H=\222\001:\010\001\020\003\030\001\"2r0R\rpv_pre"
+    "dictionR\017load_predictionR\016ess_prediction"
+    "R\014service_type\022#\n\007site_id\030\002 \001(\tB\t\272H\006r\004\020\001"
+    "\030<R\007site_id\022\'\n\tsite_name\030\003 \001(\tB\t\272H\006r\004\020\001\030"
+    "xR\tsite_name\022%\n\010timezone\030\004 \001(\tB\t\272H\006r\004\020\001\030"
+    "@R\010timezone\0225\n\tlongitude\030\005 \001(\001B\027\272H\024\022\022\031\000\000"
+    "\000\000\000\200f@)\000\000\000\000\000\200f\300R\tlongitude\0223\n\010latitude\030\006"
+    " \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200V@)\000\000\000\000\000\200V\300R\010latitude\022"
+    "8\n\010tilt_deg\030\007 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200V@)\000\000\000\000\000\000"
+    "\000\000H\000R\010tilt_deg\210\001\001\022>\n\013azimuth_deg\030\010 \001(\001B\027"
+    "\272H\024\022\022\031\000\000\000\000\000\200v@)\000\000\000\000\000\000\000\000H\001R\013azimuth_deg\210\001"
+    "\001\022-\n\007rated_p\030\t \001(\001B\016\272H\013\022\t!\000\000\000\000\000\000\000\000H\002R\007ra"
+    "ted_p\210\001\001\022:\n\013granularity\030\n \003(\005B\030\272H\025\222\001\022\010\001\020"
+    "\004\030\001\"\n\032\0100\0050\0170\0360<R\013granularity\022+\n\013data_sou"
+    "rce\030\013 \001(\005B\t\272H\006\032\0040\0010\002R\013data_source\022&\n\007his"
+    "days\030\016 \001(\005B\007\272H\004\032\002 \000H\003R\007hisdays\210\001\001\022I\n\013reg"
+    "ion_code\030\021 \001(\tB\"\272H\037r\0352\033^[A-Z]{2}(-[A-Z0-"
+    "9]{1,3})\?$H\004R\013region_code\210\001\001\022B\n\013pull_con"
+    "fig\030\022 \001(\0132 .fusion.ai.proto.site.PullCon"
+    "figR\013pull_config\022=\n\017transformer_kva\030\023 \001("
+    "\001B\016\272H\013\022\t!\000\000\000\000\000\000\000\000H\005R\017transformer_kva\210\001\001:"
+    "\307\003\272H\303\003\032{\n\027site.create.pull_config\0220data_"
+    "source \344\270\272 pull \346\227\266\345\277\205\351\241\273\346\217\220\344\276\233 pull_con"
+    "fig\032.this.data_source != 1 || has(this.p"
+    "ull_config)\032\273\001\n\025site.create.pv_params\0223\345"
+    "\205\211\344\274\217\347\231\273\350\256\260\351\234\200\350\246\201 rated_p\343\200\201tilt_deg\343\200\201a"
+    "zimuth_deg\032m!(\'pv_prediction\' in this.se"
+    "rvice_type) || (has(this.rated_p) && has"
+    "(this.tilt_deg) && has(this.azimuth_deg)"
+    ")\032\205\001\n\027site.create.load_params\022\"\350\264\237\350\215\267\347\231\273"
+    "\350\256\260\351\234\200\350\246\201 transformer_kva\032F!(\'load_predi"
+    "ction\' in this.service_type) || has(this"
+    ".transformer_kva)B\013\n\t_tilt_degB\016\n\014_azimu"
+    "th_degB\n\n\010_rated_pB\n\n\010_hisdaysB\016\n\014_regio"
+    "n_codeB\022\n\020_transformer_kvaJ\004\010\014\020\rJ\004\010\r\020\016J\004"
+    "\010\017\020\020J\004\010\020\020\021R\013source_attrR\toperationR\014crea"
+    "ted_timeR\013update_time\"\324\002\n\022CreateSiteResp"
+    "onse\022+\n\005state\030\001 \001(\tB\025\272H\022r\020R\007successR\005err"
+    "orR\005state\022%\n\004code\030\002 \001(\tB\021\272H\016r\0142\n^[0-9]{5"
+    "}$R\004code\022!\n\007message\030\003 \001(\tB\007\272H\004r\002\020\001R\007mess"
+    "age\0221\n\017registration_id\030\004 \001(\tB\007\272H\004r\002\020\001R\017r"
+    "egistration_id\022\'\n\ncreated_at\030\005 \001(\tB\007\272H\004r"
+    "\002\020\001R\ncreated_at\022\'\n\nupdated_at\030\006 \001(\tB\007\272H\004"
+    "r\002\020\001R\nupdated_at\022\030\n\007created\030\007 \001(\010R\007creat"
+    "ed\022(\n\017params_revision\030\010 \001(\003R\017params_revi"
+    "sion\"\344\014\n\021UpdateSiteRequest\0221\n\017registrati"
+    "on_id\030\001 \001(\tB\007\272H\004r\002\020\001R\017registration_id\022,\n"
+    "\tsite_name\030\002 \001(\tB\t\272H\006r\004\020\001\030xH\000R\tsite_name"
+    "\210\001\001\022*\n\010timezone\030\003 \001(\tB\t\272H\006r\004\020\001\030@H\001R\010time"
+    "zone\210\001\001\022:\n\tlongitude\030\004 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200"
+    "f@)\000\000\000\000\000\200f\300H\002R\tlongitude\210\001\001\0228\n\010latitude\030"
+    "\005 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200V@)\000\000\000\000\000\200V\300H\003R\010latitu"
+    "de\210\001\001\0228\n\010tilt_deg\030\006 \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200V@)"
+    "\000\000\000\000\000\000\000\000H\004R\010tilt_deg\210\001\001\022>\n\013azimuth_deg\030\007"
+    " \001(\001B\027\272H\024\022\022\031\000\000\000\000\000\200v@)\000\000\000\000\000\000\000\000H\005R\013azimuth"
+    "_deg\210\001\001\022-\n\007rated_p\030\010 \001(\001B\016\272H\013\022\t!\000\000\000\000\000\000\000\000"
+    "H\006R\007rated_p\210\001\001\0228\n\013granularity\030\t \003(\005B\026\272H\023"
+    "\222\001\020\020\004\030\001\"\n\032\0100\0050\0170\0360<R\013granularity\0220\n\013data"
+    "_source\030\n \001(\005B\t\272H\006\032\0040\0010\002H\007R\013data_source\210"
+    "\001\001\022&\n\007hisdays\030\r \001(\005B\007\272H\004\032\002 \000H\010R\007hisdays\210"
+    "\001\001\022I\n\013region_code\030\016 \001(\tB\"\272H\037r\0352\033^[A-Z]{2"
+    "}(-[A-Z0-9]{1,3})\?$H\tR\013region_code\210\001\001\022B\n"
+    "\013pull_config\030\017 \001(\0132 .fusion.ai.proto.sit"
+    "e.PullConfigR\013pull_config\022=\n\017transformer"
+    "_kva\030\020 \001(\001B\016\272H\013\022\t!\000\000\000\000\000\000\000\000H\nR\017transforme"
+    "r_kva\210\001\001\022:\n\021expected_revision\030\021 \001(\003B\007\272H\004"
+    "\"\002 \000H\013R\021expected_revision\210\001\001\022b\n\014service_"
+    "type\030\022 \003(\tB>\272H;\222\0018\020\003\030\001\"2r0R\rpv_predictio"
+    "nR\017load_predictionR\016ess_predictionR\014serv"
+    "ice_type:\307\003\272H\303\003\032\372\001\n\025site.update.pv_param"
+    "s\022Q\346\234\254\346\254\241\346\224\271\346\210\220\345\214\205\345\220\253\345\205\211\344\274\217\346\227\266\357\274\214\351\234\200\350\246\201\345"
+    "\220\214\346\227\266\345\270\246\344\270\212 rated_p\343\200\201tilt_deg\343\200\201azimuth"
+    "_deg\032\215\001size(this.service_type) == 0 || !"
+    "(\'pv_prediction\' in this.service_type) |"
+    "| (has(this.rated_p) && has(this.tilt_de"
+    "g) && has(this.azimuth_deg))\032\303\001\n\027site.up"
+    "date.load_params\022@\346\234\254\346\254\241\346\224\271\346\210\220\345\214\205\345\220\253\350\264\237\350"
+    "\215\267\346\227\266\357\274\214\351\234\200\350\246\201\345\220\214\346\227\266\345\270\246\344\270\212 transformer_k"
+    "va\032fsize(this.service_type) == 0 || !(\'l"
+    "oad_prediction\' in this.service_type) ||"
+    " has(this.transformer_kva)B\014\n\n_site_name"
+    "B\013\n\t_timezoneB\014\n\n_longitudeB\013\n\t_latitude"
+    "B\013\n\t_tilt_degB\016\n\014_azimuth_degB\n\n\010_rated_"
+    "pB\016\n\014_data_sourceB\n\n\010_hisdaysB\016\n\014_region"
+    "_codeB\022\n\020_transformer_kvaB\024\n\022_expected_r"
+    "evisionJ\004\010\013\020\014J\004\010\014\020\rR\013source_attrR\toperat"
+    "ion\"\221\002\n\022UpdateSiteResponse\022+\n\005state\030\001 \001("
+    "\tB\025\272H\022r\020R\007successR\005errorR\005state\022%\n\004code\030"
+    "\002 \001(\tB\021\272H\016r\0142\n^[0-9]{5}$R\004code\022!\n\007messag"
+    "e\030\003 \001(\tB\007\272H\004r\002\020\001R\007message\0221\n\017registratio"
+    "n_id\030\004 \001(\tB\007\272H\004r\002\020\001R\017registration_id\022\'\n\n"
+    "updated_at\030\005 \001(\tB\007\272H\004r\002\020\001R\nupdated_at\022(\n"
+    "\017params_revision\030\006 \001(\003R\017params_revision\""
+    "\337\003\n\020ListSitesRequest\022%\n\tmodule_id\030\001 \001(\tB"
+    "\007\272H\004r\002\030@R\tmodule_id\022\026\n\006status\030\002 \001(\tR\006sta"
+    "tus\022 \n\013ingest_mode\030\003 \001(\tR\013ingest_mode\022\025\n"
+    "\001q\030\004 \001(\tB\007\272H\004r\002\030xR\001q\022\033\n\004page\030\005 \001(\005B\007\272H\004\032"
+    "\002(\000R\004page\022\'\n\tpage_size\030\006 \001(\005B\t\272H\006\032\004\030d(\000R"
+    "\tpage_size:\214\002\272H\210\002\032\201\001\n\020site.list.status\022-"
+    "status \345\217\252\350\203\275\346\230\257 active\343\200\201unregistered \346"
+    "\210\226\347\251\272\032>this.status == \'\' || this.status "
+    "in [\'active\', \'unregistered\']\032\201\001\n\025site.l"
+    "ist.ingest_mode\022(ingest_mode \345\217\252\350\203\275\346\230\257 p"
+    "ush\343\200\201pull \346\210\226\347\251\272\032>this.ingest_mode == \'"
+    "\' || this.ingest_mode in [\'push\', \'pull\'"
+    "]\"\323\003\n\007SiteRow\022(\n\017registration_id\030\001 \001(\tR\017"
+    "registration_id\022\030\n\007site_id\030\002 \001(\tR\007site_i"
+    "d\022\034\n\tsite_name\030\003 \001(\tR\tsite_name\022\036\n\nmodul"
+    "e_ids\030\004 \003(\tR\nmodule_ids\022\032\n\010timezone\030\005 \001("
+    "\tR\010timezone\022 \n\013region_code\030\006 \001(\tR\013region"
+    "_code\022 \n\013ingest_mode\030\007 \001(\tR\013ingest_mode\022"
+    "\026\n\006status\030\010 \001(\tR\006status\022 \n\013granularity\030\t"
+    " \003(\005R\013granularity\022\"\n\014history_days\030\n \001(\005R"
+    "\014history_days\022(\n\017params_revision\030\013 \001(\003R\017"
+    "params_revision\022$\n\rlast_point_at\030\014 \001(\tR\r"
+    "last_point_at\022\032\n\010latitude\030\r \001(\001R\010latitud"
+    "e\022\034\n\tlongitude\030\016 \001(\001R\tlongitude\"\216\001\n\021List"
+    "SitesResponse\0221\n\004rows\030\001 \003(\0132\035.fusion.ai."
+    "proto.site.SiteRowR\004rows\022\024\n\005total\030\002 \001(\005R"
+    "\005total\022\022\n\004page\030\003 \001(\005R\004page\022\034\n\tpage_size\030"
+    "\004 \001(\005R\tpage_size\"C\n\016GetSiteRequest\0221\n\017re"
+    "gistration_id\030\001 \001(\tB\007\272H\004r\002\020\001R\017registrati"
+    "on_id\"\350\002\n\017GetSiteResponse\0221\n\004site\030\001 \001(\0132"
+    "\035.fusion.ai.proto.site.SiteRowR\004site\022\030\n\007"
+    "schemas\030\002 \003(\tR\007schemas\022I\n\006params\030\003 \003(\01321"
+    ".fusion.ai.proto.site.GetSiteResponse.Pa"
+    "ramsEntryR\006params\022B\n\013pull_config\030\004 \001(\0132 "
+    ".fusion.ai.proto.site.PullConfigR\013pull_c"
+    "onfig\022\036\n\ncreated_at\030\005 \001(\tR\ncreated_at\022\036\n"
+    "\nupdated_at\030\006 \001(\tR\nupdated_at\0329\n\013ParamsE"
+    "ntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\001R\005v"
+    "alue:\0028\001B\273\001\n\030com.fusion.ai.proto.siteB\020S"
+    "iteMessageProtoP\001Z\031fusion.ai.proto.site;"
+    "site\242\002\004FAPS\252\002\024Fusion.Ai.Proto.Site\312\002\024Fus"
+    "ion\\Ai\\Proto\\Site\342\002 Fusion\\Ai\\Proto\\Site"
+    "\\GPBMetadata\352\002\027Fusion::Ai::Proto::Siteb\006"
+    "proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_site_2fsite_5fmessage_2eproto_deps[1] = {
@@ -2291,7 +2348,7 @@ static ::absl::once_flag descriptor_table_site_2fsite_5fmessage_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_site_2fsite_5fmessage_2eproto = {
     false,
     false,
-    5187,
+    5766,
     descriptor_table_protodef_site_2fsite_5fmessage_2eproto,
     "site/site_message.proto",
     &descriptor_table_site_2fsite_5fmessage_2eproto_once,
@@ -2605,6 +2662,13 @@ PROTOBUF_NDEBUG_INLINE CreateSiteRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
     [[maybe_unused]] const ::fusion::ai::proto::site::CreateSiteRequest& from_msg)
       : _has_bits_{from._has_bits_},
+        service_type_ {
+          visibility, ::_pbi::InternalMetadataOffset::Build<
+              ::fusion::ai::proto::site::CreateSiteRequest,
+              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::CreateSiteRequest, _impl_.service_type_)>()
+          , arena, from.service_type_
+        }
+        ,
         granularity_ {
           visibility, ::_pbi::InternalMetadataOffset::Build<
               ::fusion::ai::proto::site::CreateSiteRequest,
@@ -2612,7 +2676,6 @@ PROTOBUF_NDEBUG_INLINE CreateSiteRequest::Impl_::Impl_(
           , arena, from.granularity_
         }
         ,
-        service_type_(arena, from.service_type_),
         site_id_(arena, from.site_id_),
         site_name_(arena, from.site_name_),
         timezone_(arena, from.timezone_),
@@ -2648,12 +2711,16 @@ CreateSiteRequest::CreateSiteRequest(
 PROTOBUF_NDEBUG_INLINE CreateSiteRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+      : service_type_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::site::CreateSiteRequest,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::CreateSiteRequest, _impl_.service_type_)>()
+         }
+        ,
+        granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
             ::fusion::ai::proto::site::CreateSiteRequest,
             PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::CreateSiteRequest, _impl_.granularity_)>()
          }
         ,
-        service_type_(arena),
         site_id_(arena),
         site_name_(arena),
         timezone_(arena),
@@ -2680,7 +2747,6 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE void CreateSiteRequest::SharedDtor(
   }
   this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
   ABSL_DCHECK(!::_pbi::HasArena(this_));
-  this_._impl_.service_type_.Destroy();
   this_._impl_.site_id_.Destroy();
   this_._impl_.site_name_.Destroy();
   this_._impl_.timezone_.Destroy();
@@ -2707,10 +2773,10 @@ void CreateSiteRequest::Clear(MessageLite& base) {
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x0000007fU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._impl_.granularity_.Clear();
+      this_._impl_.service_type_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      this_._impl_.service_type_.ClearNonDefaultToEmpty();
+      this_._impl_.granularity_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       this_._impl_.site_id_.ClearNonDefaultToEmpty();
@@ -2757,13 +2823,12 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
 
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!this_._internal_service_type().empty()) {
-        const ::std::string& _s = this_._internal_service_type();
+    // repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      for (const auto& s : this_._impl_.service_type_) {
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.site.CreateSiteRequest.service_type");
-        target = stream->WriteStringMaybeAliased(1, _s, target);
+            s.data(), static_cast<int>(s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.site.CreateSiteRequest.service_type");
+        target = stream->WriteString(1, s, target);
       }
     }
 
@@ -2837,7 +2902,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       {
         int byte_size = this_._impl_._granularity_cached_byte_size_.Get();
         if (byte_size > 0) {
@@ -2917,19 +2982,22 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   total_size += static_cast<bool>(0x00004000U & cached_has_bits) * 10;
   total_size += ::absl::popcount(0x00000e00U & cached_has_bits) * 9;
   if (BatchCheckHasBit(cached_has_bits, 0x000031ffU)) {
-    // repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = {
+    // repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (const ::google::protobuf::RepeatedPtrField<::std::string>& f = this_._impl_.service_type_;
+          !f.empty()) {
+        total_size += 1 * ::google::protobuf::internal::FromIntSize(f.size());
+        for (const auto& v : f) {
+          total_size += ::google::protobuf::internal::WireFormatLite::StringSize(v);
+        }
+      }
+    }
+    // repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       total_size +=
           ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
               this_._internal_granularity(), 1,
               this_._impl_._granularity_cached_byte_size_);
-    }
-    // string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!this_._internal_service_type().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_service_type());
-      }
     }
     // string site_id = 2 [json_name = "site_id", (.buf.validate.field) = {
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
@@ -3010,14 +3078,12 @@ void CreateSiteRequest::MergeImpl(::google::protobuf::MessageLite& to_msg,
   cached_has_bits = from._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._internal_mutable_granularity()->MergeFrom(from._internal_granularity());
+      this_._internal_mutable_service_type()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_service_type());
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!from._internal_service_type().empty()) {
-        this_._internal_set_service_type(from._internal_service_type());
-      } else if (this_._impl_.service_type_.IsDefault()) {
-        this_._internal_set_service_type("");
-      }
+      this_._internal_mutable_granularity()->MergeFrom(from._internal_granularity());
     }
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!from._internal_site_id().empty()) {
@@ -3104,8 +3170,8 @@ void CreateSiteRequest::InternalSwap(CreateSiteRequest* PROTOBUF_RESTRICT PROTOB
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.service_type_.InternalSwap(&other->_impl_.service_type_);
   _impl_.granularity_.InternalSwap(&other->_impl_.granularity_);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.service_type_, &other->_impl_.service_type_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.site_id_, &other->_impl_.site_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.site_name_, &other->_impl_.site_name_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.timezone_, &other->_impl_.timezone_, arena);
@@ -3566,6 +3632,13 @@ PROTOBUF_NDEBUG_INLINE UpdateSiteRequest::Impl_::Impl_(
           , arena, from.granularity_
         }
         ,
+        service_type_ {
+          visibility, ::_pbi::InternalMetadataOffset::Build<
+              ::fusion::ai::proto::site::UpdateSiteRequest,
+              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::UpdateSiteRequest, _impl_.service_type_)>()
+          , arena, from.service_type_
+        }
+        ,
         registration_id_(arena, from.registration_id_),
         site_name_(arena, from.site_name_),
         timezone_(arena, from.timezone_),
@@ -3585,7 +3658,7 @@ UpdateSiteRequest::UpdateSiteRequest(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
   ::uint32_t cached_has_bits = _impl_._has_bits_[0];
-  _impl_.pull_config_ = (CheckHasBit(cached_has_bits, 0x00000020U))
+  _impl_.pull_config_ = (CheckHasBit(cached_has_bits, 0x00000040U))
                  ? Super_::CopyConstruct(arena, *from._impl_.pull_config_)
                  : nullptr;
   ::memcpy(reinterpret_cast<char*>(&_impl_) +
@@ -3604,6 +3677,11 @@ PROTOBUF_NDEBUG_INLINE UpdateSiteRequest::Impl_::Impl_(
       : granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
             ::fusion::ai::proto::site::UpdateSiteRequest,
             PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::UpdateSiteRequest, _impl_.granularity_)>()
+         }
+        ,
+        service_type_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::site::UpdateSiteRequest,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::UpdateSiteRequest, _impl_.service_type_)>()
          }
         ,
         registration_id_(arena),
@@ -3656,28 +3734,31 @@ void UpdateSiteRequest::Clear(MessageLite& base) {
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000003fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000007fU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       this_._impl_.granularity_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      this_._impl_.registration_id_.ClearNonDefaultToEmpty();
+      this_._impl_.service_type_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      this_._impl_.site_name_.ClearNonDefaultToEmpty();
+      this_._impl_.registration_id_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      this_._impl_.timezone_.ClearNonDefaultToEmpty();
+      this_._impl_.site_name_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      this_._impl_.region_code_.ClearNonDefaultToEmpty();
+      this_._impl_.timezone_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      this_._impl_.region_code_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       ABSL_DCHECK(this_._impl_.pull_config_ != nullptr);
       this_._impl_.pull_config_->Clear();
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00007fc0U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff80U)) {
     ::memset(&this_._impl_.longitude_, 0,
              static_cast<::size_t>(
                  reinterpret_cast<char*>(&this_._impl_.expected_revision_) -
@@ -3706,7 +3787,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     // string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_registration_id().empty()) {
         const ::std::string& _s = this_._internal_registration_id();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -3716,7 +3797,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // optional string site_name = 2 [json_name = "site_name", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       const ::std::string& _s = this_._internal_site_name();
       ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
           _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.site.UpdateSiteRequest.site_name");
@@ -3724,7 +3805,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // optional string timezone = 3 [json_name = "timezone", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       const ::std::string& _s = this_._internal_timezone();
       ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
           _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.site.UpdateSiteRequest.timezone");
@@ -3732,35 +3813,35 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // optional double longitude = 4 [json_name = "longitude", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteDoubleToArray(
           4, this_._internal_longitude(), target);
     }
 
     // optional double latitude = 5 [json_name = "latitude", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteDoubleToArray(
           5, this_._internal_latitude(), target);
     }
 
     // optional double tilt_deg = 6 [json_name = "tilt_deg", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteDoubleToArray(
           6, this_._internal_tilt_deg(), target);
     }
 
     // optional double azimuth_deg = 7 [json_name = "azimuth_deg", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteDoubleToArray(
           7, this_._internal_azimuth_deg(), target);
     }
 
     // optional double rated_p = 8 [json_name = "rated_p", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteDoubleToArray(
           8, this_._internal_rated_p(), target);
@@ -3778,21 +3859,21 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // optional int32 data_source = 10 [json_name = "data_source", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<10>(
               stream, this_._internal_data_source(), target);
     }
 
     // optional int32 hisdays = 13 [json_name = "hisdays", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<13>(
               stream, this_._internal_hisdays(), target);
     }
 
     // optional string region_code = 14 [json_name = "region_code", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       const ::std::string& _s = this_._internal_region_code();
       ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
           _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.site.UpdateSiteRequest.region_code");
@@ -3800,7 +3881,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // .fusion.ai.proto.site.PullConfig pull_config = 15 [json_name = "pull_config"];
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       {
         auto* sub = this_._impl_.pull_config_;
         target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
@@ -3809,17 +3890,26 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // optional double transformer_kva = 16 [json_name = "transformer_kva", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteDoubleToArray(
           16, this_._internal_transformer_kva(), target);
     }
 
     // optional int64 expected_revision = 17 [json_name = "expected_revision", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteInt64ToArray(
           17, this_._internal_expected_revision(), target);
+    }
+
+    // repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      for (const auto& s : this_._impl_.service_type_) {
+        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+            s.data(), static_cast<int>(s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.site.UpdateSiteRequest.service_type");
+        target = stream->WriteString(18, s, target);
+      }
     }
 
   }
@@ -3849,9 +3939,9 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
 
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
-  total_size += static_cast<bool>(0x00002000U & cached_has_bits) * 10;
-  total_size += ::absl::popcount(0x000007c0U & cached_has_bits) * 9;
-  if (BatchCheckHasBit(cached_has_bits, 0x0000583fU)) {
+  total_size += static_cast<bool>(0x00004000U & cached_has_bits) * 10;
+  total_size += ::absl::popcount(0x00000f80U & cached_has_bits) * 9;
+  if (BatchCheckHasBit(cached_has_bits, 0x0000b07fU)) {
     // repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       total_size +=
@@ -3859,45 +3949,55 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
               this_._internal_granularity(), 1,
               this_._impl_._granularity_cached_byte_size_);
     }
-    // string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {
+    // repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = {
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (const ::google::protobuf::RepeatedPtrField<::std::string>& f = this_._impl_.service_type_;
+          !f.empty()) {
+        total_size += 2 * ::google::protobuf::internal::FromIntSize(f.size());
+        for (const auto& v : f) {
+          total_size += ::google::protobuf::internal::WireFormatLite::StringSize(v);
+        }
+      }
+    }
+    // string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_registration_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_registration_id());
       }
     }
     // optional string site_name = 2 [json_name = "site_name", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                       this_._internal_site_name());
     }
     // optional string timezone = 3 [json_name = "timezone", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                       this_._internal_timezone());
     }
     // optional string region_code = 14 [json_name = "region_code", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                       this_._internal_region_code());
     }
     // .fusion.ai.proto.site.PullConfig pull_config = 15 [json_name = "pull_config"];
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       total_size +=
           1 + ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.pull_config_);
     }
     // optional int32 data_source = 10 [json_name = "data_source", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
           this_._internal_data_source());
     }
     // optional int32 hisdays = 13 [json_name = "hisdays", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
       total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
           this_._internal_hisdays());
     }
     // optional int64 expected_revision = 17 [json_name = "expected_revision", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
       total_size += 2 + ::_pbi::WireFormatLite::Int64Size(
                                       this_._internal_expected_revision());
     }
@@ -3928,22 +4028,27 @@ void UpdateSiteRequest::MergeImpl(::google::protobuf::MessageLite& to_msg,
       this_._internal_mutable_granularity()->MergeFrom(from._internal_granularity());
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      this_._internal_mutable_service_type()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_service_type());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!from._internal_registration_id().empty()) {
         this_._internal_set_registration_id(from._internal_registration_id());
       } else if (this_._impl_.registration_id_.IsDefault()) {
         this_._internal_set_registration_id("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       this_._internal_set_site_name(from._internal_site_name());
     }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       this_._internal_set_timezone(from._internal_timezone());
     }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       this_._internal_set_region_code(from._internal_region_code());
     }
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       ABSL_DCHECK(from._impl_.pull_config_ != nullptr);
       {
         auto*& sub = this_._impl_.pull_config_;
@@ -3954,31 +4059,31 @@ void UpdateSiteRequest::MergeImpl(::google::protobuf::MessageLite& to_msg,
         }
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       this_._impl_.longitude_ = from._impl_.longitude_;
     }
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       this_._impl_.latitude_ = from._impl_.latitude_;
     }
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       this_._impl_.tilt_deg_ = from._impl_.tilt_deg_;
     }
-    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
       this_._impl_.azimuth_deg_ = from._impl_.azimuth_deg_;
     }
-    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       this_._impl_.rated_p_ = from._impl_.rated_p_;
     }
-    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       this_._impl_.data_source_ = from._impl_.data_source_;
     }
-    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
       this_._impl_.hisdays_ = from._impl_.hisdays_;
     }
-    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
       this_._impl_.transformer_kva_ = from._impl_.transformer_kva_;
     }
-    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
       this_._impl_.expected_revision_ = from._impl_.expected_revision_;
     }
   }
@@ -4002,6 +4107,7 @@ void UpdateSiteRequest::InternalSwap(UpdateSiteRequest* PROTOBUF_RESTRICT PROTOB
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   _impl_.granularity_.InternalSwap(&other->_impl_.granularity_);
+  _impl_.service_type_.InternalSwap(&other->_impl_.service_type_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.registration_id_, &other->_impl_.registration_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.site_name_, &other->_impl_.site_name_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.timezone_, &other->_impl_.timezone_, arena);
@@ -4743,10 +4849,23 @@ PROTOBUF_NDEBUG_INLINE SiteRow::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
     [[maybe_unused]] const ::fusion::ai::proto::site::SiteRow& from_msg)
       : _has_bits_{from._has_bits_},
+        module_ids_ {
+          visibility, ::_pbi::InternalMetadataOffset::Build<
+              ::fusion::ai::proto::site::SiteRow,
+              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.module_ids_)>()
+          , arena, from.module_ids_
+        }
+        ,
+        granularity_ {
+          visibility, ::_pbi::InternalMetadataOffset::Build<
+              ::fusion::ai::proto::site::SiteRow,
+              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.granularity_)>()
+          , arena, from.granularity_
+        }
+        ,
         registration_id_(arena, from.registration_id_),
         site_id_(arena, from.site_id_),
         site_name_(arena, from.site_name_),
-        module_id_(arena, from.module_id_),
         timezone_(arena, from.timezone_),
         region_code_(arena, from.region_code_),
         ingest_mode_(arena, from.ingest_mode_),
@@ -4767,22 +4886,31 @@ SiteRow::SiteRow(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
   ::memcpy(reinterpret_cast<char*>(&_impl_) +
-               offsetof(Impl_, granularity_min_),
+               offsetof(Impl_, params_revision_),
            reinterpret_cast<const char*>(&from._impl_) +
-               offsetof(Impl_, granularity_min_),
-           offsetof(Impl_, longitude_) -
-               offsetof(Impl_, granularity_min_) +
-               sizeof(Impl_::longitude_));
+               offsetof(Impl_, params_revision_),
+           offsetof(Impl_, history_days_) -
+               offsetof(Impl_, params_revision_) +
+               sizeof(Impl_::history_days_));
 
   // @@protoc_insertion_point(copy_constructor:fusion.ai.proto.site.SiteRow)
 }
 PROTOBUF_NDEBUG_INLINE SiteRow::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : registration_id_(arena),
+      : module_ids_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::site::SiteRow,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.module_ids_)>()
+         }
+        ,
+        granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::site::SiteRow,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::SiteRow, _impl_.granularity_)>()
+         }
+        ,
+        registration_id_(arena),
         site_id_(arena),
         site_name_(arena),
-        module_id_(arena),
         timezone_(arena),
         region_code_(arena),
         ingest_mode_(arena),
@@ -4792,11 +4920,11 @@ PROTOBUF_NDEBUG_INLINE SiteRow::Impl_::Impl_(
 inline void SiteRow::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
   ::memset(reinterpret_cast<char*>(&_impl_) +
-               offsetof(Impl_, granularity_min_),
+               offsetof(Impl_, params_revision_),
            0,
-           offsetof(Impl_, longitude_) -
-               offsetof(Impl_, granularity_min_) +
-               sizeof(Impl_::longitude_));
+           offsetof(Impl_, history_days_) -
+               offsetof(Impl_, params_revision_) +
+               sizeof(Impl_::history_days_));
 }
 SiteRow::~SiteRow() {
   // @@protoc_insertion_point(destructor:fusion.ai.proto.site.SiteRow)
@@ -4813,7 +4941,6 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE void SiteRow::SharedDtor(
   this_._impl_.registration_id_.Destroy();
   this_._impl_.site_id_.Destroy();
   this_._impl_.site_name_.Destroy();
-  this_._impl_.module_id_.Destroy();
   this_._impl_.timezone_.Destroy();
   this_._impl_.region_code_.Destroy();
   this_._impl_.ingest_mode_.Destroy();
@@ -4838,41 +4965,44 @@ void SiteRow::Clear(MessageLite& base) {
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x000001ffU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x000003ffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._impl_.registration_id_.ClearNonDefaultToEmpty();
+      this_._impl_.module_ids_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      this_._impl_.site_id_.ClearNonDefaultToEmpty();
+      this_._impl_.granularity_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      this_._impl_.site_name_.ClearNonDefaultToEmpty();
+      this_._impl_.registration_id_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      this_._impl_.module_id_.ClearNonDefaultToEmpty();
+      this_._impl_.site_id_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      this_._impl_.timezone_.ClearNonDefaultToEmpty();
+      this_._impl_.site_name_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000020U)) {
-      this_._impl_.region_code_.ClearNonDefaultToEmpty();
+      this_._impl_.timezone_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000040U)) {
-      this_._impl_.ingest_mode_.ClearNonDefaultToEmpty();
+      this_._impl_.region_code_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000080U)) {
-      this_._impl_.status_.ClearNonDefaultToEmpty();
+      this_._impl_.ingest_mode_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      this_._impl_.status_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       this_._impl_.last_point_at_.ClearNonDefaultToEmpty();
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00003e00U)) {
-    ::memset(&this_._impl_.granularity_min_, 0,
+  if (BatchCheckHasBit(cached_has_bits, 0x00003c00U)) {
+    ::memset(&this_._impl_.params_revision_, 0,
              static_cast<::size_t>(
-                 reinterpret_cast<char*>(&this_._impl_.longitude_) -
-                 reinterpret_cast<char*>(&this_._impl_.granularity_min_)) +
-                 sizeof(_impl_.longitude_));
+                 reinterpret_cast<char*>(&this_._impl_.history_days_) -
+                 reinterpret_cast<char*>(&this_._impl_.params_revision_)) +
+                 sizeof(_impl_.history_days_));
   }
   this_._impl_._has_bits_.Clear();
   this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
@@ -4896,7 +5026,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     // string registration_id = 1 [json_name = "registration_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_registration_id().empty()) {
         const ::std::string& _s = this_._internal_registration_id();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -4906,7 +5036,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string site_id = 2 [json_name = "site_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!this_._internal_site_id().empty()) {
         const ::std::string& _s = this_._internal_site_id();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -4916,7 +5046,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string site_name = 3 [json_name = "site_name"];
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_site_name().empty()) {
         const ::std::string& _s = this_._internal_site_name();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -4925,18 +5055,17 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
 
-    // string module_id = 4 [json_name = "module_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      if (!this_._internal_module_id().empty()) {
-        const ::std::string& _s = this_._internal_module_id();
+    // repeated string module_ids = 4 [json_name = "module_ids"];
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      for (const auto& s : this_._impl_.module_ids_) {
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.site.SiteRow.module_id");
-        target = stream->WriteStringMaybeAliased(4, _s, target);
+            s.data(), static_cast<int>(s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.site.SiteRow.module_ids");
+        target = stream->WriteString(4, s, target);
       }
     }
 
     // string timezone = 5 [json_name = "timezone"];
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (!this_._internal_timezone().empty()) {
         const ::std::string& _s = this_._internal_timezone();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -4946,7 +5075,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string region_code = 6 [json_name = "region_code"];
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       if (!this_._internal_region_code().empty()) {
         const ::std::string& _s = this_._internal_region_code();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -4956,7 +5085,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string ingest_mode = 7 [json_name = "ingest_mode"];
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (!this_._internal_ingest_mode().empty()) {
         const ::std::string& _s = this_._internal_ingest_mode();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -4966,7 +5095,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string status = 8 [json_name = "status"];
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (!this_._internal_status().empty()) {
         const ::std::string& _s = this_._internal_status();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -4975,17 +5104,19 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
 
-    // int32 granularity_min = 9 [json_name = "granularity_min"];
-    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
-      if (this_._internal_granularity_min() != 0) {
-        target =
-            ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<9>(
-                stream, this_._internal_granularity_min(), target);
+    // repeated int32 granularity = 9 [json_name = "granularity"];
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      {
+        int byte_size = this_._impl_._granularity_cached_byte_size_.Get();
+        if (byte_size > 0) {
+          target = stream->WriteInt32Packed(
+              9, this_._internal_granularity(), byte_size, target);
+        }
       }
     }
 
     // int32 history_days = 10 [json_name = "history_days"];
-    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
       if (this_._internal_history_days() != 0) {
         target =
             ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<10>(
@@ -4994,7 +5125,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // int64 params_revision = 11 [json_name = "params_revision"];
-    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
       if (this_._internal_params_revision() != 0) {
         target =
             ::google::protobuf::internal::WireFormatLite::WriteInt64ToArrayWithField<11>(
@@ -5003,7 +5134,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string last_point_at = 12 [json_name = "last_point_at"];
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       if (!this_._internal_last_point_at().empty()) {
         const ::std::string& _s = this_._internal_last_point_at();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -5013,7 +5144,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // double latitude = 13 [json_name = "latitude"];
-    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       if (::absl::bit_cast<::uint64_t>(this_._internal_latitude()) != 0) {
         target = stream->EnsureSpace(target);
         target = ::_pbi::WireFormatLite::WriteDoubleToArray(
@@ -5022,7 +5153,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // double longitude = 14 [json_name = "longitude"];
-    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       if (::absl::bit_cast<::uint64_t>(this_._internal_longitude()) != 0) {
         target = stream->EnsureSpace(target);
         target = ::_pbi::WireFormatLite::WriteDoubleToArray(
@@ -5058,100 +5189,103 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // string registration_id = 1 [json_name = "registration_id"];
+    // repeated string module_ids = 4 [json_name = "module_ids"];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (const ::google::protobuf::RepeatedPtrField<::std::string>& f = this_._impl_.module_ids_;
+          !f.empty()) {
+        total_size += 1 * ::google::protobuf::internal::FromIntSize(f.size());
+        for (const auto& v : f) {
+          total_size += ::google::protobuf::internal::WireFormatLite::StringSize(v);
+        }
+      }
+    }
+    // repeated int32 granularity = 9 [json_name = "granularity"];
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      total_size +=
+          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
+              this_._internal_granularity(), 1,
+              this_._impl_._granularity_cached_byte_size_);
+    }
+    // string registration_id = 1 [json_name = "registration_id"];
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_registration_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_registration_id());
       }
     }
     // string site_id = 2 [json_name = "site_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!this_._internal_site_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_site_id());
       }
     }
     // string site_name = 3 [json_name = "site_name"];
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_site_name().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_site_name());
       }
     }
-    // string module_id = 4 [json_name = "module_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      if (!this_._internal_module_id().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_module_id());
-      }
-    }
     // string timezone = 5 [json_name = "timezone"];
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (!this_._internal_timezone().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_timezone());
       }
     }
     // string region_code = 6 [json_name = "region_code"];
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       if (!this_._internal_region_code().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_region_code());
       }
     }
     // string ingest_mode = 7 [json_name = "ingest_mode"];
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (!this_._internal_ingest_mode().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_ingest_mode());
       }
     }
     // string status = 8 [json_name = "status"];
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (!this_._internal_status().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_status());
       }
     }
     // string last_point_at = 12 [json_name = "last_point_at"];
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       if (!this_._internal_last_point_at().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_last_point_at());
       }
     }
-    // int32 granularity_min = 9 [json_name = "granularity_min"];
-    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
-      if (this_._internal_granularity_min() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-            this_._internal_granularity_min());
-      }
-    }
-    // int32 history_days = 10 [json_name = "history_days"];
-    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
-      if (this_._internal_history_days() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-            this_._internal_history_days());
-      }
-    }
     // int64 params_revision = 11 [json_name = "params_revision"];
-    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
       if (this_._internal_params_revision() != 0) {
         total_size += ::_pbi::WireFormatLite::Int64SizePlusOne(
             this_._internal_params_revision());
       }
     }
     // double latitude = 13 [json_name = "latitude"];
-    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       if (::absl::bit_cast<::uint64_t>(this_._internal_latitude()) != 0) {
         total_size += 9;
       }
     }
     // double longitude = 14 [json_name = "longitude"];
-    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       if (::absl::bit_cast<::uint64_t>(this_._internal_longitude()) != 0) {
         total_size += 9;
+      }
+    }
+    // int32 history_days = 10 [json_name = "history_days"];
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (this_._internal_history_days() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+            this_._internal_history_days());
       }
     }
   }
@@ -5169,6 +5303,7 @@ void SiteRow::MergeImpl(::google::protobuf::MessageLite& to_msg,
   if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
     from.CheckHasBitConsistency();
   }
+  ::google::protobuf::Arena* arena = this_.GetArena();
   // @@protoc_insertion_point(class_specific_merge_from_start:fusion.ai.proto.site.SiteRow)
   ABSL_DCHECK_NE(&from, &this_);
   ::uint32_t cached_has_bits = 0;
@@ -5177,91 +5312,87 @@ void SiteRow::MergeImpl(::google::protobuf::MessageLite& to_msg,
   cached_has_bits = from._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      this_._internal_mutable_module_ids()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_module_ids());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      this_._internal_mutable_granularity()->MergeFrom(from._internal_granularity());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!from._internal_registration_id().empty()) {
         this_._internal_set_registration_id(from._internal_registration_id());
       } else if (this_._impl_.registration_id_.IsDefault()) {
         this_._internal_set_registration_id("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!from._internal_site_id().empty()) {
         this_._internal_set_site_id(from._internal_site_id());
       } else if (this_._impl_.site_id_.IsDefault()) {
         this_._internal_set_site_id("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!from._internal_site_name().empty()) {
         this_._internal_set_site_name(from._internal_site_name());
       } else if (this_._impl_.site_name_.IsDefault()) {
         this_._internal_set_site_name("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      if (!from._internal_module_id().empty()) {
-        this_._internal_set_module_id(from._internal_module_id());
-      } else if (this_._impl_.module_id_.IsDefault()) {
-        this_._internal_set_module_id("");
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (!from._internal_timezone().empty()) {
         this_._internal_set_timezone(from._internal_timezone());
       } else if (this_._impl_.timezone_.IsDefault()) {
         this_._internal_set_timezone("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       if (!from._internal_region_code().empty()) {
         this_._internal_set_region_code(from._internal_region_code());
       } else if (this_._impl_.region_code_.IsDefault()) {
         this_._internal_set_region_code("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (!from._internal_ingest_mode().empty()) {
         this_._internal_set_ingest_mode(from._internal_ingest_mode());
       } else if (this_._impl_.ingest_mode_.IsDefault()) {
         this_._internal_set_ingest_mode("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (!from._internal_status().empty()) {
         this_._internal_set_status(from._internal_status());
       } else if (this_._impl_.status_.IsDefault()) {
         this_._internal_set_status("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       if (!from._internal_last_point_at().empty()) {
         this_._internal_set_last_point_at(from._internal_last_point_at());
       } else if (this_._impl_.last_point_at_.IsDefault()) {
         this_._internal_set_last_point_at("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
-      if (from._internal_granularity_min() != 0) {
-        this_._impl_.granularity_min_ = from._impl_.granularity_min_;
-      }
-    }
     if (CheckHasBit(cached_has_bits, 0x00000400U)) {
-      if (from._internal_history_days() != 0) {
-        this_._impl_.history_days_ = from._impl_.history_days_;
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       if (from._internal_params_revision() != 0) {
         this_._impl_.params_revision_ = from._impl_.params_revision_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       if (::absl::bit_cast<::uint64_t>(from._internal_latitude()) != 0) {
         this_._impl_.latitude_ = from._impl_.latitude_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       if (::absl::bit_cast<::uint64_t>(from._internal_longitude()) != 0) {
         this_._impl_.longitude_ = from._impl_.longitude_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (from._internal_history_days() != 0) {
+        this_._impl_.history_days_ = from._impl_.history_days_;
       }
     }
   }
@@ -5284,21 +5415,22 @@ void SiteRow::InternalSwap(SiteRow* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.module_ids_.InternalSwap(&other->_impl_.module_ids_);
+  _impl_.granularity_.InternalSwap(&other->_impl_.granularity_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.registration_id_, &other->_impl_.registration_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.site_id_, &other->_impl_.site_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.site_name_, &other->_impl_.site_name_, arena);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.module_id_, &other->_impl_.module_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.timezone_, &other->_impl_.timezone_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.region_code_, &other->_impl_.region_code_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.ingest_mode_, &other->_impl_.ingest_mode_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.status_, &other->_impl_.status_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.last_point_at_, &other->_impl_.last_point_at_, arena);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.longitude_)
-      + sizeof(SiteRow::_impl_.longitude_)
-      - PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.granularity_min_)>(
-          reinterpret_cast<char*>(&_impl_.granularity_min_),
-          reinterpret_cast<char*>(&other->_impl_.granularity_min_));
+      PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.history_days_)
+      + sizeof(SiteRow::_impl_.history_days_)
+      - PROTOBUF_FIELD_OFFSET(SiteRow, _impl_.params_revision_)>(
+          reinterpret_cast<char*>(&_impl_.params_revision_),
+          reinterpret_cast<char*>(&other->_impl_.params_revision_));
 }
 
 ::google::protobuf::Metadata SiteRow::GetMetadata() const {
@@ -5821,7 +5953,13 @@ PROTOBUF_NDEBUG_INLINE GetSiteResponse::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
     [[maybe_unused]] const ::fusion::ai::proto::site::GetSiteResponse& from_msg)
       : _has_bits_{from._has_bits_},
-        schema_(arena, from.schema_),
+        schemas_ {
+          visibility, ::_pbi::InternalMetadataOffset::Build<
+              ::fusion::ai::proto::site::GetSiteResponse,
+              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::GetSiteResponse, _impl_.schemas_)>()
+          , arena, from.schemas_
+        }
+        ,
         created_at_(arena, from.created_at_),
         updated_at_(arena, from.updated_at_),
         params_ {
@@ -5858,7 +5996,11 @@ GetSiteResponse::GetSiteResponse(
 PROTOBUF_NDEBUG_INLINE GetSiteResponse::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : schema_(arena),
+      : schemas_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::site::GetSiteResponse,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::site::GetSiteResponse, _impl_.schemas_)>()
+         }
+        ,
         created_at_(arena),
         updated_at_(arena),
         params_ { visibility, ::_pbi::InternalMetadataOffset::Build<
@@ -5888,7 +6030,6 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE void GetSiteResponse::SharedDtor(
   }
   this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
   ABSL_DCHECK(!::_pbi::HasArena(this_));
-  this_._impl_.schema_.Destroy();
   this_._impl_.created_at_.Destroy();
   this_._impl_.updated_at_.Destroy();
   delete this_._impl_.site_;
@@ -5914,7 +6055,7 @@ void GetSiteResponse::Clear(MessageLite& base) {
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._impl_.schema_.ClearNonDefaultToEmpty();
+      this_._impl_.schemas_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       this_._impl_.created_at_.ClearNonDefaultToEmpty();
@@ -5964,13 +6105,12 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
 
-    // string schema = 2 [json_name = "schema"];
+    // repeated string schemas = 2 [json_name = "schemas"];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      if (!this_._internal_schema().empty()) {
-        const ::std::string& _s = this_._internal_schema();
+      for (const auto& s : this_._impl_.schemas_) {
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.site.GetSiteResponse.schema");
-        target = stream->WriteStringMaybeAliased(2, _s, target);
+            s.data(), static_cast<int>(s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.site.GetSiteResponse.schemas");
+        target = stream->WriteString(2, s, target);
       }
     }
 
@@ -6060,11 +6200,14 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // string schema = 2 [json_name = "schema"];
+    // repeated string schemas = 2 [json_name = "schemas"];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      if (!this_._internal_schema().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_schema());
+      if (const ::google::protobuf::RepeatedPtrField<::std::string>& f = this_._impl_.schemas_;
+          !f.empty()) {
+        total_size += 1 * ::google::protobuf::internal::FromIntSize(f.size());
+        for (const auto& v : f) {
+          total_size += ::google::protobuf::internal::WireFormatLite::StringSize(v);
+        }
       }
     }
     // string created_at = 5 [json_name = "created_at"];
@@ -6125,11 +6268,9 @@ void GetSiteResponse::MergeImpl(::google::protobuf::MessageLite& to_msg,
   cached_has_bits = from._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      if (!from._internal_schema().empty()) {
-        this_._internal_set_schema(from._internal_schema());
-      } else if (this_._impl_.schema_.IsDefault()) {
-        this_._internal_set_schema("");
-      }
+      this_._internal_mutable_schemas()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_schemas());
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!from._internal_created_at().empty()) {
@@ -6190,7 +6331,7 @@ void GetSiteResponse::InternalSwap(GetSiteResponse* PROTOBUF_RESTRICT PROTOBUF_N
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.schema_, &other->_impl_.schema_, arena);
+  _impl_.schemas_.InternalSwap(&other->_impl_.schemas_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.created_at_, &other->_impl_.created_at_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.updated_at_, &other->_impl_.updated_at_, arena);
   ::google::protobuf::internal::memswap<

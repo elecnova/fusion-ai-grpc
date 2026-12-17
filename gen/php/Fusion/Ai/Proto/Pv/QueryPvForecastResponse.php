@@ -23,29 +23,11 @@ class QueryPvForecastResponse extends \Google\Protobuf\Internal\Message
      */
     protected $site_id = '';
     /**
-     * 实际查询粒度（分钟）。
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
      *
-     * Generated from protobuf field <code>int32 granularity = 3 [json_name = "granularity"];</code>
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
      */
-    protected $granularity = 0;
-    /**
-     * 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
-     *
-     * Generated from protobuf field <code>string model_version = 4 [json_name = "model_version"];</code>
-     */
-    protected $model_version = '';
-    /**
-     * 点上主流批次；可空。
-     *
-     * Generated from protobuf field <code>string batch_id = 5 [json_name = "batch_id"];</code>
-     */
-    protected $batch_id = '';
-    /**
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     *
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    private $points;
+    private $series;
 
     /**
      * Constructor.
@@ -55,14 +37,8 @@ class QueryPvForecastResponse extends \Google\Protobuf\Internal\Message
      *
      *     @type string $registration_id
      *     @type string $site_id
-     *     @type int $granularity
-     *           实际查询粒度（分钟）。
-     *     @type string $model_version
-     *           点上主流模型版本（同窗多批时取最新点所用版本）；可空。
-     *     @type string $batch_id
-     *           点上主流批次；可空。
-     *     @type \Fusion\Ai\Proto\Pv\PvForecastPoint[] $points
-     *           按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
+     *     @type \Fusion\Ai\Proto\Pv\PvForecastSeries[] $series
+     *           每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
      * }
      */
     public function __construct($data = null)
@@ -116,105 +92,27 @@ class QueryPvForecastResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 实际查询粒度（分钟）。
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
      *
-     * Generated from protobuf field <code>int32 granularity = 3 [json_name = "granularity"];</code>
-     * @return int
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     * @return RepeatedField<\Fusion\Ai\Proto\Pv\PvForecastSeries>
      */
-    public function getGranularity()
+    public function getSeries()
     {
-        return $this->granularity;
+        return $this->series;
     }
 
     /**
-     * 实际查询粒度（分钟）。
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
      *
-     * Generated from protobuf field <code>int32 granularity = 3 [json_name = "granularity"];</code>
-     * @param int $var
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     * @param \Fusion\Ai\Proto\Pv\PvForecastSeries[] $var
      * @return $this
      */
-    public function setGranularity(int $var)
+    public function setSeries(array|RepeatedField $var)
     {
-        GPBUtil::checkInt32($var);
-        $this->granularity = $var;
-
-        return $this;
-    }
-
-    /**
-     * 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
-     *
-     * Generated from protobuf field <code>string model_version = 4 [json_name = "model_version"];</code>
-     * @return string
-     */
-    public function getModelVersion()
-    {
-        return $this->model_version;
-    }
-
-    /**
-     * 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
-     *
-     * Generated from protobuf field <code>string model_version = 4 [json_name = "model_version"];</code>
-     * @param string $var
-     * @return $this
-     */
-    public function setModelVersion(string $var)
-    {
-        GPBUtil::checkString($var, true);
-        $this->model_version = $var;
-
-        return $this;
-    }
-
-    /**
-     * 点上主流批次；可空。
-     *
-     * Generated from protobuf field <code>string batch_id = 5 [json_name = "batch_id"];</code>
-     * @return string
-     */
-    public function getBatchId()
-    {
-        return $this->batch_id;
-    }
-
-    /**
-     * 点上主流批次；可空。
-     *
-     * Generated from protobuf field <code>string batch_id = 5 [json_name = "batch_id"];</code>
-     * @param string $var
-     * @return $this
-     */
-    public function setBatchId(string $var)
-    {
-        GPBUtil::checkString($var, true);
-        $this->batch_id = $var;
-
-        return $this;
-    }
-
-    /**
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     *
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     * @return RepeatedField<\Fusion\Ai\Proto\Pv\PvForecastPoint>
-     */
-    public function getPoints()
-    {
-        return $this->points;
-    }
-
-    /**
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     *
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     * @param \Fusion\Ai\Proto\Pv\PvForecastPoint[] $var
-     * @return $this
-     */
-    public function setPoints(array|RepeatedField $var)
-    {
-        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Fusion\Ai\Proto\Pv\PvForecastPoint::class);
-        $this->points = $arr;
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Fusion\Ai\Proto\Pv\PvForecastSeries::class);
+        $this->series = $arr;
 
         return $this;
     }

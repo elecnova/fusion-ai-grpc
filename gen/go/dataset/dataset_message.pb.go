@@ -844,13 +844,14 @@ func (x *DatasetModelRef) GetMetric() string {
 }
 
 type GetDatasetResponse struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Dataset        *DatasetRow            `protobuf:"bytes,1,opt,name=dataset,proto3" json:"dataset,omitempty"`
-	Schema         string                 `protobuf:"bytes,2,opt,name=schema,proto3" json:"schema,omitempty"`
-	GranularityMin int32                  `protobuf:"varint,3,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
-	ErrorMessage   string                 `protobuf:"bytes,4,opt,name=error_message,proto3" json:"error_message,omitempty"`
-	Files          []*DatasetFile         `protobuf:"bytes,5,rep,name=files,proto3" json:"files,omitempty"`
-	Coverage       []*ItemCoverage        `protobuf:"bytes,6,rep,name=coverage,proto3" json:"coverage,omitempty"`
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Dataset *DatasetRow            `protobuf:"bytes,1,opt,name=dataset,proto3" json:"dataset,omitempty"`
+	Schema  string                 `protobuf:"bytes,2,opt,name=schema,proto3" json:"schema,omitempty"`
+	// 这个数据包覆盖的颗粒度，每项是 5、15、30、60。
+	Granularity  []int32         `protobuf:"varint,3,rep,packed,name=granularity,proto3" json:"granularity,omitempty"`
+	ErrorMessage string          `protobuf:"bytes,4,opt,name=error_message,proto3" json:"error_message,omitempty"`
+	Files        []*DatasetFile  `protobuf:"bytes,5,rep,name=files,proto3" json:"files,omitempty"`
+	Coverage     []*ItemCoverage `protobuf:"bytes,6,rep,name=coverage,proto3" json:"coverage,omitempty"`
 	// 有缺口但仍包含在包里的场站。
 	SitesWithGap  []string           `protobuf:"bytes,7,rep,name=sites_with_gap,proto3" json:"sites_with_gap,omitempty"`
 	ExcludedSites []*ExcludedSite    `protobuf:"bytes,8,rep,name=excluded_sites,proto3" json:"excluded_sites,omitempty"`
@@ -903,11 +904,11 @@ func (x *GetDatasetResponse) GetSchema() string {
 	return ""
 }
 
-func (x *GetDatasetResponse) GetGranularityMin() int32 {
+func (x *GetDatasetResponse) GetGranularity() []int32 {
 	if x != nil {
-		return x.GranularityMin
+		return x.Granularity
 	}
-	return 0
+	return nil
 }
 
 func (x *GetDatasetResponse) GetErrorMessage() string {
@@ -1057,8 +1058,9 @@ func (x *DatasetDownloadUrl) GetExpiresAt() string {
 }
 
 type CreateDatasetDownloadUrlsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Files         []*DatasetDownloadUrl  `protobuf:"bytes,1,rep,name=files,proto3" json:"files,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 只有一项：整个数据包的 zip。
+	Files         []*DatasetDownloadUrl `protobuf:"bytes,1,rep,name=files,proto3" json:"files,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1229,11 +1231,11 @@ const file_dataset_dataset_message_proto_rawDesc = "" +
 	"\x0fDatasetModelRef\x12\x18\n" +
 	"\aversion\x18\x01 \x01(\tR\aversion\x12\x14\n" +
 	"\x05stage\x18\x02 \x01(\tR\x05stage\x12\x16\n" +
-	"\x06metric\x18\x03 \x01(\tR\x06metric\"\xf3\x03\n" +
+	"\x06metric\x18\x03 \x01(\tR\x06metric\"\xeb\x03\n" +
 	"\x12GetDatasetResponse\x12=\n" +
 	"\adataset\x18\x01 \x01(\v2#.fusion.ai.proto.dataset.DatasetRowR\adataset\x12\x16\n" +
-	"\x06schema\x18\x02 \x01(\tR\x06schema\x12(\n" +
-	"\x0fgranularity_min\x18\x03 \x01(\x05R\x0fgranularity_min\x12$\n" +
+	"\x06schema\x18\x02 \x01(\tR\x06schema\x12 \n" +
+	"\vgranularity\x18\x03 \x03(\x05R\vgranularity\x12$\n" +
 	"\rerror_message\x18\x04 \x01(\tR\rerror_message\x12:\n" +
 	"\x05files\x18\x05 \x03(\v2$.fusion.ai.proto.dataset.DatasetFileR\x05files\x12A\n" +
 	"\bcoverage\x18\x06 \x03(\v2%.fusion.ai.proto.dataset.ItemCoverageR\bcoverage\x12&\n" +

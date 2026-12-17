@@ -23,9 +23,11 @@ class GetDatasetResponse extends \Google\Protobuf\Internal\Message
      */
     protected $schema = '';
     /**
-     * Generated from protobuf field <code>int32 granularity_min = 3 [json_name = "granularity_min"];</code>
+     * 这个数据包覆盖的颗粒度，每项是 5、15、30、60。
+     *
+     * Generated from protobuf field <code>repeated int32 granularity = 3 [json_name = "granularity"];</code>
      */
-    protected $granularity_min = 0;
+    private $granularity;
     /**
      * Generated from protobuf field <code>string error_message = 4 [json_name = "error_message"];</code>
      */
@@ -61,7 +63,8 @@ class GetDatasetResponse extends \Google\Protobuf\Internal\Message
      *
      *     @type \Fusion\Ai\Proto\Dataset\DatasetRow $dataset
      *     @type string $schema
-     *     @type int $granularity_min
+     *     @type int[] $granularity
+     *           这个数据包覆盖的颗粒度，每项是 5、15、30、60。
      *     @type string $error_message
      *     @type \Fusion\Ai\Proto\Dataset\DatasetFile[] $files
      *     @type \Fusion\Ai\Proto\Dataset\ItemCoverage[] $coverage
@@ -131,23 +134,27 @@ class GetDatasetResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>int32 granularity_min = 3 [json_name = "granularity_min"];</code>
-     * @return int
+     * 这个数据包覆盖的颗粒度，每项是 5、15、30、60。
+     *
+     * Generated from protobuf field <code>repeated int32 granularity = 3 [json_name = "granularity"];</code>
+     * @return RepeatedField<int>
      */
-    public function getGranularityMin()
+    public function getGranularity()
     {
-        return $this->granularity_min;
+        return $this->granularity;
     }
 
     /**
-     * Generated from protobuf field <code>int32 granularity_min = 3 [json_name = "granularity_min"];</code>
-     * @param int $var
+     * 这个数据包覆盖的颗粒度，每项是 5、15、30、60。
+     *
+     * Generated from protobuf field <code>repeated int32 granularity = 3 [json_name = "granularity"];</code>
+     * @param int[] $var
      * @return $this
      */
-    public function setGranularityMin(int $var)
+    public function setGranularity(array|RepeatedField $var)
     {
-        GPBUtil::checkInt32($var);
-        $this->granularity_min = $var;
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::INT32);
+        $this->granularity = $arr;
 
         return $this;
     }

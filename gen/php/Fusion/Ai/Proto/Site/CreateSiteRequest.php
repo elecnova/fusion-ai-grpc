@@ -10,10 +10,11 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
- * 首次登记。
- * service_type 一次只登记一个算法：pv_prediction / load_prediction / ess_prediction
+ * 首次登记。一个场站一条注册。
+ * service_type 可多选：pv_prediction / load_prediction / ess_prediction
  * （内部 module_id 对应 pv_predict / load_predict / ess_predict）。
- * 光伏要带 rated_p、tilt_deg、azimuth_deg。负荷要带 transformer_kva。储能本期无额外必填参数。
+ * 选了光伏要带 rated_p、tilt_deg、azimuth_deg。选了负荷要带 transformer_kva。储能本期无额外必填参数。
+ * granularity 可多选，每项只能是 5、15、30、60。
  * data_source = 1 时必须带 pull_config。
  *
  * Generated from protobuf message <code>fusion.ai.proto.site.CreateSiteRequest</code>
@@ -21,9 +22,11 @@ use Google\Protobuf\RepeatedField;
 class CreateSiteRequest extends \Google\Protobuf\Internal\Message
 {
     /**
-     * Generated from protobuf field <code>string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {</code>
+     * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+     *
+     * Generated from protobuf field <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {</code>
      */
-    protected $service_type = '';
+    private $service_type;
     /**
      * Generated from protobuf field <code>string site_id = 2 [json_name = "site_id", (.buf.validate.field) = {</code>
      */
@@ -57,7 +60,7 @@ class CreateSiteRequest extends \Google\Protobuf\Internal\Message
      */
     protected $rated_p = null;
     /**
-     * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+     * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
      *
      * Generated from protobuf field <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = {</code>
      */
@@ -95,7 +98,8 @@ class CreateSiteRequest extends \Google\Protobuf\Internal\Message
      * @param array $data {
      *     Optional. Data for populating the Message object.
      *
-     *     @type string $service_type
+     *     @type string[] $service_type
+     *           仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
      *     @type string $site_id
      *     @type string $site_name
      *     @type string $timezone
@@ -105,7 +109,7 @@ class CreateSiteRequest extends \Google\Protobuf\Internal\Message
      *     @type float $azimuth_deg
      *     @type float $rated_p
      *     @type int[] $granularity
-     *           功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+     *           功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
      *     @type int $data_source
      *           1 = pull，2 = push。
      *     @type int $hisdays
@@ -123,8 +127,10 @@ class CreateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {</code>
-     * @return string
+     * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+     *
+     * Generated from protobuf field <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {</code>
+     * @return RepeatedField<string>
      */
     public function getServiceType()
     {
@@ -132,14 +138,16 @@ class CreateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {</code>
-     * @param string $var
+     * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+     *
+     * Generated from protobuf field <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {</code>
+     * @param string[] $var
      * @return $this
      */
-    public function setServiceType(string $var)
+    public function setServiceType(array|RepeatedField $var)
     {
-        GPBUtil::checkString($var, true);
-        $this->service_type = $var;
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::STRING);
+        $this->service_type = $arr;
 
         return $this;
     }
@@ -346,7 +354,7 @@ class CreateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+     * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
      *
      * Generated from protobuf field <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = {</code>
      * @return RepeatedField<int>
@@ -357,7 +365,7 @@ class CreateSiteRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+     * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
      *
      * Generated from protobuf field <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = {</code>
      * @param int[] $var

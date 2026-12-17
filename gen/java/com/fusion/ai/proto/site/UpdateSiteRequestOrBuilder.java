@@ -113,7 +113,7 @@ public interface UpdateSiteRequestOrBuilder extends
 
   /**
    * <pre>
-   * 出现时整表替换，且只能有一项：5、15 或 60。
+   * 出现时整表替换。可多选，每项只能是 5、15、30、60。
    * </pre>
    *
    * <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -122,7 +122,7 @@ public interface UpdateSiteRequestOrBuilder extends
   java.util.List<java.lang.Integer> getGranularityList();
   /**
    * <pre>
-   * 出现时整表替换，且只能有一项：5、15 或 60。
+   * 出现时整表替换。可多选，每项只能是 5、15、30、60。
    * </pre>
    *
    * <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -131,7 +131,7 @@ public interface UpdateSiteRequestOrBuilder extends
   int getGranularityCount();
   /**
    * <pre>
-   * 出现时整表替换，且只能有一项：5、15 或 60。
+   * 出现时整表替换。可多选，每项只能是 5、15、30、60。
    * </pre>
    *
    * <code>repeated int32 granularity = 9 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -235,4 +235,49 @@ public interface UpdateSiteRequestOrBuilder extends
    * @return The expectedRevision.
    */
   long getExpectedRevision();
+
+  /**
+   * <pre>
+   * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+   * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+   * </pre>
+   *
+   * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @return A list containing the serviceType.
+   */
+  java.util.List<java.lang.String>
+      getServiceTypeList();
+  /**
+   * <pre>
+   * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+   * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+   * </pre>
+   *
+   * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @return The count of serviceType.
+   */
+  int getServiceTypeCount();
+  /**
+   * <pre>
+   * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+   * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+   * </pre>
+   *
+   * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @param index The index of the element to return.
+   * @return The serviceType at the given index.
+   */
+  java.lang.String getServiceType(int index);
+  /**
+   * <pre>
+   * 与登记的 service_type 不是同一个字段，这里没有 min_items。
+   * 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+   * </pre>
+   *
+   * <code>repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @param index The index of the value to return.
+   * @return The bytes of the serviceType at the given index.
+   */
+  com.google.protobuf.ByteString
+      getServiceTypeBytes(int index);
 }

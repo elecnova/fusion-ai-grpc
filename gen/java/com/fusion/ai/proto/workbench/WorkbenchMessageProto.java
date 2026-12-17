@@ -111,76 +111,77 @@ public final class WorkbenchMessageProto extends com.google.protobuf.GeneratedFi
         "\022\022\n\004tags\030\003 \003(\tR\004tags\022\036\n\nmodule_ids\030\004 \003(\t" +
         "R\nmodule_ids\"]\n\032ListWorkbenchSitesRespon" +
         "se\022?\n\004rows\030\001 \003(\0132+.fusion.ai.proto.workb" +
-        "ench.WorkbenchSiteRowR\004rows\"\304\001\n\026GetWorkb" +
+        "ench.WorkbenchSiteRowR\004rows\"\376\001\n\026GetWorkb" +
         "enchDayRequest\022!\n\007site_id\030\001 \001(\tB\007\272H\004r\002\020\001" +
         "R\007site_id\022\034\n\tmodule_id\030\002 \001(\tR\tmodule_id\022" +
         ":\n\004date\030\003 \001(\tB&\272H#r!2\037^$|^[0-9]{4}-[0-9]" +
         "{2}-[0-9]{2}$R\004date\022-\n\014history_days\030\004 \001(" +
-        "\005B\t\272H\006\032\004\030\037(\000R\014history_days\"\351\002\n\023Workbench" +
-        "ModuleCard\022\034\n\tmodule_id\030\001 \001(\tR\tmodule_id" +
-        "\022\022\n\004name\030\002 \001(\tR\004name\022\022\n\004kind\030\003 \001(\tR\004kind" +
-        "\022\030\n\007enabled\030\004 \001(\010R\007enabled\022\026\n\006status\030\005 \001" +
-        "(\tR\006status\022.\n\022production_version\030\006 \001(\tR\022" +
-        "production_version\022&\n\016headline_label\030\007 \001" +
-        "(\tR\016headline_label\022&\n\016headline_value\030\010 \001" +
-        "(\001R\016headline_value\022\"\n\014has_headline\030\t \001(\010" +
-        "R\014has_headline\022\032\n\010batch_id\030\n \001(\tR\010batch_" +
-        "id\022\032\n\010batch_at\030\013 \001(\tR\010batch_at\"V\n\024Workbe" +
-        "nchSeriesPoint\022\024\n\005ts_ms\030\001 \001(\003R\005ts_ms\022\024\n\005" +
-        "value\030\002 \001(\001R\005value\022\022\n\004kind\030\003 \001(\tR\004kind\"\204" +
-        "\001\n\016ForecastEffect\022\022\n\004mape\030\001 \001(\001R\004mape\022\022\n" +
-        "\004rmse\030\002 \001(\001R\004rmse\022\034\n\tpass_rate\030\003 \001(\001R\tpa" +
-        "ss_rate\022\014\n\001n\030\004 \001(\005R\001n\022\036\n\ntrend_hint\030\005 \001(" +
-        "\tR\ntrend_hint\"\252\001\n\016StrategyEffect\022\"\n\014plan" +
-        "_revenue\030\001 \001(\001R\014plan_revenue\022&\n\016actual_r" +
-        "evenue\030\002 \001(\001R\016actual_revenue\022&\n\016exec_dev" +
-        "iation\030\003 \001(\001R\016exec_deviation\022$\n\rcomplete" +
-        "_rate\030\004 \001(\001R\rcomplete_rate\"f\n\016WorkbenchI" +
-        "nput\022\022\n\004item\030\001 \001(\tR\004item\022\024\n\005label\030\002 \001(\tR" +
-        "\005label\022\022\n\004rate\030\003 \001(\001R\004rate\022\026\n\006status\030\004 \001" +
-        "(\tR\006status\"\335\001\n\023WorkbenchHistoryRow\022\022\n\004da" +
-        "te\030\001 \001(\tR\004date\022$\n\rmodel_version\030\002 \001(\tR\rm" +
-        "odel_version\022E\n\010forecast\030\003 \001(\0132).fusion." +
-        "ai.proto.workbench.ForecastEffectR\010forec" +
-        "ast\022E\n\010strategy\030\004 \001(\0132).fusion.ai.proto." +
-        "workbench.StrategyEffectR\010strategy\"\311\006\n\027G" +
-        "etWorkbenchDayResponse\022\030\n\007site_id\030\001 \001(\tR" +
-        "\007site_id\022\034\n\tsite_name\030\002 \001(\tR\tsite_name\022\034" +
-        "\n\tmodule_id\030\003 \001(\tR\tmodule_id\022(\n\017registra" +
-        "tion_id\030\004 \001(\tR\017registration_id\022\022\n\004date\030\005" +
-        " \001(\tR\004date\022\022\n\004kind\030\006 \001(\tR\004kind\022D\n\005cards\030" +
-        "\007 \003(\0132..fusion.ai.proto.workbench.Workbe" +
-        "nchModuleCardR\005cards\022 \n\013chart_title\030\010 \001(" +
-        "\tR\013chart_title\022(\n\017granularity_min\030\t \001(\005R" +
-        "\017granularity_min\022\"\n\014horizon_hint\030\n \001(\tR\014" +
-        "horizon_hint\022\032\n\010batch_id\030\013 \001(\tR\010batch_id" +
-        "\022$\n\rmodel_version\030\014 \001(\tR\rmodel_version\022G" +
-        "\n\006points\030\r \003(\0132/.fusion.ai.proto.workben" +
-        "ch.WorkbenchSeriesPointR\006points\022M\n\014day_f" +
-        "orecast\030\016 \001(\0132).fusion.ai.proto.workbenc" +
-        "h.ForecastEffectR\014day_forecast\022M\n\014day_st" +
-        "rategy\030\017 \001(\0132).fusion.ai.proto.workbench" +
-        ".StrategyEffectR\014day_strategy\022\032\n\010gap_not" +
-        "e\030\020 \001(\tR\010gap_note\022A\n\006inputs\030\021 \003(\0132).fusi" +
-        "on.ai.proto.workbench.WorkbenchInputR\006in" +
-        "puts\022H\n\007history\030\022 \003(\0132..fusion.ai.proto." +
-        "workbench.WorkbenchHistoryRowR\007history\"\325" +
-        "\001\n\033ListWorkbenchHistoryRequest\022!\n\007site_i" +
-        "d\030\001 \001(\tB\007\272H\004r\002\020\001R\007site_id\022%\n\tmodule_id\030\002" +
-        " \001(\tB\007\272H\004r\002\020\001R\tmodule_id\0227\n\004from\030\003 \001(\tB#" +
-        "\272H r\0362\034^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\004fro" +
-        "m\0223\n\002to\030\004 \001(\tB#\272H r\0362\034^[0-9]{4}-[0-9]{2}" +
-        "-[0-9]{2}$R\002to\"\256\001\n\034ListWorkbenchHistoryR" +
-        "esponse\022\030\n\007site_id\030\001 \001(\tR\007site_id\022\034\n\tmod" +
-        "ule_id\030\002 \001(\tR\tmodule_id\022\022\n\004kind\030\003 \001(\tR\004k" +
-        "ind\022B\n\004rows\030\004 \003(\0132..fusion.ai.proto.work" +
-        "bench.WorkbenchHistoryRowR\004rowsB\343\001\n\035com." +
-        "fusion.ai.proto.workbenchB\025WorkbenchMess" +
-        "ageProtoP\001Z#fusion.ai.proto.workbench;wo" +
-        "rkbench\242\002\004FAPW\252\002\031Fusion.Ai.Proto.Workben" +
-        "ch\312\002\031Fusion\\Ai\\Proto\\Workbench\342\002%Fusion\\" +
-        "Ai\\Proto\\Workbench\\GPBMetadata\352\002\034Fusion:" +
-        ":Ai::Proto::Workbenchb\006proto3"
+        "\005B\t\272H\006\032\004\030\037(\000R\014history_days\0228\n\013granularit" +
+        "y\030\005 \003(\005B\026\272H\023\222\001\020\020\004\030\001\"\n\032\0100\0050\0170\0360<R\013granula" +
+        "rity\"\351\002\n\023WorkbenchModuleCard\022\034\n\tmodule_i" +
+        "d\030\001 \001(\tR\tmodule_id\022\022\n\004name\030\002 \001(\tR\004name\022\022" +
+        "\n\004kind\030\003 \001(\tR\004kind\022\030\n\007enabled\030\004 \001(\010R\007ena" +
+        "bled\022\026\n\006status\030\005 \001(\tR\006status\022.\n\022producti" +
+        "on_version\030\006 \001(\tR\022production_version\022&\n\016" +
+        "headline_label\030\007 \001(\tR\016headline_label\022&\n\016" +
+        "headline_value\030\010 \001(\001R\016headline_value\022\"\n\014" +
+        "has_headline\030\t \001(\010R\014has_headline\022\032\n\010batc" +
+        "h_id\030\n \001(\tR\010batch_id\022\032\n\010batch_at\030\013 \001(\tR\010" +
+        "batch_at\"V\n\024WorkbenchSeriesPoint\022\024\n\005ts_m" +
+        "s\030\001 \001(\003R\005ts_ms\022\024\n\005value\030\002 \001(\001R\005value\022\022\n\004" +
+        "kind\030\003 \001(\tR\004kind\"\204\001\n\016ForecastEffect\022\022\n\004m" +
+        "ape\030\001 \001(\001R\004mape\022\022\n\004rmse\030\002 \001(\001R\004rmse\022\034\n\tp" +
+        "ass_rate\030\003 \001(\001R\tpass_rate\022\014\n\001n\030\004 \001(\005R\001n\022" +
+        "\036\n\ntrend_hint\030\005 \001(\tR\ntrend_hint\"\252\001\n\016Stra" +
+        "tegyEffect\022\"\n\014plan_revenue\030\001 \001(\001R\014plan_r" +
+        "evenue\022&\n\016actual_revenue\030\002 \001(\001R\016actual_r" +
+        "evenue\022&\n\016exec_deviation\030\003 \001(\001R\016exec_dev" +
+        "iation\022$\n\rcomplete_rate\030\004 \001(\001R\rcomplete_" +
+        "rate\"f\n\016WorkbenchInput\022\022\n\004item\030\001 \001(\tR\004it" +
+        "em\022\024\n\005label\030\002 \001(\tR\005label\022\022\n\004rate\030\003 \001(\001R\004" +
+        "rate\022\026\n\006status\030\004 \001(\tR\006status\"\335\001\n\023Workben" +
+        "chHistoryRow\022\022\n\004date\030\001 \001(\tR\004date\022$\n\rmode" +
+        "l_version\030\002 \001(\tR\rmodel_version\022E\n\010foreca" +
+        "st\030\003 \001(\0132).fusion.ai.proto.workbench.For" +
+        "ecastEffectR\010forecast\022E\n\010strategy\030\004 \001(\0132" +
+        ").fusion.ai.proto.workbench.StrategyEffe" +
+        "ctR\010strategy\"\301\006\n\027GetWorkbenchDayResponse" +
+        "\022\030\n\007site_id\030\001 \001(\tR\007site_id\022\034\n\tsite_name\030" +
+        "\002 \001(\tR\tsite_name\022\034\n\tmodule_id\030\003 \001(\tR\tmod" +
+        "ule_id\022(\n\017registration_id\030\004 \001(\tR\017registr" +
+        "ation_id\022\022\n\004date\030\005 \001(\tR\004date\022\022\n\004kind\030\006 \001" +
+        "(\tR\004kind\022D\n\005cards\030\007 \003(\0132..fusion.ai.prot" +
+        "o.workbench.WorkbenchModuleCardR\005cards\022 " +
+        "\n\013chart_title\030\010 \001(\tR\013chart_title\022 \n\013gran" +
+        "ularity\030\t \003(\005R\013granularity\022\"\n\014horizon_hi" +
+        "nt\030\n \001(\tR\014horizon_hint\022\032\n\010batch_id\030\013 \001(\t" +
+        "R\010batch_id\022$\n\rmodel_version\030\014 \001(\tR\rmodel" +
+        "_version\022G\n\006points\030\r \003(\0132/.fusion.ai.pro" +
+        "to.workbench.WorkbenchSeriesPointR\006point" +
+        "s\022M\n\014day_forecast\030\016 \001(\0132).fusion.ai.prot" +
+        "o.workbench.ForecastEffectR\014day_forecast" +
+        "\022M\n\014day_strategy\030\017 \001(\0132).fusion.ai.proto" +
+        ".workbench.StrategyEffectR\014day_strategy\022" +
+        "\032\n\010gap_note\030\020 \001(\tR\010gap_note\022A\n\006inputs\030\021 " +
+        "\003(\0132).fusion.ai.proto.workbench.Workbenc" +
+        "hInputR\006inputs\022H\n\007history\030\022 \003(\0132..fusion" +
+        ".ai.proto.workbench.WorkbenchHistoryRowR" +
+        "\007history\"\325\001\n\033ListWorkbenchHistoryRequest" +
+        "\022!\n\007site_id\030\001 \001(\tB\007\272H\004r\002\020\001R\007site_id\022%\n\tm" +
+        "odule_id\030\002 \001(\tB\007\272H\004r\002\020\001R\tmodule_id\0227\n\004fr" +
+        "om\030\003 \001(\tB#\272H r\0362\034^[0-9]{4}-[0-9]{2}-[0-9" +
+        "]{2}$R\004from\0223\n\002to\030\004 \001(\tB#\272H r\0362\034^[0-9]{4" +
+        "}-[0-9]{2}-[0-9]{2}$R\002to\"\256\001\n\034ListWorkben" +
+        "chHistoryResponse\022\030\n\007site_id\030\001 \001(\tR\007site" +
+        "_id\022\034\n\tmodule_id\030\002 \001(\tR\tmodule_id\022\022\n\004kin" +
+        "d\030\003 \001(\tR\004kind\022B\n\004rows\030\004 \003(\0132..fusion.ai." +
+        "proto.workbench.WorkbenchHistoryRowR\004row" +
+        "sB\343\001\n\035com.fusion.ai.proto.workbenchB\025Wor" +
+        "kbenchMessageProtoP\001Z#fusion.ai.proto.wo" +
+        "rkbench;workbench\242\002\004FAPW\252\002\031Fusion.Ai.Pro" +
+        "to.Workbench\312\002\031Fusion\\Ai\\Proto\\Workbench" +
+        "\342\002%Fusion\\Ai\\Proto\\Workbench\\GPBMetadata" +
+        "\352\002\034Fusion::Ai::Proto::Workbenchb\006proto3"
       };
       descriptor = com.google.protobuf.Descriptors.FileDescriptor
         .internalBuildGeneratedFileFrom(descriptorData,
@@ -215,7 +216,7 @@ public final class WorkbenchMessageProto extends com.google.protobuf.GeneratedFi
     internal_static_fusion_ai_proto_workbench_GetWorkbenchDayRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_workbench_GetWorkbenchDayRequest_descriptor,
-        new java.lang.String[] { "SiteId", "ModuleId", "Date", "HistoryDays", });
+        new java.lang.String[] { "SiteId", "ModuleId", "Date", "HistoryDays", "Granularity", });
     internal_static_fusion_ai_proto_workbench_WorkbenchModuleCard_descriptor =
       getDescriptor().getMessageType(4);
     internal_static_fusion_ai_proto_workbench_WorkbenchModuleCard_fieldAccessorTable = new
@@ -257,7 +258,7 @@ public final class WorkbenchMessageProto extends com.google.protobuf.GeneratedFi
     internal_static_fusion_ai_proto_workbench_GetWorkbenchDayResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_workbench_GetWorkbenchDayResponse_descriptor,
-        new java.lang.String[] { "SiteId", "SiteName", "ModuleId", "RegistrationId", "Date", "Kind", "Cards", "ChartTitle", "GranularityMin", "HorizonHint", "BatchId", "ModelVersion", "Points", "DayForecast", "DayStrategy", "GapNote", "Inputs", "History", });
+        new java.lang.String[] { "SiteId", "SiteName", "ModuleId", "RegistrationId", "Date", "Kind", "Cards", "ChartTitle", "Granularity", "HorizonHint", "BatchId", "ModelVersion", "Points", "DayForecast", "DayStrategy", "GapNote", "Inputs", "History", });
     internal_static_fusion_ai_proto_workbench_ListWorkbenchHistoryRequest_descriptor =
       getDescriptor().getMessageType(11);
     internal_static_fusion_ai_proto_workbench_ListWorkbenchHistoryRequest_fieldAccessorTable = new

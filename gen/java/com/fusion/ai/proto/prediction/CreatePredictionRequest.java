@@ -7,8 +7,8 @@ package com.fusion.ai.proto.prediction;
 
 /**
  * <pre>
- * 发起预测。registration_ids 空=该算法全部 active；传 1～N 个=自选场站。
- * granularity_min=0 时按场站注册粒度拆批，每种粒度一次算法调用。
+ * 发起预测。registration_ids 空=开通了该算法的全部 active 场站；传 1～N 个=自选场站。
+ * granularity_min 空=按这些场站已登记的颗粒度各跑一批；传入则只跑列出的颗粒度。每项只能是 5、15、30、60。
  * </pre>
  *
  * Protobuf type {@code fusion.ai.proto.prediction.CreatePredictionRequest}
@@ -38,6 +38,7 @@ private static final long serialVersionUID = 0L;
     registrationIds_ =
         com.google.protobuf.LazyStringArrayList.emptyList();
     kind_ = "";
+    granularityMin_ = emptyIntList();
     idempotencyKey_ = "";
   }
 
@@ -231,19 +232,46 @@ private static final long serialVersionUID = 0L;
   }
 
   public static final int GRANULARITY_MIN_FIELD_NUMBER = 5;
-  private int granularityMin_ = 0;
+  @SuppressWarnings("serial")
+  private com.google.protobuf.Internal.IntList granularityMin_ =
+      emptyIntList();
   /**
    * <pre>
-   * 0=按场站粒度自动拆批；否则只跑该粒度。
+   * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
    * </pre>
    *
-   * <code>int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
-   * @return The granularityMin.
+   * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+   * @return A list containing the granularityMin.
    */
   @java.lang.Override
-  public int getGranularityMin() {
+  public java.util.List<java.lang.Integer>
+      getGranularityMinList() {
     return granularityMin_;
   }
+  /**
+   * <pre>
+   * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+   * @return The count of granularityMin.
+   */
+  public int getGranularityMinCount() {
+    return granularityMin_.size();
+  }
+  /**
+   * <pre>
+   * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+   * @param index The index of the element to return.
+   * @return The granularityMin at the given index.
+   */
+  public int getGranularityMin(int index) {
+    return granularityMin_.getInt(index);
+  }
+  private int granularityMinMemoizedSerializedSize = -1;
 
   public static final int HORIZON_HOURS_FIELD_NUMBER = 6;
   private int horizonHours_ = 0;
@@ -317,6 +345,7 @@ private static final long serialVersionUID = 0L;
   @java.lang.Override
   public void writeTo(com.google.protobuf.CodedOutputStream output)
                       throws java.io.IOException {
+    getSerializedSize();
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(moduleId_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 1, moduleId_);
     }
@@ -329,8 +358,12 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(kind_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 4, kind_);
     }
-    if (granularityMin_ != 0) {
-      output.writeInt32(5, granularityMin_);
+    if (!granularityMin_.isEmpty()) {
+      output.writeUInt32NoTag(42);
+      output.writeUInt32NoTag(granularityMinMemoizedSerializedSize);
+      for (int i = 0; i < granularityMin_.size(); i++) {
+        output.writeInt32NoTag(granularityMin_.getInt(i));
+      }
     }
     if (horizonHours_ != 0) {
       output.writeInt32(6, horizonHours_);
@@ -359,9 +392,19 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(kind_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(4, kind_);
     }
-    if (granularityMin_ != 0) {
-      size += com.google.protobuf.CodedOutputStream
-        .computeInt32Size(5, granularityMin_);
+    {
+      int dataSize = 0;
+      if (!granularityMin_.isEmpty()) {
+        for (int i = 0; i < granularityMin_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(granularityMin_.getInt(i));
+        }
+        size += dataSize;
+        size += 1;
+        size += com.google.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(dataSize);
+      }
+      granularityMinMemoizedSerializedSize = dataSize;
     }
     if (horizonHours_ != 0) {
       size += com.google.protobuf.CodedOutputStream
@@ -402,8 +445,8 @@ private static final long serialVersionUID = 0L;
         .equals(other.getRegistrationIdsList())) return false;
     if (!getKind()
         .equals(other.getKind())) return false;
-    if (getGranularityMin()
-        != other.getGranularityMin()) return false;
+    if (!getGranularityMinList()
+        .equals(other.getGranularityMinList())) return false;
     if (getHorizonHours()
         != other.getHorizonHours()) return false;
     if (!getIdempotencyKey()
@@ -429,8 +472,10 @@ private static final long serialVersionUID = 0L;
     }
     hash = (37 * hash) + KIND_FIELD_NUMBER;
     hash = (53 * hash) + getKind().hashCode();
-    hash = (37 * hash) + GRANULARITY_MIN_FIELD_NUMBER;
-    hash = (53 * hash) + getGranularityMin();
+    if (getGranularityMinCount() > 0) {
+      hash = (37 * hash) + GRANULARITY_MIN_FIELD_NUMBER;
+      hash = (53 * hash) + getGranularityMinList().hashCode();
+    }
     hash = (37 * hash) + HORIZON_HOURS_FIELD_NUMBER;
     hash = (53 * hash) + getHorizonHours();
     hash = (37 * hash) + IDEMPOTENCY_KEY_FIELD_NUMBER;
@@ -534,8 +579,8 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * 发起预测。registration_ids 空=该算法全部 active；传 1～N 个=自选场站。
-   * granularity_min=0 时按场站注册粒度拆批，每种粒度一次算法调用。
+   * 发起预测。registration_ids 空=开通了该算法的全部 active 场站；传 1～N 个=自选场站。
+   * granularity_min 空=按这些场站已登记的颗粒度各跑一批；传入则只跑列出的颗粒度。每项只能是 5、15、30、60。
    * </pre>
    *
    * Protobuf type {@code fusion.ai.proto.prediction.CreatePredictionRequest}
@@ -576,7 +621,7 @@ private static final long serialVersionUID = 0L;
       registrationIds_ =
           com.google.protobuf.LazyStringArrayList.emptyList();
       kind_ = "";
-      granularityMin_ = 0;
+      granularityMin_ = emptyIntList();
       horizonHours_ = 0;
       idempotencyKey_ = "";
       return this;
@@ -630,8 +675,8 @@ private static final long serialVersionUID = 0L;
         ;
       }
       if (((from_bitField0_ & 0x00000010) != 0)) {
+        granularityMin_.makeImmutable();
         result.granularityMin_ = granularityMin_;
-        
       }
       if (((from_bitField0_ & 0x00000020) != 0)) {
         result.horizonHours_ = horizonHours_;
@@ -681,8 +726,16 @@ private static final long serialVersionUID = 0L;
         bitField0_ |= 0x00000008;
         onChanged();
       }
-      if (other.getGranularityMin() != 0) {
-        setGranularityMin(other.getGranularityMin());
+      if (!other.granularityMin_.isEmpty()) {
+        if (granularityMin_.isEmpty()) {
+          granularityMin_ = other.granularityMin_;
+          granularityMin_.makeImmutable();
+          bitField0_ |= 0x00000010;
+        } else {
+          ensureGranularityMinIsMutable(/* capacity= */ -1);
+          granularityMin_.addAll(other.granularityMin_);
+        }
+        onChanged();
       }
       if (other.getHorizonHours() != 0) {
         setHorizonHours(other.getHorizonHours());
@@ -737,10 +790,22 @@ private static final long serialVersionUID = 0L;
               break;
             } // case 34
             case 40: {
-              granularityMin_ = input.readInt32();
-              bitField0_ |= 0x00000010;
+              int v = input.readInt32();
+              ensureGranularityMinIsMutable(/* capacity= */ -1);
+              granularityMin_.addInt(v);
               break;
             } // case 40
+            case 42: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              int count = input.countPackedVarints(length);
+              ensureGranularityMinIsMutable(count);
+              while (input.getBytesUntilLimit() > 0) {
+                granularityMin_.addInt(input.readInt32());
+              }
+              input.popLimit(limit);
+              break;
+            } // case 42
             case 48: {
               horizonHours_ = input.readInt32();
               bitField0_ |= 0x00000020;
@@ -1135,46 +1200,114 @@ private static final long serialVersionUID = 0L;
       return this;
     }
 
-    private int granularityMin_ ;
+    private com.google.protobuf.Internal.IntList granularityMin_ = emptyIntList();
+    private void ensureGranularityMinIsMutable(int capacity) {
+      if (!granularityMin_.isModifiable()) {
+        granularityMin_ = makeMutableCopy(granularityMin_, capacity);
+      }
+      bitField0_ |= 0x00000010;
+    }
     /**
      * <pre>
-     * 0=按场站粒度自动拆批；否则只跑该粒度。
+     * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
      * </pre>
      *
-     * <code>int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
-     * @return The granularityMin.
+     * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+     * @return A list containing the granularityMin.
      */
-    @java.lang.Override
-    public int getGranularityMin() {
+    public java.util.List<java.lang.Integer>
+        getGranularityMinList() {
+      granularityMin_.makeImmutable();
       return granularityMin_;
     }
     /**
      * <pre>
-     * 0=按场站粒度自动拆批；否则只跑该粒度。
+     * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
      * </pre>
      *
-     * <code>int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+     * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+     * @return The count of granularityMin.
+     */
+    public int getGranularityMinCount() {
+      return granularityMin_.size();
+    }
+    /**
+     * <pre>
+     * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
+     * </pre>
+     *
+     * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+     * @param index The index of the element to return.
+     * @return The granularityMin at the given index.
+     */
+    public int getGranularityMin(int index) {
+      return granularityMin_.getInt(index);
+    }
+    /**
+     * <pre>
+     * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
+     * </pre>
+     *
+     * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+     * @param index The index to set the value at.
      * @param value The granularityMin to set.
      * @return This builder for chaining.
      */
-    public Builder setGranularityMin(int value) {
+    public Builder setGranularityMin(
+        int index, int value) {
 
-      granularityMin_ = value;
+      ensureGranularityMinIsMutable(/* capacity= */ -1);
+      granularityMin_.setInt(index, value);
       bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
     /**
      * <pre>
-     * 0=按场站粒度自动拆批；否则只跑该粒度。
+     * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
      * </pre>
      *
-     * <code>int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+     * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+     * @param value The granularityMin to add.
+     * @return This builder for chaining.
+     */
+    public Builder addGranularityMin(int value) {
+
+      ensureGranularityMinIsMutable(/* capacity= */ -1);
+      granularityMin_.addInt(value);
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
+     * </pre>
+     *
+     * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+     * @param values The granularityMin to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAllGranularityMin(
+        java.lang.Iterable<? extends java.lang.Integer> values) {
+      ensureGranularityMinIsMutable(/* capacity= */ -1);
+      com.google.protobuf.AbstractMessageLite.Builder.addAll(
+          values, granularityMin_);
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
+     * </pre>
+     *
+     * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
      * @return This builder for chaining.
      */
     public Builder clearGranularityMin() {
+      granularityMin_ = emptyIntList();
       bitField0_ = (bitField0_ & ~0x00000010);
-      granularityMin_ = 0;
       onChanged();
       return this;
     }

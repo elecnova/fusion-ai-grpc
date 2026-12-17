@@ -100,23 +100,25 @@ func (x *PullConfig) GetDelayMin() int32 {
 	return 0
 }
 
-// 首次登记。
-// service_type 一次只登记一个算法：pv_prediction / load_prediction / ess_prediction
+// 首次登记。一个场站一条注册。
+// service_type 可多选：pv_prediction / load_prediction / ess_prediction
 // （内部 module_id 对应 pv_predict / load_predict / ess_predict）。
-// 光伏要带 rated_p、tilt_deg、azimuth_deg。负荷要带 transformer_kva。储能本期无额外必填参数。
+// 选了光伏要带 rated_p、tilt_deg、azimuth_deg。选了负荷要带 transformer_kva。储能本期无额外必填参数。
+// granularity 可多选，每项只能是 5、15、30、60。
 // data_source = 1 时必须带 pull_config。
 type CreateSiteRequest struct {
-	state       protoimpl.MessageState `protogen:"open.v1"`
-	ServiceType string                 `protobuf:"bytes,1,opt,name=service_type,proto3" json:"service_type,omitempty"`
-	SiteId      string                 `protobuf:"bytes,2,opt,name=site_id,proto3" json:"site_id,omitempty"`
-	SiteName    string                 `protobuf:"bytes,3,opt,name=site_name,proto3" json:"site_name,omitempty"`
-	Timezone    string                 `protobuf:"bytes,4,opt,name=timezone,proto3" json:"timezone,omitempty"`
-	Longitude   float64                `protobuf:"fixed64,5,opt,name=longitude,proto3" json:"longitude,omitempty"`
-	Latitude    float64                `protobuf:"fixed64,6,opt,name=latitude,proto3" json:"latitude,omitempty"`
-	TiltDeg     *float64               `protobuf:"fixed64,7,opt,name=tilt_deg,proto3,oneof" json:"tilt_deg,omitempty"`
-	AzimuthDeg  *float64               `protobuf:"fixed64,8,opt,name=azimuth_deg,proto3,oneof" json:"azimuth_deg,omitempty"`
-	RatedP      *float64               `protobuf:"fixed64,9,opt,name=rated_p,proto3,oneof" json:"rated_p,omitempty"`
-	// 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+	ServiceType []string `protobuf:"bytes,1,rep,name=service_type,proto3" json:"service_type,omitempty"`
+	SiteId      string   `protobuf:"bytes,2,opt,name=site_id,proto3" json:"site_id,omitempty"`
+	SiteName    string   `protobuf:"bytes,3,opt,name=site_name,proto3" json:"site_name,omitempty"`
+	Timezone    string   `protobuf:"bytes,4,opt,name=timezone,proto3" json:"timezone,omitempty"`
+	Longitude   float64  `protobuf:"fixed64,5,opt,name=longitude,proto3" json:"longitude,omitempty"`
+	Latitude    float64  `protobuf:"fixed64,6,opt,name=latitude,proto3" json:"latitude,omitempty"`
+	TiltDeg     *float64 `protobuf:"fixed64,7,opt,name=tilt_deg,proto3,oneof" json:"tilt_deg,omitempty"`
+	AzimuthDeg  *float64 `protobuf:"fixed64,8,opt,name=azimuth_deg,proto3,oneof" json:"azimuth_deg,omitempty"`
+	RatedP      *float64 `protobuf:"fixed64,9,opt,name=rated_p,proto3,oneof" json:"rated_p,omitempty"`
+	// 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
 	Granularity []int32 `protobuf:"varint,10,rep,packed,name=granularity,proto3" json:"granularity,omitempty"`
 	// 1 = pull，2 = push。
 	DataSource int32  `protobuf:"varint,11,opt,name=data_source,proto3" json:"data_source,omitempty"`
@@ -160,11 +162,11 @@ func (*CreateSiteRequest) Descriptor() ([]byte, []int) {
 	return file_site_site_message_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *CreateSiteRequest) GetServiceType() string {
+func (x *CreateSiteRequest) GetServiceType() []string {
 	if x != nil {
 		return x.ServiceType
 	}
-	return ""
+	return nil
 }
 
 func (x *CreateSiteRequest) GetSiteId() string {
@@ -273,7 +275,7 @@ type CreateSiteResponse struct {
 	RegistrationId string                 `protobuf:"bytes,4,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
 	CreatedAt      string                 `protobuf:"bytes,5,opt,name=created_at,proto3" json:"created_at,omitempty"`
 	UpdatedAt      string                 `protobuf:"bytes,6,opt,name=updated_at,proto3" json:"updated_at,omitempty"`
-	// false 表示这条 site_id + service_type 已经登记过，本次没有改字段。
+	// false 表示这个 site_id 已经登记过，本次没有改字段。
 	Created        bool  `protobuf:"varint,7,opt,name=created,proto3" json:"created,omitempty"`
 	ParamsRevision int64 `protobuf:"varint,8,opt,name=params_revision,proto3" json:"params_revision,omitempty"`
 	unknownFields  protoimpl.UnknownFields
@@ -366,7 +368,10 @@ func (x *CreateSiteResponse) GetParamsRevision() int64 {
 	return 0
 }
 
-// 部分更新。只处理请求里出现的字段。site_id 和 service_type 不能改。
+// 部分更新。只处理请求里出现的字段。site_id 不能改。
+// service_type 不传、或传空列表，都不修改已有预测服务。
+// 要增加或减少时，传修改后的完整非空列表。减掉的服务不再参与之后的预测，已有批次不改。
+// 新列表里若有光伏或负荷，本次请求要带上对应必填参数。granularity 同样：不传或空列表不改。
 type UpdateSiteRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	RegistrationId string                 `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
@@ -377,7 +382,7 @@ type UpdateSiteRequest struct {
 	TiltDeg        *float64               `protobuf:"fixed64,6,opt,name=tilt_deg,proto3,oneof" json:"tilt_deg,omitempty"`
 	AzimuthDeg     *float64               `protobuf:"fixed64,7,opt,name=azimuth_deg,proto3,oneof" json:"azimuth_deg,omitempty"`
 	RatedP         *float64               `protobuf:"fixed64,8,opt,name=rated_p,proto3,oneof" json:"rated_p,omitempty"`
-	// 出现时整表替换，且只能有一项：5、15 或 60。
+	// 出现时整表替换。可多选，每项只能是 5、15、30、60。
 	Granularity []int32 `protobuf:"varint,9,rep,packed,name=granularity,proto3" json:"granularity,omitempty"`
 	DataSource  *int32  `protobuf:"varint,10,opt,name=data_source,proto3,oneof" json:"data_source,omitempty"`
 	Hisdays     *int32  `protobuf:"varint,13,opt,name=hisdays,proto3,oneof" json:"hisdays,omitempty"`
@@ -387,8 +392,11 @@ type UpdateSiteRequest struct {
 	TransformerKva *float64    `protobuf:"fixed64,16,opt,name=transformer_kva,proto3,oneof" json:"transformer_kva,omitempty"`
 	// 与当前参数修订号不一致时拒绝本次更新。
 	ExpectedRevision *int64 `protobuf:"varint,17,opt,name=expected_revision,proto3,oneof" json:"expected_revision,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// 与登记的 service_type 不是同一个字段，这里没有 min_items。
+	// 不传或空列表表示不改。传入非空列表则整表替换，用来增加或减少预测服务。
+	ServiceType   []string `protobuf:"bytes,18,rep,name=service_type,proto3" json:"service_type,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UpdateSiteRequest) Reset() {
@@ -526,6 +534,13 @@ func (x *UpdateSiteRequest) GetExpectedRevision() int64 {
 	return 0
 }
 
+func (x *UpdateSiteRequest) GetServiceType() []string {
+	if x != nil {
+		return x.ServiceType
+	}
+	return nil
+}
+
 type UpdateSiteResponse struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	State          string                 `protobuf:"bytes,1,opt,name=state,proto3" json:"state,omitempty"`
@@ -611,6 +626,7 @@ func (x *UpdateSiteResponse) GetParamsRevision() int64 {
 }
 
 // 门户列表。status、ingest_mode 为空表示不限。
+// module_id 非空时，只返回服务列表里包含该算法的场站。
 type ListSitesRequest struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
 	ModuleId string                 `protobuf:"bytes,1,opt,name=module_id,proto3" json:"module_id,omitempty"`
@@ -702,14 +718,16 @@ type SiteRow struct {
 	RegistrationId string                 `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
 	SiteId         string                 `protobuf:"bytes,2,opt,name=site_id,proto3" json:"site_id,omitempty"`
 	SiteName       string                 `protobuf:"bytes,3,opt,name=site_name,proto3" json:"site_name,omitempty"`
-	ModuleId       string                 `protobuf:"bytes,4,opt,name=module_id,proto3" json:"module_id,omitempty"`
-	Timezone       string                 `protobuf:"bytes,5,opt,name=timezone,proto3" json:"timezone,omitempty"`
-	RegionCode     string                 `protobuf:"bytes,6,opt,name=region_code,proto3" json:"region_code,omitempty"`
-	IngestMode     string                 `protobuf:"bytes,7,opt,name=ingest_mode,proto3" json:"ingest_mode,omitempty"`
-	Status         string                 `protobuf:"bytes,8,opt,name=status,proto3" json:"status,omitempty"`
-	GranularityMin int32                  `protobuf:"varint,9,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
-	HistoryDays    int32                  `protobuf:"varint,10,opt,name=history_days,proto3" json:"history_days,omitempty"`
-	ParamsRevision int64                  `protobuf:"varint,11,opt,name=params_revision,proto3" json:"params_revision,omitempty"`
+	// 该场站开通的算法：pv_predict / load_predict / ess_predict。
+	ModuleIds  []string `protobuf:"bytes,4,rep,name=module_ids,proto3" json:"module_ids,omitempty"`
+	Timezone   string   `protobuf:"bytes,5,opt,name=timezone,proto3" json:"timezone,omitempty"`
+	RegionCode string   `protobuf:"bytes,6,opt,name=region_code,proto3" json:"region_code,omitempty"`
+	IngestMode string   `protobuf:"bytes,7,opt,name=ingest_mode,proto3" json:"ingest_mode,omitempty"`
+	Status     string   `protobuf:"bytes,8,opt,name=status,proto3" json:"status,omitempty"`
+	// 该场站的颗粒度，每项是 5、15、30、60。
+	Granularity    []int32 `protobuf:"varint,9,rep,packed,name=granularity,proto3" json:"granularity,omitempty"`
+	HistoryDays    int32   `protobuf:"varint,10,opt,name=history_days,proto3" json:"history_days,omitempty"`
+	ParamsRevision int64   `protobuf:"varint,11,opt,name=params_revision,proto3" json:"params_revision,omitempty"`
 	// 最近一个功率点时间。没有则为空。
 	LastPointAt   string  `protobuf:"bytes,12,opt,name=last_point_at,proto3" json:"last_point_at,omitempty"`
 	Latitude      float64 `protobuf:"fixed64,13,opt,name=latitude,proto3" json:"latitude,omitempty"`
@@ -769,11 +787,11 @@ func (x *SiteRow) GetSiteName() string {
 	return ""
 }
 
-func (x *SiteRow) GetModuleId() string {
+func (x *SiteRow) GetModuleIds() []string {
 	if x != nil {
-		return x.ModuleId
+		return x.ModuleIds
 	}
-	return ""
+	return nil
 }
 
 func (x *SiteRow) GetTimezone() string {
@@ -804,11 +822,11 @@ func (x *SiteRow) GetStatus() string {
 	return ""
 }
 
-func (x *SiteRow) GetGranularityMin() int32 {
+func (x *SiteRow) GetGranularity() []int32 {
 	if x != nil {
-		return x.GranularityMin
+		return x.Granularity
 	}
-	return 0
+	return nil
 }
 
 func (x *SiteRow) GetHistoryDays() int32 {
@@ -959,10 +977,11 @@ func (x *GetSiteRequest) GetRegistrationId() string {
 }
 
 type GetSiteResponse struct {
-	state  protoimpl.MessageState `protogen:"open.v1"`
-	Site   *SiteRow               `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
-	Schema string                 `protobuf:"bytes,2,opt,name=schema,proto3" json:"schema,omitempty"`
-	// 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Site  *SiteRow               `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
+	// 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+	Schemas []string `protobuf:"bytes,2,rep,name=schemas,proto3" json:"schemas,omitempty"`
+	// 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
 	Params        map[string]float64 `protobuf:"bytes,3,rep,name=params,proto3" json:"params,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"fixed64,2,opt,name=value"`
 	PullConfig    *PullConfig        `protobuf:"bytes,4,opt,name=pull_config,proto3" json:"pull_config,omitempty"`
 	CreatedAt     string             `protobuf:"bytes,5,opt,name=created_at,proto3" json:"created_at,omitempty"`
@@ -1008,11 +1027,11 @@ func (x *GetSiteResponse) GetSite() *SiteRow {
 	return nil
 }
 
-func (x *GetSiteResponse) GetSchema() string {
+func (x *GetSiteResponse) GetSchemas() []string {
 	if x != nil {
-		return x.Schema
+		return x.Schemas
 	}
-	return ""
+	return nil
 }
 
 func (x *GetSiteResponse) GetParams() map[string]float64 {
@@ -1059,9 +1078,9 @@ const file_site_site_message_proto_rawDesc = "" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x02R\x0ecredential_ref\x12*\n" +
 	"\tdelay_min\x18\x04 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x00R\tdelay_min\x88\x01\x01B\f\n" +
 	"\n" +
-	"_delay_min\"\xbb\v\n" +
-	"\x11CreateSiteRequest\x12Y\n" +
-	"\fservice_type\x18\x01 \x01(\tB5\xbaH2r0R\rpv_predictionR\x0fload_predictionR\x0eess_predictionR\fservice_type\x12#\n" +
+	"_delay_min\"\xd0\v\n" +
+	"\x11CreateSiteRequest\x12d\n" +
+	"\fservice_type\x18\x01 \x03(\tB@\xbaH=\x92\x01:\b\x01\x10\x03\x18\x01\"2r0R\rpv_predictionR\x0fload_predictionR\x0eess_predictionR\fservice_type\x12#\n" +
 	"\asite_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18<R\asite_id\x12'\n" +
 	"\tsite_name\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18xR\tsite_name\x12%\n" +
 	"\btimezone\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\btimezone\x125\n" +
@@ -1069,17 +1088,18 @@ const file_site_site_message_proto_rawDesc = "" +
 	"\blatitude\x18\x06 \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x80V@)\x00\x00\x00\x00\x00\x80V\xc0R\blatitude\x128\n" +
 	"\btilt_deg\x18\a \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x80V@)\x00\x00\x00\x00\x00\x00\x00\x00H\x00R\btilt_deg\x88\x01\x01\x12>\n" +
 	"\vazimuth_deg\x18\b \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x80v@)\x00\x00\x00\x00\x00\x00\x00\x00H\x01R\vazimuth_deg\x88\x01\x01\x12-\n" +
-	"\arated_p\x18\t \x01(\x01B\x0e\xbaH\v\x12\t!\x00\x00\x00\x00\x00\x00\x00\x00H\x02R\arated_p\x88\x01\x01\x126\n" +
+	"\arated_p\x18\t \x01(\x01B\x0e\xbaH\v\x12\t!\x00\x00\x00\x00\x00\x00\x00\x00H\x02R\arated_p\x88\x01\x01\x12:\n" +
 	"\vgranularity\x18\n" +
-	" \x03(\x05B\x14\xbaH\x11\x92\x01\x0e\b\x01\x10\x01\"\b\x1a\x060\x050\x0f0<R\vgranularity\x12+\n" +
+	" \x03(\x05B\x18\xbaH\x15\x92\x01\x12\b\x01\x10\x04\x18\x01\"\n" +
+	"\x1a\b0\x050\x0f0\x1e0<R\vgranularity\x12+\n" +
 	"\vdata_source\x18\v \x01(\x05B\t\xbaH\x06\x1a\x040\x010\x02R\vdata_source\x12&\n" +
 	"\ahisdays\x18\x0e \x01(\x05B\a\xbaH\x04\x1a\x02 \x00H\x03R\ahisdays\x88\x01\x01\x12I\n" +
 	"\vregion_code\x18\x11 \x01(\tB\"\xbaH\x1fr\x1d2\x1b^[A-Z]{2}(-[A-Z0-9]{1,3})?$H\x04R\vregion_code\x88\x01\x01\x12B\n" +
 	"\vpull_config\x18\x12 \x01(\v2 .fusion.ai.proto.site.PullConfigR\vpull_config\x12=\n" +
-	"\x0ftransformer_kva\x18\x13 \x01(\x01B\x0e\xbaH\v\x12\t!\x00\x00\x00\x00\x00\x00\x00\x00H\x05R\x0ftransformer_kva\x88\x01\x01:\xc1\x03\xbaH\xbd\x03\x1a{\n" +
-	"\x17site.create.pull_config\x120data_source 为 pull 时必须提供 pull_config\x1a.this.data_source != 1 || has(this.pull_config)\x1a\xb8\x01\n" +
-	"\x15site.create.pv_params\x123光伏登记需要 rated_p、tilt_deg、azimuth_deg\x1ajthis.service_type != 'pv_prediction' || (has(this.rated_p) && has(this.tilt_deg) && has(this.azimuth_deg))\x1a\x82\x01\n" +
-	"\x17site.create.load_params\x12\"负荷登记需要 transformer_kva\x1aCthis.service_type != 'load_prediction' || has(this.transformer_kva)B\v\n" +
+	"\x0ftransformer_kva\x18\x13 \x01(\x01B\x0e\xbaH\v\x12\t!\x00\x00\x00\x00\x00\x00\x00\x00H\x05R\x0ftransformer_kva\x88\x01\x01:\xc7\x03\xbaH\xc3\x03\x1a{\n" +
+	"\x17site.create.pull_config\x120data_source 为 pull 时必须提供 pull_config\x1a.this.data_source != 1 || has(this.pull_config)\x1a\xbb\x01\n" +
+	"\x15site.create.pv_params\x123光伏登记需要 rated_p、tilt_deg、azimuth_deg\x1am!('pv_prediction' in this.service_type) || (has(this.rated_p) && has(this.tilt_deg) && has(this.azimuth_deg))\x1a\x85\x01\n" +
+	"\x17site.create.load_params\x12\"负荷登记需要 transformer_kva\x1aF!('load_prediction' in this.service_type) || has(this.transformer_kva)B\v\n" +
 	"\t_tilt_degB\x0e\n" +
 	"\f_azimuth_degB\n" +
 	"\n" +
@@ -1101,7 +1121,7 @@ const file_site_site_message_proto_rawDesc = "" +
 	"updated_at\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\n" +
 	"updated_at\x12\x18\n" +
 	"\acreated\x18\a \x01(\bR\acreated\x12(\n" +
-	"\x0fparams_revision\x18\b \x01(\x03R\x0fparams_revision\"\xb2\b\n" +
+	"\x0fparams_revision\x18\b \x01(\x03R\x0fparams_revision\"\xe4\f\n" +
 	"\x11UpdateSiteRequest\x121\n" +
 	"\x0fregistration_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x0fregistration_id\x12,\n" +
 	"\tsite_name\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18xH\x00R\tsite_name\x88\x01\x01\x12*\n" +
@@ -1110,8 +1130,9 @@ const file_site_site_message_proto_rawDesc = "" +
 	"\blatitude\x18\x05 \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x80V@)\x00\x00\x00\x00\x00\x80V\xc0H\x03R\blatitude\x88\x01\x01\x128\n" +
 	"\btilt_deg\x18\x06 \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x80V@)\x00\x00\x00\x00\x00\x00\x00\x00H\x04R\btilt_deg\x88\x01\x01\x12>\n" +
 	"\vazimuth_deg\x18\a \x01(\x01B\x17\xbaH\x14\x12\x12\x19\x00\x00\x00\x00\x00\x80v@)\x00\x00\x00\x00\x00\x00\x00\x00H\x05R\vazimuth_deg\x88\x01\x01\x12-\n" +
-	"\arated_p\x18\b \x01(\x01B\x0e\xbaH\v\x12\t!\x00\x00\x00\x00\x00\x00\x00\x00H\x06R\arated_p\x88\x01\x01\x124\n" +
-	"\vgranularity\x18\t \x03(\x05B\x12\xbaH\x0f\x92\x01\f\x10\x01\"\b\x1a\x060\x050\x0f0<R\vgranularity\x120\n" +
+	"\arated_p\x18\b \x01(\x01B\x0e\xbaH\v\x12\t!\x00\x00\x00\x00\x00\x00\x00\x00H\x06R\arated_p\x88\x01\x01\x128\n" +
+	"\vgranularity\x18\t \x03(\x05B\x16\xbaH\x13\x92\x01\x10\x10\x04\x18\x01\"\n" +
+	"\x1a\b0\x050\x0f0\x1e0<R\vgranularity\x120\n" +
 	"\vdata_source\x18\n" +
 	" \x01(\x05B\t\xbaH\x06\x1a\x040\x010\x02H\aR\vdata_source\x88\x01\x01\x12&\n" +
 	"\ahisdays\x18\r \x01(\x05B\a\xbaH\x04\x1a\x02 \x00H\bR\ahisdays\x88\x01\x01\x12I\n" +
@@ -1119,7 +1140,10 @@ const file_site_site_message_proto_rawDesc = "" +
 	"\vpull_config\x18\x0f \x01(\v2 .fusion.ai.proto.site.PullConfigR\vpull_config\x12=\n" +
 	"\x0ftransformer_kva\x18\x10 \x01(\x01B\x0e\xbaH\v\x12\t!\x00\x00\x00\x00\x00\x00\x00\x00H\n" +
 	"R\x0ftransformer_kva\x88\x01\x01\x12:\n" +
-	"\x11expected_revision\x18\x11 \x01(\x03B\a\xbaH\x04\"\x02 \x00H\vR\x11expected_revision\x88\x01\x01B\f\n" +
+	"\x11expected_revision\x18\x11 \x01(\x03B\a\xbaH\x04\"\x02 \x00H\vR\x11expected_revision\x88\x01\x01\x12b\n" +
+	"\fservice_type\x18\x12 \x03(\tB>\xbaH;\x92\x018\x10\x03\x18\x01\"2r0R\rpv_predictionR\x0fload_predictionR\x0eess_predictionR\fservice_type:\xc7\x03\xbaH\xc3\x03\x1a\xfa\x01\n" +
+	"\x15site.update.pv_params\x12Q本次改成包含光伏时，需要同时带上 rated_p、tilt_deg、azimuth_deg\x1a\x8d\x01size(this.service_type) == 0 || !('pv_prediction' in this.service_type) || (has(this.rated_p) && has(this.tilt_deg) && has(this.azimuth_deg))\x1a\xc3\x01\n" +
+	"\x17site.update.load_params\x12@本次改成包含负荷时，需要同时带上 transformer_kva\x1afsize(this.service_type) == 0 || !('load_prediction' in this.service_type) || has(this.transformer_kva)B\f\n" +
 	"\n" +
 	"_site_nameB\v\n" +
 	"\t_timezoneB\f\n" +
@@ -1154,17 +1178,19 @@ const file_site_site_message_proto_rawDesc = "" +
 	"\x04page\x18\x05 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x04page\x12'\n" +
 	"\tpage_size\x18\x06 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\tpage_size:\x8c\x02\xbaH\x88\x02\x1a\x81\x01\n" +
 	"\x10site.list.status\x12-status 只能是 active、unregistered 或空\x1a>this.status == '' || this.status in ['active', 'unregistered']\x1a\x81\x01\n" +
-	"\x15site.list.ingest_mode\x12(ingest_mode 只能是 push、pull 或空\x1a>this.ingest_mode == '' || this.ingest_mode in ['push', 'pull']\"\xd9\x03\n" +
+	"\x15site.list.ingest_mode\x12(ingest_mode 只能是 push、pull 或空\x1a>this.ingest_mode == '' || this.ingest_mode in ['push', 'pull']\"\xd3\x03\n" +
 	"\aSiteRow\x12(\n" +
 	"\x0fregistration_id\x18\x01 \x01(\tR\x0fregistration_id\x12\x18\n" +
 	"\asite_id\x18\x02 \x01(\tR\asite_id\x12\x1c\n" +
-	"\tsite_name\x18\x03 \x01(\tR\tsite_name\x12\x1c\n" +
-	"\tmodule_id\x18\x04 \x01(\tR\tmodule_id\x12\x1a\n" +
+	"\tsite_name\x18\x03 \x01(\tR\tsite_name\x12\x1e\n" +
+	"\n" +
+	"module_ids\x18\x04 \x03(\tR\n" +
+	"module_ids\x12\x1a\n" +
 	"\btimezone\x18\x05 \x01(\tR\btimezone\x12 \n" +
 	"\vregion_code\x18\x06 \x01(\tR\vregion_code\x12 \n" +
 	"\vingest_mode\x18\a \x01(\tR\vingest_mode\x12\x16\n" +
-	"\x06status\x18\b \x01(\tR\x06status\x12(\n" +
-	"\x0fgranularity_min\x18\t \x01(\x05R\x0fgranularity_min\x12\"\n" +
+	"\x06status\x18\b \x01(\tR\x06status\x12 \n" +
+	"\vgranularity\x18\t \x03(\x05R\vgranularity\x12\"\n" +
 	"\fhistory_days\x18\n" +
 	" \x01(\x05R\fhistory_days\x12(\n" +
 	"\x0fparams_revision\x18\v \x01(\x03R\x0fparams_revision\x12$\n" +
@@ -1177,10 +1203,10 @@ const file_site_site_message_proto_rawDesc = "" +
 	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1c\n" +
 	"\tpage_size\x18\x04 \x01(\x05R\tpage_size\"C\n" +
 	"\x0eGetSiteRequest\x121\n" +
-	"\x0fregistration_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x0fregistration_id\"\xe6\x02\n" +
+	"\x0fregistration_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x0fregistration_id\"\xe8\x02\n" +
 	"\x0fGetSiteResponse\x121\n" +
-	"\x04site\x18\x01 \x01(\v2\x1d.fusion.ai.proto.site.SiteRowR\x04site\x12\x16\n" +
-	"\x06schema\x18\x02 \x01(\tR\x06schema\x12I\n" +
+	"\x04site\x18\x01 \x01(\v2\x1d.fusion.ai.proto.site.SiteRowR\x04site\x12\x18\n" +
+	"\aschemas\x18\x02 \x03(\tR\aschemas\x12I\n" +
 	"\x06params\x18\x03 \x03(\v21.fusion.ai.proto.site.GetSiteResponse.ParamsEntryR\x06params\x12B\n" +
 	"\vpull_config\x18\x04 \x01(\v2 .fusion.ai.proto.site.PullConfigR\vpull_config\x12\x1e\n" +
 	"\n" +

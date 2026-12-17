@@ -52,6 +52,11 @@ public final class PvMessageProto extends com.google.protobuf.GeneratedFile {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_fusion_ai_proto_pv_PvForecastPoint_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_fusion_ai_proto_pv_PvForecastSeries_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_fusion_ai_proto_pv_PvForecastSeries_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
     internal_static_fusion_ai_proto_pv_QueryPvForecastResponse_descriptor;
   static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -77,25 +82,27 @@ public final class PvMessageProto extends com.google.protobuf.GeneratedFile {
         ".ai.proto.pv.PvPowerPointB\t\272H\006\222\001\003\020\210\'R\007pv" +
         "_list\"U\n\014PvPowerPoint\022%\n\ttimestamp\030\001 \001(\003" +
         "B\007\272H\004\"\002 \000R\ttimestamp\022\036\n\002pv\030\002 \001(\001B\016\272H\013\022\t)" +
-        "\000\000\000\000\000\000\000\000R\002pv\"\314\001\n\026QueryPvForecastRequest\022" +
+        "\000\000\000\000\000\000\000\000R\002pv\"\325\001\n\026QueryPvForecastRequest\022" +
         "3\n\017registration_id\030\001 \001(\tB\t\272H\006r\004\020\001\030@R\017reg" +
         "istration_id\022\'\n\nstart_time\030\002 \001(\003B\007\272H\004\"\002 " +
         "\000R\nstart_time\022#\n\010end_time\030\003 \001(\003B\007\272H\004\"\002 \000" +
-        "R\010end_time\022/\n\013granularity\030\004 \001(\005B\r\272H\n\032\0100\000" +
-        "0\0050\0170<R\013granularity\"O\n\017PvForecastPoint\022\034" +
-        "\n\ttimestamp\030\001 \001(\003R\ttimestamp\022\036\n\002pv\030\002 \001(\001" +
-        "B\016\272H\013\022\t)\000\000\000\000\000\000\000\000R\002pv\"\376\001\n\027QueryPvForecast" +
-        "Response\022(\n\017registration_id\030\001 \001(\tR\017regis" +
-        "tration_id\022\030\n\007site_id\030\002 \001(\tR\007site_id\022 \n\013" +
-        "granularity\030\003 \001(\005R\013granularity\022$\n\rmodel_" +
-        "version\030\004 \001(\tR\rmodel_version\022\032\n\010batch_id" +
-        "\030\005 \001(\tR\010batch_id\022;\n\006points\030\006 \003(\0132#.fusio" +
-        "n.ai.proto.pv.PvForecastPointR\006pointsB\253\001" +
-        "\n\026com.fusion.ai.proto.pvB\016PvMessageProto" +
-        "P\001Z\025fusion.ai.proto.pv;pv\242\002\004FAPP\252\002\022Fusio" +
-        "n.Ai.Proto.Pv\312\002\022Fusion\\Ai\\Proto\\Pv\342\002\036Fus" +
-        "ion\\Ai\\Proto\\Pv\\GPBMetadata\352\002\025Fusion::Ai" +
-        "::Proto::Pvb\006proto3"
+        "R\010end_time\0228\n\013granularity\030\004 \003(\005B\026\272H\023\222\001\020\020" +
+        "\004\030\001\"\n\032\0100\0050\0170\0360<R\013granularity\"O\n\017PvForeca" +
+        "stPoint\022\034\n\ttimestamp\030\001 \001(\003R\ttimestamp\022\036\n" +
+        "\002pv\030\002 \001(\001B\016\272H\013\022\t)\000\000\000\000\000\000\000\000R\002pv\"\263\001\n\020PvFore" +
+        "castSeries\022 \n\013granularity\030\001 \001(\005R\013granula" +
+        "rity\022$\n\rmodel_version\030\002 \001(\tR\rmodel_versi" +
+        "on\022\032\n\010batch_id\030\003 \001(\tR\010batch_id\022;\n\006points" +
+        "\030\004 \003(\0132#.fusion.ai.proto.pv.PvForecastPo" +
+        "intR\006points\"\233\001\n\027QueryPvForecastResponse\022" +
+        "(\n\017registration_id\030\001 \001(\tR\017registration_i" +
+        "d\022\030\n\007site_id\030\002 \001(\tR\007site_id\022<\n\006series\030\003 " +
+        "\003(\0132$.fusion.ai.proto.pv.PvForecastSerie" +
+        "sR\006seriesB\253\001\n\026com.fusion.ai.proto.pvB\016Pv" +
+        "MessageProtoP\001Z\025fusion.ai.proto.pv;pv\242\002\004" +
+        "FAPP\252\002\022Fusion.Ai.Proto.Pv\312\002\022Fusion\\Ai\\Pr" +
+        "oto\\Pv\342\002\036Fusion\\Ai\\Proto\\Pv\\GPBMetadata\352" +
+        "\002\025Fusion::Ai::Proto::Pvb\006proto3"
       };
       descriptor = com.google.protobuf.Descriptors.FileDescriptor
         .internalBuildGeneratedFileFrom(descriptorData,
@@ -137,12 +144,18 @@ public final class PvMessageProto extends com.google.protobuf.GeneratedFile {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_pv_PvForecastPoint_descriptor,
         new java.lang.String[] { "Timestamp", "Pv", });
-    internal_static_fusion_ai_proto_pv_QueryPvForecastResponse_descriptor =
+    internal_static_fusion_ai_proto_pv_PvForecastSeries_descriptor =
       getDescriptor().getMessageType(5);
+    internal_static_fusion_ai_proto_pv_PvForecastSeries_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_fusion_ai_proto_pv_PvForecastSeries_descriptor,
+        new java.lang.String[] { "Granularity", "ModelVersion", "BatchId", "Points", });
+    internal_static_fusion_ai_proto_pv_QueryPvForecastResponse_descriptor =
+      getDescriptor().getMessageType(6);
     internal_static_fusion_ai_proto_pv_QueryPvForecastResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_pv_QueryPvForecastResponse_descriptor,
-        new java.lang.String[] { "RegistrationId", "SiteId", "Granularity", "ModelVersion", "BatchId", "Points", });
+        new java.lang.String[] { "RegistrationId", "SiteId", "Series", });
     descriptor.resolveAllFeaturesImmutable();
     com.buf.validate.ValidateProto.getDescriptor();
     com.google.protobuf.ExtensionRegistry registry =

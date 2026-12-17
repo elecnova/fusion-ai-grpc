@@ -8,6 +8,7 @@ package com.fusion.ai.proto.site;
 /**
  * <pre>
  * 门户列表。status、ingest_mode 为空表示不限。
+ * module_id 非空时，只返回服务列表里包含该算法的场站。
  * </pre>
  *
  * Protobuf type {@code fusion.ai.proto.site.ListSitesRequest}
@@ -466,6 +467,7 @@ private static final long serialVersionUID = 0L;
   /**
    * <pre>
    * 门户列表。status、ingest_mode 为空表示不限。
+   * module_id 非空时，只返回服务列表里包含该算法的场站。
    * </pre>
    *
    * Protobuf type {@code fusion.ai.proto.site.ListSitesRequest}

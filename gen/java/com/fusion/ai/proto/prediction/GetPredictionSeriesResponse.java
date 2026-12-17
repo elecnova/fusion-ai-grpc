@@ -30,8 +30,7 @@ private static final long serialVersionUID = 0L;
   private GetPredictionSeriesResponse() {
     siteId_ = "";
     moduleId_ = "";
-    measurement_ = "";
-    points_ = emptyList(com.fusion.ai.proto.prediction.SeriesPoint.class);
+    series_ = emptyList(com.fusion.ai.proto.prediction.PredictionSeries.class);
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor
@@ -131,102 +130,72 @@ private static final long serialVersionUID = 0L;
     }
   }
 
-  public static final int GRANULARITY_MIN_FIELD_NUMBER = 3;
-  private int granularityMin_ = 0;
+  public static final int SERIES_FIELD_NUMBER = 3;
+  private com.google.protobuf.Internal.ProtobufList<com.fusion.ai.proto.prediction.PredictionSeries> series_ =
+      emptyList(com.fusion.ai.proto.prediction.PredictionSeries.class);
   /**
-   * <code>int32 granularity_min = 3 [json_name = "granularity_min"];</code>
-   * @return The granularityMin.
+   * <pre>
+   * 每个选中的颗粒度一条曲线。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
    */
   @java.lang.Override
-  public int getGranularityMin() {
-    return granularityMin_;
-  }
-
-  public static final int MEASUREMENT_FIELD_NUMBER = 4;
-  @SuppressWarnings("serial")
-  private volatile java.lang.Object measurement_ = "";
-  /**
-   * <code>string measurement = 4 [json_name = "measurement"];</code>
-   * @return The measurement.
-   */
-  @java.lang.Override
-  public java.lang.String getMeasurement() {
-    java.lang.Object ref = measurement_;
-    if (ref instanceof java.lang.String) {
-      return (java.lang.String) ref;
-    } else {
-      com.google.protobuf.ByteString bs = 
-          (com.google.protobuf.ByteString) ref;
-      java.lang.String s = bs.toStringUtf8();
-      measurement_ = s;
-      return s;
-    }
+  public java.util.List<com.fusion.ai.proto.prediction.PredictionSeries> getSeriesList() {
+    return series_;
   }
   /**
-   * <code>string measurement = 4 [json_name = "measurement"];</code>
-   * @return The bytes for measurement.
+   * <pre>
+   * 每个选中的颗粒度一条曲线。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
    */
   @java.lang.Override
-  public com.google.protobuf.ByteString
-      getMeasurementBytes() {
-    java.lang.Object ref = measurement_;
-    if (ref instanceof java.lang.String) {
-      com.google.protobuf.ByteString b = 
-          com.google.protobuf.ByteString.copyFromUtf8(
-              (java.lang.String) ref);
-      measurement_ = b;
-      return b;
-    } else {
-      return (com.google.protobuf.ByteString) ref;
-    }
-  }
-
-  public static final int POINTS_FIELD_NUMBER = 5;
-  private com.google.protobuf.Internal.ProtobufList<com.fusion.ai.proto.prediction.SeriesPoint> points_ =
-      emptyList(com.fusion.ai.proto.prediction.SeriesPoint.class);
-  /**
-   * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-   */
-  @java.lang.Override
-  public java.util.List<com.fusion.ai.proto.prediction.SeriesPoint> getPointsList() {
-    return points_;
+  public java.util.List<? extends com.fusion.ai.proto.prediction.PredictionSeriesOrBuilder> 
+      getSeriesOrBuilderList() {
+    return series_;
   }
   /**
-   * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
+   * <pre>
+   * 每个选中的颗粒度一条曲线。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
    */
   @java.lang.Override
-  public java.util.List<? extends com.fusion.ai.proto.prediction.SeriesPointOrBuilder> 
-      getPointsOrBuilderList() {
-    return points_;
+  public int getSeriesCount() {
+    return series_.size();
   }
   /**
-   * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
+   * <pre>
+   * 每个选中的颗粒度一条曲线。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
    */
   @java.lang.Override
-  public int getPointsCount() {
-    return points_.size();
+  public com.fusion.ai.proto.prediction.PredictionSeries getSeries(int index) {
+    return series_.get(index);
   }
   /**
-   * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
+   * <pre>
+   * 每个选中的颗粒度一条曲线。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
    */
   @java.lang.Override
-  public com.fusion.ai.proto.prediction.SeriesPoint getPoints(int index) {
-    return points_.get(index);
-  }
-  /**
-   * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-   */
-  @java.lang.Override
-  public com.fusion.ai.proto.prediction.SeriesPointOrBuilder getPointsOrBuilder(
+  public com.fusion.ai.proto.prediction.PredictionSeriesOrBuilder getSeriesOrBuilder(
       int index) {
-    return points_.get(index);
+    return series_.get(index);
   }
-  private void writePointsField(
+  private void writeSeriesField(
       com.google.protobuf.CodedOutputStream output)
       throws java.io.IOException {
-    for (int i = 0; i < points_.size(); i++) {
-      com.fusion.ai.proto.prediction.SeriesPoint tmp = points_.get(i);
-      output.writeUInt32NoTag(42);
+    for (int i = 0; i < series_.size(); i++) {
+      com.fusion.ai.proto.prediction.PredictionSeries tmp = series_.get(i);
+      output.writeUInt32NoTag(26);
       output.writeUInt32NoTag(tmp.getSerializedSize());
       tmp.writeTo(output);
     }
@@ -252,13 +221,7 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(moduleId_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 2, moduleId_);
     }
-    if (granularityMin_ != 0) {
-      output.writeInt32(3, granularityMin_);
-    }
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(measurement_)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 4, measurement_);
-    }
-    writePointsField(output);
+    writeSeriesField(output);
     getUnknownFields().writeTo(output);
   }
   private int computeSerializedSize_0() {
@@ -269,19 +232,12 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(moduleId_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(2, moduleId_);
     }
-    if (granularityMin_ != 0) {
-      size += com.google.protobuf.CodedOutputStream
-        .computeInt32Size(3, granularityMin_);
-    }
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(measurement_)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(4, measurement_);
-    }
 
         {
-          final int count = points_.size();
+          final int count = series_.size();
           for (int i = 0; i < count; i++) {
             size += com.google.protobuf.CodedOutputStream
-              .computeMessageSizeNoTag(points_.get(i));
+              .computeMessageSizeNoTag(series_.get(i));
           }
           size += 1 * count;
         }
@@ -313,12 +269,8 @@ private static final long serialVersionUID = 0L;
         .equals(other.getSiteId())) return false;
     if (!getModuleId()
         .equals(other.getModuleId())) return false;
-    if (getGranularityMin()
-        != other.getGranularityMin()) return false;
-    if (!getMeasurement()
-        .equals(other.getMeasurement())) return false;
-    if (!getPointsList()
-        .equals(other.getPointsList())) return false;
+    if (!getSeriesList()
+        .equals(other.getSeriesList())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -334,13 +286,9 @@ private static final long serialVersionUID = 0L;
     hash = (53 * hash) + getSiteId().hashCode();
     hash = (37 * hash) + MODULE_ID_FIELD_NUMBER;
     hash = (53 * hash) + getModuleId().hashCode();
-    hash = (37 * hash) + GRANULARITY_MIN_FIELD_NUMBER;
-    hash = (53 * hash) + getGranularityMin();
-    hash = (37 * hash) + MEASUREMENT_FIELD_NUMBER;
-    hash = (53 * hash) + getMeasurement().hashCode();
-    if (getPointsCount() > 0) {
-      hash = (37 * hash) + POINTS_FIELD_NUMBER;
-      hash = (53 * hash) + getPointsList().hashCode();
+    if (getSeriesCount() > 0) {
+      hash = (37 * hash) + SERIES_FIELD_NUMBER;
+      hash = (53 * hash) + getSeriesList().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -475,15 +423,13 @@ private static final long serialVersionUID = 0L;
       bitField0_ = 0;
       siteId_ = "";
       moduleId_ = "";
-      granularityMin_ = 0;
-      measurement_ = "";
-      if (pointsBuilder_ == null) {
-        points_ = emptyList(com.fusion.ai.proto.prediction.SeriesPoint.class);
+      if (seriesBuilder_ == null) {
+        series_ = emptyList(com.fusion.ai.proto.prediction.PredictionSeries.class);
       } else {
-        points_ = null;
-        pointsBuilder_.clear();
+        series_ = null;
+        seriesBuilder_.clear();
       }
-      bitField0_ = (bitField0_ & ~0x00000010);;
+      bitField0_ = (bitField0_ & ~0x00000004);;
       return this;
     }
 
@@ -527,19 +473,11 @@ private static final long serialVersionUID = 0L;
         ;
       }
       if (((from_bitField0_ & 0x00000004) != 0)) {
-        result.granularityMin_ = granularityMin_;
-        
-      }
-      if (((from_bitField0_ & 0x00000008) != 0)) {
-        result.measurement_ = measurement_;
-        ;
-      }
-      if (((from_bitField0_ & 0x00000010) != 0)) {
-      if (pointsBuilder_ == null) {
-        points_.makeImmutable();
-        result.points_ = points_;
+      if (seriesBuilder_ == null) {
+        series_.makeImmutable();
+        result.series_ = series_;
       } else {
-        result.points_ = pointsBuilder_.buildProtobufList();
+        result.series_ = seriesBuilder_.buildProtobufList();
       }
       }
       result.bitField0_ |= to_bitField0_;
@@ -567,38 +505,30 @@ private static final long serialVersionUID = 0L;
         bitField0_ |= 0x00000002;
         onChanged();
       }
-      if (other.getGranularityMin() != 0) {
-        setGranularityMin(other.getGranularityMin());
-      }
-      if (!other.getMeasurement().isEmpty()) {
-        measurement_ = other.measurement_;
-        bitField0_ |= 0x00000008;
-        onChanged();
-      }
-      if (pointsBuilder_ == null) {
-        if (!other.points_.isEmpty()) {
-          if (points_.isEmpty()) {
-            points_ = other.points_;
-            bitField0_ |= 0x00000010;
+      if (seriesBuilder_ == null) {
+        if (!other.series_.isEmpty()) {
+          if (series_.isEmpty()) {
+            series_ = other.series_;
+            bitField0_ |= 0x00000004;
           } else {
-            ensurePointsIsMutable();
-            points_.addAll(other.points_);
+            ensureSeriesIsMutable();
+            series_.addAll(other.series_);
           }
           onChanged();
         }
       } else {
-        if (!other.points_.isEmpty()) {
-          if (pointsBuilder_.isEmpty()) {
-            pointsBuilder_.dispose();
-            pointsBuilder_ = null;
-            points_ = other.points_;
-            bitField0_ |= 0x00000010;
-            pointsBuilder_ = 
+        if (!other.series_.isEmpty()) {
+          if (seriesBuilder_.isEmpty()) {
+            seriesBuilder_.dispose();
+            seriesBuilder_ = null;
+            series_ = other.series_;
+            bitField0_ |= 0x00000004;
+            seriesBuilder_ = 
               com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
-                 internalGetPointsFieldBuilder() : null;
+                 internalGetSeriesFieldBuilder() : null;
           } else {
-            pointsBuilder_.addAllMessages(other.points_);
-            bitField0_ |= 0x00000010;
+            seriesBuilder_.addAllMessages(other.series_);
+            bitField0_ |= 0x00000004;
           }
           onChanged();
         }
@@ -637,30 +567,20 @@ private static final long serialVersionUID = 0L;
               bitField0_ |= 0x00000002;
               break;
             } // case 18
-            case 24: {
-              granularityMin_ = input.readInt32();
-              bitField0_ |= 0x00000004;
-              break;
-            } // case 24
-            case 34: {
-              measurement_ = input.readStringRequireUtf8();
-              bitField0_ |= 0x00000008;
-              break;
-            } // case 34
-            case 42: {
+            case 26: {
               final int oldLimit = input.pushLimitBeforeMessage();
-              com.fusion.ai.proto.prediction.SeriesPoint m = com.fusion.ai.proto.prediction.SeriesPoint.parser().parsePartialFrom(input, extensionRegistry);
+              com.fusion.ai.proto.prediction.PredictionSeries m = com.fusion.ai.proto.prediction.PredictionSeries.parser().parsePartialFrom(input, extensionRegistry);
               input.popLimitAfterMessage(oldLimit);
-              if (pointsBuilder_ == null) {
-                ensurePointsIsMutable();
-                points_.add(m);
+              if (seriesBuilder_ == null) {
+                ensureSeriesIsMutable();
+                series_.add(m);
               } else {
-                pointsBuilder_.addMessage(m);
-                bitField0_ |= 0x00000010;
+                seriesBuilder_.addMessage(m);
+                bitField0_ |= 0x00000004;
                 onChanged();
               }
               break;
-            } // case 42
+            } // case 26
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -822,342 +742,310 @@ private static final long serialVersionUID = 0L;
       return this;
     }
 
-    private int granularityMin_ ;
+    private com.google.protobuf.Internal.ProtobufList<com.fusion.ai.proto.prediction.PredictionSeries> series_ =
+        emptyList(com.fusion.ai.proto.prediction.PredictionSeries.class);
+    private void ensureSeriesIsMutable() {
+      if (!series_.isModifiable()) {
+        series_ = makeMutableCopy(series_);
+      }
+      bitField0_ |= 0x00000004;
+    }
+    private com.google.protobuf.RepeatedFieldBuilder<
+        com.fusion.ai.proto.prediction.PredictionSeries, com.fusion.ai.proto.prediction.PredictionSeries.Builder, com.fusion.ai.proto.prediction.PredictionSeriesOrBuilder> seriesBuilder_;
+
     /**
-     * <code>int32 granularity_min = 3 [json_name = "granularity_min"];</code>
-     * @return The granularityMin.
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
      */
-    @java.lang.Override
-    public int getGranularityMin() {
-      return granularityMin_;
+    public java.util.List<com.fusion.ai.proto.prediction.PredictionSeries> getSeriesList() {
+      if (seriesBuilder_ == null) {
+        series_.makeImmutable();
+        return series_;
+      } else {
+        return seriesBuilder_.getMessageList();
+      }
     }
     /**
-     * <code>int32 granularity_min = 3 [json_name = "granularity_min"];</code>
-     * @param value The granularityMin to set.
-     * @return This builder for chaining.
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
      */
-    public Builder setGranularityMin(int value) {
-
-      granularityMin_ = value;
+    public int getSeriesCount() {
+      if (seriesBuilder_ == null) {
+        return series_.size();
+      } else {
+        return seriesBuilder_.getCount();
+      }
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     */
+    public com.fusion.ai.proto.prediction.PredictionSeries getSeries(int index) {
+      if (seriesBuilder_ == null) {
+        return series_.get(index);
+      } else {
+        return seriesBuilder_.getMessage(index);
+      }
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder setSeries(
+        int index, com.fusion.ai.proto.prediction.PredictionSeries value) {
+      if (seriesBuilder_ == null) {
+        java.util.Objects.requireNonNull(value);
+        ensureSeriesIsMutable();
+        series_.set(index, value);
+        onChanged();
+      } else {
+        seriesBuilder_.setMessage(index, value);
+        bitField0_ |= 0x00000004;
+        onChanged();
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder setSeries(
+        int index, com.fusion.ai.proto.prediction.PredictionSeries.Builder builderForValue) {
+      java.util.Objects.requireNonNull(builderForValue);
+      return setSeries(index, builderForValue.build());
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder addSeries(com.fusion.ai.proto.prediction.PredictionSeries value) {
+      if (seriesBuilder_ == null) {
+        java.util.Objects.requireNonNull(value);
+        ensureSeriesIsMutable();
+        series_.add(value);
+        onChanged();
+      } else {
+        seriesBuilder_.addMessage(value);
+        bitField0_ |= 0x00000004;
+        onChanged();
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder addSeries(
+        int index, com.fusion.ai.proto.prediction.PredictionSeries value) {
+      if (seriesBuilder_ == null) {
+        java.util.Objects.requireNonNull(value);
+        ensureSeriesIsMutable();
+        series_.add(index, value);
+        onChanged();
+      } else {
+        seriesBuilder_.addMessage(index, value);
+        bitField0_ |= 0x00000004;
+        onChanged();
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder addSeries(
+        com.fusion.ai.proto.prediction.PredictionSeries.Builder builderForValue) {
+      java.util.Objects.requireNonNull(builderForValue);
+      return addSeries(builderForValue.build());
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder addSeries(
+        int index, com.fusion.ai.proto.prediction.PredictionSeries.Builder builderForValue) {
+      java.util.Objects.requireNonNull(builderForValue);
+      return addSeries(index, builderForValue.build());
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder addAllSeries(
+        java.lang.Iterable<? extends com.fusion.ai.proto.prediction.PredictionSeries> values) {
+      if (seriesBuilder_ == null) {
+        series_ = com.google.protobuf.Internal.ProtobufList.concatenate(
+            series_, values);
+      } else {
+        seriesBuilder_.addAllMessages(values);
+      }
+      if (getSeriesCount() > 0) {
+        bitField0_ |= 0x00000004;;
+      }
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder clearSeries() {
+      if (seriesBuilder_ == null) {
+        series_ = emptyList(com.fusion.ai.proto.prediction.PredictionSeries.class);
+      } else {
+        seriesBuilder_.clear();
+      }
+      bitField0_ = (bitField0_ & ~0x00000004);
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder removeSeries(int index) {
+      if (seriesBuilder_ == null) {
+        ensureSeriesIsMutable();
+        series_.remove(index);
+      } else {
+        seriesBuilder_.remove(index);
+      }
+      if (getSeriesCount() == 0) {
+        bitField0_ = (bitField0_ & ~0x00000004);;
+      }
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     */
+    public com.fusion.ai.proto.prediction.PredictionSeries.Builder getSeriesBuilder(
+        int index) {
+      return internalGetSeriesFieldBuilder().getBuilder(index);
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     */
+    public com.fusion.ai.proto.prediction.PredictionSeriesOrBuilder getSeriesOrBuilder(
+        int index) {
+      if (seriesBuilder_ == null) {
+        return series_.get(index);  } else {
+        return seriesBuilder_.getMessageOrBuilder(index);
+      }
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     */
+    public java.util.List<? extends com.fusion.ai.proto.prediction.PredictionSeriesOrBuilder> 
+         getSeriesOrBuilderList() {
+      if (seriesBuilder_ != null) {
+        return seriesBuilder_.getMessageOrBuilderList();
+      } else {
+        series_.makeImmutable();
+        return series_;
+      }
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
+     */
+    public com.fusion.ai.proto.prediction.PredictionSeries.Builder addSeriesBuilder() {
       bitField0_ |= 0x00000004;
       onChanged();
-      return this;
+      return internalGetSeriesFieldBuilder().addBuilder(
+          com.fusion.ai.proto.prediction.PredictionSeries.getDefaultInstance());
     }
     /**
-     * <code>int32 granularity_min = 3 [json_name = "granularity_min"];</code>
-     * @return This builder for chaining.
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
      */
-    public Builder clearGranularityMin() {
-      bitField0_ = (bitField0_ & ~0x00000004);
-      granularityMin_ = 0;
+    public com.fusion.ai.proto.prediction.PredictionSeries.Builder addSeriesBuilder(
+        int index) {
+      bitField0_ |= 0x00000004;
       onChanged();
-      return this;
-    }
-
-    private java.lang.Object measurement_ = "";
-    /**
-     * <code>string measurement = 4 [json_name = "measurement"];</code>
-     * @return The measurement.
-     */
-    public java.lang.String getMeasurement() {
-      java.lang.Object ref = measurement_;
-      if (!(ref instanceof java.lang.String)) {
-        com.google.protobuf.ByteString bs =
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        measurement_ = s;
-        return s;
-      } else {
-        return (java.lang.String) ref;
-      }
+      return internalGetSeriesFieldBuilder().addBuilder(
+          index, com.fusion.ai.proto.prediction.PredictionSeries.getDefaultInstance());
     }
     /**
-     * <code>string measurement = 4 [json_name = "measurement"];</code>
-     * @return The bytes for measurement.
+     * <pre>
+     * 每个选中的颗粒度一条曲线。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
      */
-    public com.google.protobuf.ByteString
-        getMeasurementBytes() {
-      java.lang.Object ref = measurement_;
-      if (ref instanceof String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        measurement_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-    /**
-     * <code>string measurement = 4 [json_name = "measurement"];</code>
-     * @param value The measurement to set.
-     * @return This builder for chaining.
-     */
-    public Builder setMeasurement(
-        java.lang.String value) {
-      java.util.Objects.requireNonNull(value);
-      measurement_ = value;
-      bitField0_ |= 0x00000008;
-      onChanged();
-      return this;
-    }
-    /**
-     * <code>string measurement = 4 [json_name = "measurement"];</code>
-     * @return This builder for chaining.
-     */
-    public Builder clearMeasurement() {
-      measurement_ = getDefaultInstance().getMeasurement();
-      bitField0_ = (bitField0_ & ~0x00000008);
-      onChanged();
-      return this;
-    }
-    /**
-     * <code>string measurement = 4 [json_name = "measurement"];</code>
-     * @param value The bytes for measurement to set.
-     * @return This builder for chaining.
-     */
-    public Builder setMeasurementBytes(
-        com.google.protobuf.ByteString value) {
-      java.util.Objects.requireNonNull(value);
-      checkByteStringIsUtf8(value);
-      measurement_ = value;
-      bitField0_ |= 0x00000008;
-      onChanged();
-      return this;
-    }
-
-    private com.google.protobuf.Internal.ProtobufList<com.fusion.ai.proto.prediction.SeriesPoint> points_ =
-        emptyList(com.fusion.ai.proto.prediction.SeriesPoint.class);
-    private void ensurePointsIsMutable() {
-      if (!points_.isModifiable()) {
-        points_ = makeMutableCopy(points_);
-      }
-      bitField0_ |= 0x00000010;
+    public java.util.List<com.fusion.ai.proto.prediction.PredictionSeries.Builder> 
+         getSeriesBuilderList() {
+      return internalGetSeriesFieldBuilder().getBuilderList();
     }
     private com.google.protobuf.RepeatedFieldBuilder<
-        com.fusion.ai.proto.prediction.SeriesPoint, com.fusion.ai.proto.prediction.SeriesPoint.Builder, com.fusion.ai.proto.prediction.SeriesPointOrBuilder> pointsBuilder_;
-
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public java.util.List<com.fusion.ai.proto.prediction.SeriesPoint> getPointsList() {
-      if (pointsBuilder_ == null) {
-        points_.makeImmutable();
-        return points_;
-      } else {
-        return pointsBuilder_.getMessageList();
-      }
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public int getPointsCount() {
-      if (pointsBuilder_ == null) {
-        return points_.size();
-      } else {
-        return pointsBuilder_.getCount();
-      }
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public com.fusion.ai.proto.prediction.SeriesPoint getPoints(int index) {
-      if (pointsBuilder_ == null) {
-        return points_.get(index);
-      } else {
-        return pointsBuilder_.getMessage(index);
-      }
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public Builder setPoints(
-        int index, com.fusion.ai.proto.prediction.SeriesPoint value) {
-      if (pointsBuilder_ == null) {
-        java.util.Objects.requireNonNull(value);
-        ensurePointsIsMutable();
-        points_.set(index, value);
-        onChanged();
-      } else {
-        pointsBuilder_.setMessage(index, value);
-        bitField0_ |= 0x00000010;
-        onChanged();
-      }
-      return this;
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public Builder setPoints(
-        int index, com.fusion.ai.proto.prediction.SeriesPoint.Builder builderForValue) {
-      java.util.Objects.requireNonNull(builderForValue);
-      return setPoints(index, builderForValue.build());
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public Builder addPoints(com.fusion.ai.proto.prediction.SeriesPoint value) {
-      if (pointsBuilder_ == null) {
-        java.util.Objects.requireNonNull(value);
-        ensurePointsIsMutable();
-        points_.add(value);
-        onChanged();
-      } else {
-        pointsBuilder_.addMessage(value);
-        bitField0_ |= 0x00000010;
-        onChanged();
-      }
-      return this;
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public Builder addPoints(
-        int index, com.fusion.ai.proto.prediction.SeriesPoint value) {
-      if (pointsBuilder_ == null) {
-        java.util.Objects.requireNonNull(value);
-        ensurePointsIsMutable();
-        points_.add(index, value);
-        onChanged();
-      } else {
-        pointsBuilder_.addMessage(index, value);
-        bitField0_ |= 0x00000010;
-        onChanged();
-      }
-      return this;
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public Builder addPoints(
-        com.fusion.ai.proto.prediction.SeriesPoint.Builder builderForValue) {
-      java.util.Objects.requireNonNull(builderForValue);
-      return addPoints(builderForValue.build());
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public Builder addPoints(
-        int index, com.fusion.ai.proto.prediction.SeriesPoint.Builder builderForValue) {
-      java.util.Objects.requireNonNull(builderForValue);
-      return addPoints(index, builderForValue.build());
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public Builder addAllPoints(
-        java.lang.Iterable<? extends com.fusion.ai.proto.prediction.SeriesPoint> values) {
-      if (pointsBuilder_ == null) {
-        points_ = com.google.protobuf.Internal.ProtobufList.concatenate(
-            points_, values);
-      } else {
-        pointsBuilder_.addAllMessages(values);
-      }
-      if (getPointsCount() > 0) {
-        bitField0_ |= 0x00000010;;
-      }
-      onChanged();
-      return this;
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public Builder clearPoints() {
-      if (pointsBuilder_ == null) {
-        points_ = emptyList(com.fusion.ai.proto.prediction.SeriesPoint.class);
-      } else {
-        pointsBuilder_.clear();
-      }
-      bitField0_ = (bitField0_ & ~0x00000010);
-      onChanged();
-      return this;
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public Builder removePoints(int index) {
-      if (pointsBuilder_ == null) {
-        ensurePointsIsMutable();
-        points_.remove(index);
-      } else {
-        pointsBuilder_.remove(index);
-      }
-      if (getPointsCount() == 0) {
-        bitField0_ = (bitField0_ & ~0x00000010);;
-      }
-      onChanged();
-      return this;
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public com.fusion.ai.proto.prediction.SeriesPoint.Builder getPointsBuilder(
-        int index) {
-      return internalGetPointsFieldBuilder().getBuilder(index);
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public com.fusion.ai.proto.prediction.SeriesPointOrBuilder getPointsOrBuilder(
-        int index) {
-      if (pointsBuilder_ == null) {
-        return points_.get(index);  } else {
-        return pointsBuilder_.getMessageOrBuilder(index);
-      }
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public java.util.List<? extends com.fusion.ai.proto.prediction.SeriesPointOrBuilder> 
-         getPointsOrBuilderList() {
-      if (pointsBuilder_ != null) {
-        return pointsBuilder_.getMessageOrBuilderList();
-      } else {
-        points_.makeImmutable();
-        return points_;
-      }
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public com.fusion.ai.proto.prediction.SeriesPoint.Builder addPointsBuilder() {
-      bitField0_ |= 0x00000010;
-      onChanged();
-      return internalGetPointsFieldBuilder().addBuilder(
-          com.fusion.ai.proto.prediction.SeriesPoint.getDefaultInstance());
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public com.fusion.ai.proto.prediction.SeriesPoint.Builder addPointsBuilder(
-        int index) {
-      bitField0_ |= 0x00000010;
-      onChanged();
-      return internalGetPointsFieldBuilder().addBuilder(
-          index, com.fusion.ai.proto.prediction.SeriesPoint.getDefaultInstance());
-    }
-    /**
-     * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-     */
-    public java.util.List<com.fusion.ai.proto.prediction.SeriesPoint.Builder> 
-         getPointsBuilderList() {
-      return internalGetPointsFieldBuilder().getBuilderList();
-    }
-    private com.google.protobuf.RepeatedFieldBuilder<
-        com.fusion.ai.proto.prediction.SeriesPoint, com.fusion.ai.proto.prediction.SeriesPoint.Builder, com.fusion.ai.proto.prediction.SeriesPointOrBuilder> 
-        internalGetPointsFieldBuilder() {
-      if (pointsBuilder_ == null) {
-        pointsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
-            com.fusion.ai.proto.prediction.SeriesPoint, com.fusion.ai.proto.prediction.SeriesPoint.Builder, com.fusion.ai.proto.prediction.SeriesPointOrBuilder>(
-                points_,
-                points_.isModifiable(),
+        com.fusion.ai.proto.prediction.PredictionSeries, com.fusion.ai.proto.prediction.PredictionSeries.Builder, com.fusion.ai.proto.prediction.PredictionSeriesOrBuilder> 
+        internalGetSeriesFieldBuilder() {
+      if (seriesBuilder_ == null) {
+        seriesBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+            com.fusion.ai.proto.prediction.PredictionSeries, com.fusion.ai.proto.prediction.PredictionSeries.Builder, com.fusion.ai.proto.prediction.PredictionSeriesOrBuilder>(
+                series_,
+                series_.isModifiable(),
                 getParentForChildren(),
                 isClean());
-        points_ = null;
+        series_ = null;
       }
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000004;
       onChanged();
-      return pointsBuilder_;
+      return seriesBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:fusion.ai.proto.prediction.GetPredictionSeriesResponse)

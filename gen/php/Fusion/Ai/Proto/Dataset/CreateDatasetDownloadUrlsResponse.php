@@ -15,6 +15,8 @@ use Google\Protobuf\RepeatedField;
 class CreateDatasetDownloadUrlsResponse extends \Google\Protobuf\Internal\Message
 {
     /**
+     * 只有一项：整个数据包的 zip。
+     *
      * Generated from protobuf field <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      */
     private $files;
@@ -26,6 +28,7 @@ class CreateDatasetDownloadUrlsResponse extends \Google\Protobuf\Internal\Messag
      *     Optional. Data for populating the Message object.
      *
      *     @type \Fusion\Ai\Proto\Dataset\DatasetDownloadUrl[] $files
+     *           只有一项：整个数据包的 zip。
      * }
      */
     public function __construct($data = null)
@@ -35,6 +38,8 @@ class CreateDatasetDownloadUrlsResponse extends \Google\Protobuf\Internal\Messag
     }
 
     /**
+     * 只有一项：整个数据包的 zip。
+     *
      * Generated from protobuf field <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      * @return RepeatedField<\Fusion\Ai\Proto\Dataset\DatasetDownloadUrl>
      */
@@ -44,6 +49,8 @@ class CreateDatasetDownloadUrlsResponse extends \Google\Protobuf\Internal\Messag
     }
 
     /**
+     * 只有一项：整个数据包的 zip。
+     *
      * Generated from protobuf field <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
      * @param \Fusion\Ai\Proto\Dataset\DatasetDownloadUrl[] $var
      * @return $this

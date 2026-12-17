@@ -198,7 +198,9 @@ type GetWorkbenchDayRequest struct {
 	// 评估日 YYYY-MM-DD；空则场站当地「今天」。
 	Date string `protobuf:"bytes,3,opt,name=date,proto3" json:"date,omitempty"`
 	// 历史评估天数，默认 7，最大 31。
-	HistoryDays   int32 `protobuf:"varint,4,opt,name=history_days,proto3" json:"history_days,omitempty"`
+	HistoryDays int32 `protobuf:"varint,4,opt,name=history_days,proto3" json:"history_days,omitempty"`
+	// 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+	Granularity   []int32 `protobuf:"varint,5,rep,packed,name=granularity,proto3" json:"granularity,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -259,6 +261,13 @@ func (x *GetWorkbenchDayRequest) GetHistoryDays() int32 {
 		return x.HistoryDays
 	}
 	return 0
+}
+
+func (x *GetWorkbenchDayRequest) GetGranularity() []int32 {
+	if x != nil {
+		return x.Granularity
+	}
+	return nil
 }
 
 // 顶栏算法卡（未开通 enabled=false）。
@@ -759,8 +768,9 @@ type GetWorkbenchDayResponse struct {
 	Kind  string                 `protobuf:"bytes,6,opt,name=kind,proto3" json:"kind,omitempty"`
 	Cards []*WorkbenchModuleCard `protobuf:"bytes,7,rep,name=cards,proto3" json:"cards,omitempty"`
 	// 曲线标题，如「光伏功率 · 预测 vs 实测」。
-	ChartTitle     string `protobuf:"bytes,8,opt,name=chart_title,proto3" json:"chart_title,omitempty"`
-	GranularityMin int32  `protobuf:"varint,9,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
+	ChartTitle string `protobuf:"bytes,8,opt,name=chart_title,proto3" json:"chart_title,omitempty"`
+	// 本页曲线包含的颗粒度，每项是 5、15、30、60。一条曲线仍只属于一个颗粒度。
+	Granularity []int32 `protobuf:"varint,9,rep,packed,name=granularity,proto3" json:"granularity,omitempty"`
 	// 如「15 分钟粒度 · 未来 24 小时」。
 	HorizonHint  string                  `protobuf:"bytes,10,opt,name=horizon_hint,proto3" json:"horizon_hint,omitempty"`
 	BatchId      string                  `protobuf:"bytes,11,opt,name=batch_id,proto3" json:"batch_id,omitempty"`
@@ -865,11 +875,11 @@ func (x *GetWorkbenchDayResponse) GetChartTitle() string {
 	return ""
 }
 
-func (x *GetWorkbenchDayResponse) GetGranularityMin() int32 {
+func (x *GetWorkbenchDayResponse) GetGranularity() []int32 {
 	if x != nil {
-		return x.GranularityMin
+		return x.Granularity
 	}
-	return 0
+	return nil
 }
 
 func (x *GetWorkbenchDayResponse) GetHorizonHint() string {
@@ -1086,12 +1096,14 @@ const file_workbench_workbench_message_proto_rawDesc = "" +
 	"module_ids\x18\x04 \x03(\tR\n" +
 	"module_ids\"]\n" +
 	"\x1aListWorkbenchSitesResponse\x12?\n" +
-	"\x04rows\x18\x01 \x03(\v2+.fusion.ai.proto.workbench.WorkbenchSiteRowR\x04rows\"\xc4\x01\n" +
+	"\x04rows\x18\x01 \x03(\v2+.fusion.ai.proto.workbench.WorkbenchSiteRowR\x04rows\"\xfe\x01\n" +
 	"\x16GetWorkbenchDayRequest\x12!\n" +
 	"\asite_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\asite_id\x12\x1c\n" +
 	"\tmodule_id\x18\x02 \x01(\tR\tmodule_id\x12:\n" +
 	"\x04date\x18\x03 \x01(\tB&\xbaH#r!2\x1f^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\x04date\x12-\n" +
-	"\fhistory_days\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18\x1f(\x00R\fhistory_days\"\xe9\x02\n" +
+	"\fhistory_days\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18\x1f(\x00R\fhistory_days\x128\n" +
+	"\vgranularity\x18\x05 \x03(\x05B\x16\xbaH\x13\x92\x01\x10\x10\x04\x18\x01\"\n" +
+	"\x1a\b0\x050\x0f0\x1e0<R\vgranularity\"\xe9\x02\n" +
 	"\x13WorkbenchModuleCard\x12\x1c\n" +
 	"\tmodule_id\x18\x01 \x01(\tR\tmodule_id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
@@ -1131,7 +1143,7 @@ const file_workbench_workbench_message_proto_rawDesc = "" +
 	"\x04date\x18\x01 \x01(\tR\x04date\x12$\n" +
 	"\rmodel_version\x18\x02 \x01(\tR\rmodel_version\x12E\n" +
 	"\bforecast\x18\x03 \x01(\v2).fusion.ai.proto.workbench.ForecastEffectR\bforecast\x12E\n" +
-	"\bstrategy\x18\x04 \x01(\v2).fusion.ai.proto.workbench.StrategyEffectR\bstrategy\"\xc9\x06\n" +
+	"\bstrategy\x18\x04 \x01(\v2).fusion.ai.proto.workbench.StrategyEffectR\bstrategy\"\xc1\x06\n" +
 	"\x17GetWorkbenchDayResponse\x12\x18\n" +
 	"\asite_id\x18\x01 \x01(\tR\asite_id\x12\x1c\n" +
 	"\tsite_name\x18\x02 \x01(\tR\tsite_name\x12\x1c\n" +
@@ -1140,8 +1152,8 @@ const file_workbench_workbench_message_proto_rawDesc = "" +
 	"\x04date\x18\x05 \x01(\tR\x04date\x12\x12\n" +
 	"\x04kind\x18\x06 \x01(\tR\x04kind\x12D\n" +
 	"\x05cards\x18\a \x03(\v2..fusion.ai.proto.workbench.WorkbenchModuleCardR\x05cards\x12 \n" +
-	"\vchart_title\x18\b \x01(\tR\vchart_title\x12(\n" +
-	"\x0fgranularity_min\x18\t \x01(\x05R\x0fgranularity_min\x12\"\n" +
+	"\vchart_title\x18\b \x01(\tR\vchart_title\x12 \n" +
+	"\vgranularity\x18\t \x03(\x05R\vgranularity\x12\"\n" +
 	"\fhorizon_hint\x18\n" +
 	" \x01(\tR\fhorizon_hint\x12\x1a\n" +
 	"\bbatch_id\x18\v \x01(\tR\bbatch_id\x12$\n" +

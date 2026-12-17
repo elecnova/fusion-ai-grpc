@@ -38,11 +38,12 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
 // 能管云登记和修改场站；门户只读列表和详情。
-// 一条注册是一个场站乘一个算法。
+// 一条注册是一个场站。上面挂多个预测服务，以及这些服务共用的颗粒度。
 type SiteServiceClient interface {
-	// 登记。同一 site_id + service_type 已存在且仍有效时，不改字段，返回原 registration_id。
+	// 登记。同一 site_id 已存在且仍有效时，不改字段，返回原 registration_id。
 	CreateSite(ctx context.Context, in *CreateSiteRequest, opts ...grpc.CallOption) (*CreateSiteResponse, error)
 	// 按 registration_id 部分更新。未出现的字段保持原值。
+	// service_type 传入完整新列表即可增加或减少预测服务。
 	UpdateSite(ctx context.Context, in *UpdateSiteRequest, opts ...grpc.CallOption) (*UpdateSiteResponse, error)
 	// 门户场站列表。module_id 用 pv_predict / load_predict。
 	ListSites(ctx context.Context, in *ListSitesRequest, opts ...grpc.CallOption) (*ListSitesResponse, error)
@@ -103,11 +104,12 @@ func (c *siteServiceClient) GetSite(ctx context.Context, in *GetSiteRequest, opt
 // for forward compatibility.
 //
 // 能管云登记和修改场站；门户只读列表和详情。
-// 一条注册是一个场站乘一个算法。
+// 一条注册是一个场站。上面挂多个预测服务，以及这些服务共用的颗粒度。
 type SiteServiceServer interface {
-	// 登记。同一 site_id + service_type 已存在且仍有效时，不改字段，返回原 registration_id。
+	// 登记。同一 site_id 已存在且仍有效时，不改字段，返回原 registration_id。
 	CreateSite(context.Context, *CreateSiteRequest) (*CreateSiteResponse, error)
 	// 按 registration_id 部分更新。未出现的字段保持原值。
+	// service_type 传入完整新列表即可增加或减少预测服务。
 	UpdateSite(context.Context, *UpdateSiteRequest) (*UpdateSiteResponse, error)
 	// 门户场站列表。module_id 用 pv_predict / load_predict。
 	ListSites(context.Context, *ListSitesRequest) (*ListSitesResponse, error)

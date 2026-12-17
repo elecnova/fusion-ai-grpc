@@ -59,8 +59,31 @@ public interface GetPredictionSeriesRequestOrBuilder extends
       getToBytes();
 
   /**
-   * <code>int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
-   * @return The granularityMin.
+   * <pre>
+   * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+   * @return A list containing the granularityMin.
    */
-  int getGranularityMin();
+  java.util.List<java.lang.Integer> getGranularityMinList();
+  /**
+   * <pre>
+   * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+   * @return The count of granularityMin.
+   */
+  int getGranularityMinCount();
+  /**
+   * <pre>
+   * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+   * @param index The index of the element to return.
+   * @return The granularityMin at the given index.
+   */
+  int getGranularityMin(int index);
 }

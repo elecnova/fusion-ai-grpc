@@ -26,20 +26,49 @@ public interface GetSiteResponseOrBuilder extends
   com.fusion.ai.proto.site.SiteRowOrBuilder getSiteOrBuilder();
 
   /**
-   * <code>string schema = 2 [json_name = "schema"];</code>
-   * @return The schema.
+   * <pre>
+   * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+   * </pre>
+   *
+   * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+   * @return A list containing the schemas.
    */
-  java.lang.String getSchema();
+  java.util.List<java.lang.String>
+      getSchemasList();
   /**
-   * <code>string schema = 2 [json_name = "schema"];</code>
-   * @return The bytes for schema.
+   * <pre>
+   * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+   * </pre>
+   *
+   * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+   * @return The count of schemas.
+   */
+  int getSchemasCount();
+  /**
+   * <pre>
+   * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+   * </pre>
+   *
+   * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+   * @param index The index of the element to return.
+   * @return The schemas at the given index.
+   */
+  java.lang.String getSchemas(int index);
+  /**
+   * <pre>
+   * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+   * </pre>
+   *
+   * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+   * @param index The index of the value to return.
+   * @return The bytes of the schemas at the given index.
    */
   com.google.protobuf.ByteString
-      getSchemaBytes();
+      getSchemasBytes(int index);
 
   /**
    * <pre>
-   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
    * </pre>
    *
    * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>
@@ -47,7 +76,7 @@ public interface GetSiteResponseOrBuilder extends
   int getParamsCount();
   /**
    * <pre>
-   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
    * </pre>
    *
    * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>
@@ -62,7 +91,7 @@ public interface GetSiteResponseOrBuilder extends
   getParams();
   /**
    * <pre>
-   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
    * </pre>
    *
    * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>
@@ -71,7 +100,7 @@ public interface GetSiteResponseOrBuilder extends
   getParamsMap();
   /**
    * <pre>
-   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
    * </pre>
    *
    * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>
@@ -81,7 +110,7 @@ public interface GetSiteResponseOrBuilder extends
       double defaultValue);
   /**
    * <pre>
-   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
    * </pre>
    *
    * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>

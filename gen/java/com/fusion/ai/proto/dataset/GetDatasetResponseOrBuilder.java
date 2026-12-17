@@ -38,10 +38,33 @@ public interface GetDatasetResponseOrBuilder extends
       getSchemaBytes();
 
   /**
-   * <code>int32 granularity_min = 3 [json_name = "granularity_min"];</code>
-   * @return The granularityMin.
+   * <pre>
+   * 这个数据包覆盖的颗粒度，每项是 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity = 3 [json_name = "granularity"];</code>
+   * @return A list containing the granularity.
    */
-  int getGranularityMin();
+  java.util.List<java.lang.Integer> getGranularityList();
+  /**
+   * <pre>
+   * 这个数据包覆盖的颗粒度，每项是 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity = 3 [json_name = "granularity"];</code>
+   * @return The count of granularity.
+   */
+  int getGranularityCount();
+  /**
+   * <pre>
+   * 这个数据包覆盖的颗粒度，每项是 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity = 3 [json_name = "granularity"];</code>
+   * @param index The index of the element to return.
+   * @return The granularity at the given index.
+   */
+  int getGranularity(int index);
 
   /**
    * <code>string error_message = 4 [json_name = "error_message"];</code>

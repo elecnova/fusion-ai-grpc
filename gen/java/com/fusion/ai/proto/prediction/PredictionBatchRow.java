@@ -295,6 +295,10 @@ private static final long serialVersionUID = 0L;
   public static final int GRANULARITY_MIN_FIELD_NUMBER = 7;
   private int granularityMin_ = 0;
   /**
+   * <pre>
+   * 这一批的颗粒度，只能是 5、15、30、60。一批只跑一个颗粒度。
+   * </pre>
+   *
    * <code>int32 granularity_min = 7 [json_name = "granularity_min"];</code>
    * @return The granularityMin.
    */
@@ -1517,6 +1521,10 @@ private static final long serialVersionUID = 0L;
 
     private int granularityMin_ ;
     /**
+     * <pre>
+     * 这一批的颗粒度，只能是 5、15、30、60。一批只跑一个颗粒度。
+     * </pre>
+     *
      * <code>int32 granularity_min = 7 [json_name = "granularity_min"];</code>
      * @return The granularityMin.
      */
@@ -1525,6 +1533,10 @@ private static final long serialVersionUID = 0L;
       return granularityMin_;
     }
     /**
+     * <pre>
+     * 这一批的颗粒度，只能是 5、15、30、60。一批只跑一个颗粒度。
+     * </pre>
+     *
      * <code>int32 granularity_min = 7 [json_name = "granularity_min"];</code>
      * @param value The granularityMin to set.
      * @return This builder for chaining.
@@ -1537,6 +1549,10 @@ private static final long serialVersionUID = 0L;
       return this;
     }
     /**
+     * <pre>
+     * 这一批的颗粒度，只能是 5、15、30、60。一批只跑一个颗粒度。
+     * </pre>
+     *
      * <code>int32 granularity_min = 7 [json_name = "granularity_min"];</code>
      * @return This builder for chaining.
      */

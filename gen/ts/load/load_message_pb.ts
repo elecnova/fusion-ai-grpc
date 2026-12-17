@@ -19,7 +19,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file load/load_message.proto.
  */
 export const file_load_load_message: GenFile = /*@__PURE__*/
-  fileDesc("Chdsb2FkL2xvYWRfbWVzc2FnZS5wcm90bxIUZnVzaW9uLmFpLnByb3RvLmxvYWQifwoVVXBsb2FkTG9hZERhdGFSZXF1ZXN0EjMKD3JlZ2lzdHJhdGlvbl9pZBgBIAEoCUIJukgGcgQQARhAUg9yZWdpc3RyYXRpb25faWQSMQoEZGF0YRgCIAEoCzIjLmZ1c2lvbi5haS5wcm90by5sb2FkLkxvYWRQb3dlckRhdGEiXgoNTG9hZFBvd2VyRGF0YRJNCglsb2FkX2xpc3QYASADKAsyJC5mdXNpb24uYWkucHJvdG8ubG9hZC5Mb2FkUG93ZXJQb2ludEIJukgGkgEDEIgnUglsb2FkX2xpc3QiOgoOTG9hZFBvd2VyUG9pbnQSGgoJdGltZXN0YW1wGAEgASgDQge6SAQiAiAAEgwKBGxvYWQYAiABKAEiwQEKGFF1ZXJ5TG9hZEZvcmVjYXN0UmVxdWVzdBIzCg9yZWdpc3RyYXRpb25faWQYASABKAlCCbpIBnIEEAEYQFIPcmVnaXN0cmF0aW9uX2lkEicKCnN0YXJ0X3RpbWUYAiABKANCB7pIBCICIABSCnN0YXJ0X3RpbWUSIwoIZW5kX3RpbWUYAyABKANCB7pIBCICIABSCGVuZF90aW1lEiIKC2dyYW51bGFyaXR5GAQgASgFQg26SAoaCDAAMAUwDzA8IjQKEUxvYWRGb3JlY2FzdFBvaW50EhEKCXRpbWVzdGFtcBgBIAEoAxIMCgRsb2FkGAIgASgBIu8BChlRdWVyeUxvYWRGb3JlY2FzdFJlc3BvbnNlEigKD3JlZ2lzdHJhdGlvbl9pZBgBIAEoCVIPcmVnaXN0cmF0aW9uX2lkEhgKB3NpdGVfaWQYAiABKAlSB3NpdGVfaWQSEwoLZ3JhbnVsYXJpdHkYAyABKAUSJAoNbW9kZWxfdmVyc2lvbhgEIAEoCVINbW9kZWxfdmVyc2lvbhIaCghiYXRjaF9pZBgFIAEoCVIIYmF0Y2hfaWQSNwoGcG9pbnRzGAYgAygLMicuZnVzaW9uLmFpLnByb3RvLmxvYWQuTG9hZEZvcmVjYXN0UG9pbnRCuwEKGGNvbS5mdXNpb24uYWkucHJvdG8ubG9hZEIQTG9hZE1lc3NhZ2VQcm90b1ABWhlmdXNpb24uYWkucHJvdG8ubG9hZDtsb2FkogIERkFQTKoCFEZ1c2lvbi5BaS5Qcm90by5Mb2FkygIURnVzaW9uXEFpXFByb3RvXExvYWTiAiBGdXNpb25cQWlcUHJvdG9cTG9hZFxHUEJNZXRhZGF0YeoCF0Z1c2lvbjo6QWk6OlByb3RvOjpMb2FkYgZwcm90bzM", [file_buf_validate_validate]);
+  fileDesc("Chdsb2FkL2xvYWRfbWVzc2FnZS5wcm90bxIUZnVzaW9uLmFpLnByb3RvLmxvYWQifwoVVXBsb2FkTG9hZERhdGFSZXF1ZXN0EjMKD3JlZ2lzdHJhdGlvbl9pZBgBIAEoCUIJukgGcgQQARhAUg9yZWdpc3RyYXRpb25faWQSMQoEZGF0YRgCIAEoCzIjLmZ1c2lvbi5haS5wcm90by5sb2FkLkxvYWRQb3dlckRhdGEiXgoNTG9hZFBvd2VyRGF0YRJNCglsb2FkX2xpc3QYASADKAsyJC5mdXNpb24uYWkucHJvdG8ubG9hZC5Mb2FkUG93ZXJQb2ludEIJukgGkgEDEIgnUglsb2FkX2xpc3QiOgoOTG9hZFBvd2VyUG9pbnQSGgoJdGltZXN0YW1wGAEgASgDQge6SAQiAiAAEgwKBGxvYWQYAiABKAEiygEKGFF1ZXJ5TG9hZEZvcmVjYXN0UmVxdWVzdBIzCg9yZWdpc3RyYXRpb25faWQYASABKAlCCbpIBnIEEAEYQFIPcmVnaXN0cmF0aW9uX2lkEicKCnN0YXJ0X3RpbWUYAiABKANCB7pIBCICIABSCnN0YXJ0X3RpbWUSIwoIZW5kX3RpbWUYAyABKANCB7pIBCICIABSCGVuZF90aW1lEisKC2dyYW51bGFyaXR5GAQgAygFQha6SBOSARAQBBgBIgoaCDAFMA8wHjA8IjQKEUxvYWRGb3JlY2FzdFBvaW50EhEKCXRpbWVzdGFtcBgBIAEoAxIMCgRsb2FkGAIgASgBIqQBChJMb2FkRm9yZWNhc3RTZXJpZXMSEwoLZ3JhbnVsYXJpdHkYASABKAUSJAoNbW9kZWxfdmVyc2lvbhgCIAEoCVINbW9kZWxfdmVyc2lvbhIaCghiYXRjaF9pZBgDIAEoCVIIYmF0Y2hfaWQSNwoGcG9pbnRzGAQgAygLMicuZnVzaW9uLmFpLnByb3RvLmxvYWQuTG9hZEZvcmVjYXN0UG9pbnQimQEKGVF1ZXJ5TG9hZEZvcmVjYXN0UmVzcG9uc2USKAoPcmVnaXN0cmF0aW9uX2lkGAEgASgJUg9yZWdpc3RyYXRpb25faWQSGAoHc2l0ZV9pZBgCIAEoCVIHc2l0ZV9pZBI4CgZzZXJpZXMYAyADKAsyKC5mdXNpb24uYWkucHJvdG8ubG9hZC5Mb2FkRm9yZWNhc3RTZXJpZXNCuwEKGGNvbS5mdXNpb24uYWkucHJvdG8ubG9hZEIQTG9hZE1lc3NhZ2VQcm90b1ABWhlmdXNpb24uYWkucHJvdG8ubG9hZDtsb2FkogIERkFQTKoCFEZ1c2lvbi5BaS5Qcm90by5Mb2FkygIURnVzaW9uXEFpXFByb3RvXExvYWTiAiBGdXNpb25cQWlcUHJvdG9cTG9hZFxHUEJNZXRhZGF0YeoCF0Z1c2lvbjo6QWk6OlByb3RvOjpMb2FkYgZwcm90bzM", [file_buf_validate_validate]);
 
 /**
  * @generated from message fusion.ai.proto.load.UploadLoadDataRequest
@@ -108,11 +108,11 @@ export type QueryLoadForecastRequest = Message<"fusion.ai.proto.load.QueryLoadFo
   endTime: bigint;
 
   /**
-   * 粒度分钟：5 / 15 / 60；0 或省略=按该注册登记粒度。
+   * 空=该注册的全部颗粒度。可多选 5、15、30、60。
    *
-   * @generated from field: int32 granularity = 4;
+   * @generated from field: repeated int32 granularity = 4;
    */
-  granularity: number;
+  granularity: number[];
 };
 
 /**
@@ -147,6 +147,42 @@ export const LoadForecastPointSchema: GenMessage<LoadForecastPoint> = /*@__PURE_
   messageDesc(file_load_load_message, 4);
 
 /**
+ * @generated from message fusion.ai.proto.load.LoadForecastSeries
+ */
+export type LoadForecastSeries = Message<"fusion.ai.proto.load.LoadForecastSeries"> & {
+  /**
+   * 这一条曲线的颗粒度：5、15、30、60。
+   *
+   * @generated from field: int32 granularity = 1;
+   */
+  granularity: number;
+
+  /**
+   * @generated from field: string model_version = 2 [json_name = "model_version"];
+   */
+  modelVersion: string;
+
+  /**
+   * @generated from field: string batch_id = 3 [json_name = "batch_id"];
+   */
+  batchId: string;
+
+  /**
+   * 按 timestamp 升序；缺测槽位不补点。
+   *
+   * @generated from field: repeated fusion.ai.proto.load.LoadForecastPoint points = 4;
+   */
+  points: LoadForecastPoint[];
+};
+
+/**
+ * Describes the message fusion.ai.proto.load.LoadForecastSeries.
+ * Use `create(LoadForecastSeriesSchema)` to create a new message.
+ */
+export const LoadForecastSeriesSchema: GenMessage<LoadForecastSeries> = /*@__PURE__*/
+  messageDesc(file_load_load_message, 5);
+
+/**
  * @generated from message fusion.ai.proto.load.QueryLoadForecastResponse
  */
 export type QueryLoadForecastResponse = Message<"fusion.ai.proto.load.QueryLoadForecastResponse"> & {
@@ -161,28 +197,11 @@ export type QueryLoadForecastResponse = Message<"fusion.ai.proto.load.QueryLoadF
   siteId: string;
 
   /**
-   * 实际查询粒度（分钟）。
+   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
    *
-   * @generated from field: int32 granularity = 3;
+   * @generated from field: repeated fusion.ai.proto.load.LoadForecastSeries series = 3;
    */
-  granularity: number;
-
-  /**
-   * @generated from field: string model_version = 4 [json_name = "model_version"];
-   */
-  modelVersion: string;
-
-  /**
-   * @generated from field: string batch_id = 5 [json_name = "batch_id"];
-   */
-  batchId: string;
-
-  /**
-   * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-   *
-   * @generated from field: repeated fusion.ai.proto.load.LoadForecastPoint points = 6;
-   */
-  points: LoadForecastPoint[];
+  series: LoadForecastSeries[];
 };
 
 /**
@@ -190,5 +209,5 @@ export type QueryLoadForecastResponse = Message<"fusion.ai.proto.load.QueryLoadF
  * Use `create(QueryLoadForecastResponseSchema)` to create a new message.
  */
 export const QueryLoadForecastResponseSchema: GenMessage<QueryLoadForecastResponse> = /*@__PURE__*/
-  messageDesc(file_load_load_message, 5);
+  messageDesc(file_load_load_message, 6);
 

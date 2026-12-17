@@ -33,6 +33,7 @@ private static final long serialVersionUID = 0L;
     siteName_ = "";
     moduleId_ = "";
     ingestMode_ = "";
+    granularity_ = emptyIntList();
     lastPointAt_ = "";
     state_ = "";
     items_ = emptyList(com.fusion.ai.proto.data.QualityItem.class);
@@ -253,16 +254,47 @@ private static final long serialVersionUID = 0L;
     }
   }
 
-  public static final int GRANULARITY_MIN_FIELD_NUMBER = 6;
-  private int granularityMin_ = 0;
+  public static final int GRANULARITY_FIELD_NUMBER = 6;
+  @SuppressWarnings("serial")
+  private com.google.protobuf.Internal.IntList granularity_ =
+      emptyIntList();
   /**
-   * <code>int32 granularity_min = 6 [json_name = "granularity_min"];</code>
-   * @return The granularityMin.
+   * <pre>
+   * 该场站的颗粒度，每项是 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity = 6 [json_name = "granularity"];</code>
+   * @return A list containing the granularity.
    */
   @java.lang.Override
-  public int getGranularityMin() {
-    return granularityMin_;
+  public java.util.List<java.lang.Integer>
+      getGranularityList() {
+    return granularity_;
   }
+  /**
+   * <pre>
+   * 该场站的颗粒度，每项是 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity = 6 [json_name = "granularity"];</code>
+   * @return The count of granularity.
+   */
+  public int getGranularityCount() {
+    return granularity_.size();
+  }
+  /**
+   * <pre>
+   * 该场站的颗粒度，每项是 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity = 6 [json_name = "granularity"];</code>
+   * @param index The index of the element to return.
+   * @return The granularity at the given index.
+   */
+  public int getGranularity(int index) {
+    return granularity_.getInt(index);
+  }
+  private int granularityMemoizedSerializedSize = -1;
 
   public static final int HISTORY_DAYS_FIELD_NUMBER = 7;
   private int historyDays_ = 0;
@@ -469,6 +501,7 @@ private static final long serialVersionUID = 0L;
   @java.lang.Override
   public void writeTo(com.google.protobuf.CodedOutputStream output)
                       throws java.io.IOException {
+    getSerializedSize();
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(registrationId_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 1, registrationId_);
     }
@@ -484,8 +517,12 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(ingestMode_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 5, ingestMode_);
     }
-    if (granularityMin_ != 0) {
-      output.writeInt32(6, granularityMin_);
+    if (!granularity_.isEmpty()) {
+      output.writeUInt32NoTag(50);
+      output.writeUInt32NoTag(granularityMemoizedSerializedSize);
+      for (int i = 0; i < granularity_.size(); i++) {
+        output.writeInt32NoTag(granularity_.getInt(i));
+      }
     }
     if (historyDays_ != 0) {
       output.writeInt32(7, historyDays_);
@@ -517,9 +554,19 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(ingestMode_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(5, ingestMode_);
     }
-    if (granularityMin_ != 0) {
-      size += com.google.protobuf.CodedOutputStream
-        .computeInt32Size(6, granularityMin_);
+    {
+      int dataSize = 0;
+      if (!granularity_.isEmpty()) {
+        for (int i = 0; i < granularity_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(granularity_.getInt(i));
+        }
+        size += dataSize;
+        size += 1;
+        size += com.google.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(dataSize);
+      }
+      granularityMemoizedSerializedSize = dataSize;
     }
     if (historyDays_ != 0) {
       size += com.google.protobuf.CodedOutputStream
@@ -583,8 +630,8 @@ private static final long serialVersionUID = 0L;
         .equals(other.getModuleId())) return false;
     if (!getIngestMode()
         .equals(other.getIngestMode())) return false;
-    if (getGranularityMin()
-        != other.getGranularityMin()) return false;
+    if (!getGranularityList()
+        .equals(other.getGranularityList())) return false;
     if (getHistoryDays()
         != other.getHistoryDays()) return false;
     if (!getLastPointAt()
@@ -616,8 +663,10 @@ private static final long serialVersionUID = 0L;
     hash = (53 * hash) + getModuleId().hashCode();
     hash = (37 * hash) + INGEST_MODE_FIELD_NUMBER;
     hash = (53 * hash) + getIngestMode().hashCode();
-    hash = (37 * hash) + GRANULARITY_MIN_FIELD_NUMBER;
-    hash = (53 * hash) + getGranularityMin();
+    if (getGranularityCount() > 0) {
+      hash = (37 * hash) + GRANULARITY_FIELD_NUMBER;
+      hash = (53 * hash) + getGranularityList().hashCode();
+    }
     hash = (37 * hash) + HISTORY_DAYS_FIELD_NUMBER;
     hash = (53 * hash) + getHistoryDays();
     hash = (37 * hash) + LAST_POINT_AT_FIELD_NUMBER;
@@ -768,7 +817,7 @@ private static final long serialVersionUID = 0L;
       siteName_ = "";
       moduleId_ = "";
       ingestMode_ = "";
-      granularityMin_ = 0;
+      granularity_ = emptyIntList();
       historyDays_ = 0;
       lastPointAt_ = "";
       state_ = "";
@@ -841,8 +890,8 @@ private static final long serialVersionUID = 0L;
         ;
       }
       if (((from_bitField0_ & 0x00000020) != 0)) {
-        result.granularityMin_ = granularityMin_;
-        
+        granularity_.makeImmutable();
+        result.granularity_ = granularity_;
       }
       if (((from_bitField0_ & 0x00000040) != 0)) {
         result.historyDays_ = historyDays_;
@@ -912,8 +961,16 @@ private static final long serialVersionUID = 0L;
         bitField0_ |= 0x00000010;
         onChanged();
       }
-      if (other.getGranularityMin() != 0) {
-        setGranularityMin(other.getGranularityMin());
+      if (!other.granularity_.isEmpty()) {
+        if (granularity_.isEmpty()) {
+          granularity_ = other.granularity_;
+          granularity_.makeImmutable();
+          bitField0_ |= 0x00000020;
+        } else {
+          ensureGranularityIsMutable(/* capacity= */ -1);
+          granularity_.addAll(other.granularity_);
+        }
+        onChanged();
       }
       if (other.getHistoryDays() != 0) {
         setHistoryDays(other.getHistoryDays());
@@ -1034,10 +1091,22 @@ private static final long serialVersionUID = 0L;
               break;
             } // case 42
             case 48: {
-              granularityMin_ = input.readInt32();
-              bitField0_ |= 0x00000020;
+              int v = input.readInt32();
+              ensureGranularityIsMutable(/* capacity= */ -1);
+              granularity_.addInt(v);
               break;
             } // case 48
+            case 50: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              int count = input.countPackedVarints(length);
+              ensureGranularityIsMutable(count);
+              while (input.getBytesUntilLimit() > 0) {
+                granularity_.addInt(input.readInt32());
+              }
+              input.popLimit(limit);
+              break;
+            } // case 50
             case 56: {
               historyDays_ = input.readInt32();
               bitField0_ |= 0x00000040;
@@ -1458,34 +1527,114 @@ private static final long serialVersionUID = 0L;
       return this;
     }
 
-    private int granularityMin_ ;
-    /**
-     * <code>int32 granularity_min = 6 [json_name = "granularity_min"];</code>
-     * @return The granularityMin.
-     */
-    @java.lang.Override
-    public int getGranularityMin() {
-      return granularityMin_;
+    private com.google.protobuf.Internal.IntList granularity_ = emptyIntList();
+    private void ensureGranularityIsMutable(int capacity) {
+      if (!granularity_.isModifiable()) {
+        granularity_ = makeMutableCopy(granularity_, capacity);
+      }
+      bitField0_ |= 0x00000020;
     }
     /**
-     * <code>int32 granularity_min = 6 [json_name = "granularity_min"];</code>
-     * @param value The granularityMin to set.
+     * <pre>
+     * 该场站的颗粒度，每项是 5、15、30、60。
+     * </pre>
+     *
+     * <code>repeated int32 granularity = 6 [json_name = "granularity"];</code>
+     * @return A list containing the granularity.
+     */
+    public java.util.List<java.lang.Integer>
+        getGranularityList() {
+      granularity_.makeImmutable();
+      return granularity_;
+    }
+    /**
+     * <pre>
+     * 该场站的颗粒度，每项是 5、15、30、60。
+     * </pre>
+     *
+     * <code>repeated int32 granularity = 6 [json_name = "granularity"];</code>
+     * @return The count of granularity.
+     */
+    public int getGranularityCount() {
+      return granularity_.size();
+    }
+    /**
+     * <pre>
+     * 该场站的颗粒度，每项是 5、15、30、60。
+     * </pre>
+     *
+     * <code>repeated int32 granularity = 6 [json_name = "granularity"];</code>
+     * @param index The index of the element to return.
+     * @return The granularity at the given index.
+     */
+    public int getGranularity(int index) {
+      return granularity_.getInt(index);
+    }
+    /**
+     * <pre>
+     * 该场站的颗粒度，每项是 5、15、30、60。
+     * </pre>
+     *
+     * <code>repeated int32 granularity = 6 [json_name = "granularity"];</code>
+     * @param index The index to set the value at.
+     * @param value The granularity to set.
      * @return This builder for chaining.
      */
-    public Builder setGranularityMin(int value) {
+    public Builder setGranularity(
+        int index, int value) {
 
-      granularityMin_ = value;
+      ensureGranularityIsMutable(/* capacity= */ -1);
+      granularity_.setInt(index, value);
       bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }
     /**
-     * <code>int32 granularity_min = 6 [json_name = "granularity_min"];</code>
+     * <pre>
+     * 该场站的颗粒度，每项是 5、15、30、60。
+     * </pre>
+     *
+     * <code>repeated int32 granularity = 6 [json_name = "granularity"];</code>
+     * @param value The granularity to add.
      * @return This builder for chaining.
      */
-    public Builder clearGranularityMin() {
+    public Builder addGranularity(int value) {
+
+      ensureGranularityIsMutable(/* capacity= */ -1);
+      granularity_.addInt(value);
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 该场站的颗粒度，每项是 5、15、30、60。
+     * </pre>
+     *
+     * <code>repeated int32 granularity = 6 [json_name = "granularity"];</code>
+     * @param values The granularity to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAllGranularity(
+        java.lang.Iterable<? extends java.lang.Integer> values) {
+      ensureGranularityIsMutable(/* capacity= */ -1);
+      com.google.protobuf.AbstractMessageLite.Builder.addAll(
+          values, granularity_);
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 该场站的颗粒度，每项是 5、15、30、60。
+     * </pre>
+     *
+     * <code>repeated int32 granularity = 6 [json_name = "granularity"];</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearGranularity() {
+      granularity_ = emptyIntList();
       bitField0_ = (bitField0_ & ~0x00000020);
-      granularityMin_ = 0;
       onChanged();
       return this;
     }

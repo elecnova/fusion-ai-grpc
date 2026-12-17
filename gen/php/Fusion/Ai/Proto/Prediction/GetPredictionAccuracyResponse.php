@@ -23,25 +23,19 @@ class GetPredictionAccuracyResponse extends \Google\Protobuf\Internal\Message
      */
     protected $module_id = '';
     /**
-     * Generated from protobuf field <code>int32 granularity_min = 3 [json_name = "granularity_min"];</code>
-     */
-    protected $granularity_min = 0;
-    /**
-     * Generated from protobuf field <code>string measurement = 4 [json_name = "measurement"];</code>
-     */
-    protected $measurement = '';
-    /**
-     * Generated from protobuf field <code>string from = 5 [json_name = "from"];</code>
+     * Generated from protobuf field <code>string from = 3 [json_name = "from"];</code>
      */
     protected $from = '';
     /**
-     * Generated from protobuf field <code>string to = 6 [json_name = "to"];</code>
+     * Generated from protobuf field <code>string to = 4 [json_name = "to"];</code>
      */
     protected $to = '';
     /**
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
+     * 每个选中的颗粒度一组按日误差。
+     *
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
      */
-    private $days;
+    private $series;
 
     /**
      * Constructor.
@@ -51,11 +45,10 @@ class GetPredictionAccuracyResponse extends \Google\Protobuf\Internal\Message
      *
      *     @type string $site_id
      *     @type string $module_id
-     *     @type int $granularity_min
-     *     @type string $measurement
      *     @type string $from
      *     @type string $to
-     *     @type \Fusion\Ai\Proto\Prediction\AccuracyDay[] $days
+     *     @type \Fusion\Ai\Proto\Prediction\PredictionAccuracySeries[] $series
+     *           每个选中的颗粒度一组按日误差。
      * }
      */
     public function __construct($data = null)
@@ -109,51 +102,7 @@ class GetPredictionAccuracyResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>int32 granularity_min = 3 [json_name = "granularity_min"];</code>
-     * @return int
-     */
-    public function getGranularityMin()
-    {
-        return $this->granularity_min;
-    }
-
-    /**
-     * Generated from protobuf field <code>int32 granularity_min = 3 [json_name = "granularity_min"];</code>
-     * @param int $var
-     * @return $this
-     */
-    public function setGranularityMin(int $var)
-    {
-        GPBUtil::checkInt32($var);
-        $this->granularity_min = $var;
-
-        return $this;
-    }
-
-    /**
-     * Generated from protobuf field <code>string measurement = 4 [json_name = "measurement"];</code>
-     * @return string
-     */
-    public function getMeasurement()
-    {
-        return $this->measurement;
-    }
-
-    /**
-     * Generated from protobuf field <code>string measurement = 4 [json_name = "measurement"];</code>
-     * @param string $var
-     * @return $this
-     */
-    public function setMeasurement(string $var)
-    {
-        GPBUtil::checkString($var, true);
-        $this->measurement = $var;
-
-        return $this;
-    }
-
-    /**
-     * Generated from protobuf field <code>string from = 5 [json_name = "from"];</code>
+     * Generated from protobuf field <code>string from = 3 [json_name = "from"];</code>
      * @return string
      */
     public function getFrom()
@@ -162,7 +111,7 @@ class GetPredictionAccuracyResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>string from = 5 [json_name = "from"];</code>
+     * Generated from protobuf field <code>string from = 3 [json_name = "from"];</code>
      * @param string $var
      * @return $this
      */
@@ -175,7 +124,7 @@ class GetPredictionAccuracyResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>string to = 6 [json_name = "to"];</code>
+     * Generated from protobuf field <code>string to = 4 [json_name = "to"];</code>
      * @return string
      */
     public function getTo()
@@ -184,7 +133,7 @@ class GetPredictionAccuracyResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>string to = 6 [json_name = "to"];</code>
+     * Generated from protobuf field <code>string to = 4 [json_name = "to"];</code>
      * @param string $var
      * @return $this
      */
@@ -197,23 +146,27 @@ class GetPredictionAccuracyResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
-     * @return RepeatedField<\Fusion\Ai\Proto\Prediction\AccuracyDay>
+     * 每个选中的颗粒度一组按日误差。
+     *
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * @return RepeatedField<\Fusion\Ai\Proto\Prediction\PredictionAccuracySeries>
      */
-    public function getDays()
+    public function getSeries()
     {
-        return $this->days;
+        return $this->series;
     }
 
     /**
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
-     * @param \Fusion\Ai\Proto\Prediction\AccuracyDay[] $var
+     * 每个选中的颗粒度一组按日误差。
+     *
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * @param \Fusion\Ai\Proto\Prediction\PredictionAccuracySeries[] $var
      * @return $this
      */
-    public function setDays(array|RepeatedField $var)
+    public function setSeries(array|RepeatedField $var)
     {
-        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Fusion\Ai\Proto\Prediction\AccuracyDay::class);
-        $this->days = $arr;
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Fusion\Ai\Proto\Prediction\PredictionAccuracySeries::class);
+        $this->series = $arr;
 
         return $this;
     }

@@ -19,11 +19,13 @@ class GetSiteResponse extends \Google\Protobuf\Internal\Message
      */
     protected $site = null;
     /**
-     * Generated from protobuf field <code>string schema = 2 [json_name = "schema"];</code>
+     * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+     *
+     * Generated from protobuf field <code>repeated string schemas = 2 [json_name = "schemas"];</code>
      */
-    protected $schema = '';
+    private $schemas;
     /**
-     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
      *
      * Generated from protobuf field <code>map<string, double> params = 3 [json_name = "params"];</code>
      */
@@ -48,9 +50,10 @@ class GetSiteResponse extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type \Fusion\Ai\Proto\Site\SiteRow $site
-     *     @type string $schema
+     *     @type string[] $schemas
+     *           已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
      *     @type array|\Google\Protobuf\Internal\MapField $params
-     *           算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+     *           算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
      *     @type \Fusion\Ai\Proto\Site\PullConfig $pull_config
      *     @type string $created_at
      *     @type string $updated_at
@@ -94,29 +97,33 @@ class GetSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>string schema = 2 [json_name = "schema"];</code>
-     * @return string
+     * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+     *
+     * Generated from protobuf field <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+     * @return RepeatedField<string>
      */
-    public function getSchema()
+    public function getSchemas()
     {
-        return $this->schema;
+        return $this->schemas;
     }
 
     /**
-     * Generated from protobuf field <code>string schema = 2 [json_name = "schema"];</code>
-     * @param string $var
+     * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+     *
+     * Generated from protobuf field <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+     * @param string[] $var
      * @return $this
      */
-    public function setSchema(string $var)
+    public function setSchemas(array|RepeatedField $var)
     {
-        GPBUtil::checkString($var, true);
-        $this->schema = $var;
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::STRING);
+        $this->schemas = $arr;
 
         return $this;
     }
 
     /**
-     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
      *
      * Generated from protobuf field <code>map<string, double> params = 3 [json_name = "params"];</code>
      * @return \Google\Protobuf\Internal\MapField
@@ -127,7 +134,7 @@ class GetSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
      *
      * Generated from protobuf field <code>map<string, double> params = 3 [json_name = "params"];</code>
      * @param array|\Google\Protobuf\Internal\MapField $var

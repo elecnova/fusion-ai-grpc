@@ -11,16 +11,45 @@ public interface CreateSiteRequestOrBuilder extends
     com.google.protobuf.MessageOrBuilder {
 
   /**
-   * <code>string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
-   * @return The serviceType.
+   * <pre>
+   * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+   * </pre>
+   *
+   * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @return A list containing the serviceType.
    */
-  java.lang.String getServiceType();
+  java.util.List<java.lang.String>
+      getServiceTypeList();
   /**
-   * <code>string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
-   * @return The bytes for serviceType.
+   * <pre>
+   * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+   * </pre>
+   *
+   * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @return The count of serviceType.
+   */
+  int getServiceTypeCount();
+  /**
+   * <pre>
+   * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+   * </pre>
+   *
+   * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @param index The index of the element to return.
+   * @return The serviceType at the given index.
+   */
+  java.lang.String getServiceType(int index);
+  /**
+   * <pre>
+   * 仅首次登记必填，至少一种。修改场站用 UpdateSiteRequest.service_type，不传则不改。
+   * </pre>
+   *
+   * <code>repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = { ... }</code>
+   * @param index The index of the value to return.
+   * @return The bytes of the serviceType at the given index.
    */
   com.google.protobuf.ByteString
-      getServiceTypeBytes();
+      getServiceTypeBytes(int index);
 
   /**
    * <code>string site_id = 2 [json_name = "site_id", (.buf.validate.field) = { ... }</code>
@@ -105,7 +134,7 @@ public interface CreateSiteRequestOrBuilder extends
 
   /**
    * <pre>
-   * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+   * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
    * </pre>
    *
    * <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -114,7 +143,7 @@ public interface CreateSiteRequestOrBuilder extends
   java.util.List<java.lang.Integer> getGranularityList();
   /**
    * <pre>
-   * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+   * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
    * </pre>
    *
    * <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
@@ -123,7 +152,7 @@ public interface CreateSiteRequestOrBuilder extends
   int getGranularityCount();
   /**
    * <pre>
-   * 功率粒度，分钟。只保留一项，只能是 5、15 或 60。
+   * 功率粒度，分钟。可多选，每项只能是 5、15、30、60，不能重复。
    * </pre>
    *
    * <code>repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = { ... }</code>

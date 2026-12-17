@@ -730,14 +730,15 @@ type GetQualityResponse struct {
 	SiteName       string                 `protobuf:"bytes,3,opt,name=site_name,proto3" json:"site_name,omitempty"`
 	ModuleId       string                 `protobuf:"bytes,4,opt,name=module_id,proto3" json:"module_id,omitempty"`
 	IngestMode     string                 `protobuf:"bytes,5,opt,name=ingest_mode,proto3" json:"ingest_mode,omitempty"`
-	GranularityMin int32                  `protobuf:"varint,6,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
-	HistoryDays    int32                  `protobuf:"varint,7,opt,name=history_days,proto3" json:"history_days,omitempty"`
-	LastPointAt    string                 `protobuf:"bytes,8,opt,name=last_point_at,proto3" json:"last_point_at,omitempty"`
-	State          string                 `protobuf:"bytes,9,opt,name=state,proto3" json:"state,omitempty"`
-	Items          []*QualityItem         `protobuf:"bytes,10,rep,name=items,proto3" json:"items,omitempty"`
-	Gaps           []*QualityGap          `protobuf:"bytes,11,rep,name=gaps,proto3" json:"gaps,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 该场站的颗粒度，每项是 5、15、30、60。
+	Granularity   []int32        `protobuf:"varint,6,rep,packed,name=granularity,proto3" json:"granularity,omitempty"`
+	HistoryDays   int32          `protobuf:"varint,7,opt,name=history_days,proto3" json:"history_days,omitempty"`
+	LastPointAt   string         `protobuf:"bytes,8,opt,name=last_point_at,proto3" json:"last_point_at,omitempty"`
+	State         string         `protobuf:"bytes,9,opt,name=state,proto3" json:"state,omitempty"`
+	Items         []*QualityItem `protobuf:"bytes,10,rep,name=items,proto3" json:"items,omitempty"`
+	Gaps          []*QualityGap  `protobuf:"bytes,11,rep,name=gaps,proto3" json:"gaps,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetQualityResponse) Reset() {
@@ -805,11 +806,11 @@ func (x *GetQualityResponse) GetIngestMode() string {
 	return ""
 }
 
-func (x *GetQualityResponse) GetGranularityMin() int32 {
+func (x *GetQualityResponse) GetGranularity() []int32 {
 	if x != nil {
-		return x.GranularityMin
+		return x.Granularity
 	}
-	return 0
+	return nil
 }
 
 func (x *GetQualityResponse) GetHistoryDays() int32 {
@@ -1290,14 +1291,14 @@ const file_data_data_message_proto_rawDesc = "" +
 	"\x04from\x18\x02 \x01(\tR\x04from\x12\x0e\n" +
 	"\x02to\x18\x03 \x01(\tR\x02to\x12&\n" +
 	"\x0emissing_points\x18\x04 \x01(\x05R\x0emissing_points\x12\x16\n" +
-	"\x06reason\x18\x05 \x01(\tR\x06reason\"\xaf\x03\n" +
+	"\x06reason\x18\x05 \x01(\tR\x06reason\"\xa7\x03\n" +
 	"\x12GetQualityResponse\x12(\n" +
 	"\x0fregistration_id\x18\x01 \x01(\tR\x0fregistration_id\x12\x18\n" +
 	"\asite_id\x18\x02 \x01(\tR\asite_id\x12\x1c\n" +
 	"\tsite_name\x18\x03 \x01(\tR\tsite_name\x12\x1c\n" +
 	"\tmodule_id\x18\x04 \x01(\tR\tmodule_id\x12 \n" +
-	"\vingest_mode\x18\x05 \x01(\tR\vingest_mode\x12(\n" +
-	"\x0fgranularity_min\x18\x06 \x01(\x05R\x0fgranularity_min\x12\"\n" +
+	"\vingest_mode\x18\x05 \x01(\tR\vingest_mode\x12 \n" +
+	"\vgranularity\x18\x06 \x03(\x05R\vgranularity\x12\"\n" +
 	"\fhistory_days\x18\a \x01(\x05R\fhistory_days\x12$\n" +
 	"\rlast_point_at\x18\b \x01(\tR\rlast_point_at\x12\x14\n" +
 	"\x05state\x18\t \x01(\tR\x05state\x127\n" +

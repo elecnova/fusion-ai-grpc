@@ -183,33 +183,33 @@ public final class DatasetMessageProto extends com.google.protobuf.GeneratedFile
         "\tR\006reason\022\030\n\007message\030\004 \001(\tR\007message\"Y\n\017D" +
         "atasetModelRef\022\030\n\007version\030\001 \001(\tR\007version" +
         "\022\024\n\005stage\030\002 \001(\tR\005stage\022\026\n\006metric\030\003 \001(\tR\006" +
-        "metric\"\363\003\n\022GetDatasetResponse\022=\n\007dataset" +
+        "metric\"\353\003\n\022GetDatasetResponse\022=\n\007dataset" +
         "\030\001 \001(\0132#.fusion.ai.proto.dataset.Dataset" +
-        "RowR\007dataset\022\026\n\006schema\030\002 \001(\tR\006schema\022(\n\017" +
-        "granularity_min\030\003 \001(\005R\017granularity_min\022$" +
-        "\n\rerror_message\030\004 \001(\tR\rerror_message\022:\n\005" +
-        "files\030\005 \003(\0132$.fusion.ai.proto.dataset.Da" +
-        "tasetFileR\005files\022A\n\010coverage\030\006 \003(\0132%.fus" +
-        "ion.ai.proto.dataset.ItemCoverageR\010cover" +
-        "age\022&\n\016sites_with_gap\030\007 \003(\tR\016sites_with_" +
-        "gap\022M\n\016excluded_sites\030\010 \003(\0132%.fusion.ai." +
-        "proto.dataset.ExcludedSiteR\016excluded_sit" +
-        "es\022@\n\006models\030\t \003(\0132(.fusion.ai.proto.dat" +
-        "aset.DatasetModelRefR\006models\"K\n CreateDa" +
-        "tasetDownloadUrlsRequest\022\'\n\ndataset_id\030\001" +
-        " \001(\tB\007\272H\004r\002\020\001R\ndataset_id\"Z\n\022DatasetDown" +
-        "loadUrl\022\022\n\004path\030\001 \001(\tR\004path\022\020\n\003url\030\002 \001(\t" +
-        "R\003url\022\036\n\nexpires_at\030\003 \001(\tR\nexpires_at\"f\n" +
-        "!CreateDatasetDownloadUrlsResponse\022A\n\005fi" +
-        "les\030\001 \003(\0132+.fusion.ai.proto.dataset.Data" +
-        "setDownloadUrlR\005files\"?\n\024DeleteDatasetRe" +
-        "quest\022\'\n\ndataset_id\030\001 \001(\tB\007\272H\004r\002\020\001R\ndata" +
-        "set_idB\323\001\n\033com.fusion.ai.proto.datasetB\023" +
-        "DatasetMessageProtoP\001Z\037fusion.ai.proto.d" +
-        "ataset;dataset\242\002\004FAPD\252\002\027Fusion.Ai.Proto." +
-        "Dataset\312\002\027Fusion\\Ai\\Proto\\Dataset\342\002#Fusi" +
-        "on\\Ai\\Proto\\Dataset\\GPBMetadata\352\002\032Fusion" +
-        "::Ai::Proto::Datasetb\006proto3"
+        "RowR\007dataset\022\026\n\006schema\030\002 \001(\tR\006schema\022 \n\013" +
+        "granularity\030\003 \003(\005R\013granularity\022$\n\rerror_" +
+        "message\030\004 \001(\tR\rerror_message\022:\n\005files\030\005 " +
+        "\003(\0132$.fusion.ai.proto.dataset.DatasetFil" +
+        "eR\005files\022A\n\010coverage\030\006 \003(\0132%.fusion.ai.p" +
+        "roto.dataset.ItemCoverageR\010coverage\022&\n\016s" +
+        "ites_with_gap\030\007 \003(\tR\016sites_with_gap\022M\n\016e" +
+        "xcluded_sites\030\010 \003(\0132%.fusion.ai.proto.da" +
+        "taset.ExcludedSiteR\016excluded_sites\022@\n\006mo" +
+        "dels\030\t \003(\0132(.fusion.ai.proto.dataset.Dat" +
+        "asetModelRefR\006models\"K\n CreateDatasetDow" +
+        "nloadUrlsRequest\022\'\n\ndataset_id\030\001 \001(\tB\007\272H" +
+        "\004r\002\020\001R\ndataset_id\"Z\n\022DatasetDownloadUrl\022" +
+        "\022\n\004path\030\001 \001(\tR\004path\022\020\n\003url\030\002 \001(\tR\003url\022\036\n" +
+        "\nexpires_at\030\003 \001(\tR\nexpires_at\"f\n!CreateD" +
+        "atasetDownloadUrlsResponse\022A\n\005files\030\001 \003(" +
+        "\0132+.fusion.ai.proto.dataset.DatasetDownl" +
+        "oadUrlR\005files\"?\n\024DeleteDatasetRequest\022\'\n" +
+        "\ndataset_id\030\001 \001(\tB\007\272H\004r\002\020\001R\ndataset_idB\323" +
+        "\001\n\033com.fusion.ai.proto.datasetB\023DatasetM" +
+        "essageProtoP\001Z\037fusion.ai.proto.dataset;d" +
+        "ataset\242\002\004FAPD\252\002\027Fusion.Ai.Proto.Dataset\312" +
+        "\002\027Fusion\\Ai\\Proto\\Dataset\342\002#Fusion\\Ai\\Pr" +
+        "oto\\Dataset\\GPBMetadata\352\002\032Fusion::Ai::Pr" +
+        "oto::Datasetb\006proto3"
       };
       descriptor = com.google.protobuf.Descriptors.FileDescriptor
         .internalBuildGeneratedFileFrom(descriptorData,
@@ -292,7 +292,7 @@ public final class DatasetMessageProto extends com.google.protobuf.GeneratedFile
     internal_static_fusion_ai_proto_dataset_GetDatasetResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_dataset_GetDatasetResponse_descriptor,
-        new java.lang.String[] { "Dataset", "Schema", "GranularityMin", "ErrorMessage", "Files", "Coverage", "SitesWithGap", "ExcludedSites", "Models", });
+        new java.lang.String[] { "Dataset", "Schema", "Granularity", "ErrorMessage", "Files", "Coverage", "SitesWithGap", "ExcludedSites", "Models", });
     internal_static_fusion_ai_proto_dataset_CreateDatasetDownloadUrlsRequest_descriptor =
       getDescriptor().getMessageType(12);
     internal_static_fusion_ai_proto_dataset_CreateDatasetDownloadUrlsRequest_fieldAccessorTable = new

@@ -39,6 +39,8 @@ class PredictionBatchRow extends \Google\Protobuf\Internal\Message
      */
     protected $eval_date = '';
     /**
+     * 这一批的颗粒度，只能是 5、15、30、60。一批只跑一个颗粒度。
+     *
      * Generated from protobuf field <code>int32 granularity_min = 7 [json_name = "granularity_min"];</code>
      */
     protected $granularity_min = 0;
@@ -84,6 +86,7 @@ class PredictionBatchRow extends \Google\Protobuf\Internal\Message
      *     @type string $dataset_id
      *     @type string $eval_date
      *     @type int $granularity_min
+     *           这一批的颗粒度，只能是 5、15、30、60。一批只跑一个颗粒度。
      *     @type string $scope
      *     @type string $status
      *     @type int $site_total
@@ -232,6 +235,8 @@ class PredictionBatchRow extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * 这一批的颗粒度，只能是 5、15、30、60。一批只跑一个颗粒度。
+     *
      * Generated from protobuf field <code>int32 granularity_min = 7 [json_name = "granularity_min"];</code>
      * @return int
      */
@@ -241,6 +246,8 @@ class PredictionBatchRow extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * 这一批的颗粒度，只能是 5、15、30、60。一批只跑一个颗粒度。
+     *
      * Generated from protobuf field <code>int32 granularity_min = 7 [json_name = "granularity_min"];</code>
      * @param int $var
      * @return $this

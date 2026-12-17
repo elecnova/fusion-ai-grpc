@@ -89,13 +89,32 @@ public interface CreatePredictionRequestOrBuilder extends
 
   /**
    * <pre>
-   * 0=按场站粒度自动拆批；否则只跑该粒度。
+   * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
    * </pre>
    *
-   * <code>int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
-   * @return The granularityMin.
+   * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+   * @return A list containing the granularityMin.
    */
-  int getGranularityMin();
+  java.util.List<java.lang.Integer> getGranularityMinList();
+  /**
+   * <pre>
+   * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+   * @return The count of granularityMin.
+   */
+  int getGranularityMinCount();
+  /**
+   * <pre>
+   * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+   * @param index The index of the element to return.
+   * @return The granularityMin at the given index.
+   */
+  int getGranularityMin(int index);
 
   /**
    * <code>int32 horizon_hours = 6 [json_name = "horizon_hours", (.buf.validate.field) = { ... }</code>

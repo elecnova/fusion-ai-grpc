@@ -25,13 +25,13 @@ export const file_site_site_service: GenFile = /*@__PURE__*/
 
 /**
  * 能管云登记和修改场站；门户只读列表和详情。
- * 一条注册是一个场站乘一个算法。
+ * 一条注册是一个场站。上面挂多个预测服务，以及这些服务共用的颗粒度。
  *
  * @generated from service fusion.ai.proto.site.SiteService
  */
 export const SiteService: GenService<{
   /**
-   * 登记。同一 site_id + service_type 已存在且仍有效时，不改字段，返回原 registration_id。
+   * 登记。同一 site_id 已存在且仍有效时，不改字段，返回原 registration_id。
    *
    * @generated from rpc fusion.ai.proto.site.SiteService.CreateSite
    */
@@ -42,6 +42,7 @@ export const SiteService: GenService<{
   },
   /**
    * 按 registration_id 部分更新。未出现的字段保持原值。
+   * service_type 传入完整新列表即可增加或减少预测服务。
    *
    * @generated from rpc fusion.ai.proto.site.SiteService.UpdateSite
    */

@@ -28,7 +28,8 @@ private static final long serialVersionUID = 0L;
     super(builder);
   }
   private GetSiteResponse() {
-    schema_ = "";
+    schemas_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
     createdAt_ = "";
     updatedAt_ = "";
   }
@@ -98,43 +99,57 @@ private static final long serialVersionUID = 0L;
     tmp.writeTo(output);
   }
 
-  public static final int SCHEMA_FIELD_NUMBER = 2;
+  public static final int SCHEMAS_FIELD_NUMBER = 2;
   @SuppressWarnings("serial")
-  private volatile java.lang.Object schema_ = "";
+  private com.google.protobuf.LazyStringArrayList schemas_ =
+      com.google.protobuf.LazyStringArrayList.emptyList();
   /**
-   * <code>string schema = 2 [json_name = "schema"];</code>
-   * @return The schema.
+   * <pre>
+   * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+   * </pre>
+   *
+   * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+   * @return A list containing the schemas.
    */
-  @java.lang.Override
-  public java.lang.String getSchema() {
-    java.lang.Object ref = schema_;
-    if (ref instanceof java.lang.String) {
-      return (java.lang.String) ref;
-    } else {
-      com.google.protobuf.ByteString bs = 
-          (com.google.protobuf.ByteString) ref;
-      java.lang.String s = bs.toStringUtf8();
-      schema_ = s;
-      return s;
-    }
+  public com.google.protobuf.ProtocolStringList
+      getSchemasList() {
+    return schemas_;
   }
   /**
-   * <code>string schema = 2 [json_name = "schema"];</code>
-   * @return The bytes for schema.
+   * <pre>
+   * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+   * </pre>
+   *
+   * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+   * @return The count of schemas.
    */
-  @java.lang.Override
+  public int getSchemasCount() {
+    return schemas_.size();
+  }
+  /**
+   * <pre>
+   * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+   * </pre>
+   *
+   * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+   * @param index The index of the element to return.
+   * @return The schemas at the given index.
+   */
+  public java.lang.String getSchemas(int index) {
+    return schemas_.get(index);
+  }
+  /**
+   * <pre>
+   * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+   * </pre>
+   *
+   * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+   * @param index The index of the value to return.
+   * @return The bytes of the schemas at the given index.
+   */
   public com.google.protobuf.ByteString
-      getSchemaBytes() {
-    java.lang.Object ref = schema_;
-    if (ref instanceof java.lang.String) {
-      com.google.protobuf.ByteString b = 
-          com.google.protobuf.ByteString.copyFromUtf8(
-              (java.lang.String) ref);
-      schema_ = b;
-      return b;
-    } else {
-      return (com.google.protobuf.ByteString) ref;
-    }
+      getSchemasBytes(int index) {
+    return schemas_.getByteString(index);
   }
 
   public static final int PARAMS_FIELD_NUMBER = 3;
@@ -166,7 +181,7 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
    * </pre>
    *
    * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>
@@ -187,7 +202,7 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
    * </pre>
    *
    * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>
@@ -198,7 +213,7 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
    * </pre>
    *
    * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>
@@ -214,7 +229,7 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+   * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
    * </pre>
    *
    * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>
@@ -360,8 +375,8 @@ private static final long serialVersionUID = 0L;
     if (((bitField0_ & 0x00000001) != 0)) {
       writeSiteField(output);
     }
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(schema_)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 2, schema_);
+    for (int i = 0; i < schemas_.size(); i++) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 2, schemas_.getRaw(i));
     }
     if (getParamsCount() > 0) {
       com.google.protobuf.GeneratedMessage
@@ -388,8 +403,13 @@ private static final long serialVersionUID = 0L;
       size += com.google.protobuf.CodedOutputStream
         .computeMessageSize(1, getSite());
     }
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(schema_)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(2, schema_);
+    {
+      int dataSize = 0;
+      for (int i = 0; i < schemas_.size(); i++) {
+        dataSize += computeStringSizeNoTag(schemas_.getRaw(i));
+      }
+      size += dataSize;
+      size += 1 * getSchemasList().size();
     }
     if (getParamsCount() > 0) {
       for (java.util.Map.Entry<java.lang.String, java.lang.Double> entry
@@ -442,8 +462,8 @@ private static final long serialVersionUID = 0L;
       if (!getSite()
           .equals(other.getSite())) return false;
     }
-    if (!getSchema()
-        .equals(other.getSchema())) return false;
+    if (!getSchemasList()
+        .equals(other.getSchemasList())) return false;
     if (!internalGetParams().equals(
         other.internalGetParams())) return false;
     if (hasPullConfig() != other.hasPullConfig()) return false;
@@ -470,8 +490,10 @@ private static final long serialVersionUID = 0L;
       hash = (37 * hash) + SITE_FIELD_NUMBER;
       hash = (53 * hash) + getSite().hashCode();
     }
-    hash = (37 * hash) + SCHEMA_FIELD_NUMBER;
-    hash = (53 * hash) + getSchema().hashCode();
+    if (getSchemasCount() > 0) {
+      hash = (37 * hash) + SCHEMAS_FIELD_NUMBER;
+      hash = (53 * hash) + getSchemasList().hashCode();
+    }
     if (getParamsCount() > 0) {
       hash = (37 * hash) + PARAMS_FIELD_NUMBER;
       hash = (53 * hash) + internalGetParams().hashCode();
@@ -649,7 +671,8 @@ private static final long serialVersionUID = 0L;
         siteBuilder_.dispose();
         siteBuilder_ = null;
       }
-      schema_ = "";
+      schemas_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
       internalGetMutableParams().clear();
       pullConfig_ = null;
       if (pullConfigBuilder_ != null) {
@@ -705,8 +728,8 @@ private static final long serialVersionUID = 0L;
         to_bitField0_ |= 0x00000002;
       }
       if (((from_bitField0_ & 0x00000004) != 0)) {
-        result.schema_ = schema_;
-        ;
+        schemas_.makeImmutable();
+        result.schemas_ = schemas_;
       }
       if (((from_bitField0_ & 0x00000008) != 0)) {
         result.params_ = internalGetParams();
@@ -738,9 +761,14 @@ private static final long serialVersionUID = 0L;
       if (other.hasSite()) {
         mergeSite(other.getSite());
       }
-      if (!other.getSchema().isEmpty()) {
-        schema_ = other.schema_;
-        bitField0_ |= 0x00000004;
+      if (!other.schemas_.isEmpty()) {
+        if (schemas_.isEmpty()) {
+          schemas_ = other.schemas_;
+          bitField0_ |= 0x00000004;
+        } else {
+          ensureSchemasIsMutable();
+          schemas_.addAll(other.schemas_);
+        }
         onChanged();
       }
       if (other.getParamsCount() > 0) {
@@ -790,8 +818,8 @@ private static final long serialVersionUID = 0L;
               break;
             } // case 10
             case 18: {
-              schema_ = input.readStringRequireUtf8();
-              bitField0_ |= 0x00000004;
+              ensureSchemasIsMutable();
+              schemas_.add(input.readStringRequireUtf8());
               break;
             } // case 18
             case 26: {
@@ -962,73 +990,148 @@ private static final long serialVersionUID = 0L;
       bitField0_ |= 0x00000001;
     }
 
-    private java.lang.Object schema_ = "";
-    /**
-     * <code>string schema = 2 [json_name = "schema"];</code>
-     * @return The schema.
-     */
-    public java.lang.String getSchema() {
-      java.lang.Object ref = schema_;
-      if (!(ref instanceof java.lang.String)) {
-        com.google.protobuf.ByteString bs =
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        schema_ = s;
-        return s;
-      } else {
-        return (java.lang.String) ref;
+    private com.google.protobuf.LazyStringArrayList schemas_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+    private void ensureSchemasIsMutable() {
+      if (!schemas_.isModifiable()) {
+        schemas_ = new com.google.protobuf.LazyStringArrayList(schemas_);
       }
+      bitField0_ |= 0x00000004;
     }
     /**
-     * <code>string schema = 2 [json_name = "schema"];</code>
-     * @return The bytes for schema.
+     * <pre>
+     * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+     * </pre>
+     *
+     * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+     * @return A list containing the schemas.
+     */
+    public com.google.protobuf.ProtocolStringList
+        getSchemasList() {
+      schemas_.makeImmutable();
+      return schemas_;
+    }
+    /**
+     * <pre>
+     * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+     * </pre>
+     *
+     * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+     * @return The count of schemas.
+     */
+    public int getSchemasCount() {
+      return schemas_.size();
+    }
+    /**
+     * <pre>
+     * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+     * </pre>
+     *
+     * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+     * @param index The index of the element to return.
+     * @return The schemas at the given index.
+     */
+    public java.lang.String getSchemas(int index) {
+      return schemas_.get(index);
+    }
+    /**
+     * <pre>
+     * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+     * </pre>
+     *
+     * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the schemas at the given index.
      */
     public com.google.protobuf.ByteString
-        getSchemaBytes() {
-      java.lang.Object ref = schema_;
-      if (ref instanceof String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        schema_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
+        getSchemasBytes(int index) {
+      return schemas_.getByteString(index);
     }
     /**
-     * <code>string schema = 2 [json_name = "schema"];</code>
-     * @param value The schema to set.
+     * <pre>
+     * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+     * </pre>
+     *
+     * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+     * @param index The index to set the value at.
+     * @param value The schemas to set.
      * @return This builder for chaining.
      */
-    public Builder setSchema(
-        java.lang.String value) {
+    public Builder setSchemas(
+        int index, java.lang.String value) {
       java.util.Objects.requireNonNull(value);
-      schema_ = value;
+      ensureSchemasIsMutable();
+      schemas_.set(index, value);
       bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
     /**
-     * <code>string schema = 2 [json_name = "schema"];</code>
+     * <pre>
+     * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+     * </pre>
+     *
+     * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+     * @param value The schemas to add.
      * @return This builder for chaining.
      */
-    public Builder clearSchema() {
-      schema_ = getDefaultInstance().getSchema();
-      bitField0_ = (bitField0_ & ~0x00000004);
+    public Builder addSchemas(
+        java.lang.String value) {
+      java.util.Objects.requireNonNull(value);
+      ensureSchemasIsMutable();
+      schemas_.add(value);
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
     /**
-     * <code>string schema = 2 [json_name = "schema"];</code>
-     * @param value The bytes for schema to set.
+     * <pre>
+     * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+     * </pre>
+     *
+     * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+     * @param values The schemas to add.
      * @return This builder for chaining.
      */
-    public Builder setSchemaBytes(
+    public Builder addAllSchemas(
+        java.lang.Iterable<java.lang.String> values) {
+      ensureSchemasIsMutable();
+      com.google.protobuf.AbstractMessageLite.Builder.addAll(
+          values, schemas_);
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+     * </pre>
+     *
+     * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearSchemas() {
+      schemas_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+      bitField0_ = (bitField0_ & ~0x00000004);;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 已开通服务对应的数据包格式，如 pv.v1、load.v1、ess.v1。
+     * </pre>
+     *
+     * <code>repeated string schemas = 2 [json_name = "schemas"];</code>
+     * @param value The bytes of the schemas to add.
+     * @return This builder for chaining.
+     */
+    public Builder addSchemasBytes(
         com.google.protobuf.ByteString value) {
       java.util.Objects.requireNonNull(value);
       checkByteStringIsUtf8(value);
-      schema_ = value;
+      ensureSchemasIsMutable();
+      schemas_.add(value);
       bitField0_ |= 0x00000004;
       onChanged();
       return this;
@@ -1063,7 +1166,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
      * </pre>
      *
      * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>
@@ -1084,7 +1187,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
      * </pre>
      *
      * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>
@@ -1095,7 +1198,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
      * </pre>
      *
      * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>
@@ -1111,7 +1214,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
      * </pre>
      *
      * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>
@@ -1135,7 +1238,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
      * </pre>
      *
      * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>
@@ -1158,7 +1261,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
      * </pre>
      *
      * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>
@@ -1175,7 +1278,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。
+     * 算法参数。光伏含 capacity_kw、tilt_deg、azimuth_deg；负荷含 transformer_kva。同一条注册放在一起。
      * </pre>
      *
      * <code>map&lt;string, double&gt; params = 3 [json_name = "params"];</code>

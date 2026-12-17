@@ -47,16 +47,45 @@ public interface SiteRowOrBuilder extends
       getSiteNameBytes();
 
   /**
-   * <code>string module_id = 4 [json_name = "module_id"];</code>
-   * @return The moduleId.
+   * <pre>
+   * 该场站开通的算法：pv_predict / load_predict / ess_predict。
+   * </pre>
+   *
+   * <code>repeated string module_ids = 4 [json_name = "module_ids"];</code>
+   * @return A list containing the moduleIds.
    */
-  java.lang.String getModuleId();
+  java.util.List<java.lang.String>
+      getModuleIdsList();
   /**
-   * <code>string module_id = 4 [json_name = "module_id"];</code>
-   * @return The bytes for moduleId.
+   * <pre>
+   * 该场站开通的算法：pv_predict / load_predict / ess_predict。
+   * </pre>
+   *
+   * <code>repeated string module_ids = 4 [json_name = "module_ids"];</code>
+   * @return The count of moduleIds.
+   */
+  int getModuleIdsCount();
+  /**
+   * <pre>
+   * 该场站开通的算法：pv_predict / load_predict / ess_predict。
+   * </pre>
+   *
+   * <code>repeated string module_ids = 4 [json_name = "module_ids"];</code>
+   * @param index The index of the element to return.
+   * @return The moduleIds at the given index.
+   */
+  java.lang.String getModuleIds(int index);
+  /**
+   * <pre>
+   * 该场站开通的算法：pv_predict / load_predict / ess_predict。
+   * </pre>
+   *
+   * <code>repeated string module_ids = 4 [json_name = "module_ids"];</code>
+   * @param index The index of the value to return.
+   * @return The bytes of the moduleIds at the given index.
    */
   com.google.protobuf.ByteString
-      getModuleIdBytes();
+      getModuleIdsBytes(int index);
 
   /**
    * <code>string timezone = 5 [json_name = "timezone"];</code>
@@ -107,10 +136,33 @@ public interface SiteRowOrBuilder extends
       getStatusBytes();
 
   /**
-   * <code>int32 granularity_min = 9 [json_name = "granularity_min"];</code>
-   * @return The granularityMin.
+   * <pre>
+   * 该场站的颗粒度，每项是 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity = 9 [json_name = "granularity"];</code>
+   * @return A list containing the granularity.
    */
-  int getGranularityMin();
+  java.util.List<java.lang.Integer> getGranularityList();
+  /**
+   * <pre>
+   * 该场站的颗粒度，每项是 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity = 9 [json_name = "granularity"];</code>
+   * @return The count of granularity.
+   */
+  int getGranularityCount();
+  /**
+   * <pre>
+   * 该场站的颗粒度，每项是 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity = 9 [json_name = "granularity"];</code>
+   * @param index The index of the element to return.
+   * @return The granularity at the given index.
+   */
+  int getGranularity(int index);
 
   /**
    * <code>int32 history_days = 10 [json_name = "history_days"];</code>

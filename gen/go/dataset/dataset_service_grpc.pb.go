@@ -49,7 +49,7 @@ type DatasetServiceClient interface {
 	CreateDataset(ctx context.Context, in *DatasetSpec, opts ...grpc.CallOption) (*CreateDatasetResponse, error)
 	ListDatasets(ctx context.Context, in *ListDatasetsRequest, opts ...grpc.CallOption) (*ListDatasetsResponse, error)
 	GetDataset(ctx context.Context, in *GetDatasetRequest, opts ...grpc.CallOption) (*GetDatasetResponse, error)
-	// 签发全部文件的下载地址，15 分钟有效。
+	// 把数据包打成一个 zip，只签发这一个文件的下载地址，15 分钟有效。
 	CreateDatasetDownloadUrls(ctx context.Context, in *CreateDatasetDownloadUrlsRequest, opts ...grpc.CallOption) (*CreateDatasetDownloadUrlsResponse, error)
 	DeleteDataset(ctx context.Context, in *DeleteDatasetRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
@@ -135,7 +135,7 @@ type DatasetServiceServer interface {
 	CreateDataset(context.Context, *DatasetSpec) (*CreateDatasetResponse, error)
 	ListDatasets(context.Context, *ListDatasetsRequest) (*ListDatasetsResponse, error)
 	GetDataset(context.Context, *GetDatasetRequest) (*GetDatasetResponse, error)
-	// 签发全部文件的下载地址，15 分钟有效。
+	// 把数据包打成一个 zip，只签发这一个文件的下载地址，15 分钟有效。
 	CreateDatasetDownloadUrls(context.Context, *CreateDatasetDownloadUrlsRequest) (*CreateDatasetDownloadUrlsResponse, error)
 	DeleteDataset(context.Context, *DeleteDatasetRequest) (*emptypb.Empty, error)
 	mustEmbedUnimplementedDatasetServiceServer()

@@ -69,7 +69,7 @@ export const DatasetService: GenService<{
     output: typeof GetDatasetResponseSchema;
   },
   /**
-   * 签发全部文件的下载地址，15 分钟有效。
+   * 把数据包打成一个 zip，只签发这一个文件的下载地址，15 分钟有效。
    *
    * @generated from rpc fusion.ai.proto.dataset.DatasetService.CreateDatasetDownloadUrls
    */

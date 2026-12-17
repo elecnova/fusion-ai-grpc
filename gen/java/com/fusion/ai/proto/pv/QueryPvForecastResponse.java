@@ -30,9 +30,7 @@ private static final long serialVersionUID = 0L;
   private QueryPvForecastResponse() {
     registrationId_ = "";
     siteId_ = "";
-    modelVersion_ = "";
-    batchId_ = "";
-    points_ = emptyList(com.fusion.ai.proto.pv.PvForecastPoint.class);
+    series_ = emptyList(com.fusion.ai.proto.pv.PvForecastSeries.class);
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor
@@ -132,181 +130,72 @@ private static final long serialVersionUID = 0L;
     }
   }
 
-  public static final int GRANULARITY_FIELD_NUMBER = 3;
-  private int granularity_ = 0;
+  public static final int SERIES_FIELD_NUMBER = 3;
+  private com.google.protobuf.Internal.ProtobufList<com.fusion.ai.proto.pv.PvForecastSeries> series_ =
+      emptyList(com.fusion.ai.proto.pv.PvForecastSeries.class);
   /**
    * <pre>
-   * 实际查询粒度（分钟）。
+   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
    * </pre>
    *
-   * <code>int32 granularity = 3 [json_name = "granularity"];</code>
-   * @return The granularity.
+   * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
    */
   @java.lang.Override
-  public int getGranularity() {
-    return granularity_;
-  }
-
-  public static final int MODEL_VERSION_FIELD_NUMBER = 4;
-  @SuppressWarnings("serial")
-  private volatile java.lang.Object modelVersion_ = "";
-  /**
-   * <pre>
-   * 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
-   * </pre>
-   *
-   * <code>string model_version = 4 [json_name = "model_version"];</code>
-   * @return The modelVersion.
-   */
-  @java.lang.Override
-  public java.lang.String getModelVersion() {
-    java.lang.Object ref = modelVersion_;
-    if (ref instanceof java.lang.String) {
-      return (java.lang.String) ref;
-    } else {
-      com.google.protobuf.ByteString bs = 
-          (com.google.protobuf.ByteString) ref;
-      java.lang.String s = bs.toStringUtf8();
-      modelVersion_ = s;
-      return s;
-    }
+  public java.util.List<com.fusion.ai.proto.pv.PvForecastSeries> getSeriesList() {
+    return series_;
   }
   /**
    * <pre>
-   * 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
+   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
    * </pre>
    *
-   * <code>string model_version = 4 [json_name = "model_version"];</code>
-   * @return The bytes for modelVersion.
+   * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
    */
   @java.lang.Override
-  public com.google.protobuf.ByteString
-      getModelVersionBytes() {
-    java.lang.Object ref = modelVersion_;
-    if (ref instanceof java.lang.String) {
-      com.google.protobuf.ByteString b = 
-          com.google.protobuf.ByteString.copyFromUtf8(
-              (java.lang.String) ref);
-      modelVersion_ = b;
-      return b;
-    } else {
-      return (com.google.protobuf.ByteString) ref;
-    }
-  }
-
-  public static final int BATCH_ID_FIELD_NUMBER = 5;
-  @SuppressWarnings("serial")
-  private volatile java.lang.Object batchId_ = "";
-  /**
-   * <pre>
-   * 点上主流批次；可空。
-   * </pre>
-   *
-   * <code>string batch_id = 5 [json_name = "batch_id"];</code>
-   * @return The batchId.
-   */
-  @java.lang.Override
-  public java.lang.String getBatchId() {
-    java.lang.Object ref = batchId_;
-    if (ref instanceof java.lang.String) {
-      return (java.lang.String) ref;
-    } else {
-      com.google.protobuf.ByteString bs = 
-          (com.google.protobuf.ByteString) ref;
-      java.lang.String s = bs.toStringUtf8();
-      batchId_ = s;
-      return s;
-    }
+  public java.util.List<? extends com.fusion.ai.proto.pv.PvForecastSeriesOrBuilder> 
+      getSeriesOrBuilderList() {
+    return series_;
   }
   /**
    * <pre>
-   * 点上主流批次；可空。
+   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
    * </pre>
    *
-   * <code>string batch_id = 5 [json_name = "batch_id"];</code>
-   * @return The bytes for batchId.
+   * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
    */
   @java.lang.Override
-  public com.google.protobuf.ByteString
-      getBatchIdBytes() {
-    java.lang.Object ref = batchId_;
-    if (ref instanceof java.lang.String) {
-      com.google.protobuf.ByteString b = 
-          com.google.protobuf.ByteString.copyFromUtf8(
-              (java.lang.String) ref);
-      batchId_ = b;
-      return b;
-    } else {
-      return (com.google.protobuf.ByteString) ref;
-    }
-  }
-
-  public static final int POINTS_FIELD_NUMBER = 6;
-  private com.google.protobuf.Internal.ProtobufList<com.fusion.ai.proto.pv.PvForecastPoint> points_ =
-      emptyList(com.fusion.ai.proto.pv.PvForecastPoint.class);
-  /**
-   * <pre>
-   * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-   * </pre>
-   *
-   * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-   */
-  @java.lang.Override
-  public java.util.List<com.fusion.ai.proto.pv.PvForecastPoint> getPointsList() {
-    return points_;
+  public int getSeriesCount() {
+    return series_.size();
   }
   /**
    * <pre>
-   * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
+   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
    * </pre>
    *
-   * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
+   * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
    */
   @java.lang.Override
-  public java.util.List<? extends com.fusion.ai.proto.pv.PvForecastPointOrBuilder> 
-      getPointsOrBuilderList() {
-    return points_;
+  public com.fusion.ai.proto.pv.PvForecastSeries getSeries(int index) {
+    return series_.get(index);
   }
   /**
    * <pre>
-   * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
+   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
    * </pre>
    *
-   * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
+   * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
    */
   @java.lang.Override
-  public int getPointsCount() {
-    return points_.size();
-  }
-  /**
-   * <pre>
-   * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-   * </pre>
-   *
-   * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-   */
-  @java.lang.Override
-  public com.fusion.ai.proto.pv.PvForecastPoint getPoints(int index) {
-    return points_.get(index);
-  }
-  /**
-   * <pre>
-   * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-   * </pre>
-   *
-   * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-   */
-  @java.lang.Override
-  public com.fusion.ai.proto.pv.PvForecastPointOrBuilder getPointsOrBuilder(
+  public com.fusion.ai.proto.pv.PvForecastSeriesOrBuilder getSeriesOrBuilder(
       int index) {
-    return points_.get(index);
+    return series_.get(index);
   }
-  private void writePointsField(
+  private void writeSeriesField(
       com.google.protobuf.CodedOutputStream output)
       throws java.io.IOException {
-    for (int i = 0; i < points_.size(); i++) {
-      com.fusion.ai.proto.pv.PvForecastPoint tmp = points_.get(i);
-      output.writeUInt32NoTag(50);
+    for (int i = 0; i < series_.size(); i++) {
+      com.fusion.ai.proto.pv.PvForecastSeries tmp = series_.get(i);
+      output.writeUInt32NoTag(26);
       output.writeUInt32NoTag(tmp.getSerializedSize());
       tmp.writeTo(output);
     }
@@ -332,16 +221,7 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(siteId_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 2, siteId_);
     }
-    if (granularity_ != 0) {
-      output.writeInt32(3, granularity_);
-    }
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(modelVersion_)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 4, modelVersion_);
-    }
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(batchId_)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 5, batchId_);
-    }
-    writePointsField(output);
+    writeSeriesField(output);
     getUnknownFields().writeTo(output);
   }
   private int computeSerializedSize_0() {
@@ -352,22 +232,12 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(siteId_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(2, siteId_);
     }
-    if (granularity_ != 0) {
-      size += com.google.protobuf.CodedOutputStream
-        .computeInt32Size(3, granularity_);
-    }
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(modelVersion_)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(4, modelVersion_);
-    }
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(batchId_)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(5, batchId_);
-    }
 
         {
-          final int count = points_.size();
+          final int count = series_.size();
           for (int i = 0; i < count; i++) {
             size += com.google.protobuf.CodedOutputStream
-              .computeMessageSizeNoTag(points_.get(i));
+              .computeMessageSizeNoTag(series_.get(i));
           }
           size += 1 * count;
         }
@@ -399,14 +269,8 @@ private static final long serialVersionUID = 0L;
         .equals(other.getRegistrationId())) return false;
     if (!getSiteId()
         .equals(other.getSiteId())) return false;
-    if (getGranularity()
-        != other.getGranularity()) return false;
-    if (!getModelVersion()
-        .equals(other.getModelVersion())) return false;
-    if (!getBatchId()
-        .equals(other.getBatchId())) return false;
-    if (!getPointsList()
-        .equals(other.getPointsList())) return false;
+    if (!getSeriesList()
+        .equals(other.getSeriesList())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -422,15 +286,9 @@ private static final long serialVersionUID = 0L;
     hash = (53 * hash) + getRegistrationId().hashCode();
     hash = (37 * hash) + SITE_ID_FIELD_NUMBER;
     hash = (53 * hash) + getSiteId().hashCode();
-    hash = (37 * hash) + GRANULARITY_FIELD_NUMBER;
-    hash = (53 * hash) + getGranularity();
-    hash = (37 * hash) + MODEL_VERSION_FIELD_NUMBER;
-    hash = (53 * hash) + getModelVersion().hashCode();
-    hash = (37 * hash) + BATCH_ID_FIELD_NUMBER;
-    hash = (53 * hash) + getBatchId().hashCode();
-    if (getPointsCount() > 0) {
-      hash = (37 * hash) + POINTS_FIELD_NUMBER;
-      hash = (53 * hash) + getPointsList().hashCode();
+    if (getSeriesCount() > 0) {
+      hash = (37 * hash) + SERIES_FIELD_NUMBER;
+      hash = (53 * hash) + getSeriesList().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -565,16 +423,13 @@ private static final long serialVersionUID = 0L;
       bitField0_ = 0;
       registrationId_ = "";
       siteId_ = "";
-      granularity_ = 0;
-      modelVersion_ = "";
-      batchId_ = "";
-      if (pointsBuilder_ == null) {
-        points_ = emptyList(com.fusion.ai.proto.pv.PvForecastPoint.class);
+      if (seriesBuilder_ == null) {
+        series_ = emptyList(com.fusion.ai.proto.pv.PvForecastSeries.class);
       } else {
-        points_ = null;
-        pointsBuilder_.clear();
+        series_ = null;
+        seriesBuilder_.clear();
       }
-      bitField0_ = (bitField0_ & ~0x00000020);;
+      bitField0_ = (bitField0_ & ~0x00000004);;
       return this;
     }
 
@@ -618,23 +473,11 @@ private static final long serialVersionUID = 0L;
         ;
       }
       if (((from_bitField0_ & 0x00000004) != 0)) {
-        result.granularity_ = granularity_;
-        
-      }
-      if (((from_bitField0_ & 0x00000008) != 0)) {
-        result.modelVersion_ = modelVersion_;
-        ;
-      }
-      if (((from_bitField0_ & 0x00000010) != 0)) {
-        result.batchId_ = batchId_;
-        ;
-      }
-      if (((from_bitField0_ & 0x00000020) != 0)) {
-      if (pointsBuilder_ == null) {
-        points_.makeImmutable();
-        result.points_ = points_;
+      if (seriesBuilder_ == null) {
+        series_.makeImmutable();
+        result.series_ = series_;
       } else {
-        result.points_ = pointsBuilder_.buildProtobufList();
+        result.series_ = seriesBuilder_.buildProtobufList();
       }
       }
       result.bitField0_ |= to_bitField0_;
@@ -662,43 +505,30 @@ private static final long serialVersionUID = 0L;
         bitField0_ |= 0x00000002;
         onChanged();
       }
-      if (other.getGranularity() != 0) {
-        setGranularity(other.getGranularity());
-      }
-      if (!other.getModelVersion().isEmpty()) {
-        modelVersion_ = other.modelVersion_;
-        bitField0_ |= 0x00000008;
-        onChanged();
-      }
-      if (!other.getBatchId().isEmpty()) {
-        batchId_ = other.batchId_;
-        bitField0_ |= 0x00000010;
-        onChanged();
-      }
-      if (pointsBuilder_ == null) {
-        if (!other.points_.isEmpty()) {
-          if (points_.isEmpty()) {
-            points_ = other.points_;
-            bitField0_ |= 0x00000020;
+      if (seriesBuilder_ == null) {
+        if (!other.series_.isEmpty()) {
+          if (series_.isEmpty()) {
+            series_ = other.series_;
+            bitField0_ |= 0x00000004;
           } else {
-            ensurePointsIsMutable();
-            points_.addAll(other.points_);
+            ensureSeriesIsMutable();
+            series_.addAll(other.series_);
           }
           onChanged();
         }
       } else {
-        if (!other.points_.isEmpty()) {
-          if (pointsBuilder_.isEmpty()) {
-            pointsBuilder_.dispose();
-            pointsBuilder_ = null;
-            points_ = other.points_;
-            bitField0_ |= 0x00000020;
-            pointsBuilder_ = 
+        if (!other.series_.isEmpty()) {
+          if (seriesBuilder_.isEmpty()) {
+            seriesBuilder_.dispose();
+            seriesBuilder_ = null;
+            series_ = other.series_;
+            bitField0_ |= 0x00000004;
+            seriesBuilder_ = 
               com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
-                 internalGetPointsFieldBuilder() : null;
+                 internalGetSeriesFieldBuilder() : null;
           } else {
-            pointsBuilder_.addAllMessages(other.points_);
-            bitField0_ |= 0x00000020;
+            seriesBuilder_.addAllMessages(other.series_);
+            bitField0_ |= 0x00000004;
           }
           onChanged();
         }
@@ -737,35 +567,20 @@ private static final long serialVersionUID = 0L;
               bitField0_ |= 0x00000002;
               break;
             } // case 18
-            case 24: {
-              granularity_ = input.readInt32();
-              bitField0_ |= 0x00000004;
-              break;
-            } // case 24
-            case 34: {
-              modelVersion_ = input.readStringRequireUtf8();
-              bitField0_ |= 0x00000008;
-              break;
-            } // case 34
-            case 42: {
-              batchId_ = input.readStringRequireUtf8();
-              bitField0_ |= 0x00000010;
-              break;
-            } // case 42
-            case 50: {
+            case 26: {
               final int oldLimit = input.pushLimitBeforeMessage();
-              com.fusion.ai.proto.pv.PvForecastPoint m = com.fusion.ai.proto.pv.PvForecastPoint.parser().parsePartialFrom(input, extensionRegistry);
+              com.fusion.ai.proto.pv.PvForecastSeries m = com.fusion.ai.proto.pv.PvForecastSeries.parser().parsePartialFrom(input, extensionRegistry);
               input.popLimitAfterMessage(oldLimit);
-              if (pointsBuilder_ == null) {
-                ensurePointsIsMutable();
-                points_.add(m);
+              if (seriesBuilder_ == null) {
+                ensureSeriesIsMutable();
+                series_.add(m);
               } else {
-                pointsBuilder_.addMessage(m);
-                bitField0_ |= 0x00000020;
+                seriesBuilder_.addMessage(m);
+                bitField0_ |= 0x00000004;
                 onChanged();
               }
               break;
-            } // case 50
+            } // case 26
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -927,538 +742,310 @@ private static final long serialVersionUID = 0L;
       return this;
     }
 
-    private int granularity_ ;
+    private com.google.protobuf.Internal.ProtobufList<com.fusion.ai.proto.pv.PvForecastSeries> series_ =
+        emptyList(com.fusion.ai.proto.pv.PvForecastSeries.class);
+    private void ensureSeriesIsMutable() {
+      if (!series_.isModifiable()) {
+        series_ = makeMutableCopy(series_);
+      }
+      bitField0_ |= 0x00000004;
+    }
+    private com.google.protobuf.RepeatedFieldBuilder<
+        com.fusion.ai.proto.pv.PvForecastSeries, com.fusion.ai.proto.pv.PvForecastSeries.Builder, com.fusion.ai.proto.pv.PvForecastSeriesOrBuilder> seriesBuilder_;
+
     /**
      * <pre>
-     * 实际查询粒度（分钟）。
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
      * </pre>
      *
-     * <code>int32 granularity = 3 [json_name = "granularity"];</code>
-     * @return The granularity.
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
      */
-    @java.lang.Override
-    public int getGranularity() {
-      return granularity_;
+    public java.util.List<com.fusion.ai.proto.pv.PvForecastSeries> getSeriesList() {
+      if (seriesBuilder_ == null) {
+        series_.makeImmutable();
+        return series_;
+      } else {
+        return seriesBuilder_.getMessageList();
+      }
     }
     /**
      * <pre>
-     * 实际查询粒度（分钟）。
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
      * </pre>
      *
-     * <code>int32 granularity = 3 [json_name = "granularity"];</code>
-     * @param value The granularity to set.
-     * @return This builder for chaining.
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
      */
-    public Builder setGranularity(int value) {
-
-      granularity_ = value;
+    public int getSeriesCount() {
+      if (seriesBuilder_ == null) {
+        return series_.size();
+      } else {
+        return seriesBuilder_.getCount();
+      }
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     */
+    public com.fusion.ai.proto.pv.PvForecastSeries getSeries(int index) {
+      if (seriesBuilder_ == null) {
+        return series_.get(index);
+      } else {
+        return seriesBuilder_.getMessage(index);
+      }
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder setSeries(
+        int index, com.fusion.ai.proto.pv.PvForecastSeries value) {
+      if (seriesBuilder_ == null) {
+        java.util.Objects.requireNonNull(value);
+        ensureSeriesIsMutable();
+        series_.set(index, value);
+        onChanged();
+      } else {
+        seriesBuilder_.setMessage(index, value);
+        bitField0_ |= 0x00000004;
+        onChanged();
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder setSeries(
+        int index, com.fusion.ai.proto.pv.PvForecastSeries.Builder builderForValue) {
+      java.util.Objects.requireNonNull(builderForValue);
+      return setSeries(index, builderForValue.build());
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder addSeries(com.fusion.ai.proto.pv.PvForecastSeries value) {
+      if (seriesBuilder_ == null) {
+        java.util.Objects.requireNonNull(value);
+        ensureSeriesIsMutable();
+        series_.add(value);
+        onChanged();
+      } else {
+        seriesBuilder_.addMessage(value);
+        bitField0_ |= 0x00000004;
+        onChanged();
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder addSeries(
+        int index, com.fusion.ai.proto.pv.PvForecastSeries value) {
+      if (seriesBuilder_ == null) {
+        java.util.Objects.requireNonNull(value);
+        ensureSeriesIsMutable();
+        series_.add(index, value);
+        onChanged();
+      } else {
+        seriesBuilder_.addMessage(index, value);
+        bitField0_ |= 0x00000004;
+        onChanged();
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder addSeries(
+        com.fusion.ai.proto.pv.PvForecastSeries.Builder builderForValue) {
+      java.util.Objects.requireNonNull(builderForValue);
+      return addSeries(builderForValue.build());
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder addSeries(
+        int index, com.fusion.ai.proto.pv.PvForecastSeries.Builder builderForValue) {
+      java.util.Objects.requireNonNull(builderForValue);
+      return addSeries(index, builderForValue.build());
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder addAllSeries(
+        java.lang.Iterable<? extends com.fusion.ai.proto.pv.PvForecastSeries> values) {
+      if (seriesBuilder_ == null) {
+        series_ = com.google.protobuf.Internal.ProtobufList.concatenate(
+            series_, values);
+      } else {
+        seriesBuilder_.addAllMessages(values);
+      }
+      if (getSeriesCount() > 0) {
+        bitField0_ |= 0x00000004;;
+      }
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder clearSeries() {
+      if (seriesBuilder_ == null) {
+        series_ = emptyList(com.fusion.ai.proto.pv.PvForecastSeries.class);
+      } else {
+        seriesBuilder_.clear();
+      }
+      bitField0_ = (bitField0_ & ~0x00000004);
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     */
+    public Builder removeSeries(int index) {
+      if (seriesBuilder_ == null) {
+        ensureSeriesIsMutable();
+        series_.remove(index);
+      } else {
+        seriesBuilder_.remove(index);
+      }
+      if (getSeriesCount() == 0) {
+        bitField0_ = (bitField0_ & ~0x00000004);;
+      }
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     */
+    public com.fusion.ai.proto.pv.PvForecastSeries.Builder getSeriesBuilder(
+        int index) {
+      return internalGetSeriesFieldBuilder().getBuilder(index);
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     */
+    public com.fusion.ai.proto.pv.PvForecastSeriesOrBuilder getSeriesOrBuilder(
+        int index) {
+      if (seriesBuilder_ == null) {
+        return series_.get(index);  } else {
+        return seriesBuilder_.getMessageOrBuilder(index);
+      }
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     */
+    public java.util.List<? extends com.fusion.ai.proto.pv.PvForecastSeriesOrBuilder> 
+         getSeriesOrBuilderList() {
+      if (seriesBuilder_ != null) {
+        return seriesBuilder_.getMessageOrBuilderList();
+      } else {
+        series_.makeImmutable();
+        return series_;
+      }
+    }
+    /**
+     * <pre>
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+     * </pre>
+     *
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+     */
+    public com.fusion.ai.proto.pv.PvForecastSeries.Builder addSeriesBuilder() {
       bitField0_ |= 0x00000004;
       onChanged();
-      return this;
+      return internalGetSeriesFieldBuilder().addBuilder(
+          com.fusion.ai.proto.pv.PvForecastSeries.getDefaultInstance());
     }
     /**
      * <pre>
-     * 实际查询粒度（分钟）。
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
      * </pre>
      *
-     * <code>int32 granularity = 3 [json_name = "granularity"];</code>
-     * @return This builder for chaining.
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
      */
-    public Builder clearGranularity() {
-      bitField0_ = (bitField0_ & ~0x00000004);
-      granularity_ = 0;
+    public com.fusion.ai.proto.pv.PvForecastSeries.Builder addSeriesBuilder(
+        int index) {
+      bitField0_ |= 0x00000004;
       onChanged();
-      return this;
-    }
-
-    private java.lang.Object modelVersion_ = "";
-    /**
-     * <pre>
-     * 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
-     * </pre>
-     *
-     * <code>string model_version = 4 [json_name = "model_version"];</code>
-     * @return The modelVersion.
-     */
-    public java.lang.String getModelVersion() {
-      java.lang.Object ref = modelVersion_;
-      if (!(ref instanceof java.lang.String)) {
-        com.google.protobuf.ByteString bs =
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        modelVersion_ = s;
-        return s;
-      } else {
-        return (java.lang.String) ref;
-      }
+      return internalGetSeriesFieldBuilder().addBuilder(
+          index, com.fusion.ai.proto.pv.PvForecastSeries.getDefaultInstance());
     }
     /**
      * <pre>
-     * 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
+     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
      * </pre>
      *
-     * <code>string model_version = 4 [json_name = "model_version"];</code>
-     * @return The bytes for modelVersion.
+     * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
      */
-    public com.google.protobuf.ByteString
-        getModelVersionBytes() {
-      java.lang.Object ref = modelVersion_;
-      if (ref instanceof String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        modelVersion_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-    /**
-     * <pre>
-     * 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
-     * </pre>
-     *
-     * <code>string model_version = 4 [json_name = "model_version"];</code>
-     * @param value The modelVersion to set.
-     * @return This builder for chaining.
-     */
-    public Builder setModelVersion(
-        java.lang.String value) {
-      java.util.Objects.requireNonNull(value);
-      modelVersion_ = value;
-      bitField0_ |= 0x00000008;
-      onChanged();
-      return this;
-    }
-    /**
-     * <pre>
-     * 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
-     * </pre>
-     *
-     * <code>string model_version = 4 [json_name = "model_version"];</code>
-     * @return This builder for chaining.
-     */
-    public Builder clearModelVersion() {
-      modelVersion_ = getDefaultInstance().getModelVersion();
-      bitField0_ = (bitField0_ & ~0x00000008);
-      onChanged();
-      return this;
-    }
-    /**
-     * <pre>
-     * 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
-     * </pre>
-     *
-     * <code>string model_version = 4 [json_name = "model_version"];</code>
-     * @param value The bytes for modelVersion to set.
-     * @return This builder for chaining.
-     */
-    public Builder setModelVersionBytes(
-        com.google.protobuf.ByteString value) {
-      java.util.Objects.requireNonNull(value);
-      checkByteStringIsUtf8(value);
-      modelVersion_ = value;
-      bitField0_ |= 0x00000008;
-      onChanged();
-      return this;
-    }
-
-    private java.lang.Object batchId_ = "";
-    /**
-     * <pre>
-     * 点上主流批次；可空。
-     * </pre>
-     *
-     * <code>string batch_id = 5 [json_name = "batch_id"];</code>
-     * @return The batchId.
-     */
-    public java.lang.String getBatchId() {
-      java.lang.Object ref = batchId_;
-      if (!(ref instanceof java.lang.String)) {
-        com.google.protobuf.ByteString bs =
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        batchId_ = s;
-        return s;
-      } else {
-        return (java.lang.String) ref;
-      }
-    }
-    /**
-     * <pre>
-     * 点上主流批次；可空。
-     * </pre>
-     *
-     * <code>string batch_id = 5 [json_name = "batch_id"];</code>
-     * @return The bytes for batchId.
-     */
-    public com.google.protobuf.ByteString
-        getBatchIdBytes() {
-      java.lang.Object ref = batchId_;
-      if (ref instanceof String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        batchId_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-    /**
-     * <pre>
-     * 点上主流批次；可空。
-     * </pre>
-     *
-     * <code>string batch_id = 5 [json_name = "batch_id"];</code>
-     * @param value The batchId to set.
-     * @return This builder for chaining.
-     */
-    public Builder setBatchId(
-        java.lang.String value) {
-      java.util.Objects.requireNonNull(value);
-      batchId_ = value;
-      bitField0_ |= 0x00000010;
-      onChanged();
-      return this;
-    }
-    /**
-     * <pre>
-     * 点上主流批次；可空。
-     * </pre>
-     *
-     * <code>string batch_id = 5 [json_name = "batch_id"];</code>
-     * @return This builder for chaining.
-     */
-    public Builder clearBatchId() {
-      batchId_ = getDefaultInstance().getBatchId();
-      bitField0_ = (bitField0_ & ~0x00000010);
-      onChanged();
-      return this;
-    }
-    /**
-     * <pre>
-     * 点上主流批次；可空。
-     * </pre>
-     *
-     * <code>string batch_id = 5 [json_name = "batch_id"];</code>
-     * @param value The bytes for batchId to set.
-     * @return This builder for chaining.
-     */
-    public Builder setBatchIdBytes(
-        com.google.protobuf.ByteString value) {
-      java.util.Objects.requireNonNull(value);
-      checkByteStringIsUtf8(value);
-      batchId_ = value;
-      bitField0_ |= 0x00000010;
-      onChanged();
-      return this;
-    }
-
-    private com.google.protobuf.Internal.ProtobufList<com.fusion.ai.proto.pv.PvForecastPoint> points_ =
-        emptyList(com.fusion.ai.proto.pv.PvForecastPoint.class);
-    private void ensurePointsIsMutable() {
-      if (!points_.isModifiable()) {
-        points_ = makeMutableCopy(points_);
-      }
-      bitField0_ |= 0x00000020;
+    public java.util.List<com.fusion.ai.proto.pv.PvForecastSeries.Builder> 
+         getSeriesBuilderList() {
+      return internalGetSeriesFieldBuilder().getBuilderList();
     }
     private com.google.protobuf.RepeatedFieldBuilder<
-        com.fusion.ai.proto.pv.PvForecastPoint, com.fusion.ai.proto.pv.PvForecastPoint.Builder, com.fusion.ai.proto.pv.PvForecastPointOrBuilder> pointsBuilder_;
-
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public java.util.List<com.fusion.ai.proto.pv.PvForecastPoint> getPointsList() {
-      if (pointsBuilder_ == null) {
-        points_.makeImmutable();
-        return points_;
-      } else {
-        return pointsBuilder_.getMessageList();
-      }
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public int getPointsCount() {
-      if (pointsBuilder_ == null) {
-        return points_.size();
-      } else {
-        return pointsBuilder_.getCount();
-      }
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public com.fusion.ai.proto.pv.PvForecastPoint getPoints(int index) {
-      if (pointsBuilder_ == null) {
-        return points_.get(index);
-      } else {
-        return pointsBuilder_.getMessage(index);
-      }
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public Builder setPoints(
-        int index, com.fusion.ai.proto.pv.PvForecastPoint value) {
-      if (pointsBuilder_ == null) {
-        java.util.Objects.requireNonNull(value);
-        ensurePointsIsMutable();
-        points_.set(index, value);
-        onChanged();
-      } else {
-        pointsBuilder_.setMessage(index, value);
-        bitField0_ |= 0x00000020;
-        onChanged();
-      }
-      return this;
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public Builder setPoints(
-        int index, com.fusion.ai.proto.pv.PvForecastPoint.Builder builderForValue) {
-      java.util.Objects.requireNonNull(builderForValue);
-      return setPoints(index, builderForValue.build());
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public Builder addPoints(com.fusion.ai.proto.pv.PvForecastPoint value) {
-      if (pointsBuilder_ == null) {
-        java.util.Objects.requireNonNull(value);
-        ensurePointsIsMutable();
-        points_.add(value);
-        onChanged();
-      } else {
-        pointsBuilder_.addMessage(value);
-        bitField0_ |= 0x00000020;
-        onChanged();
-      }
-      return this;
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public Builder addPoints(
-        int index, com.fusion.ai.proto.pv.PvForecastPoint value) {
-      if (pointsBuilder_ == null) {
-        java.util.Objects.requireNonNull(value);
-        ensurePointsIsMutable();
-        points_.add(index, value);
-        onChanged();
-      } else {
-        pointsBuilder_.addMessage(index, value);
-        bitField0_ |= 0x00000020;
-        onChanged();
-      }
-      return this;
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public Builder addPoints(
-        com.fusion.ai.proto.pv.PvForecastPoint.Builder builderForValue) {
-      java.util.Objects.requireNonNull(builderForValue);
-      return addPoints(builderForValue.build());
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public Builder addPoints(
-        int index, com.fusion.ai.proto.pv.PvForecastPoint.Builder builderForValue) {
-      java.util.Objects.requireNonNull(builderForValue);
-      return addPoints(index, builderForValue.build());
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public Builder addAllPoints(
-        java.lang.Iterable<? extends com.fusion.ai.proto.pv.PvForecastPoint> values) {
-      if (pointsBuilder_ == null) {
-        points_ = com.google.protobuf.Internal.ProtobufList.concatenate(
-            points_, values);
-      } else {
-        pointsBuilder_.addAllMessages(values);
-      }
-      if (getPointsCount() > 0) {
-        bitField0_ |= 0x00000020;;
-      }
-      onChanged();
-      return this;
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public Builder clearPoints() {
-      if (pointsBuilder_ == null) {
-        points_ = emptyList(com.fusion.ai.proto.pv.PvForecastPoint.class);
-      } else {
-        pointsBuilder_.clear();
-      }
-      bitField0_ = (bitField0_ & ~0x00000020);
-      onChanged();
-      return this;
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public Builder removePoints(int index) {
-      if (pointsBuilder_ == null) {
-        ensurePointsIsMutable();
-        points_.remove(index);
-      } else {
-        pointsBuilder_.remove(index);
-      }
-      if (getPointsCount() == 0) {
-        bitField0_ = (bitField0_ & ~0x00000020);;
-      }
-      onChanged();
-      return this;
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public com.fusion.ai.proto.pv.PvForecastPoint.Builder getPointsBuilder(
-        int index) {
-      return internalGetPointsFieldBuilder().getBuilder(index);
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public com.fusion.ai.proto.pv.PvForecastPointOrBuilder getPointsOrBuilder(
-        int index) {
-      if (pointsBuilder_ == null) {
-        return points_.get(index);  } else {
-        return pointsBuilder_.getMessageOrBuilder(index);
-      }
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public java.util.List<? extends com.fusion.ai.proto.pv.PvForecastPointOrBuilder> 
-         getPointsOrBuilderList() {
-      if (pointsBuilder_ != null) {
-        return pointsBuilder_.getMessageOrBuilderList();
-      } else {
-        points_.makeImmutable();
-        return points_;
-      }
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public com.fusion.ai.proto.pv.PvForecastPoint.Builder addPointsBuilder() {
-      bitField0_ |= 0x00000020;
-      onChanged();
-      return internalGetPointsFieldBuilder().addBuilder(
-          com.fusion.ai.proto.pv.PvForecastPoint.getDefaultInstance());
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public com.fusion.ai.proto.pv.PvForecastPoint.Builder addPointsBuilder(
-        int index) {
-      bitField0_ |= 0x00000020;
-      onChanged();
-      return internalGetPointsFieldBuilder().addBuilder(
-          index, com.fusion.ai.proto.pv.PvForecastPoint.getDefaultInstance());
-    }
-    /**
-     * <pre>
-     * 按 timestamp 升序；缺测槽位不补点。单次最多约 5000。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
-     */
-    public java.util.List<com.fusion.ai.proto.pv.PvForecastPoint.Builder> 
-         getPointsBuilderList() {
-      return internalGetPointsFieldBuilder().getBuilderList();
-    }
-    private com.google.protobuf.RepeatedFieldBuilder<
-        com.fusion.ai.proto.pv.PvForecastPoint, com.fusion.ai.proto.pv.PvForecastPoint.Builder, com.fusion.ai.proto.pv.PvForecastPointOrBuilder> 
-        internalGetPointsFieldBuilder() {
-      if (pointsBuilder_ == null) {
-        pointsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
-            com.fusion.ai.proto.pv.PvForecastPoint, com.fusion.ai.proto.pv.PvForecastPoint.Builder, com.fusion.ai.proto.pv.PvForecastPointOrBuilder>(
-                points_,
-                points_.isModifiable(),
+        com.fusion.ai.proto.pv.PvForecastSeries, com.fusion.ai.proto.pv.PvForecastSeries.Builder, com.fusion.ai.proto.pv.PvForecastSeriesOrBuilder> 
+        internalGetSeriesFieldBuilder() {
+      if (seriesBuilder_ == null) {
+        seriesBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+            com.fusion.ai.proto.pv.PvForecastSeries, com.fusion.ai.proto.pv.PvForecastSeries.Builder, com.fusion.ai.proto.pv.PvForecastSeriesOrBuilder>(
+                series_,
+                series_.isModifiable(),
                 getParentForChildren(),
                 isClean());
-        points_ = null;
+        series_ = null;
       }
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000004;
       onChanged();
-      return pointsBuilder_;
+      return seriesBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:fusion.ai.proto.pv.QueryPvForecastResponse)

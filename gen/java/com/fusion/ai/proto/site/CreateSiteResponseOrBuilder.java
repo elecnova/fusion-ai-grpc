@@ -84,7 +84,7 @@ public interface CreateSiteResponseOrBuilder extends
 
   /**
    * <pre>
-   * false 表示这条 site_id + service_type 已经登记过，本次没有改字段。
+   * false 表示这个 site_id 已经登记过，本次没有改字段。
    * </pre>
    *
    * <code>bool created = 7 [json_name = "created"];</code>

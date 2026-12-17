@@ -35,44 +35,46 @@ public interface GetPredictionSeriesResponseOrBuilder extends
       getModuleIdBytes();
 
   /**
-   * <code>int32 granularity_min = 3 [json_name = "granularity_min"];</code>
-   * @return The granularityMin.
+   * <pre>
+   * 每个选中的颗粒度一条曲线。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
    */
-  int getGranularityMin();
-
+  java.util.List<com.fusion.ai.proto.prediction.PredictionSeries> 
+      getSeriesList();
   /**
-   * <code>string measurement = 4 [json_name = "measurement"];</code>
-   * @return The measurement.
+   * <pre>
+   * 每个选中的颗粒度一条曲线。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
    */
-  java.lang.String getMeasurement();
+  com.fusion.ai.proto.prediction.PredictionSeries getSeries(int index);
   /**
-   * <code>string measurement = 4 [json_name = "measurement"];</code>
-   * @return The bytes for measurement.
+   * <pre>
+   * 每个选中的颗粒度一条曲线。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
    */
-  com.google.protobuf.ByteString
-      getMeasurementBytes();
-
+  int getSeriesCount();
   /**
-   * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
+   * <pre>
+   * 每个选中的颗粒度一条曲线。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
    */
-  java.util.List<com.fusion.ai.proto.prediction.SeriesPoint> 
-      getPointsList();
+  java.util.List<? extends com.fusion.ai.proto.prediction.PredictionSeriesOrBuilder> 
+      getSeriesOrBuilderList();
   /**
-   * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
+   * <pre>
+   * 每个选中的颗粒度一条曲线。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];</code>
    */
-  com.fusion.ai.proto.prediction.SeriesPoint getPoints(int index);
-  /**
-   * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-   */
-  int getPointsCount();
-  /**
-   * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-   */
-  java.util.List<? extends com.fusion.ai.proto.prediction.SeriesPointOrBuilder> 
-      getPointsOrBuilderList();
-  /**
-   * <code>repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];</code>
-   */
-  com.fusion.ai.proto.prediction.SeriesPointOrBuilder getPointsOrBuilder(
+  com.fusion.ai.proto.prediction.PredictionSeriesOrBuilder getSeriesOrBuilder(
       int index);
 }

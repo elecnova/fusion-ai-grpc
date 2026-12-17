@@ -3756,6 +3756,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetQualityResponse final : public :
 
   // accessors -------------------------------------------------------
   enum : int {
+    kGranularityFieldNumber = 6,
     kItemsFieldNumber = 10,
     kGapsFieldNumber = 11,
     kRegistrationIdFieldNumber = 1,
@@ -3765,9 +3766,17 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetQualityResponse final : public :
     kIngestModeFieldNumber = 5,
     kLastPointAtFieldNumber = 8,
     kStateFieldNumber = 9,
-    kGranularityMinFieldNumber = 6,
     kHistoryDaysFieldNumber = 7,
   };
+  // repeated int32 granularity = 6 [json_name = "granularity"];
+  [[nodiscard]] int granularity_size() const;
+  void clear_granularity() ;
+  [[nodiscard]] ::int32_t granularity(int index) const;
+  void set_granularity(int index, ::int32_t value);
+  void add_granularity(::int32_t value);
+  [[nodiscard]] const ::google::protobuf::RepeatedField<::int32_t>& granularity()
+      const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_granularity();
   // repeated .fusion.ai.proto.data.QualityItem items = 10 [json_name = "items"];
   [[nodiscard]] int items_size() const;
   void clear_items() ;
@@ -3844,10 +3853,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetQualityResponse final : public :
   ::std::string* PROTOBUF_NONNULL mutable_state();
   [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_state();
   void set_allocated_state(::std::string* PROTOBUF_NULLABLE value);
-  // int32 granularity_min = 6 [json_name = "granularity_min"];
-  void clear_granularity_min() ;
-  [[nodiscard]] ::int32_t granularity_min() const;
-  void set_granularity_min(::int32_t value);
   // int32 history_days = 7 [json_name = "history_days"];
   void clear_history_days() ;
   [[nodiscard]] ::int32_t history_days() const;
@@ -3868,6 +3873,10 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetQualityResponse final : public :
   using InternalArenaConstructable_ = void;
   using DestructorSkippable_ = void;
 
+  // repeated int32 granularity = 6 [json_name = "granularity"];
+  int _internal_granularity_size() const;
+  const ::google::protobuf::RepeatedField<::int32_t>& _internal_granularity() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_granularity();
   // repeated .fusion.ai.proto.data.QualityItem items = 10 [json_name = "items"];
   int _internal_items_size() const;
   const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::data::QualityItem>& _internal_items() const;
@@ -3904,9 +3913,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetQualityResponse final : public :
   const ::std::string& _internal_state() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_state(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_state();
-  // int32 granularity_min = 6 [json_name = "granularity_min"];
-  ::int32_t _internal_granularity_min() const;
-  void _internal_set_granularity_min(::int32_t value);
   // int32 history_days = 7 [json_name = "history_days"];
   ::int32_t _internal_history_days() const;
   void _internal_set_history_days(::int32_t value);
@@ -3923,6 +3929,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetQualityResponse final : public :
         const GetQualityResponse& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedField<::int32_t> granularity_;
     ::google::protobuf::RepeatedPtrField< ::fusion::ai::proto::data::QualityItem > items_;
     ::google::protobuf::RepeatedPtrField< ::fusion::ai::proto::data::QualityGap > gaps_;
     ::google::protobuf::internal::ArenaStringPtr registration_id_;
@@ -3932,8 +3939,8 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetQualityResponse final : public :
     ::google::protobuf::internal::ArenaStringPtr ingest_mode_;
     ::google::protobuf::internal::ArenaStringPtr last_point_at_;
     ::google::protobuf::internal::ArenaStringPtr state_;
-    ::int32_t granularity_min_;
     ::int32_t history_days_;
+    ::google::protobuf::internal::CachedSize _granularity_cached_byte_size_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -6052,7 +6059,7 @@ inline void QualityGap::set_allocated_reason(::std::string* PROTOBUF_NULLABLE va
 inline void GetQualityResponse::clear_registration_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.registration_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
 }
 inline const ::std::string& GetQualityResponse::registration_id() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6062,13 +6069,13 @@ inline const ::std::string& GetQualityResponse::registration_id() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetQualityResponse::set_registration_id(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   _impl_.registration_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.data.GetQualityResponse.registration_id)
 }
 inline ::std::string* PROTOBUF_NONNULL GetQualityResponse::mutable_registration_id()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   ::std::string* _s = _internal_mutable_registration_id();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.data.GetQualityResponse.registration_id)
   return _s;
@@ -6088,10 +6095,10 @@ inline ::std::string* PROTOBUF_NONNULL GetQualityResponse::_internal_mutable_reg
 inline ::std::string* PROTOBUF_NULLABLE GetQualityResponse::release_registration_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.data.GetQualityResponse.registration_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000008U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
   auto* released = _impl_.registration_id_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.registration_id_.Set("", *this);
@@ -6101,9 +6108,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetQualityResponse::release_registration
 inline void GetQualityResponse::set_allocated_registration_id(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
   }
   _impl_.registration_id_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.registration_id_.IsDefault()) {
@@ -6116,7 +6123,7 @@ inline void GetQualityResponse::set_allocated_registration_id(::std::string* PRO
 inline void GetQualityResponse::clear_site_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.site_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
 }
 inline const ::std::string& GetQualityResponse::site_id() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6126,13 +6133,13 @@ inline const ::std::string& GetQualityResponse::site_id() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetQualityResponse::set_site_id(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   _impl_.site_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.data.GetQualityResponse.site_id)
 }
 inline ::std::string* PROTOBUF_NONNULL GetQualityResponse::mutable_site_id()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   ::std::string* _s = _internal_mutable_site_id();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.data.GetQualityResponse.site_id)
   return _s;
@@ -6152,10 +6159,10 @@ inline ::std::string* PROTOBUF_NONNULL GetQualityResponse::_internal_mutable_sit
 inline ::std::string* PROTOBUF_NULLABLE GetQualityResponse::release_site_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.data.GetQualityResponse.site_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000008U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000010U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   auto* released = _impl_.site_id_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.site_id_.Set("", *this);
@@ -6165,9 +6172,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetQualityResponse::release_site_id() {
 inline void GetQualityResponse::set_allocated_site_id(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   }
   _impl_.site_id_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.site_id_.IsDefault()) {
@@ -6180,7 +6187,7 @@ inline void GetQualityResponse::set_allocated_site_id(::std::string* PROTOBUF_NU
 inline void GetQualityResponse::clear_site_name() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.site_name_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
 }
 inline const ::std::string& GetQualityResponse::site_name() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6190,13 +6197,13 @@ inline const ::std::string& GetQualityResponse::site_name() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetQualityResponse::set_site_name(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   _impl_.site_name_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.data.GetQualityResponse.site_name)
 }
 inline ::std::string* PROTOBUF_NONNULL GetQualityResponse::mutable_site_name()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   ::std::string* _s = _internal_mutable_site_name();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.data.GetQualityResponse.site_name)
   return _s;
@@ -6216,10 +6223,10 @@ inline ::std::string* PROTOBUF_NONNULL GetQualityResponse::_internal_mutable_sit
 inline ::std::string* PROTOBUF_NULLABLE GetQualityResponse::release_site_name() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.data.GetQualityResponse.site_name)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000010U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000020U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   auto* released = _impl_.site_name_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.site_name_.Set("", *this);
@@ -6229,9 +6236,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetQualityResponse::release_site_name() 
 inline void GetQualityResponse::set_allocated_site_name(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   }
   _impl_.site_name_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.site_name_.IsDefault()) {
@@ -6244,7 +6251,7 @@ inline void GetQualityResponse::set_allocated_site_name(::std::string* PROTOBUF_
 inline void GetQualityResponse::clear_module_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.module_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
 }
 inline const ::std::string& GetQualityResponse::module_id() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6254,13 +6261,13 @@ inline const ::std::string& GetQualityResponse::module_id() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetQualityResponse::set_module_id(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   _impl_.module_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.data.GetQualityResponse.module_id)
 }
 inline ::std::string* PROTOBUF_NONNULL GetQualityResponse::mutable_module_id()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::std::string* _s = _internal_mutable_module_id();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.data.GetQualityResponse.module_id)
   return _s;
@@ -6280,10 +6287,10 @@ inline ::std::string* PROTOBUF_NONNULL GetQualityResponse::_internal_mutable_mod
 inline ::std::string* PROTOBUF_NULLABLE GetQualityResponse::release_module_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.data.GetQualityResponse.module_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000020U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000040U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   auto* released = _impl_.module_id_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.module_id_.Set("", *this);
@@ -6293,9 +6300,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetQualityResponse::release_module_id() 
 inline void GetQualityResponse::set_allocated_module_id(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   }
   _impl_.module_id_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.module_id_.IsDefault()) {
@@ -6308,7 +6315,7 @@ inline void GetQualityResponse::set_allocated_module_id(::std::string* PROTOBUF_
 inline void GetQualityResponse::clear_ingest_mode() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.ingest_mode_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
 }
 inline const ::std::string& GetQualityResponse::ingest_mode() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6318,13 +6325,13 @@ inline const ::std::string& GetQualityResponse::ingest_mode() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetQualityResponse::set_ingest_mode(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   _impl_.ingest_mode_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.data.GetQualityResponse.ingest_mode)
 }
 inline ::std::string* PROTOBUF_NONNULL GetQualityResponse::mutable_ingest_mode()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   ::std::string* _s = _internal_mutable_ingest_mode();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.data.GetQualityResponse.ingest_mode)
   return _s;
@@ -6344,10 +6351,10 @@ inline ::std::string* PROTOBUF_NONNULL GetQualityResponse::_internal_mutable_ing
 inline ::std::string* PROTOBUF_NULLABLE GetQualityResponse::release_ingest_mode() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.data.GetQualityResponse.ingest_mode)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000040U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000080U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
   auto* released = _impl_.ingest_mode_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.ingest_mode_.Set("", *this);
@@ -6357,9 +6364,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetQualityResponse::release_ingest_mode(
 inline void GetQualityResponse::set_allocated_ingest_mode(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
   }
   _impl_.ingest_mode_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.ingest_mode_.IsDefault()) {
@@ -6368,28 +6375,55 @@ inline void GetQualityResponse::set_allocated_ingest_mode(::std::string* PROTOBU
   // @@protoc_insertion_point(field_set_allocated:fusion.ai.proto.data.GetQualityResponse.ingest_mode)
 }
 
-// int32 granularity_min = 6 [json_name = "granularity_min"];
-inline void GetQualityResponse::clear_granularity_min() {
+// repeated int32 granularity = 6 [json_name = "granularity"];
+inline int GetQualityResponse::_internal_granularity_size() const {
+  return static_cast<int>(_internal_granularity().size());
+}
+inline int GetQualityResponse::granularity_size() const {
+  return _internal_granularity_size();
+}
+inline void GetQualityResponse::clear_granularity() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.granularity_min_ = 0;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
+  _impl_.granularity_.Clear();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
 }
-inline ::int32_t GetQualityResponse::granularity_min() const {
-  // @@protoc_insertion_point(field_get:fusion.ai.proto.data.GetQualityResponse.granularity_min)
-  return _internal_granularity_min();
+inline ::int32_t GetQualityResponse::granularity(int index) const {
+  // @@protoc_insertion_point(field_get:fusion.ai.proto.data.GetQualityResponse.granularity)
+  return _internal_granularity().Get(index);
 }
-inline void GetQualityResponse::set_granularity_min(::int32_t value) {
-  _internal_set_granularity_min(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
-  // @@protoc_insertion_point(field_set:fusion.ai.proto.data.GetQualityResponse.granularity_min)
+inline void GetQualityResponse::set_granularity(int index, ::int32_t value) {
+  _internal_mutable_granularity()->Set(index, value);
+  // @@protoc_insertion_point(field_set:fusion.ai.proto.data.GetQualityResponse.granularity)
 }
-inline ::int32_t GetQualityResponse::_internal_granularity_min() const {
+inline void GetQualityResponse::add_granularity(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_granularity()
+      ->InternalAddWithArena<const ::google::protobuf::MessageLite*>(
+          internal_visibility(), this, value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:fusion.ai.proto.data.GetQualityResponse.granularity)
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>& GetQualityResponse::granularity() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:fusion.ai.proto.data.GetQualityResponse.granularity)
+  return _internal_granularity();
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL GetQualityResponse::mutable_granularity()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.data.GetQualityResponse.granularity)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_granularity();
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>&
+GetQualityResponse::_internal_granularity() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.granularity_min_;
+  return _impl_.granularity_;
 }
-inline void GetQualityResponse::_internal_set_granularity_min(::int32_t value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.granularity_min_ = value;
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL
+GetQualityResponse::_internal_mutable_granularity() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.granularity_;
 }
 
 // int32 history_days = 7 [json_name = "history_days"];
@@ -6420,7 +6454,7 @@ inline void GetQualityResponse::_internal_set_history_days(::int32_t value) {
 inline void GetQualityResponse::clear_last_point_at() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.last_point_at_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
 }
 inline const ::std::string& GetQualityResponse::last_point_at() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6430,13 +6464,13 @@ inline const ::std::string& GetQualityResponse::last_point_at() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetQualityResponse::set_last_point_at(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   _impl_.last_point_at_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.data.GetQualityResponse.last_point_at)
 }
 inline ::std::string* PROTOBUF_NONNULL GetQualityResponse::mutable_last_point_at()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   ::std::string* _s = _internal_mutable_last_point_at();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.data.GetQualityResponse.last_point_at)
   return _s;
@@ -6456,10 +6490,10 @@ inline ::std::string* PROTOBUF_NONNULL GetQualityResponse::_internal_mutable_las
 inline ::std::string* PROTOBUF_NULLABLE GetQualityResponse::release_last_point_at() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.data.GetQualityResponse.last_point_at)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000080U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000100U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
   auto* released = _impl_.last_point_at_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.last_point_at_.Set("", *this);
@@ -6469,9 +6503,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetQualityResponse::release_last_point_a
 inline void GetQualityResponse::set_allocated_last_point_at(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
   }
   _impl_.last_point_at_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.last_point_at_.IsDefault()) {
@@ -6484,7 +6518,7 @@ inline void GetQualityResponse::set_allocated_last_point_at(::std::string* PROTO
 inline void GetQualityResponse::clear_state() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.state_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
 }
 inline const ::std::string& GetQualityResponse::state() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6494,13 +6528,13 @@ inline const ::std::string& GetQualityResponse::state() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetQualityResponse::set_state(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   _impl_.state_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.data.GetQualityResponse.state)
 }
 inline ::std::string* PROTOBUF_NONNULL GetQualityResponse::mutable_state()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   ::std::string* _s = _internal_mutable_state();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.data.GetQualityResponse.state)
   return _s;
@@ -6520,10 +6554,10 @@ inline ::std::string* PROTOBUF_NONNULL GetQualityResponse::_internal_mutable_sta
 inline ::std::string* PROTOBUF_NULLABLE GetQualityResponse::release_state() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.data.GetQualityResponse.state)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000100U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000200U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   auto* released = _impl_.state_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.state_.Set("", *this);
@@ -6533,9 +6567,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetQualityResponse::release_state() {
 inline void GetQualityResponse::set_allocated_state(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   }
   _impl_.state_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.state_.IsDefault()) {
@@ -6554,7 +6588,7 @@ inline int GetQualityResponse::items_size() const {
 inline void GetQualityResponse::clear_items() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.items_.Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
 }
 inline const ::fusion::ai::proto::data::QualityItem& GetQualityResponse::items(int index) const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6572,7 +6606,7 @@ inline ::fusion::ai::proto::data::QualityItem* PROTOBUF_NONNULL GetQualityRespon
   ::fusion::ai::proto::data::QualityItem* _add =
       _internal_mutable_items()->InternalAddWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), GetArena());
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   // @@protoc_insertion_point(field_add:fusion.ai.proto.data.GetQualityResponse.items)
   return _add;
 }
@@ -6583,7 +6617,7 @@ inline const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::data::Qua
 }
 inline ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::data::QualityItem>* PROTOBUF_NONNULL
 GetQualityResponse::mutable_items() ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.data.GetQualityResponse.items)
   ::google::protobuf::internal::TSanWrite(&_impl_);
   return _internal_mutable_items();
@@ -6609,7 +6643,7 @@ inline int GetQualityResponse::gaps_size() const {
 inline void GetQualityResponse::clear_gaps() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.gaps_.Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
 }
 inline const ::fusion::ai::proto::data::QualityGap& GetQualityResponse::gaps(int index) const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6627,7 +6661,7 @@ inline ::fusion::ai::proto::data::QualityGap* PROTOBUF_NONNULL GetQualityRespons
   ::fusion::ai::proto::data::QualityGap* _add =
       _internal_mutable_gaps()->InternalAddWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), GetArena());
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   // @@protoc_insertion_point(field_add:fusion.ai.proto.data.GetQualityResponse.gaps)
   return _add;
 }
@@ -6638,7 +6672,7 @@ inline const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::data::Qua
 }
 inline ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::data::QualityGap>* PROTOBUF_NONNULL
 GetQualityResponse::mutable_gaps() ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.data.GetQualityResponse.gaps)
   ::google::protobuf::internal::TSanWrite(&_impl_);
   return _internal_mutable_gaps();

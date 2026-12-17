@@ -30,8 +30,8 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// 发起预测。registration_ids 空=该算法全部 active；传 1～N 个=自选场站。
-// granularity_min=0 时按场站注册粒度拆批，每种粒度一次算法调用。
+// 发起预测。registration_ids 空=开通了该算法的全部 active 场站；传 1～N 个=自选场站。
+// granularity_min 空=按这些场站已登记的颗粒度各跑一批；传入则只跑列出的颗粒度。每项只能是 5、15、30、60。
 type CreatePredictionRequest struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
 	ModuleId string                 `protobuf:"bytes,1,opt,name=module_id,proto3" json:"module_id,omitempty"`
@@ -40,9 +40,9 @@ type CreatePredictionRequest struct {
 	RegistrationIds []string `protobuf:"bytes,3,rep,name=registration_ids,proto3" json:"registration_ids,omitempty"`
 	// predict | predict_roll；空按 predict。
 	Kind string `protobuf:"bytes,4,opt,name=kind,proto3" json:"kind,omitempty"`
-	// 0=按场站粒度自动拆批；否则只跑该粒度。
-	GranularityMin int32 `protobuf:"varint,5,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
-	HorizonHours   int32 `protobuf:"varint,6,opt,name=horizon_hours,proto3" json:"horizon_hours,omitempty"`
+	// 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
+	GranularityMin []int32 `protobuf:"varint,5,rep,packed,name=granularity_min,proto3" json:"granularity_min,omitempty"`
+	HorizonHours   int32   `protobuf:"varint,6,opt,name=horizon_hours,proto3" json:"horizon_hours,omitempty"`
 	// 定时触发幂等键；空则每次新建。
 	IdempotencyKey string `protobuf:"bytes,7,opt,name=idempotency_key,proto3" json:"idempotency_key,omitempty"`
 	unknownFields  protoimpl.UnknownFields
@@ -107,11 +107,11 @@ func (x *CreatePredictionRequest) GetKind() string {
 	return ""
 }
 
-func (x *CreatePredictionRequest) GetGranularityMin() int32 {
+func (x *CreatePredictionRequest) GetGranularityMin() []int32 {
 	if x != nil {
 		return x.GranularityMin
 	}
-	return 0
+	return nil
 }
 
 func (x *CreatePredictionRequest) GetHorizonHours() int32 {
@@ -267,21 +267,22 @@ func (x *ListPredictionBatchesRequest) GetPageSize() int32 {
 }
 
 type PredictionBatchRow struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	BatchId        string                 `protobuf:"bytes,1,opt,name=batch_id,proto3" json:"batch_id,omitempty"`
-	ChainId        string                 `protobuf:"bytes,2,opt,name=chain_id,proto3" json:"chain_id,omitempty"`
-	ModuleId       string                 `protobuf:"bytes,3,opt,name=module_id,proto3" json:"module_id,omitempty"`
-	ModelVersion   string                 `protobuf:"bytes,4,opt,name=model_version,proto3" json:"model_version,omitempty"`
-	DatasetId      string                 `protobuf:"bytes,5,opt,name=dataset_id,proto3" json:"dataset_id,omitempty"`
-	EvalDate       string                 `protobuf:"bytes,6,opt,name=eval_date,proto3" json:"eval_date,omitempty"`
-	GranularityMin int32                  `protobuf:"varint,7,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
-	Scope          string                 `protobuf:"bytes,8,opt,name=scope,proto3" json:"scope,omitempty"`
-	Status         string                 `protobuf:"bytes,9,opt,name=status,proto3" json:"status,omitempty"`
-	SiteTotal      int32                  `protobuf:"varint,10,opt,name=site_total,proto3" json:"site_total,omitempty"`
-	SiteOk         int32                  `protobuf:"varint,11,opt,name=site_ok,proto3" json:"site_ok,omitempty"`
-	SiteMissing    int32                  `protobuf:"varint,12,opt,name=site_missing,proto3" json:"site_missing,omitempty"`
-	Progress       int32                  `protobuf:"varint,13,opt,name=progress,proto3" json:"progress,omitempty"`
-	CreatedAt      string                 `protobuf:"bytes,14,opt,name=created_at,proto3" json:"created_at,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	BatchId      string                 `protobuf:"bytes,1,opt,name=batch_id,proto3" json:"batch_id,omitempty"`
+	ChainId      string                 `protobuf:"bytes,2,opt,name=chain_id,proto3" json:"chain_id,omitempty"`
+	ModuleId     string                 `protobuf:"bytes,3,opt,name=module_id,proto3" json:"module_id,omitempty"`
+	ModelVersion string                 `protobuf:"bytes,4,opt,name=model_version,proto3" json:"model_version,omitempty"`
+	DatasetId    string                 `protobuf:"bytes,5,opt,name=dataset_id,proto3" json:"dataset_id,omitempty"`
+	EvalDate     string                 `protobuf:"bytes,6,opt,name=eval_date,proto3" json:"eval_date,omitempty"`
+	// 这一批的颗粒度，只能是 5、15、30、60。一批只跑一个颗粒度。
+	GranularityMin int32  `protobuf:"varint,7,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
+	Scope          string `protobuf:"bytes,8,opt,name=scope,proto3" json:"scope,omitempty"`
+	Status         string `protobuf:"bytes,9,opt,name=status,proto3" json:"status,omitempty"`
+	SiteTotal      int32  `protobuf:"varint,10,opt,name=site_total,proto3" json:"site_total,omitempty"`
+	SiteOk         int32  `protobuf:"varint,11,opt,name=site_ok,proto3" json:"site_ok,omitempty"`
+	SiteMissing    int32  `protobuf:"varint,12,opt,name=site_missing,proto3" json:"site_missing,omitempty"`
+	Progress       int32  `protobuf:"varint,13,opt,name=progress,proto3" json:"progress,omitempty"`
+	CreatedAt      string `protobuf:"bytes,14,opt,name=created_at,proto3" json:"created_at,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -817,12 +818,13 @@ func (x *GetPredictionBatchResponse) GetCreatedAt() string {
 }
 
 type GetPredictionSeriesRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	SiteId         string                 `protobuf:"bytes,1,opt,name=site_id,proto3" json:"site_id,omitempty"`
-	ModuleId       string                 `protobuf:"bytes,2,opt,name=module_id,proto3" json:"module_id,omitempty"`
-	From           string                 `protobuf:"bytes,3,opt,name=from,proto3" json:"from,omitempty"`
-	To             string                 `protobuf:"bytes,4,opt,name=to,proto3" json:"to,omitempty"`
-	GranularityMin int32                  `protobuf:"varint,5,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	SiteId   string                 `protobuf:"bytes,1,opt,name=site_id,proto3" json:"site_id,omitempty"`
+	ModuleId string                 `protobuf:"bytes,2,opt,name=module_id,proto3" json:"module_id,omitempty"`
+	From     string                 `protobuf:"bytes,3,opt,name=from,proto3" json:"from,omitempty"`
+	To       string                 `protobuf:"bytes,4,opt,name=to,proto3" json:"to,omitempty"`
+	// 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+	GranularityMin []int32 `protobuf:"varint,5,rep,packed,name=granularity_min,proto3" json:"granularity_min,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -885,11 +887,11 @@ func (x *GetPredictionSeriesRequest) GetTo() string {
 	return ""
 }
 
-func (x *GetPredictionSeriesRequest) GetGranularityMin() int32 {
+func (x *GetPredictionSeriesRequest) GetGranularityMin() []int32 {
 	if x != nil {
 		return x.GranularityMin
 	}
-	return 0
+	return nil
 }
 
 type SeriesPoint struct {
@@ -953,20 +955,80 @@ func (x *SeriesPoint) GetKind() string {
 	return ""
 }
 
-type GetPredictionSeriesResponse struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	SiteId         string                 `protobuf:"bytes,1,opt,name=site_id,proto3" json:"site_id,omitempty"`
-	ModuleId       string                 `protobuf:"bytes,2,opt,name=module_id,proto3" json:"module_id,omitempty"`
-	GranularityMin int32                  `protobuf:"varint,3,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
-	Measurement    string                 `protobuf:"bytes,4,opt,name=measurement,proto3" json:"measurement,omitempty"`
-	Points         []*SeriesPoint         `protobuf:"bytes,5,rep,name=points,proto3" json:"points,omitempty"`
+type PredictionSeries struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 这一条曲线的颗粒度：5、15、30、60。
+	GranularityMin int32          `protobuf:"varint,1,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
+	Measurement    string         `protobuf:"bytes,2,opt,name=measurement,proto3" json:"measurement,omitempty"`
+	Points         []*SeriesPoint `protobuf:"bytes,3,rep,name=points,proto3" json:"points,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
+func (x *PredictionSeries) Reset() {
+	*x = PredictionSeries{}
+	mi := &file_prediction_prediction_message_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PredictionSeries) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PredictionSeries) ProtoMessage() {}
+
+func (x *PredictionSeries) ProtoReflect() protoreflect.Message {
+	mi := &file_prediction_prediction_message_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PredictionSeries.ProtoReflect.Descriptor instead.
+func (*PredictionSeries) Descriptor() ([]byte, []int) {
+	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *PredictionSeries) GetGranularityMin() int32 {
+	if x != nil {
+		return x.GranularityMin
+	}
+	return 0
+}
+
+func (x *PredictionSeries) GetMeasurement() string {
+	if x != nil {
+		return x.Measurement
+	}
+	return ""
+}
+
+func (x *PredictionSeries) GetPoints() []*SeriesPoint {
+	if x != nil {
+		return x.Points
+	}
+	return nil
+}
+
+type GetPredictionSeriesResponse struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	SiteId   string                 `protobuf:"bytes,1,opt,name=site_id,proto3" json:"site_id,omitempty"`
+	ModuleId string                 `protobuf:"bytes,2,opt,name=module_id,proto3" json:"module_id,omitempty"`
+	// 每个选中的颗粒度一条曲线。
+	Series        []*PredictionSeries `protobuf:"bytes,3,rep,name=series,proto3" json:"series,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
 func (x *GetPredictionSeriesResponse) Reset() {
 	*x = GetPredictionSeriesResponse{}
-	mi := &file_prediction_prediction_message_proto_msgTypes[10]
+	mi := &file_prediction_prediction_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -978,7 +1040,7 @@ func (x *GetPredictionSeriesResponse) String() string {
 func (*GetPredictionSeriesResponse) ProtoMessage() {}
 
 func (x *GetPredictionSeriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_prediction_prediction_message_proto_msgTypes[10]
+	mi := &file_prediction_prediction_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -991,7 +1053,7 @@ func (x *GetPredictionSeriesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPredictionSeriesResponse.ProtoReflect.Descriptor instead.
 func (*GetPredictionSeriesResponse) Descriptor() ([]byte, []int) {
-	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{10}
+	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GetPredictionSeriesResponse) GetSiteId() string {
@@ -1008,23 +1070,9 @@ func (x *GetPredictionSeriesResponse) GetModuleId() string {
 	return ""
 }
 
-func (x *GetPredictionSeriesResponse) GetGranularityMin() int32 {
+func (x *GetPredictionSeriesResponse) GetSeries() []*PredictionSeries {
 	if x != nil {
-		return x.GranularityMin
-	}
-	return 0
-}
-
-func (x *GetPredictionSeriesResponse) GetMeasurement() string {
-	if x != nil {
-		return x.Measurement
-	}
-	return ""
-}
-
-func (x *GetPredictionSeriesResponse) GetPoints() []*SeriesPoint {
-	if x != nil {
-		return x.Points
+		return x.Series
 	}
 	return nil
 }
@@ -1038,7 +1086,7 @@ type GetPredictionOverviewRequest struct {
 
 func (x *GetPredictionOverviewRequest) Reset() {
 	*x = GetPredictionOverviewRequest{}
-	mi := &file_prediction_prediction_message_proto_msgTypes[11]
+	mi := &file_prediction_prediction_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1050,7 +1098,7 @@ func (x *GetPredictionOverviewRequest) String() string {
 func (*GetPredictionOverviewRequest) ProtoMessage() {}
 
 func (x *GetPredictionOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_prediction_prediction_message_proto_msgTypes[11]
+	mi := &file_prediction_prediction_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1063,7 +1111,7 @@ func (x *GetPredictionOverviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPredictionOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetPredictionOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{11}
+	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{12}
 }
 
 type PredictionOverviewCard struct {
@@ -1086,7 +1134,7 @@ type PredictionOverviewCard struct {
 
 func (x *PredictionOverviewCard) Reset() {
 	*x = PredictionOverviewCard{}
-	mi := &file_prediction_prediction_message_proto_msgTypes[12]
+	mi := &file_prediction_prediction_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1098,7 +1146,7 @@ func (x *PredictionOverviewCard) String() string {
 func (*PredictionOverviewCard) ProtoMessage() {}
 
 func (x *PredictionOverviewCard) ProtoReflect() protoreflect.Message {
-	mi := &file_prediction_prediction_message_proto_msgTypes[12]
+	mi := &file_prediction_prediction_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1111,7 +1159,7 @@ func (x *PredictionOverviewCard) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PredictionOverviewCard.ProtoReflect.Descriptor instead.
 func (*PredictionOverviewCard) Descriptor() ([]byte, []int) {
-	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{12}
+	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *PredictionOverviewCard) GetModuleId() string {
@@ -1193,7 +1241,7 @@ type GetPredictionOverviewResponse struct {
 
 func (x *GetPredictionOverviewResponse) Reset() {
 	*x = GetPredictionOverviewResponse{}
-	mi := &file_prediction_prediction_message_proto_msgTypes[13]
+	mi := &file_prediction_prediction_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1205,7 +1253,7 @@ func (x *GetPredictionOverviewResponse) String() string {
 func (*GetPredictionOverviewResponse) ProtoMessage() {}
 
 func (x *GetPredictionOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_prediction_prediction_message_proto_msgTypes[13]
+	mi := &file_prediction_prediction_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1218,7 +1266,7 @@ func (x *GetPredictionOverviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPredictionOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetPredictionOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{13}
+	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GetPredictionOverviewResponse) GetCards() []*PredictionOverviewCard {
@@ -1239,7 +1287,7 @@ type GetPredictionBatchLogsRequest struct {
 
 func (x *GetPredictionBatchLogsRequest) Reset() {
 	*x = GetPredictionBatchLogsRequest{}
-	mi := &file_prediction_prediction_message_proto_msgTypes[14]
+	mi := &file_prediction_prediction_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1251,7 +1299,7 @@ func (x *GetPredictionBatchLogsRequest) String() string {
 func (*GetPredictionBatchLogsRequest) ProtoMessage() {}
 
 func (x *GetPredictionBatchLogsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_prediction_prediction_message_proto_msgTypes[14]
+	mi := &file_prediction_prediction_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1264,7 +1312,7 @@ func (x *GetPredictionBatchLogsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPredictionBatchLogsRequest.ProtoReflect.Descriptor instead.
 func (*GetPredictionBatchLogsRequest) Descriptor() ([]byte, []int) {
-	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{14}
+	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GetPredictionBatchLogsRequest) GetBatchId() string {
@@ -1293,7 +1341,7 @@ type PredictionLogLine struct {
 
 func (x *PredictionLogLine) Reset() {
 	*x = PredictionLogLine{}
-	mi := &file_prediction_prediction_message_proto_msgTypes[15]
+	mi := &file_prediction_prediction_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1305,7 +1353,7 @@ func (x *PredictionLogLine) String() string {
 func (*PredictionLogLine) ProtoMessage() {}
 
 func (x *PredictionLogLine) ProtoReflect() protoreflect.Message {
-	mi := &file_prediction_prediction_message_proto_msgTypes[15]
+	mi := &file_prediction_prediction_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1318,7 +1366,7 @@ func (x *PredictionLogLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PredictionLogLine.ProtoReflect.Descriptor instead.
 func (*PredictionLogLine) Descriptor() ([]byte, []int) {
-	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{15}
+	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *PredictionLogLine) GetSeq() int64 {
@@ -1362,7 +1410,7 @@ type GetPredictionBatchLogsResponse struct {
 
 func (x *GetPredictionBatchLogsResponse) Reset() {
 	*x = GetPredictionBatchLogsResponse{}
-	mi := &file_prediction_prediction_message_proto_msgTypes[16]
+	mi := &file_prediction_prediction_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1374,7 +1422,7 @@ func (x *GetPredictionBatchLogsResponse) String() string {
 func (*GetPredictionBatchLogsResponse) ProtoMessage() {}
 
 func (x *GetPredictionBatchLogsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_prediction_prediction_message_proto_msgTypes[16]
+	mi := &file_prediction_prediction_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1387,7 +1435,7 @@ func (x *GetPredictionBatchLogsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPredictionBatchLogsResponse.ProtoReflect.Descriptor instead.
 func (*GetPredictionBatchLogsResponse) Descriptor() ([]byte, []int) {
-	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{16}
+	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GetPredictionBatchLogsResponse) GetBatchId() string {
@@ -1426,19 +1474,20 @@ func (x *GetPredictionBatchLogsResponse) GetLines() []*PredictionLogLine {
 }
 
 type GetPredictionAccuracyRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	SiteId         string                 `protobuf:"bytes,1,opt,name=site_id,proto3" json:"site_id,omitempty"`
-	ModuleId       string                 `protobuf:"bytes,2,opt,name=module_id,proto3" json:"module_id,omitempty"`
-	From           string                 `protobuf:"bytes,3,opt,name=from,proto3" json:"from,omitempty"`
-	To             string                 `protobuf:"bytes,4,opt,name=to,proto3" json:"to,omitempty"`
-	GranularityMin int32                  `protobuf:"varint,5,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	SiteId   string                 `protobuf:"bytes,1,opt,name=site_id,proto3" json:"site_id,omitempty"`
+	ModuleId string                 `protobuf:"bytes,2,opt,name=module_id,proto3" json:"module_id,omitempty"`
+	From     string                 `protobuf:"bytes,3,opt,name=from,proto3" json:"from,omitempty"`
+	To       string                 `protobuf:"bytes,4,opt,name=to,proto3" json:"to,omitempty"`
+	// 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+	GranularityMin []int32 `protobuf:"varint,5,rep,packed,name=granularity_min,proto3" json:"granularity_min,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
 func (x *GetPredictionAccuracyRequest) Reset() {
 	*x = GetPredictionAccuracyRequest{}
-	mi := &file_prediction_prediction_message_proto_msgTypes[17]
+	mi := &file_prediction_prediction_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1450,7 +1499,7 @@ func (x *GetPredictionAccuracyRequest) String() string {
 func (*GetPredictionAccuracyRequest) ProtoMessage() {}
 
 func (x *GetPredictionAccuracyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_prediction_prediction_message_proto_msgTypes[17]
+	mi := &file_prediction_prediction_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1463,7 +1512,7 @@ func (x *GetPredictionAccuracyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPredictionAccuracyRequest.ProtoReflect.Descriptor instead.
 func (*GetPredictionAccuracyRequest) Descriptor() ([]byte, []int) {
-	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{17}
+	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetPredictionAccuracyRequest) GetSiteId() string {
@@ -1494,11 +1543,11 @@ func (x *GetPredictionAccuracyRequest) GetTo() string {
 	return ""
 }
 
-func (x *GetPredictionAccuracyRequest) GetGranularityMin() int32 {
+func (x *GetPredictionAccuracyRequest) GetGranularityMin() []int32 {
 	if x != nil {
 		return x.GranularityMin
 	}
-	return 0
+	return nil
 }
 
 type AccuracyDay struct {
@@ -1519,7 +1568,7 @@ type AccuracyDay struct {
 
 func (x *AccuracyDay) Reset() {
 	*x = AccuracyDay{}
-	mi := &file_prediction_prediction_message_proto_msgTypes[18]
+	mi := &file_prediction_prediction_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1531,7 +1580,7 @@ func (x *AccuracyDay) String() string {
 func (*AccuracyDay) ProtoMessage() {}
 
 func (x *AccuracyDay) ProtoReflect() protoreflect.Message {
-	mi := &file_prediction_prediction_message_proto_msgTypes[18]
+	mi := &file_prediction_prediction_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1544,7 +1593,7 @@ func (x *AccuracyDay) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccuracyDay.ProtoReflect.Descriptor instead.
 func (*AccuracyDay) Descriptor() ([]byte, []int) {
-	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{18}
+	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *AccuracyDay) GetDate() string {
@@ -1596,22 +1645,81 @@ func (x *AccuracyDay) GetPassRate() float64 {
 	return 0
 }
 
-type GetPredictionAccuracyResponse struct {
+type PredictionAccuracySeries struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
-	SiteId         string                 `protobuf:"bytes,1,opt,name=site_id,proto3" json:"site_id,omitempty"`
-	ModuleId       string                 `protobuf:"bytes,2,opt,name=module_id,proto3" json:"module_id,omitempty"`
-	GranularityMin int32                  `protobuf:"varint,3,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
-	Measurement    string                 `protobuf:"bytes,4,opt,name=measurement,proto3" json:"measurement,omitempty"`
-	From           string                 `protobuf:"bytes,5,opt,name=from,proto3" json:"from,omitempty"`
-	To             string                 `protobuf:"bytes,6,opt,name=to,proto3" json:"to,omitempty"`
-	Days           []*AccuracyDay         `protobuf:"bytes,7,rep,name=days,proto3" json:"days,omitempty"`
+	GranularityMin int32                  `protobuf:"varint,1,opt,name=granularity_min,proto3" json:"granularity_min,omitempty"`
+	Measurement    string                 `protobuf:"bytes,2,opt,name=measurement,proto3" json:"measurement,omitempty"`
+	Days           []*AccuracyDay         `protobuf:"bytes,3,rep,name=days,proto3" json:"days,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
+func (x *PredictionAccuracySeries) Reset() {
+	*x = PredictionAccuracySeries{}
+	mi := &file_prediction_prediction_message_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PredictionAccuracySeries) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PredictionAccuracySeries) ProtoMessage() {}
+
+func (x *PredictionAccuracySeries) ProtoReflect() protoreflect.Message {
+	mi := &file_prediction_prediction_message_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PredictionAccuracySeries.ProtoReflect.Descriptor instead.
+func (*PredictionAccuracySeries) Descriptor() ([]byte, []int) {
+	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *PredictionAccuracySeries) GetGranularityMin() int32 {
+	if x != nil {
+		return x.GranularityMin
+	}
+	return 0
+}
+
+func (x *PredictionAccuracySeries) GetMeasurement() string {
+	if x != nil {
+		return x.Measurement
+	}
+	return ""
+}
+
+func (x *PredictionAccuracySeries) GetDays() []*AccuracyDay {
+	if x != nil {
+		return x.Days
+	}
+	return nil
+}
+
+type GetPredictionAccuracyResponse struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	SiteId   string                 `protobuf:"bytes,1,opt,name=site_id,proto3" json:"site_id,omitempty"`
+	ModuleId string                 `protobuf:"bytes,2,opt,name=module_id,proto3" json:"module_id,omitempty"`
+	From     string                 `protobuf:"bytes,3,opt,name=from,proto3" json:"from,omitempty"`
+	To       string                 `protobuf:"bytes,4,opt,name=to,proto3" json:"to,omitempty"`
+	// 每个选中的颗粒度一组按日误差。
+	Series        []*PredictionAccuracySeries `protobuf:"bytes,5,rep,name=series,proto3" json:"series,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
 func (x *GetPredictionAccuracyResponse) Reset() {
 	*x = GetPredictionAccuracyResponse{}
-	mi := &file_prediction_prediction_message_proto_msgTypes[19]
+	mi := &file_prediction_prediction_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1623,7 +1731,7 @@ func (x *GetPredictionAccuracyResponse) String() string {
 func (*GetPredictionAccuracyResponse) ProtoMessage() {}
 
 func (x *GetPredictionAccuracyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_prediction_prediction_message_proto_msgTypes[19]
+	mi := &file_prediction_prediction_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1636,7 +1744,7 @@ func (x *GetPredictionAccuracyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPredictionAccuracyResponse.ProtoReflect.Descriptor instead.
 func (*GetPredictionAccuracyResponse) Descriptor() ([]byte, []int) {
-	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{19}
+	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *GetPredictionAccuracyResponse) GetSiteId() string {
@@ -1649,20 +1757,6 @@ func (x *GetPredictionAccuracyResponse) GetSiteId() string {
 func (x *GetPredictionAccuracyResponse) GetModuleId() string {
 	if x != nil {
 		return x.ModuleId
-	}
-	return ""
-}
-
-func (x *GetPredictionAccuracyResponse) GetGranularityMin() int32 {
-	if x != nil {
-		return x.GranularityMin
-	}
-	return 0
-}
-
-func (x *GetPredictionAccuracyResponse) GetMeasurement() string {
-	if x != nil {
-		return x.Measurement
 	}
 	return ""
 }
@@ -1681,9 +1775,9 @@ func (x *GetPredictionAccuracyResponse) GetTo() string {
 	return ""
 }
 
-func (x *GetPredictionAccuracyResponse) GetDays() []*AccuracyDay {
+func (x *GetPredictionAccuracyResponse) GetSeries() []*PredictionAccuracySeries {
 	if x != nil {
-		return x.Days
+		return x.Series
 	}
 	return nil
 }
@@ -1697,7 +1791,7 @@ type GetPredictionScheduleRequest struct {
 
 func (x *GetPredictionScheduleRequest) Reset() {
 	*x = GetPredictionScheduleRequest{}
-	mi := &file_prediction_prediction_message_proto_msgTypes[20]
+	mi := &file_prediction_prediction_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1709,7 +1803,7 @@ func (x *GetPredictionScheduleRequest) String() string {
 func (*GetPredictionScheduleRequest) ProtoMessage() {}
 
 func (x *GetPredictionScheduleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_prediction_prediction_message_proto_msgTypes[20]
+	mi := &file_prediction_prediction_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1722,7 +1816,7 @@ func (x *GetPredictionScheduleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPredictionScheduleRequest.ProtoReflect.Descriptor instead.
 func (*GetPredictionScheduleRequest) Descriptor() ([]byte, []int) {
-	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{20}
+	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{22}
 }
 
 type GetPredictionScheduleResponse struct {
@@ -1738,7 +1832,7 @@ type GetPredictionScheduleResponse struct {
 
 func (x *GetPredictionScheduleResponse) Reset() {
 	*x = GetPredictionScheduleResponse{}
-	mi := &file_prediction_prediction_message_proto_msgTypes[21]
+	mi := &file_prediction_prediction_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1750,7 +1844,7 @@ func (x *GetPredictionScheduleResponse) String() string {
 func (*GetPredictionScheduleResponse) ProtoMessage() {}
 
 func (x *GetPredictionScheduleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_prediction_prediction_message_proto_msgTypes[21]
+	mi := &file_prediction_prediction_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1763,7 +1857,7 @@ func (x *GetPredictionScheduleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPredictionScheduleResponse.ProtoReflect.Descriptor instead.
 func (*GetPredictionScheduleResponse) Descriptor() ([]byte, []int) {
-	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{21}
+	return file_prediction_prediction_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *GetPredictionScheduleResponse) GetPredictCron() string {
@@ -1805,14 +1899,14 @@ var File_prediction_prediction_message_proto protoreflect.FileDescriptor
 
 const file_prediction_prediction_message_proto_rawDesc = "" +
 	"\n" +
-	"#prediction/prediction_message.proto\x12\x1afusion.ai.proto.prediction\x1a\x1bbuf/validate/validate.proto\"\x85\x03\n" +
+	"#prediction/prediction_message.proto\x12\x1afusion.ai.proto.prediction\x1a\x1bbuf/validate/validate.proto\"\x8e\x03\n" +
 	"\x17CreatePredictionRequest\x12'\n" +
 	"\tmodule_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\tmodule_id\x12A\n" +
 	"\teval_date\x18\x02 \x01(\tB#\xbaH r\x1e2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\teval_date\x125\n" +
 	"\x10registration_ids\x18\x03 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\x88'R\x10registration_ids\x122\n" +
-	"\x04kind\x18\x04 \x01(\tB\x1e\xbaH\x1br\x19R\x00R\apredictR\fpredict_rollR\x04kind\x127\n" +
-	"\x0fgranularity_min\x18\x05 \x01(\x05B\r\xbaH\n" +
-	"\x1a\b0\x000\x050\x0f0<R\x0fgranularity_min\x120\n" +
+	"\x04kind\x18\x04 \x01(\tB\x1e\xbaH\x1br\x19R\x00R\apredictR\fpredict_rollR\x04kind\x12@\n" +
+	"\x0fgranularity_min\x18\x05 \x03(\x05B\x16\xbaH\x13\x92\x01\x10\x10\x04\x18\x01\"\n" +
+	"\x1a\b0\x050\x0f0\x1e0<R\x0fgranularity_min\x120\n" +
 	"\rhorizon_hours\x18\x06 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xa8\x01(\x00R\rhorizon_hours\x12(\n" +
 	"\x0fidempotency_key\x18\a \x01(\tR\x0fidempotency_key\"l\n" +
@@ -1892,24 +1986,26 @@ const file_prediction_prediction_message_proto_rawDesc = "" +
 	"\x0ereproduce_hint\x18\x16 \x01(\tR\x0ereproduce_hint\x12\x1e\n" +
 	"\n" +
 	"created_at\x18\x17 \x01(\tR\n" +
-	"created_at\"\x84\x02\n" +
+	"created_at\"\x8d\x02\n" +
 	"\x1aGetPredictionSeriesRequest\x12!\n" +
 	"\asite_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\asite_id\x12\x1c\n" +
 	"\tmodule_id\x18\x02 \x01(\tR\tmodule_id\x127\n" +
 	"\x04from\x18\x03 \x01(\tB#\xbaH r\x1e2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\x04from\x123\n" +
-	"\x02to\x18\x04 \x01(\tB#\xbaH r\x1e2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\x02to\x127\n" +
-	"\x0fgranularity_min\x18\x05 \x01(\x05B\r\xbaH\n" +
-	"\x1a\b0\x000\x050\x0f0<R\x0fgranularity_min\"S\n" +
+	"\x02to\x18\x04 \x01(\tB#\xbaH r\x1e2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\x02to\x12@\n" +
+	"\x0fgranularity_min\x18\x05 \x03(\x05B\x16\xbaH\x13\x92\x01\x10\x10\x04\x18\x01\"\n" +
+	"\x1a\b0\x050\x0f0\x1e0<R\x0fgranularity_min\"S\n" +
 	"\vSeriesPoint\x12\x14\n" +
 	"\x05ts_ms\x18\x01 \x01(\x03R\x05ts_ms\x12\x1a\n" +
 	"\bpower_kw\x18\x02 \x01(\x01R\bpower_kw\x12\x12\n" +
-	"\x04kind\x18\x03 \x01(\tR\x04kind\"\xe2\x01\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\"\x9f\x01\n" +
+	"\x10PredictionSeries\x12(\n" +
+	"\x0fgranularity_min\x18\x01 \x01(\x05R\x0fgranularity_min\x12 \n" +
+	"\vmeasurement\x18\x02 \x01(\tR\vmeasurement\x12?\n" +
+	"\x06points\x18\x03 \x03(\v2'.fusion.ai.proto.prediction.SeriesPointR\x06points\"\x9b\x01\n" +
 	"\x1bGetPredictionSeriesResponse\x12\x18\n" +
 	"\asite_id\x18\x01 \x01(\tR\asite_id\x12\x1c\n" +
-	"\tmodule_id\x18\x02 \x01(\tR\tmodule_id\x12(\n" +
-	"\x0fgranularity_min\x18\x03 \x01(\x05R\x0fgranularity_min\x12 \n" +
-	"\vmeasurement\x18\x04 \x01(\tR\vmeasurement\x12?\n" +
-	"\x06points\x18\x05 \x03(\v2'.fusion.ai.proto.prediction.SeriesPointR\x06points\"\x1e\n" +
+	"\tmodule_id\x18\x02 \x01(\tR\tmodule_id\x12D\n" +
+	"\x06series\x18\x03 \x03(\v2,.fusion.ai.proto.prediction.PredictionSeriesR\x06series\"\x1e\n" +
 	"\x1cGetPredictionOverviewRequest\"\xe2\x02\n" +
 	"\x16PredictionOverviewCard\x12\x1c\n" +
 	"\tmodule_id\x18\x01 \x01(\tR\tmodule_id\x12\x12\n" +
@@ -1938,14 +2034,14 @@ const file_prediction_prediction_message_proto_rawDesc = "" +
 	"\x06job_id\x18\x02 \x01(\tR\x06job_id\x12\x16\n" +
 	"\x06run_id\x18\x03 \x01(\tR\x06run_id\x12\x16\n" +
 	"\x06status\x18\x04 \x01(\tR\x06status\x12C\n" +
-	"\x05lines\x18\x05 \x03(\v2-.fusion.ai.proto.prediction.PredictionLogLineR\x05lines\"\x86\x02\n" +
+	"\x05lines\x18\x05 \x03(\v2-.fusion.ai.proto.prediction.PredictionLogLineR\x05lines\"\x8f\x02\n" +
 	"\x1cGetPredictionAccuracyRequest\x12!\n" +
 	"\asite_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\asite_id\x12\x1c\n" +
 	"\tmodule_id\x18\x02 \x01(\tR\tmodule_id\x127\n" +
 	"\x04from\x18\x03 \x01(\tB#\xbaH r\x1e2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\x04from\x123\n" +
-	"\x02to\x18\x04 \x01(\tB#\xbaH r\x1e2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\x02to\x127\n" +
-	"\x0fgranularity_min\x18\x05 \x01(\x05B\r\xbaH\n" +
-	"\x1a\b0\x000\x050\x0f0<R\x0fgranularity_min\"\xb1\x01\n" +
+	"\x02to\x18\x04 \x01(\tB#\xbaH r\x1e2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\x02to\x12@\n" +
+	"\x0fgranularity_min\x18\x05 \x03(\x05B\x16\xbaH\x13\x92\x01\x10\x10\x04\x18\x01\"\n" +
+	"\x1a\b0\x050\x0f0\x1e0<R\x0fgranularity_min\"\xb1\x01\n" +
 	"\vAccuracyDay\x12\x12\n" +
 	"\x04date\x18\x01 \x01(\tR\x04date\x12\x12\n" +
 	"\x04mape\x18\x02 \x01(\x01R\x04mape\x12\f\n" +
@@ -1955,15 +2051,17 @@ const file_prediction_prediction_message_proto_rawDesc = "" +
 	"forecast_n\x12\x1a\n" +
 	"\bactual_n\x18\x05 \x01(\x05R\bactual_n\x12\x12\n" +
 	"\x04rmse\x18\x06 \x01(\x01R\x04rmse\x12\x1c\n" +
-	"\tpass_rate\x18\a \x01(\x01R\tpass_rate\"\x84\x02\n" +
+	"\tpass_rate\x18\a \x01(\x01R\tpass_rate\"\xa3\x01\n" +
+	"\x18PredictionAccuracySeries\x12(\n" +
+	"\x0fgranularity_min\x18\x01 \x01(\x05R\x0fgranularity_min\x12 \n" +
+	"\vmeasurement\x18\x02 \x01(\tR\vmeasurement\x12;\n" +
+	"\x04days\x18\x03 \x03(\v2'.fusion.ai.proto.prediction.AccuracyDayR\x04days\"\xc9\x01\n" +
 	"\x1dGetPredictionAccuracyResponse\x12\x18\n" +
 	"\asite_id\x18\x01 \x01(\tR\asite_id\x12\x1c\n" +
-	"\tmodule_id\x18\x02 \x01(\tR\tmodule_id\x12(\n" +
-	"\x0fgranularity_min\x18\x03 \x01(\x05R\x0fgranularity_min\x12 \n" +
-	"\vmeasurement\x18\x04 \x01(\tR\vmeasurement\x12\x12\n" +
-	"\x04from\x18\x05 \x01(\tR\x04from\x12\x0e\n" +
-	"\x02to\x18\x06 \x01(\tR\x02to\x12;\n" +
-	"\x04days\x18\a \x03(\v2'.fusion.ai.proto.prediction.AccuracyDayR\x04days\"\x1e\n" +
+	"\tmodule_id\x18\x02 \x01(\tR\tmodule_id\x12\x12\n" +
+	"\x04from\x18\x03 \x01(\tR\x04from\x12\x0e\n" +
+	"\x02to\x18\x04 \x01(\tR\x02to\x12L\n" +
+	"\x06series\x18\x05 \x03(\v24.fusion.ai.proto.prediction.PredictionAccuracySeriesR\x06series\"\x1e\n" +
 	"\x1cGetPredictionScheduleRequest\"\xdb\x01\n" +
 	"\x1dGetPredictionScheduleResponse\x12\"\n" +
 	"\fpredict_cron\x18\x01 \x01(\tR\fpredict_cron\x12(\n" +
@@ -1985,7 +2083,7 @@ func file_prediction_prediction_message_proto_rawDescGZIP() []byte {
 	return file_prediction_prediction_message_proto_rawDescData
 }
 
-var file_prediction_prediction_message_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
+var file_prediction_prediction_message_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
 var file_prediction_prediction_message_proto_goTypes = []any{
 	(*CreatePredictionRequest)(nil),        // 0: fusion.ai.proto.prediction.CreatePredictionRequest
 	(*CreatePredictionResponse)(nil),       // 1: fusion.ai.proto.prediction.CreatePredictionResponse
@@ -1997,31 +2095,35 @@ var file_prediction_prediction_message_proto_goTypes = []any{
 	(*GetPredictionBatchResponse)(nil),     // 7: fusion.ai.proto.prediction.GetPredictionBatchResponse
 	(*GetPredictionSeriesRequest)(nil),     // 8: fusion.ai.proto.prediction.GetPredictionSeriesRequest
 	(*SeriesPoint)(nil),                    // 9: fusion.ai.proto.prediction.SeriesPoint
-	(*GetPredictionSeriesResponse)(nil),    // 10: fusion.ai.proto.prediction.GetPredictionSeriesResponse
-	(*GetPredictionOverviewRequest)(nil),   // 11: fusion.ai.proto.prediction.GetPredictionOverviewRequest
-	(*PredictionOverviewCard)(nil),         // 12: fusion.ai.proto.prediction.PredictionOverviewCard
-	(*GetPredictionOverviewResponse)(nil),  // 13: fusion.ai.proto.prediction.GetPredictionOverviewResponse
-	(*GetPredictionBatchLogsRequest)(nil),  // 14: fusion.ai.proto.prediction.GetPredictionBatchLogsRequest
-	(*PredictionLogLine)(nil),              // 15: fusion.ai.proto.prediction.PredictionLogLine
-	(*GetPredictionBatchLogsResponse)(nil), // 16: fusion.ai.proto.prediction.GetPredictionBatchLogsResponse
-	(*GetPredictionAccuracyRequest)(nil),   // 17: fusion.ai.proto.prediction.GetPredictionAccuracyRequest
-	(*AccuracyDay)(nil),                    // 18: fusion.ai.proto.prediction.AccuracyDay
-	(*GetPredictionAccuracyResponse)(nil),  // 19: fusion.ai.proto.prediction.GetPredictionAccuracyResponse
-	(*GetPredictionScheduleRequest)(nil),   // 20: fusion.ai.proto.prediction.GetPredictionScheduleRequest
-	(*GetPredictionScheduleResponse)(nil),  // 21: fusion.ai.proto.prediction.GetPredictionScheduleResponse
+	(*PredictionSeries)(nil),               // 10: fusion.ai.proto.prediction.PredictionSeries
+	(*GetPredictionSeriesResponse)(nil),    // 11: fusion.ai.proto.prediction.GetPredictionSeriesResponse
+	(*GetPredictionOverviewRequest)(nil),   // 12: fusion.ai.proto.prediction.GetPredictionOverviewRequest
+	(*PredictionOverviewCard)(nil),         // 13: fusion.ai.proto.prediction.PredictionOverviewCard
+	(*GetPredictionOverviewResponse)(nil),  // 14: fusion.ai.proto.prediction.GetPredictionOverviewResponse
+	(*GetPredictionBatchLogsRequest)(nil),  // 15: fusion.ai.proto.prediction.GetPredictionBatchLogsRequest
+	(*PredictionLogLine)(nil),              // 16: fusion.ai.proto.prediction.PredictionLogLine
+	(*GetPredictionBatchLogsResponse)(nil), // 17: fusion.ai.proto.prediction.GetPredictionBatchLogsResponse
+	(*GetPredictionAccuracyRequest)(nil),   // 18: fusion.ai.proto.prediction.GetPredictionAccuracyRequest
+	(*AccuracyDay)(nil),                    // 19: fusion.ai.proto.prediction.AccuracyDay
+	(*PredictionAccuracySeries)(nil),       // 20: fusion.ai.proto.prediction.PredictionAccuracySeries
+	(*GetPredictionAccuracyResponse)(nil),  // 21: fusion.ai.proto.prediction.GetPredictionAccuracyResponse
+	(*GetPredictionScheduleRequest)(nil),   // 22: fusion.ai.proto.prediction.GetPredictionScheduleRequest
+	(*GetPredictionScheduleResponse)(nil),  // 23: fusion.ai.proto.prediction.GetPredictionScheduleResponse
 }
 var file_prediction_prediction_message_proto_depIdxs = []int32{
 	3,  // 0: fusion.ai.proto.prediction.ListPredictionBatchesResponse.rows:type_name -> fusion.ai.proto.prediction.PredictionBatchRow
 	6,  // 1: fusion.ai.proto.prediction.GetPredictionBatchResponse.missing:type_name -> fusion.ai.proto.prediction.MissingSite
-	9,  // 2: fusion.ai.proto.prediction.GetPredictionSeriesResponse.points:type_name -> fusion.ai.proto.prediction.SeriesPoint
-	12, // 3: fusion.ai.proto.prediction.GetPredictionOverviewResponse.cards:type_name -> fusion.ai.proto.prediction.PredictionOverviewCard
-	15, // 4: fusion.ai.proto.prediction.GetPredictionBatchLogsResponse.lines:type_name -> fusion.ai.proto.prediction.PredictionLogLine
-	18, // 5: fusion.ai.proto.prediction.GetPredictionAccuracyResponse.days:type_name -> fusion.ai.proto.prediction.AccuracyDay
-	6,  // [6:6] is the sub-list for method output_type
-	6,  // [6:6] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	9,  // 2: fusion.ai.proto.prediction.PredictionSeries.points:type_name -> fusion.ai.proto.prediction.SeriesPoint
+	10, // 3: fusion.ai.proto.prediction.GetPredictionSeriesResponse.series:type_name -> fusion.ai.proto.prediction.PredictionSeries
+	13, // 4: fusion.ai.proto.prediction.GetPredictionOverviewResponse.cards:type_name -> fusion.ai.proto.prediction.PredictionOverviewCard
+	16, // 5: fusion.ai.proto.prediction.GetPredictionBatchLogsResponse.lines:type_name -> fusion.ai.proto.prediction.PredictionLogLine
+	19, // 6: fusion.ai.proto.prediction.PredictionAccuracySeries.days:type_name -> fusion.ai.proto.prediction.AccuracyDay
+	20, // 7: fusion.ai.proto.prediction.GetPredictionAccuracyResponse.series:type_name -> fusion.ai.proto.prediction.PredictionAccuracySeries
+	8,  // [8:8] is the sub-list for method output_type
+	8,  // [8:8] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_prediction_prediction_message_proto_init() }
@@ -2035,7 +2137,7 @@ func file_prediction_prediction_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_prediction_prediction_message_proto_rawDesc), len(file_prediction_prediction_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   22,
+			NumMessages:   24,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

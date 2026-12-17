@@ -19,11 +19,11 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file prediction/prediction_message.proto.
  */
 export const file_prediction_prediction_message: GenFile = /*@__PURE__*/
-  fileDesc("CiNwcmVkaWN0aW9uL3ByZWRpY3Rpb25fbWVzc2FnZS5wcm90bxIaZnVzaW9uLmFpLnByb3RvLnByZWRpY3Rpb24i/wIKF0NyZWF0ZVByZWRpY3Rpb25SZXF1ZXN0EicKCW1vZHVsZV9pZBgBIAEoCUIJukgGcgQQARhAUgltb2R1bGVfaWQSQQoJZXZhbF9kYXRlGAIgASgJQiO6SCByHjIcXlswLTldezR9LVswLTldezJ9LVswLTldezJ9JFIJZXZhbF9kYXRlEjUKEHJlZ2lzdHJhdGlvbl9pZHMYAyADKAlCCbpIBpIBAxCIJ1IQcmVnaXN0cmF0aW9uX2lkcxIsCgRraW5kGAQgASgJQh66SBtyGVIAUgdwcmVkaWN0UgxwcmVkaWN0X3JvbGwSNwoPZ3JhbnVsYXJpdHlfbWluGAUgASgFQg26SAoaCDAAMAUwDzA8Ug9ncmFudWxhcml0eV9taW4SMAoNaG9yaXpvbl9ob3VycxgGIAEoBUIKukgHGgUYqAEoAFINaG9yaXpvbl9ob3VycxIoCg9pZGVtcG90ZW5jeV9rZXkYByABKAlSD2lkZW1wb3RlbmN5X2tleSJkChhDcmVhdGVQcmVkaWN0aW9uUmVzcG9uc2USGgoIY2hhaW5faWQYASABKAlSCGNoYWluX2lkEhwKCWJhdGNoX2lkcxgCIAMoCVIJYmF0Y2hfaWRzEg4KBnJldXNlZBgDIAEoCCK+AQocTGlzdFByZWRpY3Rpb25CYXRjaGVzUmVxdWVzdBIcCgltb2R1bGVfaWQYASABKAlSCW1vZHVsZV9pZBJECglldmFsX2RhdGUYAiABKAlCJrpII3IhMh9eJHxeWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0kUglldmFsX2RhdGUSDgoGc3RhdHVzGAMgASgJEgwKBHBhZ2UYBCABKAUSHAoJcGFnZV9zaXplGAUgASgFUglwYWdlX3NpemUipwMKElByZWRpY3Rpb25CYXRjaFJvdxIaCghiYXRjaF9pZBgBIAEoCVIIYmF0Y2hfaWQSGgoIY2hhaW5faWQYAiABKAlSCGNoYWluX2lkEhwKCW1vZHVsZV9pZBgDIAEoCVIJbW9kdWxlX2lkEiQKDW1vZGVsX3ZlcnNpb24YBCABKAlSDW1vZGVsX3ZlcnNpb24SHgoKZGF0YXNldF9pZBgFIAEoCVIKZGF0YXNldF9pZBIcCglldmFsX2RhdGUYBiABKAlSCWV2YWxfZGF0ZRIoCg9ncmFudWxhcml0eV9taW4YByABKAVSD2dyYW51bGFyaXR5X21pbhINCgVzY29wZRgIIAEoCRIOCgZzdGF0dXMYCSABKAkSHgoKc2l0ZV90b3RhbBgKIAEoBVIKc2l0ZV90b3RhbBIYCgdzaXRlX29rGAsgASgFUgdzaXRlX29rEiIKDHNpdGVfbWlzc2luZxgMIAEoBVIMc2l0ZV9taXNzaW5nEhAKCHByb2dyZXNzGA0gASgFEh4KCmNyZWF0ZWRfYXQYDiABKAlSCmNyZWF0ZWRfYXQimAEKHUxpc3RQcmVkaWN0aW9uQmF0Y2hlc1Jlc3BvbnNlEjwKBHJvd3MYASADKAsyLi5mdXNpb24uYWkucHJvdG8ucHJlZGljdGlvbi5QcmVkaWN0aW9uQmF0Y2hSb3cSDQoFdG90YWwYAiABKAUSDAoEcGFnZRgDIAEoBRIcCglwYWdlX3NpemUYBCABKAVSCXBhZ2Vfc2l6ZSJAChlHZXRQcmVkaWN0aW9uQmF0Y2hSZXF1ZXN0EiMKCGJhdGNoX2lkGAEgASgJQge6SARyAhABUghiYXRjaF9pZCJyCgtNaXNzaW5nU2l0ZRIoCg9yZWdpc3RyYXRpb25faWQYASABKAlSD3JlZ2lzdHJhdGlvbl9pZBIYCgdzaXRlX2lkGAIgASgJUgdzaXRlX2lkEg4KBnJlYXNvbhgDIAEoCRIPCgdtZXNzYWdlGAQgASgJItgFChpHZXRQcmVkaWN0aW9uQmF0Y2hSZXNwb25zZRIaCghiYXRjaF9pZBgBIAEoCVIIYmF0Y2hfaWQSGgoIY2hhaW5faWQYAiABKAlSCGNoYWluX2lkEhwKCW1vZHVsZV9pZBgDIAEoCVIJbW9kdWxlX2lkEgwKBGtpbmQYBCABKAkSHAoJZXZhbF9kYXRlGAUgASgJUglldmFsX2RhdGUSJAoNaG9yaXpvbl9ob3VycxgGIAEoBVINaG9yaXpvbl9ob3VycxIoCg9ncmFudWxhcml0eV9taW4YByABKAVSD2dyYW51bGFyaXR5X21pbhITCgttZWFzdXJlbWVudBgIIAEoCRINCgVzY29wZRgJIAEoCRIOCgZzdGF0dXMYCiABKAkSJAoNbW9kZWxfdmVyc2lvbhgLIAEoCVINbW9kZWxfdmVyc2lvbhIeCgpkYXRhc2V0X2lkGAwgASgJUgpkYXRhc2V0X2lkEh4KCnJlc3VsdF91cmkYDSABKAlSCnJlc3VsdF91cmkSFgoGam9iX2lkGA4gASgJUgZqb2JfaWQSFgoGcnVuX2lkGA8gASgJUgZydW5faWQSHgoKc2l0ZV90b3RhbBgQIAEoBVIKc2l0ZV90b3RhbBIYCgdzaXRlX29rGBEgASgFUgdzaXRlX29rEhAKCHByb2dyZXNzGBIgASgFEioKEHJlZ2lzdHJhdGlvbl9pZHMYEyADKAlSEHJlZ2lzdHJhdGlvbl9pZHMSOAoHbWlzc2luZxgUIAMoCzInLmZ1c2lvbi5haS5wcm90by5wcmVkaWN0aW9uLk1pc3NpbmdTaXRlEiQKDWVycm9yX21lc3NhZ2UYFSABKAlSDWVycm9yX21lc3NhZ2USJgoOcmVwcm9kdWNlX2hpbnQYFiABKAlSDnJlcHJvZHVjZV9oaW50Eh4KCmNyZWF0ZWRfYXQYFyABKAlSCmNyZWF0ZWRfYXQi+gEKGkdldFByZWRpY3Rpb25TZXJpZXNSZXF1ZXN0EiEKB3NpdGVfaWQYASABKAlCB7pIBHICEAFSB3NpdGVfaWQSHAoJbW9kdWxlX2lkGAIgASgJUgltb2R1bGVfaWQSMQoEZnJvbRgDIAEoCUIjukggch4yHF5bMC05XXs0fS1bMC05XXsyfS1bMC05XXsyfSQSLwoCdG8YBCABKAlCI7pIIHIeMhxeWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0kEjcKD2dyYW51bGFyaXR5X21pbhgFIAEoBUINukgKGggwADAFMA8wPFIPZ3JhbnVsYXJpdHlfbWluIk0KC1Nlcmllc1BvaW50EhQKBXRzX21zGAEgASgDUgV0c19tcxIaCghwb3dlcl9rdxgCIAEoAVIIcG93ZXJfa3cSDAoEa2luZBgDIAEoCSLNAQobR2V0UHJlZGljdGlvblNlcmllc1Jlc3BvbnNlEhgKB3NpdGVfaWQYASABKAlSB3NpdGVfaWQSHAoJbW9kdWxlX2lkGAIgASgJUgltb2R1bGVfaWQSKAoPZ3JhbnVsYXJpdHlfbWluGAMgASgFUg9ncmFudWxhcml0eV9taW4SEwoLbWVhc3VyZW1lbnQYBCABKAkSNwoGcG9pbnRzGAUgAygLMicuZnVzaW9uLmFpLnByb3RvLnByZWRpY3Rpb24uU2VyaWVzUG9pbnQiHgocR2V0UHJlZGljdGlvbk92ZXJ2aWV3UmVxdWVzdCLWAgoWUHJlZGljdGlvbk92ZXJ2aWV3Q2FyZBIcCgltb2R1bGVfaWQYASABKAlSCW1vZHVsZV9pZBIMCgRuYW1lGAIgASgJEi4KEnByb2R1Y3Rpb25fdmVyc2lvbhgDIAEoCVIScHJvZHVjdGlvbl92ZXJzaW9uEgwKBGNyb24YBCABKAkSIgoMY3Jvbl9kaXNwbGF5GAUgASgJUgxjcm9uX2Rpc3BsYXkSJAoNbGFzdF9iYXRjaF9pZBgGIAEoCVINbGFzdF9iYXRjaF9pZBIgCgtsYXN0X3N0YXR1cxgHIAEoCVILbGFzdF9zdGF0dXMSIgoMbGFzdF9zaXRlX29rGAggASgFUgxsYXN0X3NpdGVfb2sSKAoPbGFzdF9zaXRlX3RvdGFsGAkgASgFUg9sYXN0X3NpdGVfdG90YWwSGAoHbGFzdF9hdBgKIAEoCVIHbGFzdF9hdCJiCh1HZXRQcmVkaWN0aW9uT3ZlcnZpZXdSZXNwb25zZRJBCgVjYXJkcxgBIAMoCzIyLmZ1c2lvbi5haS5wcm90by5wcmVkaWN0aW9uLlByZWRpY3Rpb25PdmVydmlld0NhcmQiUgodR2V0UHJlZGljdGlvbkJhdGNoTG9nc1JlcXVlc3QSIwoIYmF0Y2hfaWQYASABKAlCB7pIBHICEAFSCGJhdGNoX2lkEgwKBHRhaWwYAiABKAUiTAoRUHJlZGljdGlvbkxvZ0xpbmUSCwoDc2VxGAEgASgDEg0KBWxldmVsGAIgASgJEg8KB21lc3NhZ2UYAyABKAkSCgoCYXQYBCABKAkiugEKHkdldFByZWRpY3Rpb25CYXRjaExvZ3NSZXNwb25zZRIaCghiYXRjaF9pZBgBIAEoCVIIYmF0Y2hfaWQSFgoGam9iX2lkGAIgASgJUgZqb2JfaWQSFgoGcnVuX2lkGAMgASgJUgZydW5faWQSDgoGc3RhdHVzGAQgASgJEjwKBWxpbmVzGAUgAygLMi0uZnVzaW9uLmFpLnByb3RvLnByZWRpY3Rpb24uUHJlZGljdGlvbkxvZ0xpbmUi/AEKHEdldFByZWRpY3Rpb25BY2N1cmFjeVJlcXVlc3QSIQoHc2l0ZV9pZBgBIAEoCUIHukgEcgIQAVIHc2l0ZV9pZBIcCgltb2R1bGVfaWQYAiABKAlSCW1vZHVsZV9pZBIxCgRmcm9tGAMgASgJQiO6SCByHjIcXlswLTldezR9LVswLTldezJ9LVswLTldezJ9JBIvCgJ0bxgEIAEoCUIjukggch4yHF5bMC05XXs0fS1bMC05XXsyfS1bMC05XXsyfSQSNwoPZ3JhbnVsYXJpdHlfbWluGAUgASgFQg26SAoaCDAAMAUwDzA8Ug9ncmFudWxhcml0eV9taW4inAEKC0FjY3VyYWN5RGF5EgwKBGRhdGUYASABKAkSDAoEbWFwZRgCIAEoARIJCgFuGAMgASgFEh4KCmZvcmVjYXN0X24YBCABKAVSCmZvcmVjYXN0X24SGgoIYWN0dWFsX24YBSABKAVSCGFjdHVhbF9uEgwKBHJtc2UYBiABKAESHAoJcGFzc19yYXRlGAcgASgBUglwYXNzX3JhdGUi5wEKHUdldFByZWRpY3Rpb25BY2N1cmFjeVJlc3BvbnNlEhgKB3NpdGVfaWQYASABKAlSB3NpdGVfaWQSHAoJbW9kdWxlX2lkGAIgASgJUgltb2R1bGVfaWQSKAoPZ3JhbnVsYXJpdHlfbWluGAMgASgFUg9ncmFudWxhcml0eV9taW4SEwoLbWVhc3VyZW1lbnQYBCABKAkSDAoEZnJvbRgFIAEoCRIKCgJ0bxgGIAEoCRI1CgRkYXlzGAcgAygLMicuZnVzaW9uLmFpLnByb3RvLnByZWRpY3Rpb24uQWNjdXJhY3lEYXkiHgocR2V0UHJlZGljdGlvblNjaGVkdWxlUmVxdWVzdCLbAQodR2V0UHJlZGljdGlvblNjaGVkdWxlUmVzcG9uc2USIgoMcHJlZGljdF9jcm9uGAEgASgJUgxwcmVkaWN0X2Nyb24SKAoPcHJlZGljdF9kaXNwbGF5GAIgASgJUg9wcmVkaWN0X2Rpc3BsYXkSJAoNbWlkbmlnaHRfY3JvbhgDIAEoCVINbWlkbmlnaHRfY3JvbhIqChBtaWRuaWdodF9kaXNwbGF5GAQgASgJUhBtaWRuaWdodF9kaXNwbGF5EhoKCHBlcl9zaXRlGAUgASgIUghwZXJfc2l0ZULrAQoeY29tLmZ1c2lvbi5haS5wcm90by5wcmVkaWN0aW9uQhZQcmVkaWN0aW9uTWVzc2FnZVByb3RvUAFaJWZ1c2lvbi5haS5wcm90by5wcmVkaWN0aW9uO3ByZWRpY3Rpb26iAgRGQVBQqgIaRnVzaW9uLkFpLlByb3RvLlByZWRpY3Rpb27KAhpGdXNpb25cQWlcUHJvdG9cUHJlZGljdGlvbuICJkZ1c2lvblxBaVxQcm90b1xQcmVkaWN0aW9uXEdQQk1ldGFkYXRh6gIdRnVzaW9uOjpBaTo6UHJvdG86OlByZWRpY3Rpb25iBnByb3RvMw", [file_buf_validate_validate]);
+  fileDesc("CiNwcmVkaWN0aW9uL3ByZWRpY3Rpb25fbWVzc2FnZS5wcm90bxIaZnVzaW9uLmFpLnByb3RvLnByZWRpY3Rpb24iiAMKF0NyZWF0ZVByZWRpY3Rpb25SZXF1ZXN0EicKCW1vZHVsZV9pZBgBIAEoCUIJukgGcgQQARhAUgltb2R1bGVfaWQSQQoJZXZhbF9kYXRlGAIgASgJQiO6SCByHjIcXlswLTldezR9LVswLTldezJ9LVswLTldezJ9JFIJZXZhbF9kYXRlEjUKEHJlZ2lzdHJhdGlvbl9pZHMYAyADKAlCCbpIBpIBAxCIJ1IQcmVnaXN0cmF0aW9uX2lkcxIsCgRraW5kGAQgASgJQh66SBtyGVIAUgdwcmVkaWN0UgxwcmVkaWN0X3JvbGwSQAoPZ3JhbnVsYXJpdHlfbWluGAUgAygFQha6SBOSARAQBBgBIgoaCDAFMA8wHjA8Ug9ncmFudWxhcml0eV9taW4SMAoNaG9yaXpvbl9ob3VycxgGIAEoBUIKukgHGgUYqAEoAFINaG9yaXpvbl9ob3VycxIoCg9pZGVtcG90ZW5jeV9rZXkYByABKAlSD2lkZW1wb3RlbmN5X2tleSJkChhDcmVhdGVQcmVkaWN0aW9uUmVzcG9uc2USGgoIY2hhaW5faWQYASABKAlSCGNoYWluX2lkEhwKCWJhdGNoX2lkcxgCIAMoCVIJYmF0Y2hfaWRzEg4KBnJldXNlZBgDIAEoCCK+AQocTGlzdFByZWRpY3Rpb25CYXRjaGVzUmVxdWVzdBIcCgltb2R1bGVfaWQYASABKAlSCW1vZHVsZV9pZBJECglldmFsX2RhdGUYAiABKAlCJrpII3IhMh9eJHxeWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0kUglldmFsX2RhdGUSDgoGc3RhdHVzGAMgASgJEgwKBHBhZ2UYBCABKAUSHAoJcGFnZV9zaXplGAUgASgFUglwYWdlX3NpemUipwMKElByZWRpY3Rpb25CYXRjaFJvdxIaCghiYXRjaF9pZBgBIAEoCVIIYmF0Y2hfaWQSGgoIY2hhaW5faWQYAiABKAlSCGNoYWluX2lkEhwKCW1vZHVsZV9pZBgDIAEoCVIJbW9kdWxlX2lkEiQKDW1vZGVsX3ZlcnNpb24YBCABKAlSDW1vZGVsX3ZlcnNpb24SHgoKZGF0YXNldF9pZBgFIAEoCVIKZGF0YXNldF9pZBIcCglldmFsX2RhdGUYBiABKAlSCWV2YWxfZGF0ZRIoCg9ncmFudWxhcml0eV9taW4YByABKAVSD2dyYW51bGFyaXR5X21pbhINCgVzY29wZRgIIAEoCRIOCgZzdGF0dXMYCSABKAkSHgoKc2l0ZV90b3RhbBgKIAEoBVIKc2l0ZV90b3RhbBIYCgdzaXRlX29rGAsgASgFUgdzaXRlX29rEiIKDHNpdGVfbWlzc2luZxgMIAEoBVIMc2l0ZV9taXNzaW5nEhAKCHByb2dyZXNzGA0gASgFEh4KCmNyZWF0ZWRfYXQYDiABKAlSCmNyZWF0ZWRfYXQimAEKHUxpc3RQcmVkaWN0aW9uQmF0Y2hlc1Jlc3BvbnNlEjwKBHJvd3MYASADKAsyLi5mdXNpb24uYWkucHJvdG8ucHJlZGljdGlvbi5QcmVkaWN0aW9uQmF0Y2hSb3cSDQoFdG90YWwYAiABKAUSDAoEcGFnZRgDIAEoBRIcCglwYWdlX3NpemUYBCABKAVSCXBhZ2Vfc2l6ZSJAChlHZXRQcmVkaWN0aW9uQmF0Y2hSZXF1ZXN0EiMKCGJhdGNoX2lkGAEgASgJQge6SARyAhABUghiYXRjaF9pZCJyCgtNaXNzaW5nU2l0ZRIoCg9yZWdpc3RyYXRpb25faWQYASABKAlSD3JlZ2lzdHJhdGlvbl9pZBIYCgdzaXRlX2lkGAIgASgJUgdzaXRlX2lkEg4KBnJlYXNvbhgDIAEoCRIPCgdtZXNzYWdlGAQgASgJItgFChpHZXRQcmVkaWN0aW9uQmF0Y2hSZXNwb25zZRIaCghiYXRjaF9pZBgBIAEoCVIIYmF0Y2hfaWQSGgoIY2hhaW5faWQYAiABKAlSCGNoYWluX2lkEhwKCW1vZHVsZV9pZBgDIAEoCVIJbW9kdWxlX2lkEgwKBGtpbmQYBCABKAkSHAoJZXZhbF9kYXRlGAUgASgJUglldmFsX2RhdGUSJAoNaG9yaXpvbl9ob3VycxgGIAEoBVINaG9yaXpvbl9ob3VycxIoCg9ncmFudWxhcml0eV9taW4YByABKAVSD2dyYW51bGFyaXR5X21pbhITCgttZWFzdXJlbWVudBgIIAEoCRINCgVzY29wZRgJIAEoCRIOCgZzdGF0dXMYCiABKAkSJAoNbW9kZWxfdmVyc2lvbhgLIAEoCVINbW9kZWxfdmVyc2lvbhIeCgpkYXRhc2V0X2lkGAwgASgJUgpkYXRhc2V0X2lkEh4KCnJlc3VsdF91cmkYDSABKAlSCnJlc3VsdF91cmkSFgoGam9iX2lkGA4gASgJUgZqb2JfaWQSFgoGcnVuX2lkGA8gASgJUgZydW5faWQSHgoKc2l0ZV90b3RhbBgQIAEoBVIKc2l0ZV90b3RhbBIYCgdzaXRlX29rGBEgASgFUgdzaXRlX29rEhAKCHByb2dyZXNzGBIgASgFEioKEHJlZ2lzdHJhdGlvbl9pZHMYEyADKAlSEHJlZ2lzdHJhdGlvbl9pZHMSOAoHbWlzc2luZxgUIAMoCzInLmZ1c2lvbi5haS5wcm90by5wcmVkaWN0aW9uLk1pc3NpbmdTaXRlEiQKDWVycm9yX21lc3NhZ2UYFSABKAlSDWVycm9yX21lc3NhZ2USJgoOcmVwcm9kdWNlX2hpbnQYFiABKAlSDnJlcHJvZHVjZV9oaW50Eh4KCmNyZWF0ZWRfYXQYFyABKAlSCmNyZWF0ZWRfYXQigwIKGkdldFByZWRpY3Rpb25TZXJpZXNSZXF1ZXN0EiEKB3NpdGVfaWQYASABKAlCB7pIBHICEAFSB3NpdGVfaWQSHAoJbW9kdWxlX2lkGAIgASgJUgltb2R1bGVfaWQSMQoEZnJvbRgDIAEoCUIjukggch4yHF5bMC05XXs0fS1bMC05XXsyfS1bMC05XXsyfSQSLwoCdG8YBCABKAlCI7pIIHIeMhxeWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0kEkAKD2dyYW51bGFyaXR5X21pbhgFIAMoBUIWukgTkgEQEAQYASIKGggwBTAPMB4wPFIPZ3JhbnVsYXJpdHlfbWluIk0KC1Nlcmllc1BvaW50EhQKBXRzX21zGAEgASgDUgV0c19tcxIaCghwb3dlcl9rdxgCIAEoAVIIcG93ZXJfa3cSDAoEa2luZBgDIAEoCSKKAQoQUHJlZGljdGlvblNlcmllcxIoCg9ncmFudWxhcml0eV9taW4YASABKAVSD2dyYW51bGFyaXR5X21pbhITCgttZWFzdXJlbWVudBgCIAEoCRI3CgZwb2ludHMYAyADKAsyJy5mdXNpb24uYWkucHJvdG8ucHJlZGljdGlvbi5TZXJpZXNQb2ludCKTAQobR2V0UHJlZGljdGlvblNlcmllc1Jlc3BvbnNlEhgKB3NpdGVfaWQYASABKAlSB3NpdGVfaWQSHAoJbW9kdWxlX2lkGAIgASgJUgltb2R1bGVfaWQSPAoGc2VyaWVzGAMgAygLMiwuZnVzaW9uLmFpLnByb3RvLnByZWRpY3Rpb24uUHJlZGljdGlvblNlcmllcyIeChxHZXRQcmVkaWN0aW9uT3ZlcnZpZXdSZXF1ZXN0ItYCChZQcmVkaWN0aW9uT3ZlcnZpZXdDYXJkEhwKCW1vZHVsZV9pZBgBIAEoCVIJbW9kdWxlX2lkEgwKBG5hbWUYAiABKAkSLgoScHJvZHVjdGlvbl92ZXJzaW9uGAMgASgJUhJwcm9kdWN0aW9uX3ZlcnNpb24SDAoEY3JvbhgEIAEoCRIiCgxjcm9uX2Rpc3BsYXkYBSABKAlSDGNyb25fZGlzcGxheRIkCg1sYXN0X2JhdGNoX2lkGAYgASgJUg1sYXN0X2JhdGNoX2lkEiAKC2xhc3Rfc3RhdHVzGAcgASgJUgtsYXN0X3N0YXR1cxIiCgxsYXN0X3NpdGVfb2sYCCABKAVSDGxhc3Rfc2l0ZV9vaxIoCg9sYXN0X3NpdGVfdG90YWwYCSABKAVSD2xhc3Rfc2l0ZV90b3RhbBIYCgdsYXN0X2F0GAogASgJUgdsYXN0X2F0ImIKHUdldFByZWRpY3Rpb25PdmVydmlld1Jlc3BvbnNlEkEKBWNhcmRzGAEgAygLMjIuZnVzaW9uLmFpLnByb3RvLnByZWRpY3Rpb24uUHJlZGljdGlvbk92ZXJ2aWV3Q2FyZCJSCh1HZXRQcmVkaWN0aW9uQmF0Y2hMb2dzUmVxdWVzdBIjCghiYXRjaF9pZBgBIAEoCUIHukgEcgIQAVIIYmF0Y2hfaWQSDAoEdGFpbBgCIAEoBSJMChFQcmVkaWN0aW9uTG9nTGluZRILCgNzZXEYASABKAMSDQoFbGV2ZWwYAiABKAkSDwoHbWVzc2FnZRgDIAEoCRIKCgJhdBgEIAEoCSK6AQoeR2V0UHJlZGljdGlvbkJhdGNoTG9nc1Jlc3BvbnNlEhoKCGJhdGNoX2lkGAEgASgJUghiYXRjaF9pZBIWCgZqb2JfaWQYAiABKAlSBmpvYl9pZBIWCgZydW5faWQYAyABKAlSBnJ1bl9pZBIOCgZzdGF0dXMYBCABKAkSPAoFbGluZXMYBSADKAsyLS5mdXNpb24uYWkucHJvdG8ucHJlZGljdGlvbi5QcmVkaWN0aW9uTG9nTGluZSKFAgocR2V0UHJlZGljdGlvbkFjY3VyYWN5UmVxdWVzdBIhCgdzaXRlX2lkGAEgASgJQge6SARyAhABUgdzaXRlX2lkEhwKCW1vZHVsZV9pZBgCIAEoCVIJbW9kdWxlX2lkEjEKBGZyb20YAyABKAlCI7pIIHIeMhxeWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0kEi8KAnRvGAQgASgJQiO6SCByHjIcXlswLTldezR9LVswLTldezJ9LVswLTldezJ9JBJACg9ncmFudWxhcml0eV9taW4YBSADKAVCFrpIE5IBEBAEGAEiChoIMAUwDzAeMDxSD2dyYW51bGFyaXR5X21pbiKcAQoLQWNjdXJhY3lEYXkSDAoEZGF0ZRgBIAEoCRIMCgRtYXBlGAIgASgBEgkKAW4YAyABKAUSHgoKZm9yZWNhc3RfbhgEIAEoBVIKZm9yZWNhc3RfbhIaCghhY3R1YWxfbhgFIAEoBVIIYWN0dWFsX24SDAoEcm1zZRgGIAEoARIcCglwYXNzX3JhdGUYByABKAFSCXBhc3NfcmF0ZSKQAQoYUHJlZGljdGlvbkFjY3VyYWN5U2VyaWVzEigKD2dyYW51bGFyaXR5X21pbhgBIAEoBVIPZ3JhbnVsYXJpdHlfbWluEhMKC21lYXN1cmVtZW50GAIgASgJEjUKBGRheXMYAyADKAsyJy5mdXNpb24uYWkucHJvdG8ucHJlZGljdGlvbi5BY2N1cmFjeURheSK3AQodR2V0UHJlZGljdGlvbkFjY3VyYWN5UmVzcG9uc2USGAoHc2l0ZV9pZBgBIAEoCVIHc2l0ZV9pZBIcCgltb2R1bGVfaWQYAiABKAlSCW1vZHVsZV9pZBIMCgRmcm9tGAMgASgJEgoKAnRvGAQgASgJEkQKBnNlcmllcxgFIAMoCzI0LmZ1c2lvbi5haS5wcm90by5wcmVkaWN0aW9uLlByZWRpY3Rpb25BY2N1cmFjeVNlcmllcyIeChxHZXRQcmVkaWN0aW9uU2NoZWR1bGVSZXF1ZXN0ItsBCh1HZXRQcmVkaWN0aW9uU2NoZWR1bGVSZXNwb25zZRIiCgxwcmVkaWN0X2Nyb24YASABKAlSDHByZWRpY3RfY3JvbhIoCg9wcmVkaWN0X2Rpc3BsYXkYAiABKAlSD3ByZWRpY3RfZGlzcGxheRIkCg1taWRuaWdodF9jcm9uGAMgASgJUg1taWRuaWdodF9jcm9uEioKEG1pZG5pZ2h0X2Rpc3BsYXkYBCABKAlSEG1pZG5pZ2h0X2Rpc3BsYXkSGgoIcGVyX3NpdGUYBSABKAhSCHBlcl9zaXRlQusBCh5jb20uZnVzaW9uLmFpLnByb3RvLnByZWRpY3Rpb25CFlByZWRpY3Rpb25NZXNzYWdlUHJvdG9QAVolZnVzaW9uLmFpLnByb3RvLnByZWRpY3Rpb247cHJlZGljdGlvbqICBEZBUFCqAhpGdXNpb24uQWkuUHJvdG8uUHJlZGljdGlvbsoCGkZ1c2lvblxBaVxQcm90b1xQcmVkaWN0aW9u4gImRnVzaW9uXEFpXFByb3RvXFByZWRpY3Rpb25cR1BCTWV0YWRhdGHqAh1GdXNpb246OkFpOjpQcm90bzo6UHJlZGljdGlvbmIGcHJvdG8z", [file_buf_validate_validate]);
 
 /**
- * 发起预测。registration_ids 空=该算法全部 active；传 1～N 个=自选场站。
- * granularity_min=0 时按场站注册粒度拆批，每种粒度一次算法调用。
+ * 发起预测。registration_ids 空=开通了该算法的全部 active 场站；传 1～N 个=自选场站。
+ * granularity_min 空=按这些场站已登记的颗粒度各跑一批；传入则只跑列出的颗粒度。每项只能是 5、15、30、60。
  *
  * @generated from message fusion.ai.proto.prediction.CreatePredictionRequest
  */
@@ -53,11 +53,11 @@ export type CreatePredictionRequest = Message<"fusion.ai.proto.prediction.Create
   kind: string;
 
   /**
-   * 0=按场站粒度自动拆批；否则只跑该粒度。
+   * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
    *
-   * @generated from field: int32 granularity_min = 5 [json_name = "granularity_min"];
+   * @generated from field: repeated int32 granularity_min = 5 [json_name = "granularity_min"];
    */
-  granularityMin: number;
+  granularityMin: number[];
 
   /**
    * @generated from field: int32 horizon_hours = 6 [json_name = "horizon_hours"];
@@ -182,6 +182,8 @@ export type PredictionBatchRow = Message<"fusion.ai.proto.prediction.PredictionB
   evalDate: string;
 
   /**
+   * 这一批的颗粒度，只能是 5、15、30、60。一批只跑一个颗粒度。
+   *
    * @generated from field: int32 granularity_min = 7 [json_name = "granularity_min"];
    */
   granularityMin: number;
@@ -466,9 +468,11 @@ export type GetPredictionSeriesRequest = Message<"fusion.ai.proto.prediction.Get
   to: string;
 
   /**
-   * @generated from field: int32 granularity_min = 5 [json_name = "granularity_min"];
+   * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+   *
+   * @generated from field: repeated int32 granularity_min = 5 [json_name = "granularity_min"];
    */
-  granularityMin: number;
+  granularityMin: number[];
 };
 
 /**
@@ -508,6 +512,35 @@ export const SeriesPointSchema: GenMessage<SeriesPoint> = /*@__PURE__*/
   messageDesc(file_prediction_prediction_message, 9);
 
 /**
+ * @generated from message fusion.ai.proto.prediction.PredictionSeries
+ */
+export type PredictionSeries = Message<"fusion.ai.proto.prediction.PredictionSeries"> & {
+  /**
+   * 这一条曲线的颗粒度：5、15、30、60。
+   *
+   * @generated from field: int32 granularity_min = 1 [json_name = "granularity_min"];
+   */
+  granularityMin: number;
+
+  /**
+   * @generated from field: string measurement = 2;
+   */
+  measurement: string;
+
+  /**
+   * @generated from field: repeated fusion.ai.proto.prediction.SeriesPoint points = 3;
+   */
+  points: SeriesPoint[];
+};
+
+/**
+ * Describes the message fusion.ai.proto.prediction.PredictionSeries.
+ * Use `create(PredictionSeriesSchema)` to create a new message.
+ */
+export const PredictionSeriesSchema: GenMessage<PredictionSeries> = /*@__PURE__*/
+  messageDesc(file_prediction_prediction_message, 10);
+
+/**
  * @generated from message fusion.ai.proto.prediction.GetPredictionSeriesResponse
  */
 export type GetPredictionSeriesResponse = Message<"fusion.ai.proto.prediction.GetPredictionSeriesResponse"> & {
@@ -522,19 +555,11 @@ export type GetPredictionSeriesResponse = Message<"fusion.ai.proto.prediction.Ge
   moduleId: string;
 
   /**
-   * @generated from field: int32 granularity_min = 3 [json_name = "granularity_min"];
+   * 每个选中的颗粒度一条曲线。
+   *
+   * @generated from field: repeated fusion.ai.proto.prediction.PredictionSeries series = 3;
    */
-  granularityMin: number;
-
-  /**
-   * @generated from field: string measurement = 4;
-   */
-  measurement: string;
-
-  /**
-   * @generated from field: repeated fusion.ai.proto.prediction.SeriesPoint points = 5;
-   */
-  points: SeriesPoint[];
+  series: PredictionSeries[];
 };
 
 /**
@@ -542,7 +567,7 @@ export type GetPredictionSeriesResponse = Message<"fusion.ai.proto.prediction.Ge
  * Use `create(GetPredictionSeriesResponseSchema)` to create a new message.
  */
 export const GetPredictionSeriesResponseSchema: GenMessage<GetPredictionSeriesResponse> = /*@__PURE__*/
-  messageDesc(file_prediction_prediction_message, 10);
+  messageDesc(file_prediction_prediction_message, 11);
 
 /**
  * 页顶三卡汇总。
@@ -557,7 +582,7 @@ export type GetPredictionOverviewRequest = Message<"fusion.ai.proto.prediction.G
  * Use `create(GetPredictionOverviewRequestSchema)` to create a new message.
  */
 export const GetPredictionOverviewRequestSchema: GenMessage<GetPredictionOverviewRequest> = /*@__PURE__*/
-  messageDesc(file_prediction_prediction_message, 11);
+  messageDesc(file_prediction_prediction_message, 12);
 
 /**
  * @generated from message fusion.ai.proto.prediction.PredictionOverviewCard
@@ -623,7 +648,7 @@ export type PredictionOverviewCard = Message<"fusion.ai.proto.prediction.Predict
  * Use `create(PredictionOverviewCardSchema)` to create a new message.
  */
 export const PredictionOverviewCardSchema: GenMessage<PredictionOverviewCard> = /*@__PURE__*/
-  messageDesc(file_prediction_prediction_message, 12);
+  messageDesc(file_prediction_prediction_message, 13);
 
 /**
  * @generated from message fusion.ai.proto.prediction.GetPredictionOverviewResponse
@@ -640,7 +665,7 @@ export type GetPredictionOverviewResponse = Message<"fusion.ai.proto.prediction.
  * Use `create(GetPredictionOverviewResponseSchema)` to create a new message.
  */
 export const GetPredictionOverviewResponseSchema: GenMessage<GetPredictionOverviewResponse> = /*@__PURE__*/
-  messageDesc(file_prediction_prediction_message, 13);
+  messageDesc(file_prediction_prediction_message, 14);
 
 /**
  * @generated from message fusion.ai.proto.prediction.GetPredictionBatchLogsRequest
@@ -664,7 +689,7 @@ export type GetPredictionBatchLogsRequest = Message<"fusion.ai.proto.prediction.
  * Use `create(GetPredictionBatchLogsRequestSchema)` to create a new message.
  */
 export const GetPredictionBatchLogsRequestSchema: GenMessage<GetPredictionBatchLogsRequest> = /*@__PURE__*/
-  messageDesc(file_prediction_prediction_message, 14);
+  messageDesc(file_prediction_prediction_message, 15);
 
 /**
  * @generated from message fusion.ai.proto.prediction.PredictionLogLine
@@ -696,7 +721,7 @@ export type PredictionLogLine = Message<"fusion.ai.proto.prediction.PredictionLo
  * Use `create(PredictionLogLineSchema)` to create a new message.
  */
 export const PredictionLogLineSchema: GenMessage<PredictionLogLine> = /*@__PURE__*/
-  messageDesc(file_prediction_prediction_message, 15);
+  messageDesc(file_prediction_prediction_message, 16);
 
 /**
  * @generated from message fusion.ai.proto.prediction.GetPredictionBatchLogsResponse
@@ -733,7 +758,7 @@ export type GetPredictionBatchLogsResponse = Message<"fusion.ai.proto.prediction
  * Use `create(GetPredictionBatchLogsResponseSchema)` to create a new message.
  */
 export const GetPredictionBatchLogsResponseSchema: GenMessage<GetPredictionBatchLogsResponse> = /*@__PURE__*/
-  messageDesc(file_prediction_prediction_message, 16);
+  messageDesc(file_prediction_prediction_message, 17);
 
 /**
  * @generated from message fusion.ai.proto.prediction.GetPredictionAccuracyRequest
@@ -760,9 +785,11 @@ export type GetPredictionAccuracyRequest = Message<"fusion.ai.proto.prediction.G
   to: string;
 
   /**
-   * @generated from field: int32 granularity_min = 5 [json_name = "granularity_min"];
+   * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+   *
+   * @generated from field: repeated int32 granularity_min = 5 [json_name = "granularity_min"];
    */
-  granularityMin: number;
+  granularityMin: number[];
 };
 
 /**
@@ -770,7 +797,7 @@ export type GetPredictionAccuracyRequest = Message<"fusion.ai.proto.prediction.G
  * Use `create(GetPredictionAccuracyRequestSchema)` to create a new message.
  */
 export const GetPredictionAccuracyRequestSchema: GenMessage<GetPredictionAccuracyRequest> = /*@__PURE__*/
-  messageDesc(file_prediction_prediction_message, 17);
+  messageDesc(file_prediction_prediction_message, 18);
 
 /**
  * @generated from message fusion.ai.proto.prediction.AccuracyDay
@@ -823,7 +850,34 @@ export type AccuracyDay = Message<"fusion.ai.proto.prediction.AccuracyDay"> & {
  * Use `create(AccuracyDaySchema)` to create a new message.
  */
 export const AccuracyDaySchema: GenMessage<AccuracyDay> = /*@__PURE__*/
-  messageDesc(file_prediction_prediction_message, 18);
+  messageDesc(file_prediction_prediction_message, 19);
+
+/**
+ * @generated from message fusion.ai.proto.prediction.PredictionAccuracySeries
+ */
+export type PredictionAccuracySeries = Message<"fusion.ai.proto.prediction.PredictionAccuracySeries"> & {
+  /**
+   * @generated from field: int32 granularity_min = 1 [json_name = "granularity_min"];
+   */
+  granularityMin: number;
+
+  /**
+   * @generated from field: string measurement = 2;
+   */
+  measurement: string;
+
+  /**
+   * @generated from field: repeated fusion.ai.proto.prediction.AccuracyDay days = 3;
+   */
+  days: AccuracyDay[];
+};
+
+/**
+ * Describes the message fusion.ai.proto.prediction.PredictionAccuracySeries.
+ * Use `create(PredictionAccuracySeriesSchema)` to create a new message.
+ */
+export const PredictionAccuracySeriesSchema: GenMessage<PredictionAccuracySeries> = /*@__PURE__*/
+  messageDesc(file_prediction_prediction_message, 20);
 
 /**
  * @generated from message fusion.ai.proto.prediction.GetPredictionAccuracyResponse
@@ -840,29 +894,21 @@ export type GetPredictionAccuracyResponse = Message<"fusion.ai.proto.prediction.
   moduleId: string;
 
   /**
-   * @generated from field: int32 granularity_min = 3 [json_name = "granularity_min"];
-   */
-  granularityMin: number;
-
-  /**
-   * @generated from field: string measurement = 4;
-   */
-  measurement: string;
-
-  /**
-   * @generated from field: string from = 5;
+   * @generated from field: string from = 3;
    */
   from: string;
 
   /**
-   * @generated from field: string to = 6;
+   * @generated from field: string to = 4;
    */
   to: string;
 
   /**
-   * @generated from field: repeated fusion.ai.proto.prediction.AccuracyDay days = 7;
+   * 每个选中的颗粒度一组按日误差。
+   *
+   * @generated from field: repeated fusion.ai.proto.prediction.PredictionAccuracySeries series = 5;
    */
-  days: AccuracyDay[];
+  series: PredictionAccuracySeries[];
 };
 
 /**
@@ -870,7 +916,7 @@ export type GetPredictionAccuracyResponse = Message<"fusion.ai.proto.prediction.
  * Use `create(GetPredictionAccuracyResponseSchema)` to create a new message.
  */
 export const GetPredictionAccuracyResponseSchema: GenMessage<GetPredictionAccuracyResponse> = /*@__PURE__*/
-  messageDesc(file_prediction_prediction_message, 19);
+  messageDesc(file_prediction_prediction_message, 21);
 
 /**
  * 当前内置定时策略（过渡 gocron；后续 fusion-cron 全权控制，仍每站一任务）。
@@ -885,7 +931,7 @@ export type GetPredictionScheduleRequest = Message<"fusion.ai.proto.prediction.G
  * Use `create(GetPredictionScheduleRequestSchema)` to create a new message.
  */
 export const GetPredictionScheduleRequestSchema: GenMessage<GetPredictionScheduleRequest> = /*@__PURE__*/
-  messageDesc(file_prediction_prediction_message, 20);
+  messageDesc(file_prediction_prediction_message, 22);
 
 /**
  * @generated from message fusion.ai.proto.prediction.GetPredictionScheduleResponse
@@ -922,5 +968,5 @@ export type GetPredictionScheduleResponse = Message<"fusion.ai.proto.prediction.
  * Use `create(GetPredictionScheduleResponseSchema)` to create a new message.
  */
 export const GetPredictionScheduleResponseSchema: GenMessage<GetPredictionScheduleResponse> = /*@__PURE__*/
-  messageDesc(file_prediction_prediction_message, 21);
+  messageDesc(file_prediction_prediction_message, 23);
 

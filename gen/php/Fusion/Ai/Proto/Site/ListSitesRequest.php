@@ -11,6 +11,7 @@ use Google\Protobuf\RepeatedField;
 
 /**
  * 门户列表。status、ingest_mode 为空表示不限。
+ * module_id 非空时，只返回服务列表里包含该算法的场站。
  *
  * Generated from protobuf message <code>fusion.ai.proto.site.ListSitesRequest</code>
  */

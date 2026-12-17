@@ -519,21 +519,46 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED SiteRow final : public ::google::pr
 
   // accessors -------------------------------------------------------
   enum : int {
+    kModuleIdsFieldNumber = 4,
+    kGranularityFieldNumber = 9,
     kRegistrationIdFieldNumber = 1,
     kSiteIdFieldNumber = 2,
     kSiteNameFieldNumber = 3,
-    kModuleIdFieldNumber = 4,
     kTimezoneFieldNumber = 5,
     kRegionCodeFieldNumber = 6,
     kIngestModeFieldNumber = 7,
     kStatusFieldNumber = 8,
     kLastPointAtFieldNumber = 12,
-    kGranularityMinFieldNumber = 9,
-    kHistoryDaysFieldNumber = 10,
     kParamsRevisionFieldNumber = 11,
     kLatitudeFieldNumber = 13,
     kLongitudeFieldNumber = 14,
+    kHistoryDaysFieldNumber = 10,
   };
+  // repeated string module_ids = 4 [json_name = "module_ids"];
+  [[nodiscard]] int module_ids_size() const;
+  void clear_module_ids() ;
+  [[nodiscard]] const ::std::string& module_ids(int index) const;
+  ::std::string* PROTOBUF_NONNULL mutable_module_ids(int index);
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_module_ids(int index, Arg_&& value, Args_... args);
+  ::std::string* PROTOBUF_NONNULL add_module_ids();
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void add_module_ids(Arg_&& value, Args_... args);
+  [[nodiscard]] const
+      ::google::protobuf::RepeatedPtrField<::std::string>&
+      module_ids() const;
+  [[nodiscard]] ::google::protobuf::RepeatedPtrField<::std::string>*
+      PROTOBUF_NONNULL
+      mutable_module_ids();
+  // repeated int32 granularity = 9 [json_name = "granularity"];
+  [[nodiscard]] int granularity_size() const;
+  void clear_granularity() ;
+  [[nodiscard]] ::int32_t granularity(int index) const;
+  void set_granularity(int index, ::int32_t value);
+  void add_granularity(::int32_t value);
+  [[nodiscard]] const ::google::protobuf::RepeatedField<::int32_t>& granularity()
+      const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_granularity();
   // string registration_id = 1 [json_name = "registration_id"];
   void clear_registration_id() ;
   [[nodiscard]] const ::std::string& registration_id() const;
@@ -558,14 +583,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED SiteRow final : public ::google::pr
   ::std::string* PROTOBUF_NONNULL mutable_site_name();
   [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_site_name();
   void set_allocated_site_name(::std::string* PROTOBUF_NULLABLE value);
-  // string module_id = 4 [json_name = "module_id"];
-  void clear_module_id() ;
-  [[nodiscard]] const ::std::string& module_id() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_module_id(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_module_id();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_module_id();
-  void set_allocated_module_id(::std::string* PROTOBUF_NULLABLE value);
   // string timezone = 5 [json_name = "timezone"];
   void clear_timezone() ;
   [[nodiscard]] const ::std::string& timezone() const;
@@ -606,14 +623,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED SiteRow final : public ::google::pr
   ::std::string* PROTOBUF_NONNULL mutable_last_point_at();
   [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_last_point_at();
   void set_allocated_last_point_at(::std::string* PROTOBUF_NULLABLE value);
-  // int32 granularity_min = 9 [json_name = "granularity_min"];
-  void clear_granularity_min() ;
-  [[nodiscard]] ::int32_t granularity_min() const;
-  void set_granularity_min(::int32_t value);
-  // int32 history_days = 10 [json_name = "history_days"];
-  void clear_history_days() ;
-  [[nodiscard]] ::int32_t history_days() const;
-  void set_history_days(::int32_t value);
   // int64 params_revision = 11 [json_name = "params_revision"];
   void clear_params_revision() ;
   [[nodiscard]] ::int64_t params_revision() const;
@@ -626,12 +635,16 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED SiteRow final : public ::google::pr
   void clear_longitude() ;
   [[nodiscard]] double longitude() const;
   void set_longitude(double value);
+  // int32 history_days = 10 [json_name = "history_days"];
+  void clear_history_days() ;
+  [[nodiscard]] ::int32_t history_days() const;
+  void set_history_days(::int32_t value);
   // @@protoc_insertion_point(class_scope:fusion.ai.proto.site.SiteRow)
  private:
   class _Internal;
   using ParseTableT_ =
       ::google::protobuf::internal::TcParseTable<4, 14,
-                          0, 134,
+                          0, 135,
                           2>;
 
   friend class ::google::protobuf::MessageLite;
@@ -642,6 +655,14 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED SiteRow final : public ::google::pr
   using InternalArenaConstructable_ = void;
   using DestructorSkippable_ = void;
 
+  // repeated string module_ids = 4 [json_name = "module_ids"];
+  int _internal_module_ids_size() const;
+  const ::google::protobuf::RepeatedPtrField<::std::string>& _internal_module_ids() const;
+  ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL _internal_mutable_module_ids();
+  // repeated int32 granularity = 9 [json_name = "granularity"];
+  int _internal_granularity_size() const;
+  const ::google::protobuf::RepeatedField<::int32_t>& _internal_granularity() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_granularity();
   // string registration_id = 1 [json_name = "registration_id"];
   const ::std::string& _internal_registration_id() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_registration_id(const ::std::string& value);
@@ -654,10 +675,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED SiteRow final : public ::google::pr
   const ::std::string& _internal_site_name() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_site_name(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_site_name();
-  // string module_id = 4 [json_name = "module_id"];
-  const ::std::string& _internal_module_id() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_module_id(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_module_id();
   // string timezone = 5 [json_name = "timezone"];
   const ::std::string& _internal_timezone() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_timezone(const ::std::string& value);
@@ -678,12 +695,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED SiteRow final : public ::google::pr
   const ::std::string& _internal_last_point_at() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_last_point_at(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_last_point_at();
-  // int32 granularity_min = 9 [json_name = "granularity_min"];
-  ::int32_t _internal_granularity_min() const;
-  void _internal_set_granularity_min(::int32_t value);
-  // int32 history_days = 10 [json_name = "history_days"];
-  ::int32_t _internal_history_days() const;
-  void _internal_set_history_days(::int32_t value);
   // int64 params_revision = 11 [json_name = "params_revision"];
   ::int64_t _internal_params_revision() const;
   void _internal_set_params_revision(::int64_t value);
@@ -693,6 +704,9 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED SiteRow final : public ::google::pr
   // double longitude = 14 [json_name = "longitude"];
   double _internal_longitude() const;
   void _internal_set_longitude(double value);
+  // int32 history_days = 10 [json_name = "history_days"];
+  ::int32_t _internal_history_days() const;
+  void _internal_set_history_days(::int32_t value);
 
   struct Impl_ {
     inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
@@ -706,20 +720,21 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED SiteRow final : public ::google::pr
         const SiteRow& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedPtrField<::std::string> module_ids_;
+    ::google::protobuf::RepeatedField<::int32_t> granularity_;
     ::google::protobuf::internal::ArenaStringPtr registration_id_;
     ::google::protobuf::internal::ArenaStringPtr site_id_;
     ::google::protobuf::internal::ArenaStringPtr site_name_;
-    ::google::protobuf::internal::ArenaStringPtr module_id_;
     ::google::protobuf::internal::ArenaStringPtr timezone_;
     ::google::protobuf::internal::ArenaStringPtr region_code_;
     ::google::protobuf::internal::ArenaStringPtr ingest_mode_;
     ::google::protobuf::internal::ArenaStringPtr status_;
     ::google::protobuf::internal::ArenaStringPtr last_point_at_;
-    ::int32_t granularity_min_;
-    ::int32_t history_days_;
     ::int64_t params_revision_;
     double latitude_;
     double longitude_;
+    ::int32_t history_days_;
+    ::google::protobuf::internal::CachedSize _granularity_cached_byte_size_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -1865,6 +1880,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED UpdateSiteRequest final : public ::
   // accessors -------------------------------------------------------
   enum : int {
     kGranularityFieldNumber = 9,
+    kServiceTypeFieldNumber = 18,
     kRegistrationIdFieldNumber = 1,
     kSiteNameFieldNumber = 2,
     kTimezoneFieldNumber = 3,
@@ -1889,6 +1905,22 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED UpdateSiteRequest final : public ::
   [[nodiscard]] const ::google::protobuf::RepeatedField<::int32_t>& granularity()
       const;
   ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_granularity();
+  // repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = {
+  [[nodiscard]] int service_type_size() const;
+  void clear_service_type() ;
+  [[nodiscard]] const ::std::string& service_type(int index) const;
+  ::std::string* PROTOBUF_NONNULL mutable_service_type(int index);
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_service_type(int index, Arg_&& value, Args_... args);
+  ::std::string* PROTOBUF_NONNULL add_service_type();
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void add_service_type(Arg_&& value, Args_... args);
+  [[nodiscard]] const
+      ::google::protobuf::RepeatedPtrField<::std::string>&
+      service_type() const;
+  [[nodiscard]] ::google::protobuf::RepeatedPtrField<::std::string>*
+      PROTOBUF_NONNULL
+      mutable_service_type();
   // string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {
   void clear_registration_id() ;
   [[nodiscard]] const ::std::string& registration_id() const;
@@ -1982,8 +2014,8 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED UpdateSiteRequest final : public ::
  private:
   class _Internal;
   using ParseTableT_ =
-      ::google::protobuf::internal::TcParseTable<4, 15,
-                          1, 98,
+      ::google::protobuf::internal::TcParseTable<5, 16,
+                          1, 118,
                           2>;
 
   friend class ::google::protobuf::MessageLite;
@@ -1998,6 +2030,10 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED UpdateSiteRequest final : public ::
   int _internal_granularity_size() const;
   const ::google::protobuf::RepeatedField<::int32_t>& _internal_granularity() const;
   ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_granularity();
+  // repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = {
+  int _internal_service_type_size() const;
+  const ::google::protobuf::RepeatedPtrField<::std::string>& _internal_service_type() const;
+  ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL _internal_mutable_service_type();
   // string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {
   const ::std::string& _internal_registration_id() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_registration_id(const ::std::string& value);
@@ -2058,6 +2094,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED UpdateSiteRequest final : public ::
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::RepeatedField<::int32_t> granularity_;
+    ::google::protobuf::RepeatedPtrField<::std::string> service_type_;
     ::google::protobuf::internal::ArenaStringPtr registration_id_;
     ::google::protobuf::internal::ArenaStringPtr site_name_;
     ::google::protobuf::internal::ArenaStringPtr timezone_;
@@ -2458,21 +2495,29 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetSiteResponse final : public ::go
 
   // accessors -------------------------------------------------------
   enum : int {
-    kSchemaFieldNumber = 2,
+    kSchemasFieldNumber = 2,
     kCreatedAtFieldNumber = 5,
     kUpdatedAtFieldNumber = 6,
     kSiteFieldNumber = 1,
     kPullConfigFieldNumber = 4,
     kParamsFieldNumber = 3,
   };
-  // string schema = 2 [json_name = "schema"];
-  void clear_schema() ;
-  [[nodiscard]] const ::std::string& schema() const;
+  // repeated string schemas = 2 [json_name = "schemas"];
+  [[nodiscard]] int schemas_size() const;
+  void clear_schemas() ;
+  [[nodiscard]] const ::std::string& schemas(int index) const;
+  ::std::string* PROTOBUF_NONNULL mutable_schemas(int index);
   template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_schema(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_schema();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_schema();
-  void set_allocated_schema(::std::string* PROTOBUF_NULLABLE value);
+  void set_schemas(int index, Arg_&& value, Args_... args);
+  ::std::string* PROTOBUF_NONNULL add_schemas();
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void add_schemas(Arg_&& value, Args_... args);
+  [[nodiscard]] const
+      ::google::protobuf::RepeatedPtrField<::std::string>&
+      schemas() const;
+  [[nodiscard]] ::google::protobuf::RepeatedPtrField<::std::string>*
+      PROTOBUF_NONNULL
+      mutable_schemas();
   // string created_at = 5 [json_name = "created_at"];
   void clear_created_at() ;
   [[nodiscard]] const ::std::string& created_at() const;
@@ -2517,7 +2562,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetSiteResponse final : public ::go
   class _Internal;
   using ParseTableT_ =
       ::google::protobuf::internal::TcParseTable<3, 6,
-                          3, 77,
+                          3, 78,
                           2>;
 
   friend class ::google::protobuf::MessageLite;
@@ -2528,10 +2573,10 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetSiteResponse final : public ::go
   using InternalArenaConstructable_ = void;
   using DestructorSkippable_ = void;
 
-  // string schema = 2 [json_name = "schema"];
-  const ::std::string& _internal_schema() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_schema(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_schema();
+  // repeated string schemas = 2 [json_name = "schemas"];
+  int _internal_schemas_size() const;
+  const ::google::protobuf::RepeatedPtrField<::std::string>& _internal_schemas() const;
+  ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL _internal_mutable_schemas();
   // string created_at = 5 [json_name = "created_at"];
   const ::std::string& _internal_created_at() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_created_at(const ::std::string& value);
@@ -2563,7 +2608,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetSiteResponse final : public ::go
         const GetSiteResponse& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::internal::ArenaStringPtr schema_;
+    ::google::protobuf::RepeatedPtrField<::std::string> schemas_;
     ::google::protobuf::internal::ArenaStringPtr created_at_;
     ::google::protobuf::internal::ArenaStringPtr updated_at_;
     ::fusion::ai::proto::site::SiteRow* PROTOBUF_NULLABLE site_;
@@ -2725,8 +2770,8 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CreateSiteRequest final : public ::
 
   // accessors -------------------------------------------------------
   enum : int {
-    kGranularityFieldNumber = 10,
     kServiceTypeFieldNumber = 1,
+    kGranularityFieldNumber = 10,
     kSiteIdFieldNumber = 2,
     kSiteNameFieldNumber = 3,
     kTimezoneFieldNumber = 4,
@@ -2741,6 +2786,22 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CreateSiteRequest final : public ::
     kHisdaysFieldNumber = 14,
     kTransformerKvaFieldNumber = 19,
   };
+  // repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {
+  [[nodiscard]] int service_type_size() const;
+  void clear_service_type() ;
+  [[nodiscard]] const ::std::string& service_type(int index) const;
+  ::std::string* PROTOBUF_NONNULL mutable_service_type(int index);
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_service_type(int index, Arg_&& value, Args_... args);
+  ::std::string* PROTOBUF_NONNULL add_service_type();
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void add_service_type(Arg_&& value, Args_... args);
+  [[nodiscard]] const
+      ::google::protobuf::RepeatedPtrField<::std::string>&
+      service_type() const;
+  [[nodiscard]] ::google::protobuf::RepeatedPtrField<::std::string>*
+      PROTOBUF_NONNULL
+      mutable_service_type();
   // repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = {
   [[nodiscard]] int granularity_size() const;
   void clear_granularity() ;
@@ -2750,14 +2811,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CreateSiteRequest final : public ::
   [[nodiscard]] const ::google::protobuf::RepeatedField<::int32_t>& granularity()
       const;
   ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_granularity();
-  // string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {
-  void clear_service_type() ;
-  [[nodiscard]] const ::std::string& service_type() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_service_type(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_service_type();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_service_type();
-  void set_allocated_service_type(::std::string* PROTOBUF_NULLABLE value);
   // string site_id = 2 [json_name = "site_id", (.buf.validate.field) = {
   void clear_site_id() ;
   [[nodiscard]] const ::std::string& site_id() const;
@@ -2853,14 +2906,14 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CreateSiteRequest final : public ::
   using InternalArenaConstructable_ = void;
   using DestructorSkippable_ = void;
 
+  // repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {
+  int _internal_service_type_size() const;
+  const ::google::protobuf::RepeatedPtrField<::std::string>& _internal_service_type() const;
+  ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL _internal_mutable_service_type();
   // repeated int32 granularity = 10 [json_name = "granularity", (.buf.validate.field) = {
   int _internal_granularity_size() const;
   const ::google::protobuf::RepeatedField<::int32_t>& _internal_granularity() const;
   ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_granularity();
-  // string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {
-  const ::std::string& _internal_service_type() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_service_type(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_service_type();
   // string site_id = 2 [json_name = "site_id", (.buf.validate.field) = {
   const ::std::string& _internal_site_id() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_site_id(const ::std::string& value);
@@ -2917,8 +2970,8 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CreateSiteRequest final : public ::
         const CreateSiteRequest& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedPtrField<::std::string> service_type_;
     ::google::protobuf::RepeatedField<::int32_t> granularity_;
-    ::google::protobuf::internal::ArenaStringPtr service_type_;
     ::google::protobuf::internal::ArenaStringPtr site_id_;
     ::google::protobuf::internal::ArenaStringPtr site_name_;
     ::google::protobuf::internal::ArenaStringPtr timezone_;
@@ -3179,68 +3232,76 @@ inline void PullConfig::_internal_set_delay_min(::int32_t value) {
 
 // CreateSiteRequest
 
-// string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {
+// repeated string service_type = 1 [json_name = "service_type", (.buf.validate.field) = {
+inline int CreateSiteRequest::_internal_service_type_size() const {
+  return static_cast<int>(_internal_service_type().size());
+}
+inline int CreateSiteRequest::service_type_size() const {
+  return _internal_service_type_size();
+}
 inline void CreateSiteRequest::clear_service_type() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.service_type_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  _impl_.service_type_.Clear();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
 }
-inline const ::std::string& CreateSiteRequest::service_type() const
+inline ::std::string* PROTOBUF_NONNULL CreateSiteRequest::add_service_type()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:fusion.ai.proto.site.CreateSiteRequest.service_type)
-  return _internal_service_type();
-}
-template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void CreateSiteRequest::set_service_type(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  _impl_.service_type_.Set(static_cast<Arg_&&>(arg), args..., *this);
-  // @@protoc_insertion_point(field_set:fusion.ai.proto.site.CreateSiteRequest.service_type)
-}
-inline ::std::string* PROTOBUF_NONNULL CreateSiteRequest::mutable_service_type()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  ::std::string* _s = _internal_mutable_service_type();
-  // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.CreateSiteRequest.service_type)
+  ::std::string* _s =
+      _internal_mutable_service_type()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add_mutable:fusion.ai.proto.site.CreateSiteRequest.service_type)
   return _s;
 }
-inline const ::std::string& CreateSiteRequest::_internal_service_type() const {
+inline const ::std::string& CreateSiteRequest::service_type(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.ai.proto.site.CreateSiteRequest.service_type)
+  return _internal_service_type().Get(index);
+}
+inline ::std::string* PROTOBUF_NONNULL CreateSiteRequest::mutable_service_type(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.CreateSiteRequest.service_type)
+  return _internal_mutable_service_type()->Mutable(index);
+}
+template <typename Arg_, typename... Args_>
+inline void CreateSiteRequest::set_service_type(int index, Arg_&& value, Args_... args) {
+  ::google::protobuf::internal::AssignToString(
+      *_internal_mutable_service_type()->Mutable(index),
+      ::std::forward<Arg_>(value), args... );
+  // @@protoc_insertion_point(field_set:fusion.ai.proto.site.CreateSiteRequest.service_type)
+}
+template <typename Arg_, typename... Args_>
+inline void CreateSiteRequest::add_service_type(Arg_&& value, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::google::protobuf::internal::AddToRepeatedPtrField(
+      ::google::protobuf::MessageLite::internal_visibility(), GetArena(),
+      *_internal_mutable_service_type(), ::std::forward<Arg_>(value),
+      args... );
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:fusion.ai.proto.site.CreateSiteRequest.service_type)
+}
+inline const ::google::protobuf::RepeatedPtrField<::std::string>& CreateSiteRequest::service_type()
+    const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:fusion.ai.proto.site.CreateSiteRequest.service_type)
+  return _internal_service_type();
+}
+inline ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL
+CreateSiteRequest::mutable_service_type() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.site.CreateSiteRequest.service_type)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_service_type();
+}
+inline const ::google::protobuf::RepeatedPtrField<::std::string>&
+CreateSiteRequest::_internal_service_type() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.service_type_.Get();
+  return _impl_.service_type_;
 }
-inline void CreateSiteRequest::_internal_set_service_type(const ::std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.service_type_.Set(value, *this);
-}
-inline ::std::string* PROTOBUF_NONNULL CreateSiteRequest::_internal_mutable_service_type() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.service_type_.Mutable( *this);
-}
-inline ::std::string* PROTOBUF_NULLABLE CreateSiteRequest::release_service_type() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:fusion.ai.proto.site.CreateSiteRequest.service_type)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
-    return nullptr;
-  }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  auto* released = _impl_.service_type_.Release();
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
-    _impl_.service_type_.Set("", *this);
-  }
-  return released;
-}
-inline void CreateSiteRequest::set_allocated_service_type(::std::string* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  }
-  _impl_.service_type_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.service_type_.IsDefault()) {
-    _impl_.service_type_.Set("", *this);
-  }
-  // @@protoc_insertion_point(field_set_allocated:fusion.ai.proto.site.CreateSiteRequest.service_type)
+inline ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL
+CreateSiteRequest::_internal_mutable_service_type() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.service_type_;
 }
 
 // string site_id = 2 [json_name = "site_id", (.buf.validate.field) = {
@@ -3577,7 +3638,7 @@ inline int CreateSiteRequest::granularity_size() const {
 inline void CreateSiteRequest::clear_granularity() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.granularity_.Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
 }
 inline ::int32_t CreateSiteRequest::granularity(int index) const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.site.CreateSiteRequest.granularity)
@@ -3592,7 +3653,7 @@ inline void CreateSiteRequest::add_granularity(::int32_t value) {
   _internal_mutable_granularity()
       ->InternalAddWithArena<const ::google::protobuf::MessageLite*>(
           internal_visibility(), this, value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   // @@protoc_insertion_point(field_add:fusion.ai.proto.site.CreateSiteRequest.granularity)
 }
 inline const ::google::protobuf::RepeatedField<::int32_t>& CreateSiteRequest::granularity() const
@@ -3602,7 +3663,7 @@ inline const ::google::protobuf::RepeatedField<::int32_t>& CreateSiteRequest::gr
 }
 inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL CreateSiteRequest::mutable_granularity()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.site.CreateSiteRequest.granularity)
   ::google::protobuf::internal::TSanWrite(&_impl_);
   return _internal_mutable_granularity();
@@ -4308,7 +4369,7 @@ inline void CreateSiteResponse::_internal_set_params_revision(::int64_t value) {
 inline void UpdateSiteRequest::clear_registration_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.registration_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
 }
 inline const ::std::string& UpdateSiteRequest::registration_id() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -4318,13 +4379,13 @@ inline const ::std::string& UpdateSiteRequest::registration_id() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void UpdateSiteRequest::set_registration_id(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   _impl_.registration_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.UpdateSiteRequest.registration_id)
 }
 inline ::std::string* PROTOBUF_NONNULL UpdateSiteRequest::mutable_registration_id()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   ::std::string* _s = _internal_mutable_registration_id();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.UpdateSiteRequest.registration_id)
   return _s;
@@ -4344,10 +4405,10 @@ inline ::std::string* PROTOBUF_NONNULL UpdateSiteRequest::_internal_mutable_regi
 inline ::std::string* PROTOBUF_NULLABLE UpdateSiteRequest::release_registration_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.site.UpdateSiteRequest.registration_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
   auto* released = _impl_.registration_id_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.registration_id_.Set("", *this);
@@ -4357,9 +4418,9 @@ inline ::std::string* PROTOBUF_NULLABLE UpdateSiteRequest::release_registration_
 inline void UpdateSiteRequest::set_allocated_registration_id(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
   }
   _impl_.registration_id_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.registration_id_.IsDefault()) {
@@ -4370,13 +4431,13 @@ inline void UpdateSiteRequest::set_allocated_registration_id(::std::string* PROT
 
 // optional string site_name = 2 [json_name = "site_name", (.buf.validate.field) = {
 inline bool UpdateSiteRequest::has_site_name() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
   return value;
 }
 inline void UpdateSiteRequest::clear_site_name() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.site_name_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
 }
 inline const ::std::string& UpdateSiteRequest::site_name() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -4386,13 +4447,13 @@ inline const ::std::string& UpdateSiteRequest::site_name() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void UpdateSiteRequest::set_site_name(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   _impl_.site_name_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.UpdateSiteRequest.site_name)
 }
 inline ::std::string* PROTOBUF_NONNULL UpdateSiteRequest::mutable_site_name()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   ::std::string* _s = _internal_mutable_site_name();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.UpdateSiteRequest.site_name)
   return _s;
@@ -4412,10 +4473,10 @@ inline ::std::string* PROTOBUF_NONNULL UpdateSiteRequest::_internal_mutable_site
 inline ::std::string* PROTOBUF_NULLABLE UpdateSiteRequest::release_site_name() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.site.UpdateSiteRequest.site_name)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000008U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
   auto* released = _impl_.site_name_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.site_name_.Set("", *this);
@@ -4425,9 +4486,9 @@ inline ::std::string* PROTOBUF_NULLABLE UpdateSiteRequest::release_site_name() {
 inline void UpdateSiteRequest::set_allocated_site_name(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
   }
   _impl_.site_name_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.site_name_.IsDefault()) {
@@ -4438,13 +4499,13 @@ inline void UpdateSiteRequest::set_allocated_site_name(::std::string* PROTOBUF_N
 
 // optional string timezone = 3 [json_name = "timezone", (.buf.validate.field) = {
 inline bool UpdateSiteRequest::has_timezone() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
   return value;
 }
 inline void UpdateSiteRequest::clear_timezone() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.timezone_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
 }
 inline const ::std::string& UpdateSiteRequest::timezone() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -4454,13 +4515,13 @@ inline const ::std::string& UpdateSiteRequest::timezone() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void UpdateSiteRequest::set_timezone(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   _impl_.timezone_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.UpdateSiteRequest.timezone)
 }
 inline ::std::string* PROTOBUF_NONNULL UpdateSiteRequest::mutable_timezone()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   ::std::string* _s = _internal_mutable_timezone();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.UpdateSiteRequest.timezone)
   return _s;
@@ -4480,10 +4541,10 @@ inline ::std::string* PROTOBUF_NONNULL UpdateSiteRequest::_internal_mutable_time
 inline ::std::string* PROTOBUF_NULLABLE UpdateSiteRequest::release_timezone() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.site.UpdateSiteRequest.timezone)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000008U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000010U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   auto* released = _impl_.timezone_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.timezone_.Set("", *this);
@@ -4493,9 +4554,9 @@ inline ::std::string* PROTOBUF_NULLABLE UpdateSiteRequest::release_timezone() {
 inline void UpdateSiteRequest::set_allocated_timezone(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   }
   _impl_.timezone_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.timezone_.IsDefault()) {
@@ -4506,13 +4567,13 @@ inline void UpdateSiteRequest::set_allocated_timezone(::std::string* PROTOBUF_NU
 
 // optional double longitude = 4 [json_name = "longitude", (.buf.validate.field) = {
 inline bool UpdateSiteRequest::has_longitude() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
   return value;
 }
 inline void UpdateSiteRequest::clear_longitude() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.longitude_ = 0.;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
 }
 inline double UpdateSiteRequest::longitude() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.site.UpdateSiteRequest.longitude)
@@ -4520,7 +4581,7 @@ inline double UpdateSiteRequest::longitude() const {
 }
 inline void UpdateSiteRequest::set_longitude(double value) {
   _internal_set_longitude(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.UpdateSiteRequest.longitude)
 }
 inline double UpdateSiteRequest::_internal_longitude() const {
@@ -4534,13 +4595,13 @@ inline void UpdateSiteRequest::_internal_set_longitude(double value) {
 
 // optional double latitude = 5 [json_name = "latitude", (.buf.validate.field) = {
 inline bool UpdateSiteRequest::has_latitude() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000100U);
   return value;
 }
 inline void UpdateSiteRequest::clear_latitude() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.latitude_ = 0.;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
 }
 inline double UpdateSiteRequest::latitude() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.site.UpdateSiteRequest.latitude)
@@ -4548,7 +4609,7 @@ inline double UpdateSiteRequest::latitude() const {
 }
 inline void UpdateSiteRequest::set_latitude(double value) {
   _internal_set_latitude(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.UpdateSiteRequest.latitude)
 }
 inline double UpdateSiteRequest::_internal_latitude() const {
@@ -4562,13 +4623,13 @@ inline void UpdateSiteRequest::_internal_set_latitude(double value) {
 
 // optional double tilt_deg = 6 [json_name = "tilt_deg", (.buf.validate.field) = {
 inline bool UpdateSiteRequest::has_tilt_deg() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000100U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
   return value;
 }
 inline void UpdateSiteRequest::clear_tilt_deg() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.tilt_deg_ = 0.;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
 }
 inline double UpdateSiteRequest::tilt_deg() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.site.UpdateSiteRequest.tilt_deg)
@@ -4576,7 +4637,7 @@ inline double UpdateSiteRequest::tilt_deg() const {
 }
 inline void UpdateSiteRequest::set_tilt_deg(double value) {
   _internal_set_tilt_deg(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.UpdateSiteRequest.tilt_deg)
 }
 inline double UpdateSiteRequest::_internal_tilt_deg() const {
@@ -4590,13 +4651,13 @@ inline void UpdateSiteRequest::_internal_set_tilt_deg(double value) {
 
 // optional double azimuth_deg = 7 [json_name = "azimuth_deg", (.buf.validate.field) = {
 inline bool UpdateSiteRequest::has_azimuth_deg() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000400U);
   return value;
 }
 inline void UpdateSiteRequest::clear_azimuth_deg() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.azimuth_deg_ = 0.;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
 }
 inline double UpdateSiteRequest::azimuth_deg() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.site.UpdateSiteRequest.azimuth_deg)
@@ -4604,7 +4665,7 @@ inline double UpdateSiteRequest::azimuth_deg() const {
 }
 inline void UpdateSiteRequest::set_azimuth_deg(double value) {
   _internal_set_azimuth_deg(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.UpdateSiteRequest.azimuth_deg)
 }
 inline double UpdateSiteRequest::_internal_azimuth_deg() const {
@@ -4618,13 +4679,13 @@ inline void UpdateSiteRequest::_internal_set_azimuth_deg(double value) {
 
 // optional double rated_p = 8 [json_name = "rated_p", (.buf.validate.field) = {
 inline bool UpdateSiteRequest::has_rated_p() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000400U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000800U);
   return value;
 }
 inline void UpdateSiteRequest::clear_rated_p() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.rated_p_ = 0.;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
 }
 inline double UpdateSiteRequest::rated_p() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.site.UpdateSiteRequest.rated_p)
@@ -4632,7 +4693,7 @@ inline double UpdateSiteRequest::rated_p() const {
 }
 inline void UpdateSiteRequest::set_rated_p(double value) {
   _internal_set_rated_p(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.UpdateSiteRequest.rated_p)
 }
 inline double UpdateSiteRequest::_internal_rated_p() const {
@@ -4697,13 +4758,13 @@ UpdateSiteRequest::_internal_mutable_granularity() {
 
 // optional int32 data_source = 10 [json_name = "data_source", (.buf.validate.field) = {
 inline bool UpdateSiteRequest::has_data_source() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000800U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00001000U);
   return value;
 }
 inline void UpdateSiteRequest::clear_data_source() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.data_source_ = 0;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
 }
 inline ::int32_t UpdateSiteRequest::data_source() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.site.UpdateSiteRequest.data_source)
@@ -4711,7 +4772,7 @@ inline ::int32_t UpdateSiteRequest::data_source() const {
 }
 inline void UpdateSiteRequest::set_data_source(::int32_t value) {
   _internal_set_data_source(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.UpdateSiteRequest.data_source)
 }
 inline ::int32_t UpdateSiteRequest::_internal_data_source() const {
@@ -4725,13 +4786,13 @@ inline void UpdateSiteRequest::_internal_set_data_source(::int32_t value) {
 
 // optional int32 hisdays = 13 [json_name = "hisdays", (.buf.validate.field) = {
 inline bool UpdateSiteRequest::has_hisdays() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00001000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00002000U);
   return value;
 }
 inline void UpdateSiteRequest::clear_hisdays() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.hisdays_ = 0;
-  ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00002000U);
 }
 inline ::int32_t UpdateSiteRequest::hisdays() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.site.UpdateSiteRequest.hisdays)
@@ -4739,7 +4800,7 @@ inline ::int32_t UpdateSiteRequest::hisdays() const {
 }
 inline void UpdateSiteRequest::set_hisdays(::int32_t value) {
   _internal_set_hisdays(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.UpdateSiteRequest.hisdays)
 }
 inline ::int32_t UpdateSiteRequest::_internal_hisdays() const {
@@ -4753,13 +4814,13 @@ inline void UpdateSiteRequest::_internal_set_hisdays(::int32_t value) {
 
 // optional string region_code = 14 [json_name = "region_code", (.buf.validate.field) = {
 inline bool UpdateSiteRequest::has_region_code() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
   return value;
 }
 inline void UpdateSiteRequest::clear_region_code() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.region_code_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
 }
 inline const ::std::string& UpdateSiteRequest::region_code() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -4769,13 +4830,13 @@ inline const ::std::string& UpdateSiteRequest::region_code() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void UpdateSiteRequest::set_region_code(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   _impl_.region_code_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.UpdateSiteRequest.region_code)
 }
 inline ::std::string* PROTOBUF_NONNULL UpdateSiteRequest::mutable_region_code()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   ::std::string* _s = _internal_mutable_region_code();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.UpdateSiteRequest.region_code)
   return _s;
@@ -4795,10 +4856,10 @@ inline ::std::string* PROTOBUF_NONNULL UpdateSiteRequest::_internal_mutable_regi
 inline ::std::string* PROTOBUF_NULLABLE UpdateSiteRequest::release_region_code() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.site.UpdateSiteRequest.region_code)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000010U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000020U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   auto* released = _impl_.region_code_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.region_code_.Set("", *this);
@@ -4808,9 +4869,9 @@ inline ::std::string* PROTOBUF_NULLABLE UpdateSiteRequest::release_region_code()
 inline void UpdateSiteRequest::set_allocated_region_code(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   }
   _impl_.region_code_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.region_code_.IsDefault()) {
@@ -4821,14 +4882,14 @@ inline void UpdateSiteRequest::set_allocated_region_code(::std::string* PROTOBUF
 
 // .fusion.ai.proto.site.PullConfig pull_config = 15 [json_name = "pull_config"];
 inline bool UpdateSiteRequest::has_pull_config() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
   PROTOBUF_ASSUME(!value || _impl_.pull_config_ != nullptr);
   return value;
 }
 inline void UpdateSiteRequest::clear_pull_config() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.pull_config_ != nullptr) _impl_.pull_config_->Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
 }
 inline const ::fusion::ai::proto::site::PullConfig& UpdateSiteRequest::_internal_pull_config() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -4847,16 +4908,16 @@ inline void UpdateSiteRequest::unsafe_arena_set_allocated_pull_config(
   }
   _impl_.pull_config_ = reinterpret_cast<::fusion::ai::proto::site::PullConfig*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:fusion.ai.proto.site.UpdateSiteRequest.pull_config)
 }
 inline ::fusion::ai::proto::site::PullConfig* PROTOBUF_NULLABLE UpdateSiteRequest::release_pull_config() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::fusion::ai::proto::site::PullConfig* released = _impl_.pull_config_;
   _impl_.pull_config_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -4876,7 +4937,7 @@ inline ::fusion::ai::proto::site::PullConfig* PROTOBUF_NULLABLE UpdateSiteReques
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.site.UpdateSiteRequest.pull_config)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::fusion::ai::proto::site::PullConfig* temp = _impl_.pull_config_;
   _impl_.pull_config_ = nullptr;
   return temp;
@@ -4891,7 +4952,7 @@ inline ::fusion::ai::proto::site::PullConfig* PROTOBUF_NONNULL UpdateSiteRequest
 }
 inline ::fusion::ai::proto::site::PullConfig* PROTOBUF_NONNULL UpdateSiteRequest::mutable_pull_config()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::fusion::ai::proto::site::PullConfig* _msg = _internal_mutable_pull_config();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.UpdateSiteRequest.pull_config)
   return _msg;
@@ -4908,9 +4969,9 @@ inline void UpdateSiteRequest::set_allocated_pull_config(::fusion::ai::proto::si
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   }
 
   _impl_.pull_config_ = reinterpret_cast<::fusion::ai::proto::site::PullConfig*>(value);
@@ -4919,13 +4980,13 @@ inline void UpdateSiteRequest::set_allocated_pull_config(::fusion::ai::proto::si
 
 // optional double transformer_kva = 16 [json_name = "transformer_kva", (.buf.validate.field) = {
 inline bool UpdateSiteRequest::has_transformer_kva() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00002000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00004000U);
   return value;
 }
 inline void UpdateSiteRequest::clear_transformer_kva() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.transformer_kva_ = 0.;
-  ClearHasBit(_impl_._has_bits_[0], 0x00002000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
 }
 inline double UpdateSiteRequest::transformer_kva() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.site.UpdateSiteRequest.transformer_kva)
@@ -4933,7 +4994,7 @@ inline double UpdateSiteRequest::transformer_kva() const {
 }
 inline void UpdateSiteRequest::set_transformer_kva(double value) {
   _internal_set_transformer_kva(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.UpdateSiteRequest.transformer_kva)
 }
 inline double UpdateSiteRequest::_internal_transformer_kva() const {
@@ -4947,13 +5008,13 @@ inline void UpdateSiteRequest::_internal_set_transformer_kva(double value) {
 
 // optional int64 expected_revision = 17 [json_name = "expected_revision", (.buf.validate.field) = {
 inline bool UpdateSiteRequest::has_expected_revision() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00004000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00008000U);
   return value;
 }
 inline void UpdateSiteRequest::clear_expected_revision() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.expected_revision_ = ::int64_t{0};
-  ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00008000U);
 }
 inline ::int64_t UpdateSiteRequest::expected_revision() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.site.UpdateSiteRequest.expected_revision)
@@ -4961,7 +5022,7 @@ inline ::int64_t UpdateSiteRequest::expected_revision() const {
 }
 inline void UpdateSiteRequest::set_expected_revision(::int64_t value) {
   _internal_set_expected_revision(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.UpdateSiteRequest.expected_revision)
 }
 inline ::int64_t UpdateSiteRequest::_internal_expected_revision() const {
@@ -4971,6 +5032,78 @@ inline ::int64_t UpdateSiteRequest::_internal_expected_revision() const {
 inline void UpdateSiteRequest::_internal_set_expected_revision(::int64_t value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.expected_revision_ = value;
+}
+
+// repeated string service_type = 18 [json_name = "service_type", (.buf.validate.field) = {
+inline int UpdateSiteRequest::_internal_service_type_size() const {
+  return static_cast<int>(_internal_service_type().size());
+}
+inline int UpdateSiteRequest::service_type_size() const {
+  return _internal_service_type_size();
+}
+inline void UpdateSiteRequest::clear_service_type() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.service_type_.Clear();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+}
+inline ::std::string* PROTOBUF_NONNULL UpdateSiteRequest::add_service_type()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::std::string* _s =
+      _internal_mutable_service_type()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_add_mutable:fusion.ai.proto.site.UpdateSiteRequest.service_type)
+  return _s;
+}
+inline const ::std::string& UpdateSiteRequest::service_type(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.ai.proto.site.UpdateSiteRequest.service_type)
+  return _internal_service_type().Get(index);
+}
+inline ::std::string* PROTOBUF_NONNULL UpdateSiteRequest::mutable_service_type(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.UpdateSiteRequest.service_type)
+  return _internal_mutable_service_type()->Mutable(index);
+}
+template <typename Arg_, typename... Args_>
+inline void UpdateSiteRequest::set_service_type(int index, Arg_&& value, Args_... args) {
+  ::google::protobuf::internal::AssignToString(
+      *_internal_mutable_service_type()->Mutable(index),
+      ::std::forward<Arg_>(value), args... );
+  // @@protoc_insertion_point(field_set:fusion.ai.proto.site.UpdateSiteRequest.service_type)
+}
+template <typename Arg_, typename... Args_>
+inline void UpdateSiteRequest::add_service_type(Arg_&& value, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::google::protobuf::internal::AddToRepeatedPtrField(
+      ::google::protobuf::MessageLite::internal_visibility(), GetArena(),
+      *_internal_mutable_service_type(), ::std::forward<Arg_>(value),
+      args... );
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_add:fusion.ai.proto.site.UpdateSiteRequest.service_type)
+}
+inline const ::google::protobuf::RepeatedPtrField<::std::string>& UpdateSiteRequest::service_type()
+    const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:fusion.ai.proto.site.UpdateSiteRequest.service_type)
+  return _internal_service_type();
+}
+inline ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL
+UpdateSiteRequest::mutable_service_type() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.site.UpdateSiteRequest.service_type)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_service_type();
+}
+inline const ::google::protobuf::RepeatedPtrField<::std::string>&
+UpdateSiteRequest::_internal_service_type() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.service_type_;
+}
+inline ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL
+UpdateSiteRequest::_internal_mutable_service_type() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.service_type_;
 }
 
 // -------------------------------------------------------------------
@@ -5637,7 +5770,7 @@ inline void ListSitesRequest::_internal_set_page_size(::int32_t value) {
 inline void SiteRow::clear_registration_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.registration_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
 }
 inline const ::std::string& SiteRow::registration_id() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -5647,13 +5780,13 @@ inline const ::std::string& SiteRow::registration_id() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void SiteRow::set_registration_id(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   _impl_.registration_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.registration_id)
 }
 inline ::std::string* PROTOBUF_NONNULL SiteRow::mutable_registration_id()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   ::std::string* _s = _internal_mutable_registration_id();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.SiteRow.registration_id)
   return _s;
@@ -5673,10 +5806,10 @@ inline ::std::string* PROTOBUF_NONNULL SiteRow::_internal_mutable_registration_i
 inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_registration_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.site.SiteRow.registration_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
   auto* released = _impl_.registration_id_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.registration_id_.Set("", *this);
@@ -5686,9 +5819,9 @@ inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_registration_id() {
 inline void SiteRow::set_allocated_registration_id(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
   }
   _impl_.registration_id_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.registration_id_.IsDefault()) {
@@ -5701,7 +5834,7 @@ inline void SiteRow::set_allocated_registration_id(::std::string* PROTOBUF_NULLA
 inline void SiteRow::clear_site_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.site_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
 }
 inline const ::std::string& SiteRow::site_id() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -5711,13 +5844,13 @@ inline const ::std::string& SiteRow::site_id() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void SiteRow::set_site_id(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   _impl_.site_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.site_id)
 }
 inline ::std::string* PROTOBUF_NONNULL SiteRow::mutable_site_id()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   ::std::string* _s = _internal_mutable_site_id();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.SiteRow.site_id)
   return _s;
@@ -5737,10 +5870,10 @@ inline ::std::string* PROTOBUF_NONNULL SiteRow::_internal_mutable_site_id() {
 inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_site_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.site.SiteRow.site_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000008U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
   auto* released = _impl_.site_id_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.site_id_.Set("", *this);
@@ -5750,9 +5883,9 @@ inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_site_id() {
 inline void SiteRow::set_allocated_site_id(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
   }
   _impl_.site_id_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.site_id_.IsDefault()) {
@@ -5765,7 +5898,7 @@ inline void SiteRow::set_allocated_site_id(::std::string* PROTOBUF_NULLABLE valu
 inline void SiteRow::clear_site_name() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.site_name_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
 }
 inline const ::std::string& SiteRow::site_name() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -5775,13 +5908,13 @@ inline const ::std::string& SiteRow::site_name() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void SiteRow::set_site_name(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   _impl_.site_name_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.site_name)
 }
 inline ::std::string* PROTOBUF_NONNULL SiteRow::mutable_site_name()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   ::std::string* _s = _internal_mutable_site_name();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.SiteRow.site_name)
   return _s;
@@ -5801,10 +5934,10 @@ inline ::std::string* PROTOBUF_NONNULL SiteRow::_internal_mutable_site_name() {
 inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_site_name() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.site.SiteRow.site_name)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000010U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   auto* released = _impl_.site_name_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.site_name_.Set("", *this);
@@ -5814,9 +5947,9 @@ inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_site_name() {
 inline void SiteRow::set_allocated_site_name(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   }
   _impl_.site_name_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.site_name_.IsDefault()) {
@@ -5825,75 +5958,83 @@ inline void SiteRow::set_allocated_site_name(::std::string* PROTOBUF_NULLABLE va
   // @@protoc_insertion_point(field_set_allocated:fusion.ai.proto.site.SiteRow.site_name)
 }
 
-// string module_id = 4 [json_name = "module_id"];
-inline void SiteRow::clear_module_id() {
+// repeated string module_ids = 4 [json_name = "module_ids"];
+inline int SiteRow::_internal_module_ids_size() const {
+  return static_cast<int>(_internal_module_ids().size());
+}
+inline int SiteRow::module_ids_size() const {
+  return _internal_module_ids_size();
+}
+inline void SiteRow::clear_module_ids() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.module_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  _impl_.module_ids_.Clear();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
 }
-inline const ::std::string& SiteRow::module_id() const
+inline ::std::string* PROTOBUF_NONNULL SiteRow::add_module_ids()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:fusion.ai.proto.site.SiteRow.module_id)
-  return _internal_module_id();
-}
-template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void SiteRow::set_module_id(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
-  _impl_.module_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
-  // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.module_id)
-}
-inline ::std::string* PROTOBUF_NONNULL SiteRow::mutable_module_id()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
-  ::std::string* _s = _internal_mutable_module_id();
-  // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.SiteRow.module_id)
+  ::std::string* _s =
+      _internal_mutable_module_ids()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add_mutable:fusion.ai.proto.site.SiteRow.module_ids)
   return _s;
 }
-inline const ::std::string& SiteRow::_internal_module_id() const {
+inline const ::std::string& SiteRow::module_ids(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.ai.proto.site.SiteRow.module_ids)
+  return _internal_module_ids().Get(index);
+}
+inline ::std::string* PROTOBUF_NONNULL SiteRow::mutable_module_ids(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.SiteRow.module_ids)
+  return _internal_mutable_module_ids()->Mutable(index);
+}
+template <typename Arg_, typename... Args_>
+inline void SiteRow::set_module_ids(int index, Arg_&& value, Args_... args) {
+  ::google::protobuf::internal::AssignToString(
+      *_internal_mutable_module_ids()->Mutable(index),
+      ::std::forward<Arg_>(value), args... );
+  // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.module_ids)
+}
+template <typename Arg_, typename... Args_>
+inline void SiteRow::add_module_ids(Arg_&& value, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::google::protobuf::internal::AddToRepeatedPtrField(
+      ::google::protobuf::MessageLite::internal_visibility(), GetArena(),
+      *_internal_mutable_module_ids(), ::std::forward<Arg_>(value),
+      args... );
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:fusion.ai.proto.site.SiteRow.module_ids)
+}
+inline const ::google::protobuf::RepeatedPtrField<::std::string>& SiteRow::module_ids()
+    const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:fusion.ai.proto.site.SiteRow.module_ids)
+  return _internal_module_ids();
+}
+inline ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL
+SiteRow::mutable_module_ids() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.site.SiteRow.module_ids)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_module_ids();
+}
+inline const ::google::protobuf::RepeatedPtrField<::std::string>&
+SiteRow::_internal_module_ids() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.module_id_.Get();
+  return _impl_.module_ids_;
 }
-inline void SiteRow::_internal_set_module_id(const ::std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.module_id_.Set(value, *this);
-}
-inline ::std::string* PROTOBUF_NONNULL SiteRow::_internal_mutable_module_id() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.module_id_.Mutable( *this);
-}
-inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_module_id() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:fusion.ai.proto.site.SiteRow.module_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000008U)) {
-    return nullptr;
-  }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
-  auto* released = _impl_.module_id_.Release();
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
-    _impl_.module_id_.Set("", *this);
-  }
-  return released;
-}
-inline void SiteRow::set_allocated_module_id(::std::string* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
-  }
-  _impl_.module_id_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.module_id_.IsDefault()) {
-    _impl_.module_id_.Set("", *this);
-  }
-  // @@protoc_insertion_point(field_set_allocated:fusion.ai.proto.site.SiteRow.module_id)
+inline ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL
+SiteRow::_internal_mutable_module_ids() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.module_ids_;
 }
 
 // string timezone = 5 [json_name = "timezone"];
 inline void SiteRow::clear_timezone() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.timezone_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
 }
 inline const ::std::string& SiteRow::timezone() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -5903,13 +6044,13 @@ inline const ::std::string& SiteRow::timezone() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void SiteRow::set_timezone(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   _impl_.timezone_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.timezone)
 }
 inline ::std::string* PROTOBUF_NONNULL SiteRow::mutable_timezone()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   ::std::string* _s = _internal_mutable_timezone();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.SiteRow.timezone)
   return _s;
@@ -5929,10 +6070,10 @@ inline ::std::string* PROTOBUF_NONNULL SiteRow::_internal_mutable_timezone() {
 inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_timezone() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.site.SiteRow.timezone)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000010U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000020U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   auto* released = _impl_.timezone_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.timezone_.Set("", *this);
@@ -5942,9 +6083,9 @@ inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_timezone() {
 inline void SiteRow::set_allocated_timezone(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   }
   _impl_.timezone_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.timezone_.IsDefault()) {
@@ -5957,7 +6098,7 @@ inline void SiteRow::set_allocated_timezone(::std::string* PROTOBUF_NULLABLE val
 inline void SiteRow::clear_region_code() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.region_code_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
 }
 inline const ::std::string& SiteRow::region_code() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -5967,13 +6108,13 @@ inline const ::std::string& SiteRow::region_code() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void SiteRow::set_region_code(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   _impl_.region_code_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.region_code)
 }
 inline ::std::string* PROTOBUF_NONNULL SiteRow::mutable_region_code()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::std::string* _s = _internal_mutable_region_code();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.SiteRow.region_code)
   return _s;
@@ -5993,10 +6134,10 @@ inline ::std::string* PROTOBUF_NONNULL SiteRow::_internal_mutable_region_code() 
 inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_region_code() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.site.SiteRow.region_code)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000020U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000040U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   auto* released = _impl_.region_code_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.region_code_.Set("", *this);
@@ -6006,9 +6147,9 @@ inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_region_code() {
 inline void SiteRow::set_allocated_region_code(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   }
   _impl_.region_code_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.region_code_.IsDefault()) {
@@ -6021,7 +6162,7 @@ inline void SiteRow::set_allocated_region_code(::std::string* PROTOBUF_NULLABLE 
 inline void SiteRow::clear_ingest_mode() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.ingest_mode_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
 }
 inline const ::std::string& SiteRow::ingest_mode() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6031,13 +6172,13 @@ inline const ::std::string& SiteRow::ingest_mode() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void SiteRow::set_ingest_mode(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   _impl_.ingest_mode_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.ingest_mode)
 }
 inline ::std::string* PROTOBUF_NONNULL SiteRow::mutable_ingest_mode()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   ::std::string* _s = _internal_mutable_ingest_mode();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.SiteRow.ingest_mode)
   return _s;
@@ -6057,10 +6198,10 @@ inline ::std::string* PROTOBUF_NONNULL SiteRow::_internal_mutable_ingest_mode() 
 inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_ingest_mode() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.site.SiteRow.ingest_mode)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000040U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000080U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
   auto* released = _impl_.ingest_mode_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.ingest_mode_.Set("", *this);
@@ -6070,9 +6211,9 @@ inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_ingest_mode() {
 inline void SiteRow::set_allocated_ingest_mode(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
   }
   _impl_.ingest_mode_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.ingest_mode_.IsDefault()) {
@@ -6085,7 +6226,7 @@ inline void SiteRow::set_allocated_ingest_mode(::std::string* PROTOBUF_NULLABLE 
 inline void SiteRow::clear_status() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.status_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
 }
 inline const ::std::string& SiteRow::status() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6095,13 +6236,13 @@ inline const ::std::string& SiteRow::status() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void SiteRow::set_status(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   _impl_.status_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.status)
 }
 inline ::std::string* PROTOBUF_NONNULL SiteRow::mutable_status()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   ::std::string* _s = _internal_mutable_status();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.SiteRow.status)
   return _s;
@@ -6121,10 +6262,10 @@ inline ::std::string* PROTOBUF_NONNULL SiteRow::_internal_mutable_status() {
 inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_status() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.site.SiteRow.status)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000080U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000100U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
   auto* released = _impl_.status_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.status_.Set("", *this);
@@ -6134,9 +6275,9 @@ inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_status() {
 inline void SiteRow::set_allocated_status(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
   }
   _impl_.status_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.status_.IsDefault()) {
@@ -6145,35 +6286,62 @@ inline void SiteRow::set_allocated_status(::std::string* PROTOBUF_NULLABLE value
   // @@protoc_insertion_point(field_set_allocated:fusion.ai.proto.site.SiteRow.status)
 }
 
-// int32 granularity_min = 9 [json_name = "granularity_min"];
-inline void SiteRow::clear_granularity_min() {
+// repeated int32 granularity = 9 [json_name = "granularity"];
+inline int SiteRow::_internal_granularity_size() const {
+  return static_cast<int>(_internal_granularity().size());
+}
+inline int SiteRow::granularity_size() const {
+  return _internal_granularity_size();
+}
+inline void SiteRow::clear_granularity() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.granularity_min_ = 0;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
+  _impl_.granularity_.Clear();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
 }
-inline ::int32_t SiteRow::granularity_min() const {
-  // @@protoc_insertion_point(field_get:fusion.ai.proto.site.SiteRow.granularity_min)
-  return _internal_granularity_min();
+inline ::int32_t SiteRow::granularity(int index) const {
+  // @@protoc_insertion_point(field_get:fusion.ai.proto.site.SiteRow.granularity)
+  return _internal_granularity().Get(index);
 }
-inline void SiteRow::set_granularity_min(::int32_t value) {
-  _internal_set_granularity_min(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
-  // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.granularity_min)
+inline void SiteRow::set_granularity(int index, ::int32_t value) {
+  _internal_mutable_granularity()->Set(index, value);
+  // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.granularity)
 }
-inline ::int32_t SiteRow::_internal_granularity_min() const {
+inline void SiteRow::add_granularity(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_granularity()
+      ->InternalAddWithArena<const ::google::protobuf::MessageLite*>(
+          internal_visibility(), this, value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_add:fusion.ai.proto.site.SiteRow.granularity)
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>& SiteRow::granularity() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:fusion.ai.proto.site.SiteRow.granularity)
+  return _internal_granularity();
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL SiteRow::mutable_granularity()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.site.SiteRow.granularity)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_granularity();
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>&
+SiteRow::_internal_granularity() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.granularity_min_;
+  return _impl_.granularity_;
 }
-inline void SiteRow::_internal_set_granularity_min(::int32_t value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.granularity_min_ = value;
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL
+SiteRow::_internal_mutable_granularity() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.granularity_;
 }
 
 // int32 history_days = 10 [json_name = "history_days"];
 inline void SiteRow::clear_history_days() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.history_days_ = 0;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00002000U);
 }
 inline ::int32_t SiteRow::history_days() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.site.SiteRow.history_days)
@@ -6181,7 +6349,7 @@ inline ::int32_t SiteRow::history_days() const {
 }
 inline void SiteRow::set_history_days(::int32_t value) {
   _internal_set_history_days(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.history_days)
 }
 inline ::int32_t SiteRow::_internal_history_days() const {
@@ -6197,7 +6365,7 @@ inline void SiteRow::_internal_set_history_days(::int32_t value) {
 inline void SiteRow::clear_params_revision() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.params_revision_ = ::int64_t{0};
-  ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
 }
 inline ::int64_t SiteRow::params_revision() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.site.SiteRow.params_revision)
@@ -6205,7 +6373,7 @@ inline ::int64_t SiteRow::params_revision() const {
 }
 inline void SiteRow::set_params_revision(::int64_t value) {
   _internal_set_params_revision(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.params_revision)
 }
 inline ::int64_t SiteRow::_internal_params_revision() const {
@@ -6221,7 +6389,7 @@ inline void SiteRow::_internal_set_params_revision(::int64_t value) {
 inline void SiteRow::clear_last_point_at() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.last_point_at_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
 }
 inline const ::std::string& SiteRow::last_point_at() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6231,13 +6399,13 @@ inline const ::std::string& SiteRow::last_point_at() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void SiteRow::set_last_point_at(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   _impl_.last_point_at_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.last_point_at)
 }
 inline ::std::string* PROTOBUF_NONNULL SiteRow::mutable_last_point_at()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   ::std::string* _s = _internal_mutable_last_point_at();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.SiteRow.last_point_at)
   return _s;
@@ -6257,10 +6425,10 @@ inline ::std::string* PROTOBUF_NONNULL SiteRow::_internal_mutable_last_point_at(
 inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_last_point_at() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.site.SiteRow.last_point_at)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000100U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000200U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   auto* released = _impl_.last_point_at_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.last_point_at_.Set("", *this);
@@ -6270,9 +6438,9 @@ inline ::std::string* PROTOBUF_NULLABLE SiteRow::release_last_point_at() {
 inline void SiteRow::set_allocated_last_point_at(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   }
   _impl_.last_point_at_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.last_point_at_.IsDefault()) {
@@ -6285,7 +6453,7 @@ inline void SiteRow::set_allocated_last_point_at(::std::string* PROTOBUF_NULLABL
 inline void SiteRow::clear_latitude() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.latitude_ = 0.;
-  ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
 }
 inline double SiteRow::latitude() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.site.SiteRow.latitude)
@@ -6293,7 +6461,7 @@ inline double SiteRow::latitude() const {
 }
 inline void SiteRow::set_latitude(double value) {
   _internal_set_latitude(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.latitude)
 }
 inline double SiteRow::_internal_latitude() const {
@@ -6309,7 +6477,7 @@ inline void SiteRow::_internal_set_latitude(double value) {
 inline void SiteRow::clear_longitude() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.longitude_ = 0.;
-  ClearHasBit(_impl_._has_bits_[0], 0x00002000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
 }
 inline double SiteRow::longitude() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.site.SiteRow.longitude)
@@ -6317,7 +6485,7 @@ inline double SiteRow::longitude() const {
 }
 inline void SiteRow::set_longitude(double value) {
   _internal_set_longitude(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.site.SiteRow.longitude)
 }
 inline double SiteRow::_internal_longitude() const {
@@ -6632,68 +6800,76 @@ inline void GetSiteResponse::set_allocated_site(::fusion::ai::proto::site::SiteR
   // @@protoc_insertion_point(field_set_allocated:fusion.ai.proto.site.GetSiteResponse.site)
 }
 
-// string schema = 2 [json_name = "schema"];
-inline void GetSiteResponse::clear_schema() {
+// repeated string schemas = 2 [json_name = "schemas"];
+inline int GetSiteResponse::_internal_schemas_size() const {
+  return static_cast<int>(_internal_schemas().size());
+}
+inline int GetSiteResponse::schemas_size() const {
+  return _internal_schemas_size();
+}
+inline void GetSiteResponse::clear_schemas() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.schema_.ClearToEmpty();
+  _impl_.schemas_.Clear();
   ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
 }
-inline const ::std::string& GetSiteResponse::schema() const
+inline ::std::string* PROTOBUF_NONNULL GetSiteResponse::add_schemas()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:fusion.ai.proto.site.GetSiteResponse.schema)
-  return _internal_schema();
-}
-template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void GetSiteResponse::set_schema(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::std::string* _s =
+      _internal_mutable_schemas()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
   SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  _impl_.schema_.Set(static_cast<Arg_&&>(arg), args..., *this);
-  // @@protoc_insertion_point(field_set:fusion.ai.proto.site.GetSiteResponse.schema)
-}
-inline ::std::string* PROTOBUF_NONNULL GetSiteResponse::mutable_schema()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  ::std::string* _s = _internal_mutable_schema();
-  // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.GetSiteResponse.schema)
+  // @@protoc_insertion_point(field_add_mutable:fusion.ai.proto.site.GetSiteResponse.schemas)
   return _s;
 }
-inline const ::std::string& GetSiteResponse::_internal_schema() const {
+inline const ::std::string& GetSiteResponse::schemas(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.ai.proto.site.GetSiteResponse.schemas)
+  return _internal_schemas().Get(index);
+}
+inline ::std::string* PROTOBUF_NONNULL GetSiteResponse::mutable_schemas(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:fusion.ai.proto.site.GetSiteResponse.schemas)
+  return _internal_mutable_schemas()->Mutable(index);
+}
+template <typename Arg_, typename... Args_>
+inline void GetSiteResponse::set_schemas(int index, Arg_&& value, Args_... args) {
+  ::google::protobuf::internal::AssignToString(
+      *_internal_mutable_schemas()->Mutable(index),
+      ::std::forward<Arg_>(value), args... );
+  // @@protoc_insertion_point(field_set:fusion.ai.proto.site.GetSiteResponse.schemas)
+}
+template <typename Arg_, typename... Args_>
+inline void GetSiteResponse::add_schemas(Arg_&& value, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::google::protobuf::internal::AddToRepeatedPtrField(
+      ::google::protobuf::MessageLite::internal_visibility(), GetArena(),
+      *_internal_mutable_schemas(), ::std::forward<Arg_>(value),
+      args... );
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:fusion.ai.proto.site.GetSiteResponse.schemas)
+}
+inline const ::google::protobuf::RepeatedPtrField<::std::string>& GetSiteResponse::schemas()
+    const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:fusion.ai.proto.site.GetSiteResponse.schemas)
+  return _internal_schemas();
+}
+inline ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL
+GetSiteResponse::mutable_schemas() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.site.GetSiteResponse.schemas)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_schemas();
+}
+inline const ::google::protobuf::RepeatedPtrField<::std::string>&
+GetSiteResponse::_internal_schemas() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.schema_.Get();
+  return _impl_.schemas_;
 }
-inline void GetSiteResponse::_internal_set_schema(const ::std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.schema_.Set(value, *this);
-}
-inline ::std::string* PROTOBUF_NONNULL GetSiteResponse::_internal_mutable_schema() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.schema_.Mutable( *this);
-}
-inline ::std::string* PROTOBUF_NULLABLE GetSiteResponse::release_schema() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:fusion.ai.proto.site.GetSiteResponse.schema)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
-    return nullptr;
-  }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
-  auto* released = _impl_.schema_.Release();
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
-    _impl_.schema_.Set("", *this);
-  }
-  return released;
-}
-inline void GetSiteResponse::set_allocated_schema(::std::string* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
-  }
-  _impl_.schema_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.schema_.IsDefault()) {
-    _impl_.schema_.Set("", *this);
-  }
-  // @@protoc_insertion_point(field_set_allocated:fusion.ai.proto.site.GetSiteResponse.schema)
+inline ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL
+GetSiteResponse::_internal_mutable_schemas() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.schemas_;
 }
 
 // map<string, double> params = 3 [json_name = "params"];

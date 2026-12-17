@@ -11,24 +11,44 @@ public interface CreateDatasetDownloadUrlsResponseOrBuilder extends
     com.google.protobuf.MessageOrBuilder {
 
   /**
+   * <pre>
+   * 只有一项：整个数据包的 zip。
+   * </pre>
+   *
    * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
    */
   java.util.List<com.fusion.ai.proto.dataset.DatasetDownloadUrl> 
       getFilesList();
   /**
+   * <pre>
+   * 只有一项：整个数据包的 zip。
+   * </pre>
+   *
    * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
    */
   com.fusion.ai.proto.dataset.DatasetDownloadUrl getFiles(int index);
   /**
+   * <pre>
+   * 只有一项：整个数据包的 zip。
+   * </pre>
+   *
    * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
    */
   int getFilesCount();
   /**
+   * <pre>
+   * 只有一项：整个数据包的 zip。
+   * </pre>
+   *
    * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
    */
   java.util.List<? extends com.fusion.ai.proto.dataset.DatasetDownloadUrlOrBuilder> 
       getFilesOrBuilderList();
   /**
+   * <pre>
+   * 只有一项：整个数据包的 zip。
+   * </pre>
+   *
    * <code>repeated .fusion.ai.proto.dataset.DatasetDownloadUrl files = 1 [json_name = "files"];</code>
    */
   com.fusion.ai.proto.dataset.DatasetDownloadUrlOrBuilder getFilesOrBuilder(

@@ -27,9 +27,11 @@ class SiteRow extends \Google\Protobuf\Internal\Message
      */
     protected $site_name = '';
     /**
-     * Generated from protobuf field <code>string module_id = 4 [json_name = "module_id"];</code>
+     * 该场站开通的算法：pv_predict / load_predict / ess_predict。
+     *
+     * Generated from protobuf field <code>repeated string module_ids = 4 [json_name = "module_ids"];</code>
      */
-    protected $module_id = '';
+    private $module_ids;
     /**
      * Generated from protobuf field <code>string timezone = 5 [json_name = "timezone"];</code>
      */
@@ -47,9 +49,11 @@ class SiteRow extends \Google\Protobuf\Internal\Message
      */
     protected $status = '';
     /**
-     * Generated from protobuf field <code>int32 granularity_min = 9 [json_name = "granularity_min"];</code>
+     * 该场站的颗粒度，每项是 5、15、30、60。
+     *
+     * Generated from protobuf field <code>repeated int32 granularity = 9 [json_name = "granularity"];</code>
      */
-    protected $granularity_min = 0;
+    private $granularity;
     /**
      * Generated from protobuf field <code>int32 history_days = 10 [json_name = "history_days"];</code>
      */
@@ -82,12 +86,14 @@ class SiteRow extends \Google\Protobuf\Internal\Message
      *     @type string $registration_id
      *     @type string $site_id
      *     @type string $site_name
-     *     @type string $module_id
+     *     @type string[] $module_ids
+     *           该场站开通的算法：pv_predict / load_predict / ess_predict。
      *     @type string $timezone
      *     @type string $region_code
      *     @type string $ingest_mode
      *     @type string $status
-     *     @type int $granularity_min
+     *     @type int[] $granularity
+     *           该场站的颗粒度，每项是 5、15、30、60。
      *     @type int $history_days
      *     @type int|string $params_revision
      *     @type string $last_point_at
@@ -169,23 +175,27 @@ class SiteRow extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>string module_id = 4 [json_name = "module_id"];</code>
-     * @return string
+     * 该场站开通的算法：pv_predict / load_predict / ess_predict。
+     *
+     * Generated from protobuf field <code>repeated string module_ids = 4 [json_name = "module_ids"];</code>
+     * @return RepeatedField<string>
      */
-    public function getModuleId()
+    public function getModuleIds()
     {
-        return $this->module_id;
+        return $this->module_ids;
     }
 
     /**
-     * Generated from protobuf field <code>string module_id = 4 [json_name = "module_id"];</code>
-     * @param string $var
+     * 该场站开通的算法：pv_predict / load_predict / ess_predict。
+     *
+     * Generated from protobuf field <code>repeated string module_ids = 4 [json_name = "module_ids"];</code>
+     * @param string[] $var
      * @return $this
      */
-    public function setModuleId(string $var)
+    public function setModuleIds(array|RepeatedField $var)
     {
-        GPBUtil::checkString($var, true);
-        $this->module_id = $var;
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::STRING);
+        $this->module_ids = $arr;
 
         return $this;
     }
@@ -279,23 +289,27 @@ class SiteRow extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>int32 granularity_min = 9 [json_name = "granularity_min"];</code>
-     * @return int
+     * 该场站的颗粒度，每项是 5、15、30、60。
+     *
+     * Generated from protobuf field <code>repeated int32 granularity = 9 [json_name = "granularity"];</code>
+     * @return RepeatedField<int>
      */
-    public function getGranularityMin()
+    public function getGranularity()
     {
-        return $this->granularity_min;
+        return $this->granularity;
     }
 
     /**
-     * Generated from protobuf field <code>int32 granularity_min = 9 [json_name = "granularity_min"];</code>
-     * @param int $var
+     * 该场站的颗粒度，每项是 5、15、30、60。
+     *
+     * Generated from protobuf field <code>repeated int32 granularity = 9 [json_name = "granularity"];</code>
+     * @param int[] $var
      * @return $this
      */
-    public function setGranularityMin(int $var)
+    public function setGranularity(array|RepeatedField $var)
     {
-        GPBUtil::checkInt32($var);
-        $this->granularity_min = $var;
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::INT32);
+        $this->granularity = $arr;
 
         return $this;
     }

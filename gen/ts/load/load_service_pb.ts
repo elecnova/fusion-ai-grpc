@@ -41,7 +41,7 @@ export const LoadService: GenService<{
   },
   /**
    * 查询负荷功率预测曲线。只接受负荷注册（service_type=load_prediction）。
-   * 读 Influx/过渡表 measurement=load_power_forecast_{5|15|60}m。
+   * 读 Influx/过渡表 measurement=load_power_forecast_{5|15|30|60}m。请求可多选颗粒度，响应按颗粒度分条。
    *
    * @generated from rpc fusion.ai.proto.load.LoadService.QueryLoadForecast
    */

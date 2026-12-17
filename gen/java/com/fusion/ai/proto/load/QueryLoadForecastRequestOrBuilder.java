@@ -44,11 +44,30 @@ public interface QueryLoadForecastRequestOrBuilder extends
 
   /**
    * <pre>
-   * 粒度分钟：5 / 15 / 60；0 或省略=按该注册登记粒度。
+   * 空=该注册的全部颗粒度。可多选 5、15、30、60。
    * </pre>
    *
-   * <code>int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
-   * @return The granularity.
+   * <code>repeated int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
+   * @return A list containing the granularity.
    */
-  int getGranularity();
+  java.util.List<java.lang.Integer> getGranularityList();
+  /**
+   * <pre>
+   * 空=该注册的全部颗粒度。可多选 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
+   * @return The count of granularity.
+   */
+  int getGranularityCount();
+  /**
+   * <pre>
+   * 空=该注册的全部颗粒度。可多选 5、15、30、60。
+   * </pre>
+   *
+   * <code>repeated int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = { ... }</code>
+   * @param index The index of the element to return.
+   * @return The granularity at the given index.
+   */
+  int getGranularity(int index);
 }

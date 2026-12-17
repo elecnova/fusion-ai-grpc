@@ -55,6 +55,8 @@ PROTOBUF_CONSTINIT ::google::protobuf::internal::ReflectionData
         {&::_pbi::kDescriptorMethods, &::descriptor_table_prediction_2fprediction_5fmessage_2eproto, /* tracker*/ nullptr,},
         // ::fusion::ai::proto::prediction::SeriesPoint
         {&::_pbi::kDescriptorMethods, &::descriptor_table_prediction_2fprediction_5fmessage_2eproto, /* tracker*/ nullptr,},
+        // ::fusion::ai::proto::prediction::PredictionSeries
+        {&::_pbi::kDescriptorMethods, &::descriptor_table_prediction_2fprediction_5fmessage_2eproto, /* tracker*/ nullptr,},
         // ::fusion::ai::proto::prediction::GetPredictionSeriesResponse
         {&::_pbi::kDescriptorMethods, &::descriptor_table_prediction_2fprediction_5fmessage_2eproto, /* tracker*/ nullptr,},
         // ::fusion::ai::proto::prediction::GetPredictionOverviewRequest
@@ -72,6 +74,8 @@ PROTOBUF_CONSTINIT ::google::protobuf::internal::ReflectionData
         // ::fusion::ai::proto::prediction::GetPredictionAccuracyRequest
         {&::_pbi::kDescriptorMethods, &::descriptor_table_prediction_2fprediction_5fmessage_2eproto, /* tracker*/ nullptr,},
         // ::fusion::ai::proto::prediction::AccuracyDay
+        {&::_pbi::kDescriptorMethods, &::descriptor_table_prediction_2fprediction_5fmessage_2eproto, /* tracker*/ nullptr,},
+        // ::fusion::ai::proto::prediction::PredictionAccuracySeries
         {&::_pbi::kDescriptorMethods, &::descriptor_table_prediction_2fprediction_5fmessage_2eproto, /* tracker*/ nullptr,},
         // ::fusion::ai::proto::prediction::GetPredictionAccuracyResponse
         {&::_pbi::kDescriptorMethods, &::descriptor_table_prediction_2fprediction_5fmessage_2eproto, /* tracker*/ nullptr,},
@@ -388,7 +392,7 @@ constexpr auto PredictionOverviewCard::_Internal::GenerateClassData() {
       &Clear, &ByteSizeLong, &_InternalSerialize,
 #endif  // PROTOBUF_CUSTOM_VTABLE
       PROTOBUF_FIELD_OFFSET(PredictionOverviewCard, _impl_._cached_size_),
-      &file_reflection_data[12],
+      &file_reflection_data[13],
   };
 }
 struct PredictionOverviewCardGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
@@ -526,7 +530,7 @@ constexpr auto PredictionLogLine::_Internal::GenerateClassData() {
       &Clear, &ByteSizeLong, &_InternalSerialize,
 #endif  // PROTOBUF_CUSTOM_VTABLE
       PROTOBUF_FIELD_OFFSET(PredictionLogLine, _impl_._cached_size_),
-      &file_reflection_data[15],
+      &file_reflection_data[16],
   };
 }
 struct PredictionLogLineGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
@@ -1102,23 +1106,23 @@ constexpr GetPredictionSeriesRequest::ParseTableT_ GetPredictionSeriesRequest::_
       {::_pbi::TcParser::MiniParse, {}},
       // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {10, 0, 0,
+       {10, 1, 0,
         PROTOBUF_FIELD_OFFSET(GetPredictionSeriesRequest, _impl_.site_id_)}},
       // string module_id = 2 [json_name = "module_id"];
       {::_pbi::TcParser::FastUS1,
-       {18, 1, 0,
+       {18, 2, 0,
         PROTOBUF_FIELD_OFFSET(GetPredictionSeriesRequest, _impl_.module_id_)}},
       // string from = 3 [json_name = "from", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {26, 2, 0,
+       {26, 3, 0,
         PROTOBUF_FIELD_OFFSET(GetPredictionSeriesRequest, _impl_.from_)}},
       // string to = 4 [json_name = "to", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {34, 3, 0,
+       {34, 4, 0,
         PROTOBUF_FIELD_OFFSET(GetPredictionSeriesRequest, _impl_.to_)}},
-      // int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
-      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(GetPredictionSeriesRequest, _impl_.granularity_min_), 4>(),
-       {40, 4, 0,
+      // repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
+      {::_pbi::TcParser::FastV32P1,
+       {42, 0, 0,
         PROTOBUF_FIELD_OFFSET(GetPredictionSeriesRequest, _impl_.granularity_min_)}},
       {::_pbi::TcParser::MiniParse, {}},
       {::_pbi::TcParser::MiniParse, {}},
@@ -1126,15 +1130,15 @@ constexpr GetPredictionSeriesRequest::ParseTableT_ GetPredictionSeriesRequest::_
       65535, 65535
     }}, {{
       // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesRequest, _impl_.site_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesRequest, _impl_.site_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string module_id = 2 [json_name = "module_id"];
-      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesRequest, _impl_.module_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesRequest, _impl_.module_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string from = 3 [json_name = "from", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesRequest, _impl_.from_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesRequest, _impl_.from_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string to = 4 [json_name = "to", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesRequest, _impl_.to_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesRequest, _impl_.granularity_min_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesRequest, _impl_.to_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
+      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesRequest, _impl_.granularity_min_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
     }},
     // no aux_entries
     {{
@@ -1152,7 +1156,12 @@ constexpr GetPredictionSeriesRequest::ParseTableT_ GetPredictionSeriesRequest::_
 inline constexpr GetPredictionSeriesRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     ::_pbi::ConstantInitialized) noexcept
-      : site_id_(
+      : granularity_min_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::prediction::GetPredictionSeriesRequest,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesRequest, _impl_.granularity_min_)>()
+         }
+        ,
+        site_id_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         module_id_(
@@ -1163,8 +1172,7 @@ inline constexpr GetPredictionSeriesRequest::Impl_::Impl_(
             ::_pbi::ConstantInitialized()),
         to_(
             &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        granularity_min_{0} {}
+            ::_pbi::ConstantInitialized()) {}
 
 template <typename>
 constexpr GetPredictionSeriesRequest::GetPredictionSeriesRequest(::_pbi::ConstantInitialized,
@@ -1345,7 +1353,7 @@ constexpr auto GetPredictionScheduleResponse::_Internal::GenerateClassData() {
       &Clear, &ByteSizeLong, &_InternalSerialize,
 #endif  // PROTOBUF_CUSTOM_VTABLE
       PROTOBUF_FIELD_OFFSET(GetPredictionScheduleResponse, _impl_._cached_size_),
-      &file_reflection_data[21],
+      &file_reflection_data[23],
   };
 }
 struct GetPredictionScheduleResponseGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
@@ -1435,7 +1443,7 @@ constexpr auto GetPredictionScheduleRequest::_Internal::GenerateClassData() {
       &GetPredictionScheduleRequest::Clear, &GetPredictionScheduleRequest::ByteSizeLong, &GetPredictionScheduleRequest::_InternalSerialize,
 #endif  // PROTOBUF_CUSTOM_VTABLE
       PROTOBUF_FIELD_OFFSET(GetPredictionScheduleRequest, _impl_._cached_size_),
-      &file_reflection_data[20],
+      &file_reflection_data[22],
   };
 }
 struct GetPredictionScheduleRequestGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
@@ -1525,7 +1533,7 @@ constexpr auto GetPredictionOverviewRequest::_Internal::GenerateClassData() {
       &GetPredictionOverviewRequest::Clear, &GetPredictionOverviewRequest::ByteSizeLong, &GetPredictionOverviewRequest::_InternalSerialize,
 #endif  // PROTOBUF_CUSTOM_VTABLE
       PROTOBUF_FIELD_OFFSET(GetPredictionOverviewRequest, _impl_._cached_size_),
-      &file_reflection_data[11],
+      &file_reflection_data[12],
   };
 }
 struct GetPredictionOverviewRequestGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
@@ -1754,7 +1762,7 @@ constexpr auto GetPredictionBatchLogsRequest::_Internal::GenerateClassData() {
       &Clear, &ByteSizeLong, &_InternalSerialize,
 #endif  // PROTOBUF_CUSTOM_VTABLE
       PROTOBUF_FIELD_OFFSET(GetPredictionBatchLogsRequest, _impl_._cached_size_),
-      &file_reflection_data[14],
+      &file_reflection_data[15],
   };
 }
 struct GetPredictionBatchLogsRequestGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
@@ -1813,23 +1821,23 @@ constexpr GetPredictionAccuracyRequest::ParseTableT_ GetPredictionAccuracyReques
       {::_pbi::TcParser::MiniParse, {}},
       // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {10, 0, 0,
+       {10, 1, 0,
         PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_.site_id_)}},
       // string module_id = 2 [json_name = "module_id"];
       {::_pbi::TcParser::FastUS1,
-       {18, 1, 0,
+       {18, 2, 0,
         PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_.module_id_)}},
       // string from = 3 [json_name = "from", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {26, 2, 0,
+       {26, 3, 0,
         PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_.from_)}},
       // string to = 4 [json_name = "to", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {34, 3, 0,
+       {34, 4, 0,
         PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_.to_)}},
-      // int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
-      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(GetPredictionAccuracyRequest, _impl_.granularity_min_), 4>(),
-       {40, 4, 0,
+      // repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
+      {::_pbi::TcParser::FastV32P1,
+       {42, 0, 0,
         PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_.granularity_min_)}},
       {::_pbi::TcParser::MiniParse, {}},
       {::_pbi::TcParser::MiniParse, {}},
@@ -1837,15 +1845,15 @@ constexpr GetPredictionAccuracyRequest::ParseTableT_ GetPredictionAccuracyReques
       65535, 65535
     }}, {{
       // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_.site_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_.site_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string module_id = 2 [json_name = "module_id"];
-      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_.module_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_.module_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string from = 3 [json_name = "from", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_.from_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_.from_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string to = 4 [json_name = "to", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_.to_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_.granularity_min_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_.to_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
+      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_.granularity_min_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
     }},
     // no aux_entries
     {{
@@ -1863,7 +1871,12 @@ constexpr GetPredictionAccuracyRequest::ParseTableT_ GetPredictionAccuracyReques
 inline constexpr GetPredictionAccuracyRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     ::_pbi::ConstantInitialized) noexcept
-      : site_id_(
+      : granularity_min_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::prediction::GetPredictionAccuracyRequest,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyRequest, _impl_.granularity_min_)>()
+         }
+        ,
+        site_id_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         module_id_(
@@ -1874,8 +1887,7 @@ inline constexpr GetPredictionAccuracyRequest::Impl_::Impl_(
             ::_pbi::ConstantInitialized()),
         to_(
             &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        granularity_min_{0} {}
+            ::_pbi::ConstantInitialized()) {}
 
 template <typename>
 constexpr GetPredictionAccuracyRequest::GetPredictionAccuracyRequest(::_pbi::ConstantInitialized,
@@ -1905,7 +1917,7 @@ constexpr auto GetPredictionAccuracyRequest::_Internal::GenerateClassData() {
       &Clear, &ByteSizeLong, &_InternalSerialize,
 #endif  // PROTOBUF_CUSTOM_VTABLE
       PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyRequest, _impl_._cached_size_),
-      &file_reflection_data[17],
+      &file_reflection_data[18],
   };
 }
 struct GetPredictionAccuracyRequestGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
@@ -2095,11 +2107,11 @@ constexpr CreatePredictionRequest::ParseTableT_ CreatePredictionRequest::_Intern
       {::_pbi::TcParser::MiniParse, {}},
       // string module_id = 1 [json_name = "module_id", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {10, 1, 0,
+       {10, 2, 0,
         PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.module_id_)}},
       // string eval_date = 2 [json_name = "eval_date", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {18, 2, 0,
+       {18, 3, 0,
         PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.eval_date_)}},
       // repeated string registration_ids = 3 [json_name = "registration_ids", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUR1,
@@ -2107,11 +2119,11 @@ constexpr CreatePredictionRequest::ParseTableT_ CreatePredictionRequest::_Intern
         PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.registration_ids_)}},
       // string kind = 4 [json_name = "kind", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {34, 3, 0,
+       {34, 4, 0,
         PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.kind_)}},
-      // int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
-      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(CreatePredictionRequest, _impl_.granularity_min_), 5>(),
-       {40, 5, 0,
+      // repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
+      {::_pbi::TcParser::FastV32P1,
+       {42, 1, 0,
         PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.granularity_min_)}},
       // int32 horizon_hours = 6 [json_name = "horizon_hours", (.buf.validate.field) = {
       {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(CreatePredictionRequest, _impl_.horizon_hours_), 6>(),
@@ -2119,25 +2131,25 @@ constexpr CreatePredictionRequest::ParseTableT_ CreatePredictionRequest::_Intern
         PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.horizon_hours_)}},
       // string idempotency_key = 7 [json_name = "idempotency_key"];
       {::_pbi::TcParser::FastUS1,
-       {58, 4, 0,
+       {58, 5, 0,
         PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.idempotency_key_)}},
     }}, {{
       65535, 65535
     }}, {{
       // string module_id = 1 [json_name = "module_id", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.module_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.module_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string eval_date = 2 [json_name = "eval_date", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.eval_date_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.eval_date_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // repeated string registration_ids = 3 [json_name = "registration_ids", (.buf.validate.field) = {
       {PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.registration_ids_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
       // string kind = 4 [json_name = "kind", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.kind_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.granularity_min_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+      {PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.kind_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
+      {PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.granularity_min_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
       // int32 horizon_hours = 6 [json_name = "horizon_hours", (.buf.validate.field) = {
       {PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.horizon_hours_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
       // string idempotency_key = 7 [json_name = "idempotency_key"];
-      {PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.idempotency_key_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.idempotency_key_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     }},
     // no aux_entries
     {{
@@ -2161,6 +2173,11 @@ inline constexpr CreatePredictionRequest::Impl_::Impl_(
             PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::CreatePredictionRequest, _impl_.registration_ids_)>()
          }
         ,
+        granularity_min_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::prediction::CreatePredictionRequest,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::CreatePredictionRequest, _impl_.granularity_min_)>()
+         }
+        ,
         module_id_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
@@ -2173,7 +2190,6 @@ inline constexpr CreatePredictionRequest::Impl_::Impl_(
         idempotency_key_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
-        granularity_min_{0},
         horizon_hours_{0} {}
 
 template <typename>
@@ -2358,7 +2374,7 @@ constexpr auto AccuracyDay::_Internal::GenerateClassData() {
       &Clear, &ByteSizeLong, &_InternalSerialize,
 #endif  // PROTOBUF_CUSTOM_VTABLE
       PROTOBUF_FIELD_OFFSET(AccuracyDay, _impl_._cached_size_),
-      &file_reflection_data[18],
+      &file_reflection_data[19],
   };
 }
 struct AccuracyDayGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
@@ -2381,6 +2397,270 @@ static_assert(PROTOBUF_FIELD_OFFSET(AccuracyDayGlobalsTypeInternal, _default) ==
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const AccuracyDayGlobalsTypeInternal AccuracyDay_globals_
+        PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
+class PredictionSeries::_Internal {
+ public:
+  using HasBits = decltype(::std::declval<PredictionSeries>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(PredictionSeries, _impl_._has_bits_);
+
+  static constexpr PredictionSeries::ParseTableT_ GenerateParseTable(
+      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
+  static constexpr auto GenerateClassData();
+
+  static void* PROTOBUF_NONNULL PlacementNew(const void* PROTOBUF_NONNULL,
+                                      void* PROTOBUF_NONNULL mem,
+                                      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto NewImpl();
+};
+
+constexpr PredictionSeries::ParseTableT_ PredictionSeries::_Internal::GenerateParseTable(const ::_pbi::ClassData* class_data) {
+  return ParseTableT_{
+    {
+      PROTOBUF_FIELD_OFFSET(PredictionSeries, _impl_._has_bits_),
+      0, // no _extensions_
+      3, 24,  // max_field_number, fast_idx_mask
+      offsetof(ParseTableT_, field_lookup_table),
+      4294967288,  // skipmap
+      offsetof(ParseTableT_, field_entries),
+      3,  // num_field_entries
+      1,  // num_aux_entries
+      offsetof(ParseTableT_, aux_entries),
+      class_data,
+      nullptr,  // post_loop_handler
+      ::_pbi::TcParser::MpUnknownFields,  // fallback
+    }, {{
+      {::_pbi::TcParser::MiniParse, {}},
+      // int32 granularity_min = 1 [json_name = "granularity_min"];
+      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(PredictionSeries, _impl_.granularity_min_), 2>(),
+       {8, 2, 0,
+        PROTOBUF_FIELD_OFFSET(PredictionSeries, _impl_.granularity_min_)}},
+      // string measurement = 2 [json_name = "measurement"];
+      {::_pbi::TcParser::FastUS1,
+       {18, 1, 0,
+        PROTOBUF_FIELD_OFFSET(PredictionSeries, _impl_.measurement_)}},
+      // repeated .fusion.ai.proto.prediction.SeriesPoint points = 3 [json_name = "points"];
+      {::_pbi::TcParser::FastMcR1,
+       {26, 0, 0,
+        PROTOBUF_FIELD_OFFSET(PredictionSeries, _impl_.points_)}},
+    }}, {{
+      65535, 65535
+    }}, {{
+      // int32 granularity_min = 1 [json_name = "granularity_min"];
+      {PROTOBUF_FIELD_OFFSET(PredictionSeries, _impl_.granularity_min_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+      // string measurement = 2 [json_name = "measurement"];
+      {PROTOBUF_FIELD_OFFSET(PredictionSeries, _impl_.measurement_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // repeated .fusion.ai.proto.prediction.SeriesPoint points = 3 [json_name = "points"];
+      {PROTOBUF_FIELD_OFFSET(PredictionSeries, _impl_.points_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
+    }},
+    {{
+        {::_pbi::FieldAuxClassData(), &::fusion::ai::proto::prediction::SeriesPoint_globals_},
+    }},
+    {{
+      "\53\0\13\0\0\0\0\0"
+      "fusion.ai.proto.prediction.PredictionSeries"
+      "measurement"
+    }},
+  };
+}
+
+
+inline constexpr PredictionSeries::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    ::_pbi::ConstantInitialized) noexcept
+      : points_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::prediction::PredictionSeries,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::PredictionSeries, _impl_.points_)>()
+         }
+        ,
+        measurement_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        granularity_min_{0} {}
+
+template <typename>
+constexpr PredictionSeries::PredictionSeries(::_pbi::ConstantInitialized,
+                       const ::_pbi::ClassData* PROTOBUF_NONNULL class_data)
+    : Super_(
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          class_data
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          ),
+      _impl_(internal_visibility(), ::_pbi::ConstantInitialized()) {
+}
+inline void* PROTOBUF_NONNULL PredictionSeries::_Internal::PlacementNew(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) PredictionSeries(arena);
+}
+constexpr auto PredictionSeries::_Internal::NewImpl() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(PredictionSeries), alignof(PredictionSeries));
+}
+constexpr auto PredictionSeries::_Internal::GenerateClassData() {
+  return ::google::protobuf::internal::ClassData{
+      nullptr,  // IsInitialized
+      &PredictionSeries::MergeImpl,
+      Super_::GetNewImpl<PredictionSeries>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+      &PredictionSeries::SharedDtor,
+      &Clear, &ByteSizeLong, &_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      PROTOBUF_FIELD_OFFSET(PredictionSeries, _impl_._cached_size_),
+      &file_reflection_data[10],
+  };
+}
+struct PredictionSeriesGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
+  constexpr PredictionSeriesGlobalsTypeInternal()
+      : MessageGlobalsBase(
+            ::_pbi::PrivateAccess::GenerateClassData<PredictionSeries>()),
+        _default(::_pbi::ConstantInitialized{}, GetClassData()),
+         _table(
+            ::_pbi::PrivateAccess::GenerateParseTable<PredictionSeries>(
+                GetClassData())) {}
+  ~PredictionSeriesGlobalsTypeInternal() {}
+  union {
+    alignas(::_pbi::kMaxMessageAlignment) PredictionSeries _default;
+  };
+  decltype(::_pbi::PrivateAccess::GenerateParseTable<PredictionSeries>(
+      ::std::declval<const ::_pbi::ClassData*>())) _table;
+};
+static_assert(PROTOBUF_FIELD_OFFSET(PredictionSeriesGlobalsTypeInternal, _default) ==
+              ::_pbi::MessageGlobalsBase::OffsetToDefault());
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const PredictionSeriesGlobalsTypeInternal PredictionSeries_globals_
+        PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
+class PredictionAccuracySeries::_Internal {
+ public:
+  using HasBits = decltype(::std::declval<PredictionAccuracySeries>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(PredictionAccuracySeries, _impl_._has_bits_);
+
+  static constexpr PredictionAccuracySeries::ParseTableT_ GenerateParseTable(
+      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
+  static constexpr auto GenerateClassData();
+
+  static void* PROTOBUF_NONNULL PlacementNew(const void* PROTOBUF_NONNULL,
+                                      void* PROTOBUF_NONNULL mem,
+                                      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto NewImpl();
+};
+
+constexpr PredictionAccuracySeries::ParseTableT_ PredictionAccuracySeries::_Internal::GenerateParseTable(const ::_pbi::ClassData* class_data) {
+  return ParseTableT_{
+    {
+      PROTOBUF_FIELD_OFFSET(PredictionAccuracySeries, _impl_._has_bits_),
+      0, // no _extensions_
+      3, 24,  // max_field_number, fast_idx_mask
+      offsetof(ParseTableT_, field_lookup_table),
+      4294967288,  // skipmap
+      offsetof(ParseTableT_, field_entries),
+      3,  // num_field_entries
+      1,  // num_aux_entries
+      offsetof(ParseTableT_, aux_entries),
+      class_data,
+      nullptr,  // post_loop_handler
+      ::_pbi::TcParser::MpUnknownFields,  // fallback
+    }, {{
+      {::_pbi::TcParser::MiniParse, {}},
+      // int32 granularity_min = 1 [json_name = "granularity_min"];
+      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(PredictionAccuracySeries, _impl_.granularity_min_), 2>(),
+       {8, 2, 0,
+        PROTOBUF_FIELD_OFFSET(PredictionAccuracySeries, _impl_.granularity_min_)}},
+      // string measurement = 2 [json_name = "measurement"];
+      {::_pbi::TcParser::FastUS1,
+       {18, 1, 0,
+        PROTOBUF_FIELD_OFFSET(PredictionAccuracySeries, _impl_.measurement_)}},
+      // repeated .fusion.ai.proto.prediction.AccuracyDay days = 3 [json_name = "days"];
+      {::_pbi::TcParser::FastMcR1,
+       {26, 0, 0,
+        PROTOBUF_FIELD_OFFSET(PredictionAccuracySeries, _impl_.days_)}},
+    }}, {{
+      65535, 65535
+    }}, {{
+      // int32 granularity_min = 1 [json_name = "granularity_min"];
+      {PROTOBUF_FIELD_OFFSET(PredictionAccuracySeries, _impl_.granularity_min_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+      // string measurement = 2 [json_name = "measurement"];
+      {PROTOBUF_FIELD_OFFSET(PredictionAccuracySeries, _impl_.measurement_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // repeated .fusion.ai.proto.prediction.AccuracyDay days = 3 [json_name = "days"];
+      {PROTOBUF_FIELD_OFFSET(PredictionAccuracySeries, _impl_.days_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
+    }},
+    {{
+        {::_pbi::FieldAuxClassData(), &::fusion::ai::proto::prediction::AccuracyDay_globals_},
+    }},
+    {{
+      "\63\0\13\0\0\0\0\0"
+      "fusion.ai.proto.prediction.PredictionAccuracySeries"
+      "measurement"
+    }},
+  };
+}
+
+
+inline constexpr PredictionAccuracySeries::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    ::_pbi::ConstantInitialized) noexcept
+      : days_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::prediction::PredictionAccuracySeries,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::PredictionAccuracySeries, _impl_.days_)>()
+         }
+        ,
+        measurement_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        granularity_min_{0} {}
+
+template <typename>
+constexpr PredictionAccuracySeries::PredictionAccuracySeries(::_pbi::ConstantInitialized,
+                       const ::_pbi::ClassData* PROTOBUF_NONNULL class_data)
+    : Super_(
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          class_data
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          ),
+      _impl_(internal_visibility(), ::_pbi::ConstantInitialized()) {
+}
+inline void* PROTOBUF_NONNULL PredictionAccuracySeries::_Internal::PlacementNew(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) PredictionAccuracySeries(arena);
+}
+constexpr auto PredictionAccuracySeries::_Internal::NewImpl() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(PredictionAccuracySeries), alignof(PredictionAccuracySeries));
+}
+constexpr auto PredictionAccuracySeries::_Internal::GenerateClassData() {
+  return ::google::protobuf::internal::ClassData{
+      nullptr,  // IsInitialized
+      &PredictionAccuracySeries::MergeImpl,
+      Super_::GetNewImpl<PredictionAccuracySeries>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+      &PredictionAccuracySeries::SharedDtor,
+      &Clear, &ByteSizeLong, &_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      PROTOBUF_FIELD_OFFSET(PredictionAccuracySeries, _impl_._cached_size_),
+      &file_reflection_data[20],
+  };
+}
+struct PredictionAccuracySeriesGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
+  constexpr PredictionAccuracySeriesGlobalsTypeInternal()
+      : MessageGlobalsBase(
+            ::_pbi::PrivateAccess::GenerateClassData<PredictionAccuracySeries>()),
+        _default(::_pbi::ConstantInitialized{}, GetClassData()),
+         _table(
+            ::_pbi::PrivateAccess::GenerateParseTable<PredictionAccuracySeries>(
+                GetClassData())) {}
+  ~PredictionAccuracySeriesGlobalsTypeInternal() {}
+  union {
+    alignas(::_pbi::kMaxMessageAlignment) PredictionAccuracySeries _default;
+  };
+  decltype(::_pbi::PrivateAccess::GenerateParseTable<PredictionAccuracySeries>(
+      ::std::declval<const ::_pbi::ClassData*>())) _table;
+};
+static_assert(PROTOBUF_FIELD_OFFSET(PredictionAccuracySeriesGlobalsTypeInternal, _default) ==
+              ::_pbi::MessageGlobalsBase::OffsetToDefault());
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const PredictionAccuracySeriesGlobalsTypeInternal PredictionAccuracySeries_globals_
         PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
 class ListPredictionBatchesResponse::_Internal {
  public:
@@ -2515,160 +2795,6 @@ static_assert(PROTOBUF_FIELD_OFFSET(ListPredictionBatchesResponseGlobalsTypeInte
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const ListPredictionBatchesResponseGlobalsTypeInternal ListPredictionBatchesResponse_globals_
         PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
-class GetPredictionSeriesResponse::_Internal {
- public:
-  using HasBits = decltype(::std::declval<GetPredictionSeriesResponse>()._impl_._has_bits_);
-  static constexpr ::int32_t kHasBitsOffset =
-      8 * PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_._has_bits_);
-
-  static constexpr GetPredictionSeriesResponse::ParseTableT_ GenerateParseTable(
-      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
-  static constexpr auto GenerateClassData();
-
-  static void* PROTOBUF_NONNULL PlacementNew(const void* PROTOBUF_NONNULL,
-                                      void* PROTOBUF_NONNULL mem,
-                                      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static constexpr auto NewImpl();
-};
-
-constexpr GetPredictionSeriesResponse::ParseTableT_ GetPredictionSeriesResponse::_Internal::GenerateParseTable(const ::_pbi::ClassData* class_data) {
-  return ParseTableT_{
-    {
-      PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_._has_bits_),
-      0, // no _extensions_
-      5, 56,  // max_field_number, fast_idx_mask
-      offsetof(ParseTableT_, field_lookup_table),
-      4294967264,  // skipmap
-      offsetof(ParseTableT_, field_entries),
-      5,  // num_field_entries
-      1,  // num_aux_entries
-      offsetof(ParseTableT_, aux_entries),
-      class_data,
-      nullptr,  // post_loop_handler
-      ::_pbi::TcParser::MpUnknownFields,  // fallback
-    }, {{
-      {::_pbi::TcParser::MiniParse, {}},
-      // string site_id = 1 [json_name = "site_id"];
-      {::_pbi::TcParser::FastUS1,
-       {10, 1, 0,
-        PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.site_id_)}},
-      // string module_id = 2 [json_name = "module_id"];
-      {::_pbi::TcParser::FastUS1,
-       {18, 2, 0,
-        PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.module_id_)}},
-      // int32 granularity_min = 3 [json_name = "granularity_min"];
-      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(GetPredictionSeriesResponse, _impl_.granularity_min_), 4>(),
-       {24, 4, 0,
-        PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.granularity_min_)}},
-      // string measurement = 4 [json_name = "measurement"];
-      {::_pbi::TcParser::FastUS1,
-       {34, 3, 0,
-        PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.measurement_)}},
-      // repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];
-      {::_pbi::TcParser::FastMcR1,
-       {42, 0, 0,
-        PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.points_)}},
-      {::_pbi::TcParser::MiniParse, {}},
-      {::_pbi::TcParser::MiniParse, {}},
-    }}, {{
-      65535, 65535
-    }}, {{
-      // string site_id = 1 [json_name = "site_id"];
-      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.site_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // string module_id = 2 [json_name = "module_id"];
-      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.module_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // int32 granularity_min = 3 [json_name = "granularity_min"];
-      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.granularity_min_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-      // string measurement = 4 [json_name = "measurement"];
-      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.measurement_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];
-      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.points_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
-    }},
-    {{
-        {::_pbi::FieldAuxClassData(), &::fusion::ai::proto::prediction::SeriesPoint_globals_},
-    }},
-    {{
-      "\66\7\11\0\13\0\0\0"
-      "fusion.ai.proto.prediction.GetPredictionSeriesResponse"
-      "site_id"
-      "module_id"
-      "measurement"
-    }},
-  };
-}
-
-
-inline constexpr GetPredictionSeriesResponse::Impl_::Impl_(
-    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
-    ::_pbi::ConstantInitialized) noexcept
-      : points_ { visibility, ::_pbi::InternalMetadataOffset::Build<
-            ::fusion::ai::proto::prediction::GetPredictionSeriesResponse,
-            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesResponse, _impl_.points_)>()
-         }
-        ,
-        site_id_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        module_id_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        measurement_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        granularity_min_{0} {}
-
-template <typename>
-constexpr GetPredictionSeriesResponse::GetPredictionSeriesResponse(::_pbi::ConstantInitialized,
-                       const ::_pbi::ClassData* PROTOBUF_NONNULL class_data)
-    : Super_(
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-          class_data
-#endif  // PROTOBUF_CUSTOM_VTABLE
-          ),
-      _impl_(internal_visibility(), ::_pbi::ConstantInitialized()) {
-}
-inline void* PROTOBUF_NONNULL GetPredictionSeriesResponse::_Internal::PlacementNew(
-    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
-  return ::new (mem) GetPredictionSeriesResponse(arena);
-}
-constexpr auto GetPredictionSeriesResponse::_Internal::NewImpl() {
-  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(GetPredictionSeriesResponse), alignof(GetPredictionSeriesResponse));
-}
-constexpr auto GetPredictionSeriesResponse::_Internal::GenerateClassData() {
-  return ::google::protobuf::internal::ClassData{
-      nullptr,  // IsInitialized
-      &GetPredictionSeriesResponse::MergeImpl,
-      Super_::GetNewImpl<GetPredictionSeriesResponse>(),
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-      &GetPredictionSeriesResponse::SharedDtor,
-      &Clear, &ByteSizeLong, &_InternalSerialize,
-#endif  // PROTOBUF_CUSTOM_VTABLE
-      PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_._cached_size_),
-      &file_reflection_data[10],
-  };
-}
-struct GetPredictionSeriesResponseGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
-  constexpr GetPredictionSeriesResponseGlobalsTypeInternal()
-      : MessageGlobalsBase(
-            ::_pbi::PrivateAccess::GenerateClassData<GetPredictionSeriesResponse>()),
-        _default(::_pbi::ConstantInitialized{}, GetClassData()),
-         _table(
-            ::_pbi::PrivateAccess::GenerateParseTable<GetPredictionSeriesResponse>(
-                GetClassData())) {}
-  ~GetPredictionSeriesResponseGlobalsTypeInternal() {}
-  union {
-    alignas(::_pbi::kMaxMessageAlignment) GetPredictionSeriesResponse _default;
-  };
-  decltype(::_pbi::PrivateAccess::GenerateParseTable<GetPredictionSeriesResponse>(
-      ::std::declval<const ::_pbi::ClassData*>())) _table;
-};
-static_assert(PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponseGlobalsTypeInternal, _default) ==
-              ::_pbi::MessageGlobalsBase::OffsetToDefault());
-
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const GetPredictionSeriesResponseGlobalsTypeInternal GetPredictionSeriesResponse_globals_
-        PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
 class GetPredictionOverviewResponse::_Internal {
  public:
   using HasBits = decltype(::std::declval<GetPredictionOverviewResponse>()._impl_._has_bits_);
@@ -2757,7 +2883,7 @@ constexpr auto GetPredictionOverviewResponse::_Internal::GenerateClassData() {
       &Clear, &ByteSizeLong, &_InternalSerialize,
 #endif  // PROTOBUF_CUSTOM_VTABLE
       PROTOBUF_FIELD_OFFSET(GetPredictionOverviewResponse, _impl_._cached_size_),
-      &file_reflection_data[13],
+      &file_reflection_data[14],
   };
 }
 struct GetPredictionOverviewResponseGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
@@ -3244,7 +3370,7 @@ constexpr auto GetPredictionBatchLogsResponse::_Internal::GenerateClassData() {
       &Clear, &ByteSizeLong, &_InternalSerialize,
 #endif  // PROTOBUF_CUSTOM_VTABLE
       PROTOBUF_FIELD_OFFSET(GetPredictionBatchLogsResponse, _impl_._cached_size_),
-      &file_reflection_data[16],
+      &file_reflection_data[17],
   };
 }
 struct GetPredictionBatchLogsResponseGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
@@ -3268,6 +3394,141 @@ static_assert(PROTOBUF_FIELD_OFFSET(GetPredictionBatchLogsResponseGlobalsTypeInt
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const GetPredictionBatchLogsResponseGlobalsTypeInternal GetPredictionBatchLogsResponse_globals_
         PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
+class GetPredictionSeriesResponse::_Internal {
+ public:
+  using HasBits = decltype(::std::declval<GetPredictionSeriesResponse>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_._has_bits_);
+
+  static constexpr GetPredictionSeriesResponse::ParseTableT_ GenerateParseTable(
+      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
+  static constexpr auto GenerateClassData();
+
+  static void* PROTOBUF_NONNULL PlacementNew(const void* PROTOBUF_NONNULL,
+                                      void* PROTOBUF_NONNULL mem,
+                                      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto NewImpl();
+};
+
+constexpr GetPredictionSeriesResponse::ParseTableT_ GetPredictionSeriesResponse::_Internal::GenerateParseTable(const ::_pbi::ClassData* class_data) {
+  return ParseTableT_{
+    {
+      PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_._has_bits_),
+      0, // no _extensions_
+      3, 24,  // max_field_number, fast_idx_mask
+      offsetof(ParseTableT_, field_lookup_table),
+      4294967288,  // skipmap
+      offsetof(ParseTableT_, field_entries),
+      3,  // num_field_entries
+      1,  // num_aux_entries
+      offsetof(ParseTableT_, aux_entries),
+      class_data,
+      nullptr,  // post_loop_handler
+      ::_pbi::TcParser::MpUnknownFields,  // fallback
+    }, {{
+      {::_pbi::TcParser::MiniParse, {}},
+      // string site_id = 1 [json_name = "site_id"];
+      {::_pbi::TcParser::FastUS1,
+       {10, 1, 0,
+        PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.site_id_)}},
+      // string module_id = 2 [json_name = "module_id"];
+      {::_pbi::TcParser::FastUS1,
+       {18, 2, 0,
+        PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.module_id_)}},
+      // repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];
+      {::_pbi::TcParser::FastMcR1,
+       {26, 0, 0,
+        PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.series_)}},
+    }}, {{
+      65535, 65535
+    }}, {{
+      // string site_id = 1 [json_name = "site_id"];
+      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.site_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // string module_id = 2 [json_name = "module_id"];
+      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.module_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];
+      {PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_.series_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
+    }},
+    {{
+        {::_pbi::FieldAuxClassData(), &::fusion::ai::proto::prediction::PredictionSeries_globals_},
+    }},
+    {{
+      "\66\7\11\0\0\0\0\0"
+      "fusion.ai.proto.prediction.GetPredictionSeriesResponse"
+      "site_id"
+      "module_id"
+    }},
+  };
+}
+
+
+inline constexpr GetPredictionSeriesResponse::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    ::_pbi::ConstantInitialized) noexcept
+      : series_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::prediction::GetPredictionSeriesResponse,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesResponse, _impl_.series_)>()
+         }
+        ,
+        site_id_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        module_id_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()) {}
+
+template <typename>
+constexpr GetPredictionSeriesResponse::GetPredictionSeriesResponse(::_pbi::ConstantInitialized,
+                       const ::_pbi::ClassData* PROTOBUF_NONNULL class_data)
+    : Super_(
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          class_data
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          ),
+      _impl_(internal_visibility(), ::_pbi::ConstantInitialized()) {
+}
+inline void* PROTOBUF_NONNULL GetPredictionSeriesResponse::_Internal::PlacementNew(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) GetPredictionSeriesResponse(arena);
+}
+constexpr auto GetPredictionSeriesResponse::_Internal::NewImpl() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(GetPredictionSeriesResponse), alignof(GetPredictionSeriesResponse));
+}
+constexpr auto GetPredictionSeriesResponse::_Internal::GenerateClassData() {
+  return ::google::protobuf::internal::ClassData{
+      nullptr,  // IsInitialized
+      &GetPredictionSeriesResponse::MergeImpl,
+      Super_::GetNewImpl<GetPredictionSeriesResponse>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+      &GetPredictionSeriesResponse::SharedDtor,
+      &Clear, &ByteSizeLong, &_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponse, _impl_._cached_size_),
+      &file_reflection_data[11],
+  };
+}
+struct GetPredictionSeriesResponseGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
+  constexpr GetPredictionSeriesResponseGlobalsTypeInternal()
+      : MessageGlobalsBase(
+            ::_pbi::PrivateAccess::GenerateClassData<GetPredictionSeriesResponse>()),
+        _default(::_pbi::ConstantInitialized{}, GetClassData()),
+         _table(
+            ::_pbi::PrivateAccess::GenerateParseTable<GetPredictionSeriesResponse>(
+                GetClassData())) {}
+  ~GetPredictionSeriesResponseGlobalsTypeInternal() {}
+  union {
+    alignas(::_pbi::kMaxMessageAlignment) GetPredictionSeriesResponse _default;
+  };
+  decltype(::_pbi::PrivateAccess::GenerateParseTable<GetPredictionSeriesResponse>(
+      ::std::declval<const ::_pbi::ClassData*>())) _table;
+};
+static_assert(PROTOBUF_FIELD_OFFSET(GetPredictionSeriesResponseGlobalsTypeInternal, _default) ==
+              ::_pbi::MessageGlobalsBase::OffsetToDefault());
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const GetPredictionSeriesResponseGlobalsTypeInternal GetPredictionSeriesResponse_globals_
+        PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
 class GetPredictionAccuracyResponse::_Internal {
  public:
   using HasBits = decltype(::std::declval<GetPredictionAccuracyResponse>()._impl_._has_bits_);
@@ -3289,11 +3550,11 @@ constexpr GetPredictionAccuracyResponse::ParseTableT_ GetPredictionAccuracyRespo
     {
       PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_._has_bits_),
       0, // no _extensions_
-      7, 56,  // max_field_number, fast_idx_mask
+      5, 56,  // max_field_number, fast_idx_mask
       offsetof(ParseTableT_, field_lookup_table),
-      4294967168,  // skipmap
+      4294967264,  // skipmap
       offsetof(ParseTableT_, field_entries),
-      7,  // num_field_entries
+      5,  // num_field_entries
       1,  // num_aux_entries
       offsetof(ParseTableT_, aux_entries),
       class_data,
@@ -3309,26 +3570,20 @@ constexpr GetPredictionAccuracyResponse::ParseTableT_ GetPredictionAccuracyRespo
       {::_pbi::TcParser::FastUS1,
        {18, 2, 0,
         PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.module_id_)}},
-      // int32 granularity_min = 3 [json_name = "granularity_min"];
-      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(GetPredictionAccuracyResponse, _impl_.granularity_min_), 6>(),
-       {24, 6, 0,
-        PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.granularity_min_)}},
-      // string measurement = 4 [json_name = "measurement"];
+      // string from = 3 [json_name = "from"];
       {::_pbi::TcParser::FastUS1,
-       {34, 3, 0,
-        PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.measurement_)}},
-      // string from = 5 [json_name = "from"];
-      {::_pbi::TcParser::FastUS1,
-       {42, 4, 0,
+       {26, 3, 0,
         PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.from_)}},
-      // string to = 6 [json_name = "to"];
+      // string to = 4 [json_name = "to"];
       {::_pbi::TcParser::FastUS1,
-       {50, 5, 0,
+       {34, 4, 0,
         PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.to_)}},
-      // repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];
+      // repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];
       {::_pbi::TcParser::FastMcR1,
-       {58, 0, 0,
-        PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.days_)}},
+       {42, 0, 0,
+        PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.series_)}},
+      {::_pbi::TcParser::MiniParse, {}},
+      {::_pbi::TcParser::MiniParse, {}},
     }}, {{
       65535, 65535
     }}, {{
@@ -3336,26 +3591,21 @@ constexpr GetPredictionAccuracyResponse::ParseTableT_ GetPredictionAccuracyRespo
       {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.site_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string module_id = 2 [json_name = "module_id"];
       {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.module_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // int32 granularity_min = 3 [json_name = "granularity_min"];
-      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.granularity_min_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-      // string measurement = 4 [json_name = "measurement"];
-      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.measurement_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // string from = 5 [json_name = "from"];
-      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.from_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // string to = 6 [json_name = "to"];
-      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.to_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];
-      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.days_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
+      // string from = 3 [json_name = "from"];
+      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.from_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // string to = 4 [json_name = "to"];
+      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.to_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];
+      {PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_.series_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
     }},
     {{
-        {::_pbi::FieldAuxClassData(), &::fusion::ai::proto::prediction::AccuracyDay_globals_},
+        {::_pbi::FieldAuxClassData(), &::fusion::ai::proto::prediction::PredictionAccuracySeries_globals_},
     }},
     {{
-      "\70\7\11\0\13\4\2\0"
+      "\70\7\11\4\2\0\0\0"
       "fusion.ai.proto.prediction.GetPredictionAccuracyResponse"
       "site_id"
       "module_id"
-      "measurement"
       "from"
       "to"
     }},
@@ -3366,9 +3616,9 @@ constexpr GetPredictionAccuracyResponse::ParseTableT_ GetPredictionAccuracyRespo
 inline constexpr GetPredictionAccuracyResponse::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     ::_pbi::ConstantInitialized) noexcept
-      : days_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+      : series_ { visibility, ::_pbi::InternalMetadataOffset::Build<
             ::fusion::ai::proto::prediction::GetPredictionAccuracyResponse,
-            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse, _impl_.days_)>()
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse, _impl_.series_)>()
          }
         ,
         site_id_(
@@ -3377,16 +3627,12 @@ inline constexpr GetPredictionAccuracyResponse::Impl_::Impl_(
         module_id_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
-        measurement_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
         from_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         to_(
             &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        granularity_min_{0} {}
+            ::_pbi::ConstantInitialized()) {}
 
 template <typename>
 constexpr GetPredictionAccuracyResponse::GetPredictionAccuracyResponse(::_pbi::ConstantInitialized,
@@ -3416,7 +3662,7 @@ constexpr auto GetPredictionAccuracyResponse::_Internal::GenerateClassData() {
       &Clear, &ByteSizeLong, &_InternalSerialize,
 #endif  // PROTOBUF_CUSTOM_VTABLE
       PROTOBUF_FIELD_OFFSET(GetPredictionAccuracyResponse, _impl_._cached_size_),
-      &file_reflection_data[19],
+      &file_reflection_data[21],
   };
 }
 struct GetPredictionAccuracyResponseGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
@@ -3461,13 +3707,13 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::CreatePredictionRequest, _impl_.granularity_min_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::CreatePredictionRequest, _impl_.horizon_hours_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::CreatePredictionRequest, _impl_.idempotency_key_),
-        1,
         2,
-        0,
         3,
-        5,
-        6,
+        0,
         4,
+        1,
+        6,
+        5,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::CreatePredictionResponse, _impl_._has_bits_),
         6, // hasbit index offset
@@ -3605,11 +3851,11 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesRequest, _impl_.from_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesRequest, _impl_.to_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesRequest, _impl_.granularity_min_),
-        0,
         1,
         2,
         3,
         4,
+        0,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::SeriesPoint, _impl_._has_bits_),
         6, // hasbit index offset
@@ -3620,17 +3866,22 @@ const ::uint32_t
         2,
         0,
         0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::PredictionSeries, _impl_._has_bits_),
+        6, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::PredictionSeries, _impl_.granularity_min_),
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::PredictionSeries, _impl_.measurement_),
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::PredictionSeries, _impl_.points_),
+        2,
+        1,
+        0,
+        0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesResponse, _impl_._has_bits_),
-        8, // hasbit index offset
+        6, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesResponse, _impl_.site_id_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesResponse, _impl_.module_id_),
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesResponse, _impl_.granularity_min_),
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesResponse, _impl_.measurement_),
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesResponse, _impl_.points_),
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesResponse, _impl_.series_),
         1,
         2,
-        4,
-        3,
         0,
         0x000, // bitmap
         0x081, // bitmap
@@ -3700,11 +3951,11 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyRequest, _impl_.from_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyRequest, _impl_.to_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyRequest, _impl_.granularity_min_),
-        0,
         1,
         2,
         3,
         4,
+        0,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::AccuracyDay, _impl_._has_bits_),
         10, // hasbit index offset
@@ -3723,21 +3974,26 @@ const ::uint32_t
         4,
         5,
         0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::PredictionAccuracySeries, _impl_._has_bits_),
+        6, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::PredictionAccuracySeries, _impl_.granularity_min_),
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::PredictionAccuracySeries, _impl_.measurement_),
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::PredictionAccuracySeries, _impl_.days_),
+        2,
+        1,
+        0,
+        0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse, _impl_._has_bits_),
-        10, // hasbit index offset
+        8, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse, _impl_.site_id_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse, _impl_.module_id_),
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse, _impl_.granularity_min_),
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse, _impl_.measurement_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse, _impl_.from_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse, _impl_.to_),
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse, _impl_.days_),
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse, _impl_.series_),
         1,
         2,
-        6,
         3,
         4,
-        5,
         0,
         0x000, // bitmap
         0x081, // bitmap
@@ -3767,18 +4023,20 @@ static const ::_pbi::MigrationSchema
         {97, sizeof(::fusion::ai::proto::prediction::GetPredictionBatchResponse)},
         {146, sizeof(::fusion::ai::proto::prediction::GetPredictionSeriesRequest)},
         {159, sizeof(::fusion::ai::proto::prediction::SeriesPoint)},
-        {168, sizeof(::fusion::ai::proto::prediction::GetPredictionSeriesResponse)},
-        {181, sizeof(::fusion::ai::proto::prediction::GetPredictionOverviewRequest)},
-        {182, sizeof(::fusion::ai::proto::prediction::PredictionOverviewCard)},
-        {205, sizeof(::fusion::ai::proto::prediction::GetPredictionOverviewResponse)},
-        {210, sizeof(::fusion::ai::proto::prediction::GetPredictionBatchLogsRequest)},
-        {217, sizeof(::fusion::ai::proto::prediction::PredictionLogLine)},
-        {228, sizeof(::fusion::ai::proto::prediction::GetPredictionBatchLogsResponse)},
-        {241, sizeof(::fusion::ai::proto::prediction::GetPredictionAccuracyRequest)},
-        {254, sizeof(::fusion::ai::proto::prediction::AccuracyDay)},
-        {271, sizeof(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse)},
-        {288, sizeof(::fusion::ai::proto::prediction::GetPredictionScheduleRequest)},
-        {289, sizeof(::fusion::ai::proto::prediction::GetPredictionScheduleResponse)},
+        {168, sizeof(::fusion::ai::proto::prediction::PredictionSeries)},
+        {177, sizeof(::fusion::ai::proto::prediction::GetPredictionSeriesResponse)},
+        {186, sizeof(::fusion::ai::proto::prediction::GetPredictionOverviewRequest)},
+        {187, sizeof(::fusion::ai::proto::prediction::PredictionOverviewCard)},
+        {210, sizeof(::fusion::ai::proto::prediction::GetPredictionOverviewResponse)},
+        {215, sizeof(::fusion::ai::proto::prediction::GetPredictionBatchLogsRequest)},
+        {222, sizeof(::fusion::ai::proto::prediction::PredictionLogLine)},
+        {233, sizeof(::fusion::ai::proto::prediction::GetPredictionBatchLogsResponse)},
+        {246, sizeof(::fusion::ai::proto::prediction::GetPredictionAccuracyRequest)},
+        {259, sizeof(::fusion::ai::proto::prediction::AccuracyDay)},
+        {276, sizeof(::fusion::ai::proto::prediction::PredictionAccuracySeries)},
+        {285, sizeof(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse)},
+        {298, sizeof(::fusion::ai::proto::prediction::GetPredictionScheduleRequest)},
+        {299, sizeof(::fusion::ai::proto::prediction::GetPredictionScheduleResponse)},
 };
 static const ::_pbi::MessageGlobalsBase* PROTOBUF_NONNULL const
     file_message_globals[] = {
@@ -3792,6 +4050,7 @@ static const ::_pbi::MessageGlobalsBase* PROTOBUF_NONNULL const
         &::fusion::ai::proto::prediction::GetPredictionBatchResponse_globals_,
         &::fusion::ai::proto::prediction::GetPredictionSeriesRequest_globals_,
         &::fusion::ai::proto::prediction::SeriesPoint_globals_,
+        &::fusion::ai::proto::prediction::PredictionSeries_globals_,
         &::fusion::ai::proto::prediction::GetPredictionSeriesResponse_globals_,
         &::fusion::ai::proto::prediction::GetPredictionOverviewRequest_globals_,
         &::fusion::ai::proto::prediction::PredictionOverviewCard_globals_,
@@ -3801,6 +4060,7 @@ static const ::_pbi::MessageGlobalsBase* PROTOBUF_NONNULL const
         &::fusion::ai::proto::prediction::GetPredictionBatchLogsResponse_globals_,
         &::fusion::ai::proto::prediction::GetPredictionAccuracyRequest_globals_,
         &::fusion::ai::proto::prediction::AccuracyDay_globals_,
+        &::fusion::ai::proto::prediction::PredictionAccuracySeries_globals_,
         &::fusion::ai::proto::prediction::GetPredictionAccuracyResponse_globals_,
         &::fusion::ai::proto::prediction::GetPredictionScheduleRequest_globals_,
         &::fusion::ai::proto::prediction::GetPredictionScheduleResponse_globals_,
@@ -3809,132 +4069,137 @@ const char descriptor_table_protodef_prediction_2fprediction_5fmessage_2eproto[]
     protodesc_cold) = {
     "\n#prediction/prediction_message.proto\022\032f"
     "usion.ai.proto.prediction\032\033buf/validate/"
-    "validate.proto\"\205\003\n\027CreatePredictionReque"
+    "validate.proto\"\216\003\n\027CreatePredictionReque"
     "st\022\'\n\tmodule_id\030\001 \001(\tB\t\272H\006r\004\020\001\030@R\tmodule"
     "_id\022A\n\teval_date\030\002 \001(\tB#\272H r\0362\034^[0-9]{4}"
     "-[0-9]{2}-[0-9]{2}$R\teval_date\0225\n\020regist"
     "ration_ids\030\003 \003(\tB\t\272H\006\222\001\003\020\210\'R\020registratio"
     "n_ids\0222\n\004kind\030\004 \001(\tB\036\272H\033r\031R\000R\007predictR\014p"
-    "redict_rollR\004kind\0227\n\017granularity_min\030\005 \001"
-    "(\005B\r\272H\n\032\0100\0000\0050\0170<R\017granularity_min\0220\n\rho"
-    "rizon_hours\030\006 \001(\005B\n\272H\007\032\005\030\250\001(\000R\rhorizon_h"
-    "ours\022(\n\017idempotency_key\030\007 \001(\tR\017idempoten"
-    "cy_key\"l\n\030CreatePredictionResponse\022\032\n\010ch"
-    "ain_id\030\001 \001(\tR\010chain_id\022\034\n\tbatch_ids\030\002 \003("
-    "\tR\tbatch_ids\022\026\n\006reused\030\003 \001(\010R\006reused\"\314\001\n"
-    "\034ListPredictionBatchesRequest\022\034\n\tmodule_"
-    "id\030\001 \001(\tR\tmodule_id\022D\n\teval_date\030\002 \001(\tB&"
-    "\272H#r!2\037^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\t"
-    "eval_date\022\026\n\006status\030\003 \001(\tR\006status\022\022\n\004pag"
-    "e\030\004 \001(\005R\004page\022\034\n\tpage_size\030\005 \001(\005R\tpage_s"
-    "ize\"\300\003\n\022PredictionBatchRow\022\032\n\010batch_id\030\001"
-    " \001(\tR\010batch_id\022\032\n\010chain_id\030\002 \001(\tR\010chain_"
-    "id\022\034\n\tmodule_id\030\003 \001(\tR\tmodule_id\022$\n\rmode"
-    "l_version\030\004 \001(\tR\rmodel_version\022\036\n\ndatase"
-    "t_id\030\005 \001(\tR\ndataset_id\022\034\n\teval_date\030\006 \001("
-    "\tR\teval_date\022(\n\017granularity_min\030\007 \001(\005R\017g"
-    "ranularity_min\022\024\n\005scope\030\010 \001(\tR\005scope\022\026\n\006"
-    "status\030\t \001(\tR\006status\022\036\n\nsite_total\030\n \001(\005"
-    "R\nsite_total\022\030\n\007site_ok\030\013 \001(\005R\007site_ok\022\""
-    "\n\014site_missing\030\014 \001(\005R\014site_missing\022\032\n\010pr"
-    "ogress\030\r \001(\005R\010progress\022\036\n\ncreated_at\030\016 \001"
-    "(\tR\ncreated_at\"\253\001\n\035ListPredictionBatches"
-    "Response\022B\n\004rows\030\001 \003(\0132..fusion.ai.proto"
-    ".prediction.PredictionBatchRowR\004rows\022\024\n\005"
-    "total\030\002 \001(\005R\005total\022\022\n\004page\030\003 \001(\005R\004page\022\034"
-    "\n\tpage_size\030\004 \001(\005R\tpage_size\"@\n\031GetPredi"
-    "ctionBatchRequest\022#\n\010batch_id\030\001 \001(\tB\007\272H\004"
-    "r\002\020\001R\010batch_id\"\203\001\n\013MissingSite\022(\n\017regist"
-    "ration_id\030\001 \001(\tR\017registration_id\022\030\n\007site"
-    "_id\030\002 \001(\tR\007site_id\022\026\n\006reason\030\003 \001(\tR\006reas"
-    "on\022\030\n\007message\030\004 \001(\tR\007message\"\215\006\n\032GetPred"
-    "ictionBatchResponse\022\032\n\010batch_id\030\001 \001(\tR\010b"
-    "atch_id\022\032\n\010chain_id\030\002 \001(\tR\010chain_id\022\034\n\tm"
-    "odule_id\030\003 \001(\tR\tmodule_id\022\022\n\004kind\030\004 \001(\tR"
-    "\004kind\022\034\n\teval_date\030\005 \001(\tR\teval_date\022$\n\rh"
-    "orizon_hours\030\006 \001(\005R\rhorizon_hours\022(\n\017gra"
-    "nularity_min\030\007 \001(\005R\017granularity_min\022 \n\013m"
-    "easurement\030\010 \001(\tR\013measurement\022\024\n\005scope\030\t"
-    " \001(\tR\005scope\022\026\n\006status\030\n \001(\tR\006status\022$\n\rm"
-    "odel_version\030\013 \001(\tR\rmodel_version\022\036\n\ndat"
-    "aset_id\030\014 \001(\tR\ndataset_id\022\036\n\nresult_uri\030"
-    "\r \001(\tR\nresult_uri\022\026\n\006job_id\030\016 \001(\tR\006job_i"
-    "d\022\026\n\006run_id\030\017 \001(\tR\006run_id\022\036\n\nsite_total\030"
-    "\020 \001(\005R\nsite_total\022\030\n\007site_ok\030\021 \001(\005R\007site"
-    "_ok\022\032\n\010progress\030\022 \001(\005R\010progress\022*\n\020regis"
-    "tration_ids\030\023 \003(\tR\020registration_ids\022A\n\007m"
-    "issing\030\024 \003(\0132\'.fusion.ai.proto.predictio"
-    "n.MissingSiteR\007missing\022$\n\rerror_message\030"
-    "\025 \001(\tR\rerror_message\022&\n\016reproduce_hint\030\026"
-    " \001(\tR\016reproduce_hint\022\036\n\ncreated_at\030\027 \001(\t"
-    "R\ncreated_at\"\204\002\n\032GetPredictionSeriesRequ"
-    "est\022!\n\007site_id\030\001 \001(\tB\007\272H\004r\002\020\001R\007site_id\022\034"
-    "\n\tmodule_id\030\002 \001(\tR\tmodule_id\0227\n\004from\030\003 \001"
-    "(\tB#\272H r\0362\034^[0-9]{4}-[0-9]{2}-[0-9]{2}$R"
-    "\004from\0223\n\002to\030\004 \001(\tB#\272H r\0362\034^[0-9]{4}-[0-9"
-    "]{2}-[0-9]{2}$R\002to\0227\n\017granularity_min\030\005 "
-    "\001(\005B\r\272H\n\032\0100\0000\0050\0170<R\017granularity_min\"S\n\013S"
-    "eriesPoint\022\024\n\005ts_ms\030\001 \001(\003R\005ts_ms\022\032\n\010powe"
-    "r_kw\030\002 \001(\001R\010power_kw\022\022\n\004kind\030\003 \001(\tR\004kind"
-    "\"\342\001\n\033GetPredictionSeriesResponse\022\030\n\007site"
-    "_id\030\001 \001(\tR\007site_id\022\034\n\tmodule_id\030\002 \001(\tR\tm"
-    "odule_id\022(\n\017granularity_min\030\003 \001(\005R\017granu"
-    "larity_min\022 \n\013measurement\030\004 \001(\tR\013measure"
-    "ment\022\?\n\006points\030\005 \003(\0132\'.fusion.ai.proto.p"
-    "rediction.SeriesPointR\006points\"\036\n\034GetPred"
-    "ictionOverviewRequest\"\342\002\n\026PredictionOver"
-    "viewCard\022\034\n\tmodule_id\030\001 \001(\tR\tmodule_id\022\022"
-    "\n\004name\030\002 \001(\tR\004name\022.\n\022production_version"
-    "\030\003 \001(\tR\022production_version\022\022\n\004cron\030\004 \001(\t"
-    "R\004cron\022\"\n\014cron_display\030\005 \001(\tR\014cron_displ"
-    "ay\022$\n\rlast_batch_id\030\006 \001(\tR\rlast_batch_id"
-    "\022 \n\013last_status\030\007 \001(\tR\013last_status\022\"\n\014la"
-    "st_site_ok\030\010 \001(\005R\014last_site_ok\022(\n\017last_s"
-    "ite_total\030\t \001(\005R\017last_site_total\022\030\n\007last"
-    "_at\030\n \001(\tR\007last_at\"i\n\035GetPredictionOverv"
-    "iewResponse\022H\n\005cards\030\001 \003(\01322.fusion.ai.p"
-    "roto.prediction.PredictionOverviewCardR\005"
-    "cards\"X\n\035GetPredictionBatchLogsRequest\022#"
-    "\n\010batch_id\030\001 \001(\tB\007\272H\004r\002\020\001R\010batch_id\022\022\n\004t"
-    "ail\030\002 \001(\005R\004tail\"e\n\021PredictionLogLine\022\020\n\003"
-    "seq\030\001 \001(\003R\003seq\022\024\n\005level\030\002 \001(\tR\005level\022\030\n\007"
-    "message\030\003 \001(\tR\007message\022\016\n\002at\030\004 \001(\tR\002at\"\311"
-    "\001\n\036GetPredictionBatchLogsResponse\022\032\n\010bat"
-    "ch_id\030\001 \001(\tR\010batch_id\022\026\n\006job_id\030\002 \001(\tR\006j"
-    "ob_id\022\026\n\006run_id\030\003 \001(\tR\006run_id\022\026\n\006status\030"
-    "\004 \001(\tR\006status\022C\n\005lines\030\005 \003(\0132-.fusion.ai"
-    ".proto.prediction.PredictionLogLineR\005lin"
-    "es\"\206\002\n\034GetPredictionAccuracyRequest\022!\n\007s"
-    "ite_id\030\001 \001(\tB\007\272H\004r\002\020\001R\007site_id\022\034\n\tmodule"
-    "_id\030\002 \001(\tR\tmodule_id\0227\n\004from\030\003 \001(\tB#\272H r"
-    "\0362\034^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\004from\0223\n"
-    "\002to\030\004 \001(\tB#\272H r\0362\034^[0-9]{4}-[0-9]{2}-[0-"
-    "9]{2}$R\002to\0227\n\017granularity_min\030\005 \001(\005B\r\272H\n"
-    "\032\0100\0000\0050\0170<R\017granularity_min\"\261\001\n\013Accuracy"
-    "Day\022\022\n\004date\030\001 \001(\tR\004date\022\022\n\004mape\030\002 \001(\001R\004m"
-    "ape\022\014\n\001n\030\003 \001(\005R\001n\022\036\n\nforecast_n\030\004 \001(\005R\nf"
-    "orecast_n\022\032\n\010actual_n\030\005 \001(\005R\010actual_n\022\022\n"
-    "\004rmse\030\006 \001(\001R\004rmse\022\034\n\tpass_rate\030\007 \001(\001R\tpa"
-    "ss_rate\"\204\002\n\035GetPredictionAccuracyRespons"
-    "e\022\030\n\007site_id\030\001 \001(\tR\007site_id\022\034\n\tmodule_id"
-    "\030\002 \001(\tR\tmodule_id\022(\n\017granularity_min\030\003 \001"
-    "(\005R\017granularity_min\022 \n\013measurement\030\004 \001(\t"
-    "R\013measurement\022\022\n\004from\030\005 \001(\tR\004from\022\016\n\002to\030"
-    "\006 \001(\tR\002to\022;\n\004days\030\007 \003(\0132\'.fusion.ai.prot"
-    "o.prediction.AccuracyDayR\004days\"\036\n\034GetPre"
-    "dictionScheduleRequest\"\333\001\n\035GetPrediction"
-    "ScheduleResponse\022\"\n\014predict_cron\030\001 \001(\tR\014"
-    "predict_cron\022(\n\017predict_display\030\002 \001(\tR\017p"
-    "redict_display\022$\n\rmidnight_cron\030\003 \001(\tR\rm"
-    "idnight_cron\022*\n\020midnight_display\030\004 \001(\tR\020"
-    "midnight_display\022\032\n\010per_site\030\005 \001(\010R\010per_"
-    "siteB\353\001\n\036com.fusion.ai.proto.predictionB"
-    "\026PredictionMessageProtoP\001Z%fusion.ai.pro"
-    "to.prediction;prediction\242\002\004FAPP\252\002\032Fusion"
-    ".Ai.Proto.Prediction\312\002\032Fusion\\Ai\\Proto\\P"
-    "rediction\342\002&Fusion\\Ai\\Proto\\Prediction\\G"
-    "PBMetadata\352\002\035Fusion::Ai::Proto::Predicti"
-    "onb\006proto3"
+    "redict_rollR\004kind\022@\n\017granularity_min\030\005 \003"
+    "(\005B\026\272H\023\222\001\020\020\004\030\001\"\n\032\0100\0050\0170\0360<R\017granularity_"
+    "min\0220\n\rhorizon_hours\030\006 \001(\005B\n\272H\007\032\005\030\250\001(\000R\r"
+    "horizon_hours\022(\n\017idempotency_key\030\007 \001(\tR\017"
+    "idempotency_key\"l\n\030CreatePredictionRespo"
+    "nse\022\032\n\010chain_id\030\001 \001(\tR\010chain_id\022\034\n\tbatch"
+    "_ids\030\002 \003(\tR\tbatch_ids\022\026\n\006reused\030\003 \001(\010R\006r"
+    "eused\"\314\001\n\034ListPredictionBatchesRequest\022\034"
+    "\n\tmodule_id\030\001 \001(\tR\tmodule_id\022D\n\teval_dat"
+    "e\030\002 \001(\tB&\272H#r!2\037^$|^[0-9]{4}-[0-9]{2}-[0"
+    "-9]{2}$R\teval_date\022\026\n\006status\030\003 \001(\tR\006stat"
+    "us\022\022\n\004page\030\004 \001(\005R\004page\022\034\n\tpage_size\030\005 \001("
+    "\005R\tpage_size\"\300\003\n\022PredictionBatchRow\022\032\n\010b"
+    "atch_id\030\001 \001(\tR\010batch_id\022\032\n\010chain_id\030\002 \001("
+    "\tR\010chain_id\022\034\n\tmodule_id\030\003 \001(\tR\tmodule_i"
+    "d\022$\n\rmodel_version\030\004 \001(\tR\rmodel_version\022"
+    "\036\n\ndataset_id\030\005 \001(\tR\ndataset_id\022\034\n\teval_"
+    "date\030\006 \001(\tR\teval_date\022(\n\017granularity_min"
+    "\030\007 \001(\005R\017granularity_min\022\024\n\005scope\030\010 \001(\tR\005"
+    "scope\022\026\n\006status\030\t \001(\tR\006status\022\036\n\nsite_to"
+    "tal\030\n \001(\005R\nsite_total\022\030\n\007site_ok\030\013 \001(\005R\007"
+    "site_ok\022\"\n\014site_missing\030\014 \001(\005R\014site_miss"
+    "ing\022\032\n\010progress\030\r \001(\005R\010progress\022\036\n\ncreat"
+    "ed_at\030\016 \001(\tR\ncreated_at\"\253\001\n\035ListPredicti"
+    "onBatchesResponse\022B\n\004rows\030\001 \003(\0132..fusion"
+    ".ai.proto.prediction.PredictionBatchRowR"
+    "\004rows\022\024\n\005total\030\002 \001(\005R\005total\022\022\n\004page\030\003 \001("
+    "\005R\004page\022\034\n\tpage_size\030\004 \001(\005R\tpage_size\"@\n"
+    "\031GetPredictionBatchRequest\022#\n\010batch_id\030\001"
+    " \001(\tB\007\272H\004r\002\020\001R\010batch_id\"\203\001\n\013MissingSite\022"
+    "(\n\017registration_id\030\001 \001(\tR\017registration_i"
+    "d\022\030\n\007site_id\030\002 \001(\tR\007site_id\022\026\n\006reason\030\003 "
+    "\001(\tR\006reason\022\030\n\007message\030\004 \001(\tR\007message\"\215\006"
+    "\n\032GetPredictionBatchResponse\022\032\n\010batch_id"
+    "\030\001 \001(\tR\010batch_id\022\032\n\010chain_id\030\002 \001(\tR\010chai"
+    "n_id\022\034\n\tmodule_id\030\003 \001(\tR\tmodule_id\022\022\n\004ki"
+    "nd\030\004 \001(\tR\004kind\022\034\n\teval_date\030\005 \001(\tR\teval_"
+    "date\022$\n\rhorizon_hours\030\006 \001(\005R\rhorizon_hou"
+    "rs\022(\n\017granularity_min\030\007 \001(\005R\017granularity"
+    "_min\022 \n\013measurement\030\010 \001(\tR\013measurement\022\024"
+    "\n\005scope\030\t \001(\tR\005scope\022\026\n\006status\030\n \001(\tR\006st"
+    "atus\022$\n\rmodel_version\030\013 \001(\tR\rmodel_versi"
+    "on\022\036\n\ndataset_id\030\014 \001(\tR\ndataset_id\022\036\n\nre"
+    "sult_uri\030\r \001(\tR\nresult_uri\022\026\n\006job_id\030\016 \001"
+    "(\tR\006job_id\022\026\n\006run_id\030\017 \001(\tR\006run_id\022\036\n\nsi"
+    "te_total\030\020 \001(\005R\nsite_total\022\030\n\007site_ok\030\021 "
+    "\001(\005R\007site_ok\022\032\n\010progress\030\022 \001(\005R\010progress"
+    "\022*\n\020registration_ids\030\023 \003(\tR\020registration"
+    "_ids\022A\n\007missing\030\024 \003(\0132\'.fusion.ai.proto."
+    "prediction.MissingSiteR\007missing\022$\n\rerror"
+    "_message\030\025 \001(\tR\rerror_message\022&\n\016reprodu"
+    "ce_hint\030\026 \001(\tR\016reproduce_hint\022\036\n\ncreated"
+    "_at\030\027 \001(\tR\ncreated_at\"\215\002\n\032GetPredictionS"
+    "eriesRequest\022!\n\007site_id\030\001 \001(\tB\007\272H\004r\002\020\001R\007"
+    "site_id\022\034\n\tmodule_id\030\002 \001(\tR\tmodule_id\0227\n"
+    "\004from\030\003 \001(\tB#\272H r\0362\034^[0-9]{4}-[0-9]{2}-["
+    "0-9]{2}$R\004from\0223\n\002to\030\004 \001(\tB#\272H r\0362\034^[0-9"
+    "]{4}-[0-9]{2}-[0-9]{2}$R\002to\022@\n\017granulari"
+    "ty_min\030\005 \003(\005B\026\272H\023\222\001\020\020\004\030\001\"\n\032\0100\0050\0170\0360<R\017gr"
+    "anularity_min\"S\n\013SeriesPoint\022\024\n\005ts_ms\030\001 "
+    "\001(\003R\005ts_ms\022\032\n\010power_kw\030\002 \001(\001R\010power_kw\022\022"
+    "\n\004kind\030\003 \001(\tR\004kind\"\237\001\n\020PredictionSeries\022"
+    "(\n\017granularity_min\030\001 \001(\005R\017granularity_mi"
+    "n\022 \n\013measurement\030\002 \001(\tR\013measurement\022\?\n\006p"
+    "oints\030\003 \003(\0132\'.fusion.ai.proto.prediction"
+    ".SeriesPointR\006points\"\233\001\n\033GetPredictionSe"
+    "riesResponse\022\030\n\007site_id\030\001 \001(\tR\007site_id\022\034"
+    "\n\tmodule_id\030\002 \001(\tR\tmodule_id\022D\n\006series\030\003"
+    " \003(\0132,.fusion.ai.proto.prediction.Predic"
+    "tionSeriesR\006series\"\036\n\034GetPredictionOverv"
+    "iewRequest\"\342\002\n\026PredictionOverviewCard\022\034\n"
+    "\tmodule_id\030\001 \001(\tR\tmodule_id\022\022\n\004name\030\002 \001("
+    "\tR\004name\022.\n\022production_version\030\003 \001(\tR\022pro"
+    "duction_version\022\022\n\004cron\030\004 \001(\tR\004cron\022\"\n\014c"
+    "ron_display\030\005 \001(\tR\014cron_display\022$\n\rlast_"
+    "batch_id\030\006 \001(\tR\rlast_batch_id\022 \n\013last_st"
+    "atus\030\007 \001(\tR\013last_status\022\"\n\014last_site_ok\030"
+    "\010 \001(\005R\014last_site_ok\022(\n\017last_site_total\030\t"
+    " \001(\005R\017last_site_total\022\030\n\007last_at\030\n \001(\tR\007"
+    "last_at\"i\n\035GetPredictionOverviewResponse"
+    "\022H\n\005cards\030\001 \003(\01322.fusion.ai.proto.predic"
+    "tion.PredictionOverviewCardR\005cards\"X\n\035Ge"
+    "tPredictionBatchLogsRequest\022#\n\010batch_id\030"
+    "\001 \001(\tB\007\272H\004r\002\020\001R\010batch_id\022\022\n\004tail\030\002 \001(\005R\004"
+    "tail\"e\n\021PredictionLogLine\022\020\n\003seq\030\001 \001(\003R\003"
+    "seq\022\024\n\005level\030\002 \001(\tR\005level\022\030\n\007message\030\003 \001"
+    "(\tR\007message\022\016\n\002at\030\004 \001(\tR\002at\"\311\001\n\036GetPredi"
+    "ctionBatchLogsResponse\022\032\n\010batch_id\030\001 \001(\t"
+    "R\010batch_id\022\026\n\006job_id\030\002 \001(\tR\006job_id\022\026\n\006ru"
+    "n_id\030\003 \001(\tR\006run_id\022\026\n\006status\030\004 \001(\tR\006stat"
+    "us\022C\n\005lines\030\005 \003(\0132-.fusion.ai.proto.pred"
+    "iction.PredictionLogLineR\005lines\"\217\002\n\034GetP"
+    "redictionAccuracyRequest\022!\n\007site_id\030\001 \001("
+    "\tB\007\272H\004r\002\020\001R\007site_id\022\034\n\tmodule_id\030\002 \001(\tR\t"
+    "module_id\0227\n\004from\030\003 \001(\tB#\272H r\0362\034^[0-9]{4"
+    "}-[0-9]{2}-[0-9]{2}$R\004from\0223\n\002to\030\004 \001(\tB#"
+    "\272H r\0362\034^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\002to\022"
+    "@\n\017granularity_min\030\005 \003(\005B\026\272H\023\222\001\020\020\004\030\001\"\n\032\010"
+    "0\0050\0170\0360<R\017granularity_min\"\261\001\n\013AccuracyDa"
+    "y\022\022\n\004date\030\001 \001(\tR\004date\022\022\n\004mape\030\002 \001(\001R\004map"
+    "e\022\014\n\001n\030\003 \001(\005R\001n\022\036\n\nforecast_n\030\004 \001(\005R\nfor"
+    "ecast_n\022\032\n\010actual_n\030\005 \001(\005R\010actual_n\022\022\n\004r"
+    "mse\030\006 \001(\001R\004rmse\022\034\n\tpass_rate\030\007 \001(\001R\tpass"
+    "_rate\"\243\001\n\030PredictionAccuracySeries\022(\n\017gr"
+    "anularity_min\030\001 \001(\005R\017granularity_min\022 \n\013"
+    "measurement\030\002 \001(\tR\013measurement\022;\n\004days\030\003"
+    " \003(\0132\'.fusion.ai.proto.prediction.Accura"
+    "cyDayR\004days\"\311\001\n\035GetPredictionAccuracyRes"
+    "ponse\022\030\n\007site_id\030\001 \001(\tR\007site_id\022\034\n\tmodul"
+    "e_id\030\002 \001(\tR\tmodule_id\022\022\n\004from\030\003 \001(\tR\004fro"
+    "m\022\016\n\002to\030\004 \001(\tR\002to\022L\n\006series\030\005 \003(\01324.fusi"
+    "on.ai.proto.prediction.PredictionAccurac"
+    "ySeriesR\006series\"\036\n\034GetPredictionSchedule"
+    "Request\"\333\001\n\035GetPredictionScheduleRespons"
+    "e\022\"\n\014predict_cron\030\001 \001(\tR\014predict_cron\022(\n"
+    "\017predict_display\030\002 \001(\tR\017predict_display\022"
+    "$\n\rmidnight_cron\030\003 \001(\tR\rmidnight_cron\022*\n"
+    "\020midnight_display\030\004 \001(\tR\020midnight_displa"
+    "y\022\032\n\010per_site\030\005 \001(\010R\010per_siteB\353\001\n\036com.fu"
+    "sion.ai.proto.predictionB\026PredictionMess"
+    "ageProtoP\001Z%fusion.ai.proto.prediction;p"
+    "rediction\242\002\004FAPP\252\002\032Fusion.Ai.Proto.Predi"
+    "ction\312\002\032Fusion\\Ai\\Proto\\Prediction\342\002&Fus"
+    "ion\\Ai\\Proto\\Prediction\\GPBMetadata\352\002\035Fu"
+    "sion::Ai::Proto::Predictionb\006proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_prediction_2fprediction_5fmessage_2eproto_deps[1] = {
@@ -3944,13 +4209,13 @@ static ::absl::once_flag descriptor_table_prediction_2fprediction_5fmessage_2epr
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_prediction_2fprediction_5fmessage_2eproto = {
     false,
     false,
-    5090,
+    5315,
     descriptor_table_protodef_prediction_2fprediction_5fmessage_2eproto,
     "prediction/prediction_message.proto",
     &descriptor_table_prediction_2fprediction_5fmessage_2eproto_once,
     descriptor_table_prediction_2fprediction_5fmessage_2eproto_deps,
     1,
-    22,
+    24,
     schemas,
     file_message_globals,
     TableStruct_prediction_2fprediction_5fmessage_2eproto::offsets,
@@ -3984,6 +4249,13 @@ PROTOBUF_NDEBUG_INLINE CreatePredictionRequest::Impl_::Impl_(
           , arena, from.registration_ids_
         }
         ,
+        granularity_min_ {
+          visibility, ::_pbi::InternalMetadataOffset::Build<
+              ::fusion::ai::proto::prediction::CreatePredictionRequest,
+              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::CreatePredictionRequest, _impl_.granularity_min_)>()
+          , arena, from.granularity_min_
+        }
+        ,
         module_id_(arena, from.module_id_),
         eval_date_(arena, from.eval_date_),
         kind_(arena, from.kind_),
@@ -4002,13 +4274,7 @@ CreatePredictionRequest::CreatePredictionRequest(
   _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
-  ::memcpy(reinterpret_cast<char*>(&_impl_) +
-               offsetof(Impl_, granularity_min_),
-           reinterpret_cast<const char*>(&from._impl_) +
-               offsetof(Impl_, granularity_min_),
-           offsetof(Impl_, horizon_hours_) -
-               offsetof(Impl_, granularity_min_) +
-               sizeof(Impl_::horizon_hours_));
+  _impl_.horizon_hours_ = from._impl_.horizon_hours_;
 
   // @@protoc_insertion_point(copy_constructor:fusion.ai.proto.prediction.CreatePredictionRequest)
 }
@@ -4020,6 +4286,11 @@ PROTOBUF_NDEBUG_INLINE CreatePredictionRequest::Impl_::Impl_(
             PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::CreatePredictionRequest, _impl_.registration_ids_)>()
          }
         ,
+        granularity_min_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::prediction::CreatePredictionRequest,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::CreatePredictionRequest, _impl_.granularity_min_)>()
+         }
+        ,
         module_id_(arena),
         eval_date_(arena),
         kind_(arena),
@@ -4027,12 +4298,7 @@ PROTOBUF_NDEBUG_INLINE CreatePredictionRequest::Impl_::Impl_(
 
 inline void CreatePredictionRequest::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
-  ::memset(reinterpret_cast<char*>(&_impl_) +
-               offsetof(Impl_, granularity_min_),
-           0,
-           offsetof(Impl_, horizon_hours_) -
-               offsetof(Impl_, granularity_min_) +
-               sizeof(Impl_::horizon_hours_));
+  _impl_.horizon_hours_ = {};
 }
 CreatePredictionRequest::~CreatePredictionRequest() {
   // @@protoc_insertion_point(destructor:fusion.ai.proto.prediction.CreatePredictionRequest)
@@ -4069,30 +4335,27 @@ void CreatePredictionRequest::Clear(MessageLite& base) {
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000003fU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       this_._impl_.registration_ids_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      this_._impl_.module_id_.ClearNonDefaultToEmpty();
+      this_._impl_.granularity_min_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      this_._impl_.eval_date_.ClearNonDefaultToEmpty();
+      this_._impl_.module_id_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      this_._impl_.kind_.ClearNonDefaultToEmpty();
+      this_._impl_.eval_date_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      this_._impl_.kind_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       this_._impl_.idempotency_key_.ClearNonDefaultToEmpty();
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00000060U)) {
-    ::memset(&this_._impl_.granularity_min_, 0,
-             static_cast<::size_t>(
-                 reinterpret_cast<char*>(&this_._impl_.horizon_hours_) -
-                 reinterpret_cast<char*>(&this_._impl_.granularity_min_)) +
-                 sizeof(_impl_.horizon_hours_));
-  }
+  this_._impl_.horizon_hours_ = 0;
   this_._impl_._has_bits_.Clear();
   this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -4115,7 +4378,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     // string module_id = 1 [json_name = "module_id", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_module_id().empty()) {
         const ::std::string& _s = this_._internal_module_id();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -4125,7 +4388,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string eval_date = 2 [json_name = "eval_date", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!this_._internal_eval_date().empty()) {
         const ::std::string& _s = this_._internal_eval_date();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -4144,7 +4407,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string kind = 4 [json_name = "kind", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_kind().empty()) {
         const ::std::string& _s = this_._internal_kind();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -4153,12 +4416,14 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
 
-    // int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
-      if (this_._internal_granularity_min() != 0) {
-        target =
-            ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<5>(
-                stream, this_._internal_granularity_min(), target);
+    // repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      {
+        int byte_size = this_._impl_._granularity_min_cached_byte_size_.Get();
+        if (byte_size > 0) {
+          target = stream->WriteInt32Packed(
+              5, this_._internal_granularity_min(), byte_size, target);
+        }
       }
     }
 
@@ -4172,7 +4437,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string idempotency_key = 7 [json_name = "idempotency_key"];
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (!this_._internal_idempotency_key().empty()) {
         const ::std::string& _s = this_._internal_idempotency_key();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -4219,39 +4484,39 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
         }
       }
     }
-    // string module_id = 1 [json_name = "module_id", (.buf.validate.field) = {
+    // repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      total_size +=
+          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
+              this_._internal_granularity_min(), 1,
+              this_._impl_._granularity_min_cached_byte_size_);
+    }
+    // string module_id = 1 [json_name = "module_id", (.buf.validate.field) = {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_module_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_module_id());
       }
     }
     // string eval_date = 2 [json_name = "eval_date", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!this_._internal_eval_date().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_eval_date());
       }
     }
     // string kind = 4 [json_name = "kind", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_kind().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_kind());
       }
     }
     // string idempotency_key = 7 [json_name = "idempotency_key"];
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (!this_._internal_idempotency_key().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_idempotency_key());
-      }
-    }
-    // int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
-      if (this_._internal_granularity_min() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-            this_._internal_granularity_min());
       }
     }
     // int32 horizon_hours = 6 [json_name = "horizon_hours", (.buf.validate.field) = {
@@ -4290,36 +4555,34 @@ void CreatePredictionRequest::MergeImpl(::google::protobuf::MessageLite& to_msg,
           from._internal_registration_ids());
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      this_._internal_mutable_granularity_min()->MergeFrom(from._internal_granularity_min());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!from._internal_module_id().empty()) {
         this_._internal_set_module_id(from._internal_module_id());
       } else if (this_._impl_.module_id_.IsDefault()) {
         this_._internal_set_module_id("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!from._internal_eval_date().empty()) {
         this_._internal_set_eval_date(from._internal_eval_date());
       } else if (this_._impl_.eval_date_.IsDefault()) {
         this_._internal_set_eval_date("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!from._internal_kind().empty()) {
         this_._internal_set_kind(from._internal_kind());
       } else if (this_._impl_.kind_.IsDefault()) {
         this_._internal_set_kind("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (!from._internal_idempotency_key().empty()) {
         this_._internal_set_idempotency_key(from._internal_idempotency_key());
       } else if (this_._impl_.idempotency_key_.IsDefault()) {
         this_._internal_set_idempotency_key("");
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
-      if (from._internal_granularity_min() != 0) {
-        this_._impl_.granularity_min_ = from._impl_.granularity_min_;
       }
     }
     if (CheckHasBit(cached_has_bits, 0x00000040U)) {
@@ -4348,16 +4611,12 @@ void CreatePredictionRequest::InternalSwap(CreatePredictionRequest* PROTOBUF_RES
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   _impl_.registration_ids_.InternalSwap(&other->_impl_.registration_ids_);
+  _impl_.granularity_min_.InternalSwap(&other->_impl_.granularity_min_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.module_id_, &other->_impl_.module_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.eval_date_, &other->_impl_.eval_date_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.kind_, &other->_impl_.kind_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.idempotency_key_, &other->_impl_.idempotency_key_, arena);
-  ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.horizon_hours_)
-      + sizeof(CreatePredictionRequest::_impl_.horizon_hours_)
-      - PROTOBUF_FIELD_OFFSET(CreatePredictionRequest, _impl_.granularity_min_)>(
-          reinterpret_cast<char*>(&_impl_.granularity_min_),
-          reinterpret_cast<char*>(&other->_impl_.granularity_min_));
+  swap(_impl_.horizon_hours_, other->_impl_.horizon_hours_);
 }
 
 ::google::protobuf::Metadata CreatePredictionRequest::GetMetadata() const {
@@ -7203,6 +7462,13 @@ PROTOBUF_NDEBUG_INLINE GetPredictionSeriesRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
     [[maybe_unused]] const ::fusion::ai::proto::prediction::GetPredictionSeriesRequest& from_msg)
       : _has_bits_{from._has_bits_},
+        granularity_min_ {
+          visibility, ::_pbi::InternalMetadataOffset::Build<
+              ::fusion::ai::proto::prediction::GetPredictionSeriesRequest,
+              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesRequest, _impl_.granularity_min_)>()
+          , arena, from.granularity_min_
+        }
+        ,
         site_id_(arena, from.site_id_),
         module_id_(arena, from.module_id_),
         from_(arena, from.from_),
@@ -7221,21 +7487,24 @@ GetPredictionSeriesRequest::GetPredictionSeriesRequest(
   _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
-  _impl_.granularity_min_ = from._impl_.granularity_min_;
 
   // @@protoc_insertion_point(copy_constructor:fusion.ai.proto.prediction.GetPredictionSeriesRequest)
 }
 PROTOBUF_NDEBUG_INLINE GetPredictionSeriesRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : site_id_(arena),
+      : granularity_min_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::prediction::GetPredictionSeriesRequest,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesRequest, _impl_.granularity_min_)>()
+         }
+        ,
+        site_id_(arena),
         module_id_(arena),
         from_(arena),
         to_(arena) {}
 
 inline void GetPredictionSeriesRequest::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
-  _impl_.granularity_min_ = {};
 }
 GetPredictionSeriesRequest::~GetPredictionSeriesRequest() {
   // @@protoc_insertion_point(destructor:fusion.ai.proto.prediction.GetPredictionSeriesRequest)
@@ -7272,21 +7541,23 @@ void GetPredictionSeriesRequest::Clear(MessageLite& base) {
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._impl_.site_id_.ClearNonDefaultToEmpty();
+      this_._impl_.granularity_min_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      this_._impl_.module_id_.ClearNonDefaultToEmpty();
+      this_._impl_.site_id_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      this_._impl_.from_.ClearNonDefaultToEmpty();
+      this_._impl_.module_id_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      this_._impl_.from_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       this_._impl_.to_.ClearNonDefaultToEmpty();
     }
   }
-  this_._impl_.granularity_min_ = 0;
   this_._impl_._has_bits_.Clear();
   this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -7309,7 +7580,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_site_id().empty()) {
         const ::std::string& _s = this_._internal_site_id();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -7319,7 +7590,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string module_id = 2 [json_name = "module_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_module_id().empty()) {
         const ::std::string& _s = this_._internal_module_id();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -7329,7 +7600,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string from = 3 [json_name = "from", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!this_._internal_from().empty()) {
         const ::std::string& _s = this_._internal_from();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -7339,7 +7610,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string to = 4 [json_name = "to", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_to().empty()) {
         const ::std::string& _s = this_._internal_to();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -7348,12 +7619,14 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
 
-    // int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      if (this_._internal_granularity_min() != 0) {
-        target =
-            ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<5>(
-                stream, this_._internal_granularity_min(), target);
+    // repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      {
+        int byte_size = this_._impl_._granularity_min_cached_byte_size_.Get();
+        if (byte_size > 0) {
+          target = stream->WriteInt32Packed(
+              5, this_._internal_granularity_min(), byte_size, target);
+        }
       }
     }
 
@@ -7385,39 +7658,39 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
+    // repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size +=
+          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
+              this_._internal_granularity_min(), 1,
+              this_._impl_._granularity_min_cached_byte_size_);
+    }
+    // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_site_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_site_id());
       }
     }
     // string module_id = 2 [json_name = "module_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_module_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_module_id());
       }
     }
     // string from = 3 [json_name = "from", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!this_._internal_from().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_from());
       }
     }
     // string to = 4 [json_name = "to", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_to().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_to());
-      }
-    }
-    // int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      if (this_._internal_granularity_min() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-            this_._internal_granularity_min());
       }
     }
   }
@@ -7443,36 +7716,34 @@ void GetPredictionSeriesRequest::MergeImpl(::google::protobuf::MessageLite& to_m
   cached_has_bits = from._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      this_._internal_mutable_granularity_min()->MergeFrom(from._internal_granularity_min());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!from._internal_site_id().empty()) {
         this_._internal_set_site_id(from._internal_site_id());
       } else if (this_._impl_.site_id_.IsDefault()) {
         this_._internal_set_site_id("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!from._internal_module_id().empty()) {
         this_._internal_set_module_id(from._internal_module_id());
       } else if (this_._impl_.module_id_.IsDefault()) {
         this_._internal_set_module_id("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!from._internal_from().empty()) {
         this_._internal_set_from(from._internal_from());
       } else if (this_._impl_.from_.IsDefault()) {
         this_._internal_set_from("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!from._internal_to().empty()) {
         this_._internal_set_to(from._internal_to());
       } else if (this_._impl_.to_.IsDefault()) {
         this_._internal_set_to("");
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      if (from._internal_granularity_min() != 0) {
-        this_._impl_.granularity_min_ = from._impl_.granularity_min_;
       }
     }
   }
@@ -7495,11 +7766,11 @@ void GetPredictionSeriesRequest::InternalSwap(GetPredictionSeriesRequest* PROTOB
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.granularity_min_.InternalSwap(&other->_impl_.granularity_min_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.site_id_, &other->_impl_.site_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.module_id_, &other->_impl_.module_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.from_, &other->_impl_.from_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.to_, &other->_impl_.to_, arena);
-  swap(_impl_.granularity_min_, other->_impl_.granularity_min_);
 }
 
 ::google::protobuf::Metadata GetPredictionSeriesRequest::GetMetadata() const {
@@ -7772,6 +8043,268 @@ void SeriesPoint::InternalSwap(SeriesPoint* PROTOBUF_RESTRICT PROTOBUF_NONNULL o
 }
 // ===================================================================
 
+PredictionSeries::PredictionSeries(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : Super_(arena, &PredictionSeries_globals_.class_data) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : Super_(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:fusion.ai.proto.prediction.PredictionSeries)
+}
+PROTOBUF_NDEBUG_INLINE PredictionSeries::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::fusion::ai::proto::prediction::PredictionSeries& from_msg)
+      : _has_bits_{from._has_bits_},
+        points_ {
+          visibility, ::_pbi::InternalMetadataOffset::Build<
+              ::fusion::ai::proto::prediction::PredictionSeries,
+              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::PredictionSeries, _impl_.points_)>()
+          , arena, from.points_
+        }
+        ,
+        measurement_(arena, from.measurement_) {}
+
+PredictionSeries::PredictionSeries(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const PredictionSeries& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : Super_(arena, &PredictionSeries_globals_.class_data) {
+
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : Super_(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  PredictionSeries& this_ [[maybe_unused]] = *this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  _impl_.granularity_min_ = from._impl_.granularity_min_;
+
+  // @@protoc_insertion_point(copy_constructor:fusion.ai.proto.prediction.PredictionSeries)
+}
+PROTOBUF_NDEBUG_INLINE PredictionSeries::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : points_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::prediction::PredictionSeries,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::PredictionSeries, _impl_.points_)>()
+         }
+        ,
+        measurement_(arena) {}
+
+inline void PredictionSeries::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.granularity_min_ = {};
+}
+PredictionSeries::~PredictionSeries() {
+  // @@protoc_insertion_point(destructor:fusion.ai.proto.prediction.PredictionSeries)
+  SharedDtor(*this);
+}
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE void PredictionSeries::SharedDtor(
+    MessageLite& self) {
+  PredictionSeries& this_ = static_cast<PredictionSeries&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(!::_pbi::HasArena(this_));
+  this_._impl_.measurement_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+PredictionSeries::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&PredictionSeries_globals_);
+  ::google::protobuf::internal::PrefetchToLocalCache(
+      ::google::protobuf::internal::MessageGlobalsBase::ToParseTableBase(&PredictionSeries_globals_));
+  return &PredictionSeries_globals_.class_data;
+}
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE
+void PredictionSeries::Clear(MessageLite& base) {
+  PredictionSeries& this_ = static_cast<PredictionSeries&>(base);
+
+  // @@protoc_insertion_point(message_clear_start:fusion.ai.proto.prediction.PredictionSeries)
+  ::google::protobuf::internal::TSanWrite(&this_._impl_);
+  ::uint32_t cached_has_bits [[maybe_unused]] = 0;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      this_._impl_.points_.Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      this_._impl_.measurement_.ClearNonDefaultToEmpty();
+    }
+  }
+  this_._impl_.granularity_min_ = 0;
+  this_._impl_._has_bits_.Clear();
+  this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+#if !defined(PROTOBUF_CUSTOM_VTABLE)
+PROTOBUF_NOINLINE void PredictionSeries::Clear() { Clear(*this); }
+#endif  // PROTOBUF_CUSTOM_VTABLE
+
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE
+::uint8_t* PROTOBUF_NULLABLE PredictionSeries::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NULLABLE target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const PredictionSeries& this_ = static_cast<const PredictionSeries&>(base);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:fusion.ai.proto.prediction.PredictionSeries)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
+    // int32 granularity_min = 1 [json_name = "granularity_min"];
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (this_._internal_granularity_min() != 0) {
+        target =
+            ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<1>(
+                stream, this_._internal_granularity_min(), target);
+      }
+    }
+
+    // string measurement = 2 [json_name = "measurement"];
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!this_._internal_measurement().empty()) {
+        const ::std::string& _s = this_._internal_measurement();
+        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.prediction.PredictionSeries.measurement");
+        target = stream->WriteStringMaybeAliased(2, _s, target);
+      }
+    }
+
+    // repeated .fusion.ai.proto.prediction.SeriesPoint points = 3 [json_name = "points"];
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      for (const auto& sub : this_._impl_.points_) {
+        target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+            3, sub, sub.GetCachedSize(), target, stream);
+      }
+    }
+
+  }
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:fusion.ai.proto.prediction.PredictionSeries)
+  return target;
+}
+#if !defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NULLABLE PredictionSeries::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NULLABLE target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  return _InternalSerialize(*this, target, stream);
+}
+#endif  // !PROTOBUF_CUSTOM_VTABLE
+
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE
+::size_t PredictionSeries::ByteSizeLong(const MessageLite& base) {
+  const PredictionSeries& this_ = static_cast<const PredictionSeries&>(base);
+  // @@protoc_insertion_point(message_byte_size_start:fusion.ai.proto.prediction.PredictionSeries)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits [[maybe_unused]] = 0;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
+    // repeated .fusion.ai.proto.prediction.SeriesPoint points = 3 [json_name = "points"];
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1UL * this_._internal_points_size();
+      for (const auto& msg : this_._internal_points()) {
+        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+      }
+    }
+    // string measurement = 2 [json_name = "measurement"];
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!this_._internal_measurement().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_measurement());
+      }
+    }
+    // int32 granularity_min = 1 [json_name = "granularity_min"];
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (this_._internal_granularity_min() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+            this_._internal_granularity_min());
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+#if !defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t PredictionSeries::ByteSizeLong() const { return ByteSizeLong(*this); }
+#endif  // !PROTOBUF_CUSTOM_VTABLE
+
+void PredictionSeries::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                      const ::google::protobuf::MessageLite& from_msg) {
+  PredictionSeries& this_ = static_cast<PredictionSeries&>(to_msg);
+  auto& from = static_cast<const PredictionSeries&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = this_.GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:fusion.ai.proto.prediction.PredictionSeries)
+  ABSL_DCHECK_NE(&from, &this_);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      this_._internal_mutable_points()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_points());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!from._internal_measurement().empty()) {
+        this_._internal_set_measurement(from._internal_measurement());
+      } else if (this_._impl_.measurement_.IsDefault()) {
+        this_._internal_set_measurement("");
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (from._internal_granularity_min() != 0) {
+        this_._impl_.granularity_min_ = from._impl_.granularity_min_;
+      }
+    }
+  }
+  this_._impl_._has_bits_[0] |= cached_has_bits;
+  this_._internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void PredictionSeries::CopyFrom(const PredictionSeries& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:fusion.ai.proto.prediction.PredictionSeries)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void PredictionSeries::InternalSwap(PredictionSeries* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.points_.InternalSwap(&other->_impl_.points_);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.measurement_, &other->_impl_.measurement_, arena);
+  swap(_impl_.granularity_min_, other->_impl_.granularity_min_);
+}
+
+::google::protobuf::Metadata PredictionSeries::GetMetadata() const {
+  return Super_::GetMetadataImpl(PredictionSeries_globals_.class_data);
+}
+// ===================================================================
+
 GetPredictionSeriesResponse::GetPredictionSeriesResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
     : Super_(arena, &GetPredictionSeriesResponse_globals_.class_data) {
@@ -7786,16 +8319,15 @@ PROTOBUF_NDEBUG_INLINE GetPredictionSeriesResponse::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
     [[maybe_unused]] const ::fusion::ai::proto::prediction::GetPredictionSeriesResponse& from_msg)
       : _has_bits_{from._has_bits_},
-        points_ {
+        series_ {
           visibility, ::_pbi::InternalMetadataOffset::Build<
               ::fusion::ai::proto::prediction::GetPredictionSeriesResponse,
-              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesResponse, _impl_.points_)>()
-          , arena, from.points_
+              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesResponse, _impl_.series_)>()
+          , arena, from.series_
         }
         ,
         site_id_(arena, from.site_id_),
-        module_id_(arena, from.module_id_),
-        measurement_(arena, from.measurement_) {}
+        module_id_(arena, from.module_id_) {}
 
 GetPredictionSeriesResponse::GetPredictionSeriesResponse(
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
@@ -7810,25 +8342,22 @@ GetPredictionSeriesResponse::GetPredictionSeriesResponse(
   _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
-  _impl_.granularity_min_ = from._impl_.granularity_min_;
 
   // @@protoc_insertion_point(copy_constructor:fusion.ai.proto.prediction.GetPredictionSeriesResponse)
 }
 PROTOBUF_NDEBUG_INLINE GetPredictionSeriesResponse::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : points_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+      : series_ { visibility, ::_pbi::InternalMetadataOffset::Build<
             ::fusion::ai::proto::prediction::GetPredictionSeriesResponse,
-            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesResponse, _impl_.points_)>()
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionSeriesResponse, _impl_.series_)>()
          }
         ,
         site_id_(arena),
-        module_id_(arena),
-        measurement_(arena) {}
+        module_id_(arena) {}
 
 inline void GetPredictionSeriesResponse::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
-  _impl_.granularity_min_ = {};
 }
 GetPredictionSeriesResponse::~GetPredictionSeriesResponse() {
   // @@protoc_insertion_point(destructor:fusion.ai.proto.prediction.GetPredictionSeriesResponse)
@@ -7844,7 +8373,6 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE void GetPredictionSeriesResponse::SharedDtor(
   ABSL_DCHECK(!::_pbi::HasArena(this_));
   this_._impl_.site_id_.Destroy();
   this_._impl_.module_id_.Destroy();
-  this_._impl_.measurement_.Destroy();
   this_._impl_.~Impl_();
 }
 
@@ -7864,9 +8392,9 @@ void GetPredictionSeriesResponse::Clear(MessageLite& base) {
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._impl_.points_.Clear();
+      this_._impl_.series_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       this_._impl_.site_id_.ClearNonDefaultToEmpty();
@@ -7874,11 +8402,7 @@ void GetPredictionSeriesResponse::Clear(MessageLite& base) {
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       this_._impl_.module_id_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      this_._impl_.measurement_.ClearNonDefaultToEmpty();
-    }
   }
-  this_._impl_.granularity_min_ = 0;
   this_._impl_._has_bits_.Clear();
   this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -7920,30 +8444,11 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
 
-    // int32 granularity_min = 3 [json_name = "granularity_min"];
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      if (this_._internal_granularity_min() != 0) {
-        target =
-            ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<3>(
-                stream, this_._internal_granularity_min(), target);
-      }
-    }
-
-    // string measurement = 4 [json_name = "measurement"];
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      if (!this_._internal_measurement().empty()) {
-        const ::std::string& _s = this_._internal_measurement();
-        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.prediction.GetPredictionSeriesResponse.measurement");
-        target = stream->WriteStringMaybeAliased(4, _s, target);
-      }
-    }
-
-    // repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];
+    // repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      for (const auto& sub : this_._impl_.points_) {
+      for (const auto& sub : this_._impl_.series_) {
         target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
-            5, sub, sub.GetCachedSize(), target, stream);
+            3, sub, sub.GetCachedSize(), target, stream);
       }
     }
 
@@ -7975,10 +8480,10 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // repeated .fusion.ai.proto.prediction.SeriesPoint points = 5 [json_name = "points"];
+    // repeated .fusion.ai.proto.prediction.PredictionSeries series = 3 [json_name = "series"];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      total_size += 1UL * this_._internal_points_size();
-      for (const auto& msg : this_._internal_points()) {
+      total_size += 1UL * this_._internal_series_size();
+      for (const auto& msg : this_._internal_series()) {
         total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
       }
     }
@@ -7994,20 +8499,6 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       if (!this_._internal_module_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_module_id());
-      }
-    }
-    // string measurement = 4 [json_name = "measurement"];
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      if (!this_._internal_measurement().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_measurement());
-      }
-    }
-    // int32 granularity_min = 3 [json_name = "granularity_min"];
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      if (this_._internal_granularity_min() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-            this_._internal_granularity_min());
       }
     }
   }
@@ -8034,9 +8525,9 @@ void GetPredictionSeriesResponse::MergeImpl(::google::protobuf::MessageLite& to_
   cached_has_bits = from._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._internal_mutable_points()->InternalMergeFromWithArena(
+      this_._internal_mutable_series()->InternalMergeFromWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), arena,
-          from._internal_points());
+          from._internal_series());
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!from._internal_site_id().empty()) {
@@ -8050,18 +8541,6 @@ void GetPredictionSeriesResponse::MergeImpl(::google::protobuf::MessageLite& to_
         this_._internal_set_module_id(from._internal_module_id());
       } else if (this_._impl_.module_id_.IsDefault()) {
         this_._internal_set_module_id("");
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      if (!from._internal_measurement().empty()) {
-        this_._internal_set_measurement(from._internal_measurement());
-      } else if (this_._impl_.measurement_.IsDefault()) {
-        this_._internal_set_measurement("");
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      if (from._internal_granularity_min() != 0) {
-        this_._impl_.granularity_min_ = from._impl_.granularity_min_;
       }
     }
   }
@@ -8084,11 +8563,9 @@ void GetPredictionSeriesResponse::InternalSwap(GetPredictionSeriesResponse* PROT
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
-  _impl_.points_.InternalSwap(&other->_impl_.points_);
+  _impl_.series_.InternalSwap(&other->_impl_.series_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.site_id_, &other->_impl_.site_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.module_id_, &other->_impl_.module_id_, arena);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.measurement_, &other->_impl_.measurement_, arena);
-  swap(_impl_.granularity_min_, other->_impl_.granularity_min_);
 }
 
 ::google::protobuf::Metadata GetPredictionSeriesResponse::GetMetadata() const {
@@ -9676,6 +10153,13 @@ PROTOBUF_NDEBUG_INLINE GetPredictionAccuracyRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
     [[maybe_unused]] const ::fusion::ai::proto::prediction::GetPredictionAccuracyRequest& from_msg)
       : _has_bits_{from._has_bits_},
+        granularity_min_ {
+          visibility, ::_pbi::InternalMetadataOffset::Build<
+              ::fusion::ai::proto::prediction::GetPredictionAccuracyRequest,
+              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyRequest, _impl_.granularity_min_)>()
+          , arena, from.granularity_min_
+        }
+        ,
         site_id_(arena, from.site_id_),
         module_id_(arena, from.module_id_),
         from_(arena, from.from_),
@@ -9694,21 +10178,24 @@ GetPredictionAccuracyRequest::GetPredictionAccuracyRequest(
   _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
-  _impl_.granularity_min_ = from._impl_.granularity_min_;
 
   // @@protoc_insertion_point(copy_constructor:fusion.ai.proto.prediction.GetPredictionAccuracyRequest)
 }
 PROTOBUF_NDEBUG_INLINE GetPredictionAccuracyRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : site_id_(arena),
+      : granularity_min_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::prediction::GetPredictionAccuracyRequest,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyRequest, _impl_.granularity_min_)>()
+         }
+        ,
+        site_id_(arena),
         module_id_(arena),
         from_(arena),
         to_(arena) {}
 
 inline void GetPredictionAccuracyRequest::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
-  _impl_.granularity_min_ = {};
 }
 GetPredictionAccuracyRequest::~GetPredictionAccuracyRequest() {
   // @@protoc_insertion_point(destructor:fusion.ai.proto.prediction.GetPredictionAccuracyRequest)
@@ -9745,21 +10232,23 @@ void GetPredictionAccuracyRequest::Clear(MessageLite& base) {
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._impl_.site_id_.ClearNonDefaultToEmpty();
+      this_._impl_.granularity_min_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      this_._impl_.module_id_.ClearNonDefaultToEmpty();
+      this_._impl_.site_id_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      this_._impl_.from_.ClearNonDefaultToEmpty();
+      this_._impl_.module_id_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      this_._impl_.from_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       this_._impl_.to_.ClearNonDefaultToEmpty();
     }
   }
-  this_._impl_.granularity_min_ = 0;
   this_._impl_._has_bits_.Clear();
   this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -9782,7 +10271,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_site_id().empty()) {
         const ::std::string& _s = this_._internal_site_id();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -9792,7 +10281,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string module_id = 2 [json_name = "module_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_module_id().empty()) {
         const ::std::string& _s = this_._internal_module_id();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -9802,7 +10291,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string from = 3 [json_name = "from", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!this_._internal_from().empty()) {
         const ::std::string& _s = this_._internal_from();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -9812,7 +10301,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string to = 4 [json_name = "to", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_to().empty()) {
         const ::std::string& _s = this_._internal_to();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -9821,12 +10310,14 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
 
-    // int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      if (this_._internal_granularity_min() != 0) {
-        target =
-            ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<5>(
-                stream, this_._internal_granularity_min(), target);
+    // repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      {
+        int byte_size = this_._impl_._granularity_min_cached_byte_size_.Get();
+        if (byte_size > 0) {
+          target = stream->WriteInt32Packed(
+              5, this_._internal_granularity_min(), byte_size, target);
+        }
       }
     }
 
@@ -9858,39 +10349,39 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
+    // repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size +=
+          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
+              this_._internal_granularity_min(), 1,
+              this_._impl_._granularity_min_cached_byte_size_);
+    }
+    // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_site_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_site_id());
       }
     }
     // string module_id = 2 [json_name = "module_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_module_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_module_id());
       }
     }
     // string from = 3 [json_name = "from", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!this_._internal_from().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_from());
       }
     }
     // string to = 4 [json_name = "to", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_to().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_to());
-      }
-    }
-    // int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      if (this_._internal_granularity_min() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-            this_._internal_granularity_min());
       }
     }
   }
@@ -9916,36 +10407,34 @@ void GetPredictionAccuracyRequest::MergeImpl(::google::protobuf::MessageLite& to
   cached_has_bits = from._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      this_._internal_mutable_granularity_min()->MergeFrom(from._internal_granularity_min());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!from._internal_site_id().empty()) {
         this_._internal_set_site_id(from._internal_site_id());
       } else if (this_._impl_.site_id_.IsDefault()) {
         this_._internal_set_site_id("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!from._internal_module_id().empty()) {
         this_._internal_set_module_id(from._internal_module_id());
       } else if (this_._impl_.module_id_.IsDefault()) {
         this_._internal_set_module_id("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!from._internal_from().empty()) {
         this_._internal_set_from(from._internal_from());
       } else if (this_._impl_.from_.IsDefault()) {
         this_._internal_set_from("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!from._internal_to().empty()) {
         this_._internal_set_to(from._internal_to());
       } else if (this_._impl_.to_.IsDefault()) {
         this_._internal_set_to("");
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      if (from._internal_granularity_min() != 0) {
-        this_._impl_.granularity_min_ = from._impl_.granularity_min_;
       }
     }
   }
@@ -9968,11 +10457,11 @@ void GetPredictionAccuracyRequest::InternalSwap(GetPredictionAccuracyRequest* PR
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.granularity_min_.InternalSwap(&other->_impl_.granularity_min_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.site_id_, &other->_impl_.site_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.module_id_, &other->_impl_.module_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.from_, &other->_impl_.from_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.to_, &other->_impl_.to_, arena);
-  swap(_impl_.granularity_min_, other->_impl_.granularity_min_);
 }
 
 ::google::protobuf::Metadata GetPredictionAccuracyRequest::GetMetadata() const {
@@ -10327,6 +10816,268 @@ void AccuracyDay::InternalSwap(AccuracyDay* PROTOBUF_RESTRICT PROTOBUF_NONNULL o
 }
 // ===================================================================
 
+PredictionAccuracySeries::PredictionAccuracySeries(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : Super_(arena, &PredictionAccuracySeries_globals_.class_data) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : Super_(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:fusion.ai.proto.prediction.PredictionAccuracySeries)
+}
+PROTOBUF_NDEBUG_INLINE PredictionAccuracySeries::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::fusion::ai::proto::prediction::PredictionAccuracySeries& from_msg)
+      : _has_bits_{from._has_bits_},
+        days_ {
+          visibility, ::_pbi::InternalMetadataOffset::Build<
+              ::fusion::ai::proto::prediction::PredictionAccuracySeries,
+              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::PredictionAccuracySeries, _impl_.days_)>()
+          , arena, from.days_
+        }
+        ,
+        measurement_(arena, from.measurement_) {}
+
+PredictionAccuracySeries::PredictionAccuracySeries(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const PredictionAccuracySeries& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : Super_(arena, &PredictionAccuracySeries_globals_.class_data) {
+
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : Super_(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  PredictionAccuracySeries& this_ [[maybe_unused]] = *this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  _impl_.granularity_min_ = from._impl_.granularity_min_;
+
+  // @@protoc_insertion_point(copy_constructor:fusion.ai.proto.prediction.PredictionAccuracySeries)
+}
+PROTOBUF_NDEBUG_INLINE PredictionAccuracySeries::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : days_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::prediction::PredictionAccuracySeries,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::PredictionAccuracySeries, _impl_.days_)>()
+         }
+        ,
+        measurement_(arena) {}
+
+inline void PredictionAccuracySeries::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.granularity_min_ = {};
+}
+PredictionAccuracySeries::~PredictionAccuracySeries() {
+  // @@protoc_insertion_point(destructor:fusion.ai.proto.prediction.PredictionAccuracySeries)
+  SharedDtor(*this);
+}
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE void PredictionAccuracySeries::SharedDtor(
+    MessageLite& self) {
+  PredictionAccuracySeries& this_ = static_cast<PredictionAccuracySeries&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(!::_pbi::HasArena(this_));
+  this_._impl_.measurement_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+PredictionAccuracySeries::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&PredictionAccuracySeries_globals_);
+  ::google::protobuf::internal::PrefetchToLocalCache(
+      ::google::protobuf::internal::MessageGlobalsBase::ToParseTableBase(&PredictionAccuracySeries_globals_));
+  return &PredictionAccuracySeries_globals_.class_data;
+}
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE
+void PredictionAccuracySeries::Clear(MessageLite& base) {
+  PredictionAccuracySeries& this_ = static_cast<PredictionAccuracySeries&>(base);
+
+  // @@protoc_insertion_point(message_clear_start:fusion.ai.proto.prediction.PredictionAccuracySeries)
+  ::google::protobuf::internal::TSanWrite(&this_._impl_);
+  ::uint32_t cached_has_bits [[maybe_unused]] = 0;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      this_._impl_.days_.Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      this_._impl_.measurement_.ClearNonDefaultToEmpty();
+    }
+  }
+  this_._impl_.granularity_min_ = 0;
+  this_._impl_._has_bits_.Clear();
+  this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+#if !defined(PROTOBUF_CUSTOM_VTABLE)
+PROTOBUF_NOINLINE void PredictionAccuracySeries::Clear() { Clear(*this); }
+#endif  // PROTOBUF_CUSTOM_VTABLE
+
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE
+::uint8_t* PROTOBUF_NULLABLE PredictionAccuracySeries::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NULLABLE target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const PredictionAccuracySeries& this_ = static_cast<const PredictionAccuracySeries&>(base);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:fusion.ai.proto.prediction.PredictionAccuracySeries)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
+    // int32 granularity_min = 1 [json_name = "granularity_min"];
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (this_._internal_granularity_min() != 0) {
+        target =
+            ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<1>(
+                stream, this_._internal_granularity_min(), target);
+      }
+    }
+
+    // string measurement = 2 [json_name = "measurement"];
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!this_._internal_measurement().empty()) {
+        const ::std::string& _s = this_._internal_measurement();
+        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.prediction.PredictionAccuracySeries.measurement");
+        target = stream->WriteStringMaybeAliased(2, _s, target);
+      }
+    }
+
+    // repeated .fusion.ai.proto.prediction.AccuracyDay days = 3 [json_name = "days"];
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      for (const auto& sub : this_._impl_.days_) {
+        target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+            3, sub, sub.GetCachedSize(), target, stream);
+      }
+    }
+
+  }
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:fusion.ai.proto.prediction.PredictionAccuracySeries)
+  return target;
+}
+#if !defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NULLABLE PredictionAccuracySeries::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NULLABLE target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  return _InternalSerialize(*this, target, stream);
+}
+#endif  // !PROTOBUF_CUSTOM_VTABLE
+
+PROTOBUF_NO_CUSTOM_VTABLE_INLINE
+::size_t PredictionAccuracySeries::ByteSizeLong(const MessageLite& base) {
+  const PredictionAccuracySeries& this_ = static_cast<const PredictionAccuracySeries&>(base);
+  // @@protoc_insertion_point(message_byte_size_start:fusion.ai.proto.prediction.PredictionAccuracySeries)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits [[maybe_unused]] = 0;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
+    // repeated .fusion.ai.proto.prediction.AccuracyDay days = 3 [json_name = "days"];
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1UL * this_._internal_days_size();
+      for (const auto& msg : this_._internal_days()) {
+        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+      }
+    }
+    // string measurement = 2 [json_name = "measurement"];
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!this_._internal_measurement().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_measurement());
+      }
+    }
+    // int32 granularity_min = 1 [json_name = "granularity_min"];
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (this_._internal_granularity_min() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+            this_._internal_granularity_min());
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+#if !defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t PredictionAccuracySeries::ByteSizeLong() const { return ByteSizeLong(*this); }
+#endif  // !PROTOBUF_CUSTOM_VTABLE
+
+void PredictionAccuracySeries::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                      const ::google::protobuf::MessageLite& from_msg) {
+  PredictionAccuracySeries& this_ = static_cast<PredictionAccuracySeries&>(to_msg);
+  auto& from = static_cast<const PredictionAccuracySeries&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = this_.GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:fusion.ai.proto.prediction.PredictionAccuracySeries)
+  ABSL_DCHECK_NE(&from, &this_);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      this_._internal_mutable_days()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_days());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!from._internal_measurement().empty()) {
+        this_._internal_set_measurement(from._internal_measurement());
+      } else if (this_._impl_.measurement_.IsDefault()) {
+        this_._internal_set_measurement("");
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (from._internal_granularity_min() != 0) {
+        this_._impl_.granularity_min_ = from._impl_.granularity_min_;
+      }
+    }
+  }
+  this_._impl_._has_bits_[0] |= cached_has_bits;
+  this_._internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void PredictionAccuracySeries::CopyFrom(const PredictionAccuracySeries& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:fusion.ai.proto.prediction.PredictionAccuracySeries)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void PredictionAccuracySeries::InternalSwap(PredictionAccuracySeries* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.days_.InternalSwap(&other->_impl_.days_);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.measurement_, &other->_impl_.measurement_, arena);
+  swap(_impl_.granularity_min_, other->_impl_.granularity_min_);
+}
+
+::google::protobuf::Metadata PredictionAccuracySeries::GetMetadata() const {
+  return Super_::GetMetadataImpl(PredictionAccuracySeries_globals_.class_data);
+}
+// ===================================================================
+
 GetPredictionAccuracyResponse::GetPredictionAccuracyResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
     : Super_(arena, &GetPredictionAccuracyResponse_globals_.class_data) {
@@ -10341,16 +11092,15 @@ PROTOBUF_NDEBUG_INLINE GetPredictionAccuracyResponse::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
     [[maybe_unused]] const ::fusion::ai::proto::prediction::GetPredictionAccuracyResponse& from_msg)
       : _has_bits_{from._has_bits_},
-        days_ {
+        series_ {
           visibility, ::_pbi::InternalMetadataOffset::Build<
               ::fusion::ai::proto::prediction::GetPredictionAccuracyResponse,
-              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse, _impl_.days_)>()
-          , arena, from.days_
+              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse, _impl_.series_)>()
+          , arena, from.series_
         }
         ,
         site_id_(arena, from.site_id_),
         module_id_(arena, from.module_id_),
-        measurement_(arena, from.measurement_),
         from_(arena, from.from_),
         to_(arena, from.to_) {}
 
@@ -10367,27 +11117,24 @@ GetPredictionAccuracyResponse::GetPredictionAccuracyResponse(
   _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
-  _impl_.granularity_min_ = from._impl_.granularity_min_;
 
   // @@protoc_insertion_point(copy_constructor:fusion.ai.proto.prediction.GetPredictionAccuracyResponse)
 }
 PROTOBUF_NDEBUG_INLINE GetPredictionAccuracyResponse::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : days_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+      : series_ { visibility, ::_pbi::InternalMetadataOffset::Build<
             ::fusion::ai::proto::prediction::GetPredictionAccuracyResponse,
-            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse, _impl_.days_)>()
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::prediction::GetPredictionAccuracyResponse, _impl_.series_)>()
          }
         ,
         site_id_(arena),
         module_id_(arena),
-        measurement_(arena),
         from_(arena),
         to_(arena) {}
 
 inline void GetPredictionAccuracyResponse::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
-  _impl_.granularity_min_ = {};
 }
 GetPredictionAccuracyResponse::~GetPredictionAccuracyResponse() {
   // @@protoc_insertion_point(destructor:fusion.ai.proto.prediction.GetPredictionAccuracyResponse)
@@ -10403,7 +11150,6 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE void GetPredictionAccuracyResponse::SharedDtor(
   ABSL_DCHECK(!::_pbi::HasArena(this_));
   this_._impl_.site_id_.Destroy();
   this_._impl_.module_id_.Destroy();
-  this_._impl_.measurement_.Destroy();
   this_._impl_.from_.Destroy();
   this_._impl_.to_.Destroy();
   this_._impl_.~Impl_();
@@ -10425,9 +11171,9 @@ void GetPredictionAccuracyResponse::Clear(MessageLite& base) {
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000003fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._impl_.days_.Clear();
+      this_._impl_.series_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       this_._impl_.site_id_.ClearNonDefaultToEmpty();
@@ -10436,16 +11182,12 @@ void GetPredictionAccuracyResponse::Clear(MessageLite& base) {
       this_._impl_.module_id_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      this_._impl_.measurement_.ClearNonDefaultToEmpty();
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       this_._impl_.from_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       this_._impl_.to_.ClearNonDefaultToEmpty();
     }
   }
-  this_._impl_.granularity_min_ = 0;
   this_._impl_._has_bits_.Clear();
   this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -10487,50 +11229,31 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
 
-    // int32 granularity_min = 3 [json_name = "granularity_min"];
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
-      if (this_._internal_granularity_min() != 0) {
-        target =
-            ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<3>(
-                stream, this_._internal_granularity_min(), target);
-      }
-    }
-
-    // string measurement = 4 [json_name = "measurement"];
+    // string from = 3 [json_name = "from"];
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      if (!this_._internal_measurement().empty()) {
-        const ::std::string& _s = this_._internal_measurement();
-        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.prediction.GetPredictionAccuracyResponse.measurement");
-        target = stream->WriteStringMaybeAliased(4, _s, target);
-      }
-    }
-
-    // string from = 5 [json_name = "from"];
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_from().empty()) {
         const ::std::string& _s = this_._internal_from();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
             _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.prediction.GetPredictionAccuracyResponse.from");
-        target = stream->WriteStringMaybeAliased(5, _s, target);
+        target = stream->WriteStringMaybeAliased(3, _s, target);
       }
     }
 
-    // string to = 6 [json_name = "to"];
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    // string to = 4 [json_name = "to"];
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_to().empty()) {
         const ::std::string& _s = this_._internal_to();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
             _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.prediction.GetPredictionAccuracyResponse.to");
-        target = stream->WriteStringMaybeAliased(6, _s, target);
+        target = stream->WriteStringMaybeAliased(4, _s, target);
       }
     }
 
-    // repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];
+    // repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      for (const auto& sub : this_._impl_.days_) {
+      for (const auto& sub : this_._impl_.series_) {
         target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
-            7, sub, sub.GetCachedSize(), target, stream);
+            5, sub, sub.GetCachedSize(), target, stream);
       }
     }
 
@@ -10562,10 +11285,10 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];
+    // repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      total_size += 1UL * this_._internal_days_size();
-      for (const auto& msg : this_._internal_days()) {
+      total_size += 1UL * this_._internal_series_size();
+      for (const auto& msg : this_._internal_series()) {
         total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
       }
     }
@@ -10583,32 +11306,18 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
                                         this_._internal_module_id());
       }
     }
-    // string measurement = 4 [json_name = "measurement"];
+    // string from = 3 [json_name = "from"];
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      if (!this_._internal_measurement().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_measurement());
-      }
-    }
-    // string from = 5 [json_name = "from"];
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_from().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_from());
       }
     }
-    // string to = 6 [json_name = "to"];
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    // string to = 4 [json_name = "to"];
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_to().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_to());
-      }
-    }
-    // int32 granularity_min = 3 [json_name = "granularity_min"];
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
-      if (this_._internal_granularity_min() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-            this_._internal_granularity_min());
       }
     }
   }
@@ -10635,9 +11344,9 @@ void GetPredictionAccuracyResponse::MergeImpl(::google::protobuf::MessageLite& t
   cached_has_bits = from._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._internal_mutable_days()->InternalMergeFromWithArena(
+      this_._internal_mutable_series()->InternalMergeFromWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), arena,
-          from._internal_days());
+          from._internal_series());
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!from._internal_site_id().empty()) {
@@ -10654,29 +11363,17 @@ void GetPredictionAccuracyResponse::MergeImpl(::google::protobuf::MessageLite& t
       }
     }
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      if (!from._internal_measurement().empty()) {
-        this_._internal_set_measurement(from._internal_measurement());
-      } else if (this_._impl_.measurement_.IsDefault()) {
-        this_._internal_set_measurement("");
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!from._internal_from().empty()) {
         this_._internal_set_from(from._internal_from());
       } else if (this_._impl_.from_.IsDefault()) {
         this_._internal_set_from("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!from._internal_to().empty()) {
         this_._internal_set_to(from._internal_to());
       } else if (this_._impl_.to_.IsDefault()) {
         this_._internal_set_to("");
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
-      if (from._internal_granularity_min() != 0) {
-        this_._impl_.granularity_min_ = from._impl_.granularity_min_;
       }
     }
   }
@@ -10699,13 +11396,11 @@ void GetPredictionAccuracyResponse::InternalSwap(GetPredictionAccuracyResponse* 
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
-  _impl_.days_.InternalSwap(&other->_impl_.days_);
+  _impl_.series_.InternalSwap(&other->_impl_.series_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.site_id_, &other->_impl_.site_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.module_id_, &other->_impl_.module_id_, arena);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.measurement_, &other->_impl_.measurement_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.from_, &other->_impl_.from_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.to_, &other->_impl_.to_, arena);
-  swap(_impl_.granularity_min_, other->_impl_.granularity_min_);
 }
 
 ::google::protobuf::Metadata GetPredictionAccuracyResponse::GetMetadata() const {

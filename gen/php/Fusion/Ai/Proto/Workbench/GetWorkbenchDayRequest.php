@@ -36,6 +36,12 @@ class GetWorkbenchDayRequest extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>int32 history_days = 4 [json_name = "history_days", (.buf.validate.field) = {</code>
      */
     protected $history_days = 0;
+    /**
+     * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+     *
+     * Generated from protobuf field <code>repeated int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {</code>
+     */
+    private $granularity;
 
     /**
      * Constructor.
@@ -50,6 +56,8 @@ class GetWorkbenchDayRequest extends \Google\Protobuf\Internal\Message
      *           评估日 YYYY-MM-DD；空则场站当地「今天」。
      *     @type int $history_days
      *           历史评估天数，默认 7，最大 31。
+     *     @type int[] $granularity
+     *           空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
      * }
      */
     public function __construct($data = null)
@@ -154,6 +162,32 @@ class GetWorkbenchDayRequest extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkInt32($var);
         $this->history_days = $var;
+
+        return $this;
+    }
+
+    /**
+     * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+     *
+     * Generated from protobuf field <code>repeated int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {</code>
+     * @return RepeatedField<int>
+     */
+    public function getGranularity()
+    {
+        return $this->granularity;
+    }
+
+    /**
+     * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+     *
+     * Generated from protobuf field <code>repeated int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {</code>
+     * @param int[] $var
+     * @return $this
+     */
+    public function setGranularity(array|RepeatedField $var)
+    {
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::INT32);
+        $this->granularity = $arr;
 
         return $this;
     }

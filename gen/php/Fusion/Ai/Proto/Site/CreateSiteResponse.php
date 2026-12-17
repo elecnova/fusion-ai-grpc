@@ -39,7 +39,7 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
      */
     protected $updated_at = '';
     /**
-     * false 表示这条 site_id + service_type 已经登记过，本次没有改字段。
+     * false 表示这个 site_id 已经登记过，本次没有改字段。
      *
      * Generated from protobuf field <code>bool created = 7 [json_name = "created"];</code>
      */
@@ -62,7 +62,7 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
      *     @type string $created_at
      *     @type string $updated_at
      *     @type bool $created
-     *           false 表示这条 site_id + service_type 已经登记过，本次没有改字段。
+     *           false 表示这个 site_id 已经登记过，本次没有改字段。
      *     @type int|string $params_revision
      * }
      */
@@ -205,7 +205,7 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * false 表示这条 site_id + service_type 已经登记过，本次没有改字段。
+     * false 表示这个 site_id 已经登记过，本次没有改字段。
      *
      * Generated from protobuf field <code>bool created = 7 [json_name = "created"];</code>
      * @return bool
@@ -216,7 +216,7 @@ class CreateSiteResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * false 表示这条 site_id + service_type 已经登记过，本次没有改字段。
+     * false 表示这个 site_id 已经登记过，本次没有改字段。
      *
      * Generated from protobuf field <code>bool created = 7 [json_name = "created"];</code>
      * @param bool $var

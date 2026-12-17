@@ -83,6 +83,10 @@ public interface PredictionBatchRowOrBuilder extends
       getEvalDateBytes();
 
   /**
+   * <pre>
+   * 这一批的颗粒度，只能是 5、15、30、60。一批只跑一个颗粒度。
+   * </pre>
+   *
    * <code>int32 granularity_min = 7 [json_name = "granularity_min"];</code>
    * @return The granularityMin.
    */

@@ -10,8 +10,8 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
- * 发起预测。registration_ids 空=该算法全部 active；传 1～N 个=自选场站。
- * granularity_min=0 时按场站注册粒度拆批，每种粒度一次算法调用。
+ * 发起预测。registration_ids 空=开通了该算法的全部 active 场站；传 1～N 个=自选场站。
+ * granularity_min 空=按这些场站已登记的颗粒度各跑一批；传入则只跑列出的颗粒度。每项只能是 5、15、30、60。
  *
  * Generated from protobuf message <code>fusion.ai.proto.prediction.CreatePredictionRequest</code>
  */
@@ -38,11 +38,11 @@ class CreatePredictionRequest extends \Google\Protobuf\Internal\Message
      */
     protected $kind = '';
     /**
-     * 0=按场站粒度自动拆批；否则只跑该粒度。
+     * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
      *
-     * Generated from protobuf field <code>int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {</code>
+     * Generated from protobuf field <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {</code>
      */
-    protected $granularity_min = 0;
+    private $granularity_min;
     /**
      * Generated from protobuf field <code>int32 horizon_hours = 6 [json_name = "horizon_hours", (.buf.validate.field) = {</code>
      */
@@ -66,8 +66,8 @@ class CreatePredictionRequest extends \Google\Protobuf\Internal\Message
      *     @type string[] $registration_ids
      *     @type string $kind
      *           predict | predict_roll；空按 predict。
-     *     @type int $granularity_min
-     *           0=按场站粒度自动拆批；否则只跑该粒度。
+     *     @type int[] $granularity_min
+     *           空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
      *     @type int $horizon_hours
      *     @type string $idempotency_key
      *           定时触发幂等键；空则每次新建。
@@ -176,10 +176,10 @@ class CreatePredictionRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 0=按场站粒度自动拆批；否则只跑该粒度。
+     * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
      *
-     * Generated from protobuf field <code>int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {</code>
-     * @return int
+     * Generated from protobuf field <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {</code>
+     * @return RepeatedField<int>
      */
     public function getGranularityMin()
     {
@@ -187,16 +187,16 @@ class CreatePredictionRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 0=按场站粒度自动拆批；否则只跑该粒度。
+     * 空=场站已登记的全部颗粒度，每种一批。可多选 5、15、30、60。
      *
-     * Generated from protobuf field <code>int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {</code>
-     * @param int $var
+     * Generated from protobuf field <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {</code>
+     * @param int[] $var
      * @return $this
      */
-    public function setGranularityMin(int $var)
+    public function setGranularityMin(array|RepeatedField $var)
     {
-        GPBUtil::checkInt32($var);
-        $this->granularity_min = $var;
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::INT32);
+        $this->granularity_min = $arr;
 
         return $this;
     }
