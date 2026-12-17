@@ -37,11 +37,11 @@ class GetWorkbenchDayRequest extends \Google\Protobuf\Internal\Message
      */
     protected $history_days = 0;
     /**
-     * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+     * 单选。只能是 5、15、30、60。选哪个颗粒度就返回哪条曲线。
      *
-     * Generated from protobuf field <code>repeated int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {</code>
+     * Generated from protobuf field <code>int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {</code>
      */
-    private $granularity;
+    protected $granularity = 0;
 
     /**
      * Constructor.
@@ -56,8 +56,8 @@ class GetWorkbenchDayRequest extends \Google\Protobuf\Internal\Message
      *           评估日 YYYY-MM-DD；空则场站当地「今天」。
      *     @type int $history_days
      *           历史评估天数，默认 7，最大 31。
-     *     @type int[] $granularity
-     *           空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+     *     @type int $granularity
+     *           单选。只能是 5、15、30、60。选哪个颗粒度就返回哪条曲线。
      * }
      */
     public function __construct($data = null)
@@ -167,10 +167,10 @@ class GetWorkbenchDayRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+     * 单选。只能是 5、15、30、60。选哪个颗粒度就返回哪条曲线。
      *
-     * Generated from protobuf field <code>repeated int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {</code>
-     * @return RepeatedField<int>
+     * Generated from protobuf field <code>int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {</code>
+     * @return int
      */
     public function getGranularity()
     {
@@ -178,16 +178,16 @@ class GetWorkbenchDayRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+     * 单选。只能是 5、15、30、60。选哪个颗粒度就返回哪条曲线。
      *
-     * Generated from protobuf field <code>repeated int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {</code>
-     * @param int[] $var
+     * Generated from protobuf field <code>int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {</code>
+     * @param int $var
      * @return $this
      */
-    public function setGranularity(array|RepeatedField $var)
+    public function setGranularity(int $var)
     {
-        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::INT32);
-        $this->granularity = $arr;
+        GPBUtil::checkInt32($var);
+        $this->granularity = $var;
 
         return $this;
     }

@@ -31,11 +31,11 @@ class GetPredictionAccuracyRequest extends \Google\Protobuf\Internal\Message
      */
     protected $to = '';
     /**
-     * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+     * 单选。只能是 5、15、30、60。选哪个颗粒度就返回哪组按日误差。
      *
-     * Generated from protobuf field <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {</code>
+     * Generated from protobuf field <code>int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {</code>
      */
-    private $granularity_min;
+    protected $granularity_min = 0;
 
     /**
      * Constructor.
@@ -47,8 +47,8 @@ class GetPredictionAccuracyRequest extends \Google\Protobuf\Internal\Message
      *     @type string $module_id
      *     @type string $from
      *     @type string $to
-     *     @type int[] $granularity_min
-     *           空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+     *     @type int $granularity_min
+     *           单选。只能是 5、15、30、60。选哪个颗粒度就返回哪组按日误差。
      * }
      */
     public function __construct($data = null)
@@ -146,10 +146,10 @@ class GetPredictionAccuracyRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+     * 单选。只能是 5、15、30、60。选哪个颗粒度就返回哪组按日误差。
      *
-     * Generated from protobuf field <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {</code>
-     * @return RepeatedField<int>
+     * Generated from protobuf field <code>int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {</code>
+     * @return int
      */
     public function getGranularityMin()
     {
@@ -157,16 +157,16 @@ class GetPredictionAccuracyRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+     * 单选。只能是 5、15、30、60。选哪个颗粒度就返回哪组按日误差。
      *
-     * Generated from protobuf field <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {</code>
-     * @param int[] $var
+     * Generated from protobuf field <code>int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = {</code>
+     * @param int $var
      * @return $this
      */
-    public function setGranularityMin(array|RepeatedField $var)
+    public function setGranularityMin(int $var)
     {
-        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::INT32);
-        $this->granularity_min = $arr;
+        GPBUtil::checkInt32($var);
+        $this->granularity_min = $var;
 
         return $this;
     }

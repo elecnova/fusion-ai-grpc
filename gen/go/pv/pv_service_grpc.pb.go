@@ -36,10 +36,10 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type PvServiceClient interface {
-	// 推送光伏发电功率。只接受光伏注册，且接入方式为 push。
+	// 推送光伏发电功率。只接受光伏注册，且接入方式为 push。不按预测颗粒度卡步长。
 	UploadPvData(ctx context.Context, in *UploadPvDataRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// 查询光伏功率预测曲线。只接受光伏注册（service_type=pv_prediction）。
-	// 读 Influx/过渡表 measurement=pv_power_forecast_{5|15|30|60}m。请求可多选颗粒度，响应按颗粒度分条。
+	// 读 Influx/过渡表 measurement=pv_power_forecast_{5|15|30|60}m。granularity 单选，返回这一条。
 	QueryPvForecast(ctx context.Context, in *QueryPvForecastRequest, opts ...grpc.CallOption) (*QueryPvForecastResponse, error)
 }
 
@@ -75,10 +75,10 @@ func (c *pvServiceClient) QueryPvForecast(ctx context.Context, in *QueryPvForeca
 // All implementations must embed UnimplementedPvServiceServer
 // for forward compatibility.
 type PvServiceServer interface {
-	// 推送光伏发电功率。只接受光伏注册，且接入方式为 push。
+	// 推送光伏发电功率。只接受光伏注册，且接入方式为 push。不按预测颗粒度卡步长。
 	UploadPvData(context.Context, *UploadPvDataRequest) (*emptypb.Empty, error)
 	// 查询光伏功率预测曲线。只接受光伏注册（service_type=pv_prediction）。
-	// 读 Influx/过渡表 measurement=pv_power_forecast_{5|15|30|60}m。请求可多选颗粒度，响应按颗粒度分条。
+	// 读 Influx/过渡表 measurement=pv_power_forecast_{5|15|30|60}m。granularity 单选，返回这一条。
 	QueryPvForecast(context.Context, *QueryPvForecastRequest) (*QueryPvForecastResponse, error)
 	mustEmbedUnimplementedPvServiceServer()
 }

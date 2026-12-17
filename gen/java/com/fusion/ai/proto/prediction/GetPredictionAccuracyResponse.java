@@ -32,7 +32,8 @@ private static final long serialVersionUID = 0L;
     moduleId_ = "";
     from_ = "";
     to_ = "";
-    series_ = emptyList(com.fusion.ai.proto.prediction.PredictionAccuracySeries.class);
+    measurement_ = "";
+    days_ = emptyList(com.fusion.ai.proto.prediction.AccuracyDay.class);
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor
@@ -210,72 +211,102 @@ private static final long serialVersionUID = 0L;
     }
   }
 
-  public static final int SERIES_FIELD_NUMBER = 5;
-  private com.google.protobuf.Internal.ProtobufList<com.fusion.ai.proto.prediction.PredictionAccuracySeries> series_ =
-      emptyList(com.fusion.ai.proto.prediction.PredictionAccuracySeries.class);
+  public static final int GRANULARITY_MIN_FIELD_NUMBER = 5;
+  private int granularityMin_ = 0;
   /**
-   * <pre>
-   * 每个选中的颗粒度一组按日误差。
-   * </pre>
-   *
-   * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+   * <code>int32 granularity_min = 5 [json_name = "granularity_min"];</code>
+   * @return The granularityMin.
    */
   @java.lang.Override
-  public java.util.List<com.fusion.ai.proto.prediction.PredictionAccuracySeries> getSeriesList() {
-    return series_;
+  public int getGranularityMin() {
+    return granularityMin_;
+  }
+
+  public static final int MEASUREMENT_FIELD_NUMBER = 6;
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object measurement_ = "";
+  /**
+   * <code>string measurement = 6 [json_name = "measurement"];</code>
+   * @return The measurement.
+   */
+  @java.lang.Override
+  public java.lang.String getMeasurement() {
+    java.lang.Object ref = measurement_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      measurement_ = s;
+      return s;
+    }
   }
   /**
-   * <pre>
-   * 每个选中的颗粒度一组按日误差。
-   * </pre>
-   *
-   * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+   * <code>string measurement = 6 [json_name = "measurement"];</code>
+   * @return The bytes for measurement.
    */
   @java.lang.Override
-  public java.util.List<? extends com.fusion.ai.proto.prediction.PredictionAccuracySeriesOrBuilder> 
-      getSeriesOrBuilderList() {
-    return series_;
+  public com.google.protobuf.ByteString
+      getMeasurementBytes() {
+    java.lang.Object ref = measurement_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      measurement_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int DAYS_FIELD_NUMBER = 7;
+  private com.google.protobuf.Internal.ProtobufList<com.fusion.ai.proto.prediction.AccuracyDay> days_ =
+      emptyList(com.fusion.ai.proto.prediction.AccuracyDay.class);
+  /**
+   * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
+   */
+  @java.lang.Override
+  public java.util.List<com.fusion.ai.proto.prediction.AccuracyDay> getDaysList() {
+    return days_;
   }
   /**
-   * <pre>
-   * 每个选中的颗粒度一组按日误差。
-   * </pre>
-   *
-   * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+   * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
    */
   @java.lang.Override
-  public int getSeriesCount() {
-    return series_.size();
+  public java.util.List<? extends com.fusion.ai.proto.prediction.AccuracyDayOrBuilder> 
+      getDaysOrBuilderList() {
+    return days_;
   }
   /**
-   * <pre>
-   * 每个选中的颗粒度一组按日误差。
-   * </pre>
-   *
-   * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+   * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
    */
   @java.lang.Override
-  public com.fusion.ai.proto.prediction.PredictionAccuracySeries getSeries(int index) {
-    return series_.get(index);
+  public int getDaysCount() {
+    return days_.size();
   }
   /**
-   * <pre>
-   * 每个选中的颗粒度一组按日误差。
-   * </pre>
-   *
-   * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+   * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
    */
   @java.lang.Override
-  public com.fusion.ai.proto.prediction.PredictionAccuracySeriesOrBuilder getSeriesOrBuilder(
+  public com.fusion.ai.proto.prediction.AccuracyDay getDays(int index) {
+    return days_.get(index);
+  }
+  /**
+   * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
+   */
+  @java.lang.Override
+  public com.fusion.ai.proto.prediction.AccuracyDayOrBuilder getDaysOrBuilder(
       int index) {
-    return series_.get(index);
+    return days_.get(index);
   }
-  private void writeSeriesField(
+  private void writeDaysField(
       com.google.protobuf.CodedOutputStream output)
       throws java.io.IOException {
-    for (int i = 0; i < series_.size(); i++) {
-      com.fusion.ai.proto.prediction.PredictionAccuracySeries tmp = series_.get(i);
-      output.writeUInt32NoTag(42);
+    for (int i = 0; i < days_.size(); i++) {
+      com.fusion.ai.proto.prediction.AccuracyDay tmp = days_.get(i);
+      output.writeUInt32NoTag(58);
       output.writeUInt32NoTag(tmp.getSerializedSize());
       tmp.writeTo(output);
     }
@@ -307,7 +338,13 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(to_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 4, to_);
     }
-    writeSeriesField(output);
+    if (granularityMin_ != 0) {
+      output.writeInt32(5, granularityMin_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(measurement_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 6, measurement_);
+    }
+    writeDaysField(output);
     getUnknownFields().writeTo(output);
   }
   private int computeSerializedSize_0() {
@@ -324,12 +361,19 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(to_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(4, to_);
     }
+    if (granularityMin_ != 0) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeInt32Size(5, granularityMin_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(measurement_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(6, measurement_);
+    }
 
         {
-          final int count = series_.size();
+          final int count = days_.size();
           for (int i = 0; i < count; i++) {
             size += com.google.protobuf.CodedOutputStream
-              .computeMessageSizeNoTag(series_.get(i));
+              .computeMessageSizeNoTag(days_.get(i));
           }
           size += 1 * count;
         }
@@ -365,8 +409,12 @@ private static final long serialVersionUID = 0L;
         .equals(other.getFrom())) return false;
     if (!getTo()
         .equals(other.getTo())) return false;
-    if (!getSeriesList()
-        .equals(other.getSeriesList())) return false;
+    if (getGranularityMin()
+        != other.getGranularityMin()) return false;
+    if (!getMeasurement()
+        .equals(other.getMeasurement())) return false;
+    if (!getDaysList()
+        .equals(other.getDaysList())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -386,9 +434,13 @@ private static final long serialVersionUID = 0L;
     hash = (53 * hash) + getFrom().hashCode();
     hash = (37 * hash) + TO_FIELD_NUMBER;
     hash = (53 * hash) + getTo().hashCode();
-    if (getSeriesCount() > 0) {
-      hash = (37 * hash) + SERIES_FIELD_NUMBER;
-      hash = (53 * hash) + getSeriesList().hashCode();
+    hash = (37 * hash) + GRANULARITY_MIN_FIELD_NUMBER;
+    hash = (53 * hash) + getGranularityMin();
+    hash = (37 * hash) + MEASUREMENT_FIELD_NUMBER;
+    hash = (53 * hash) + getMeasurement().hashCode();
+    if (getDaysCount() > 0) {
+      hash = (37 * hash) + DAYS_FIELD_NUMBER;
+      hash = (53 * hash) + getDaysList().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -525,13 +577,15 @@ private static final long serialVersionUID = 0L;
       moduleId_ = "";
       from_ = "";
       to_ = "";
-      if (seriesBuilder_ == null) {
-        series_ = emptyList(com.fusion.ai.proto.prediction.PredictionAccuracySeries.class);
+      granularityMin_ = 0;
+      measurement_ = "";
+      if (daysBuilder_ == null) {
+        days_ = emptyList(com.fusion.ai.proto.prediction.AccuracyDay.class);
       } else {
-        series_ = null;
-        seriesBuilder_.clear();
+        days_ = null;
+        daysBuilder_.clear();
       }
-      bitField0_ = (bitField0_ & ~0x00000010);;
+      bitField0_ = (bitField0_ & ~0x00000040);;
       return this;
     }
 
@@ -583,11 +637,19 @@ private static final long serialVersionUID = 0L;
         ;
       }
       if (((from_bitField0_ & 0x00000010) != 0)) {
-      if (seriesBuilder_ == null) {
-        series_.makeImmutable();
-        result.series_ = series_;
+        result.granularityMin_ = granularityMin_;
+        
+      }
+      if (((from_bitField0_ & 0x00000020) != 0)) {
+        result.measurement_ = measurement_;
+        ;
+      }
+      if (((from_bitField0_ & 0x00000040) != 0)) {
+      if (daysBuilder_ == null) {
+        days_.makeImmutable();
+        result.days_ = days_;
       } else {
-        result.series_ = seriesBuilder_.buildProtobufList();
+        result.days_ = daysBuilder_.buildProtobufList();
       }
       }
       result.bitField0_ |= to_bitField0_;
@@ -625,30 +687,38 @@ private static final long serialVersionUID = 0L;
         bitField0_ |= 0x00000008;
         onChanged();
       }
-      if (seriesBuilder_ == null) {
-        if (!other.series_.isEmpty()) {
-          if (series_.isEmpty()) {
-            series_ = other.series_;
-            bitField0_ |= 0x00000010;
+      if (other.getGranularityMin() != 0) {
+        setGranularityMin(other.getGranularityMin());
+      }
+      if (!other.getMeasurement().isEmpty()) {
+        measurement_ = other.measurement_;
+        bitField0_ |= 0x00000020;
+        onChanged();
+      }
+      if (daysBuilder_ == null) {
+        if (!other.days_.isEmpty()) {
+          if (days_.isEmpty()) {
+            days_ = other.days_;
+            bitField0_ |= 0x00000040;
           } else {
-            ensureSeriesIsMutable();
-            series_.addAll(other.series_);
+            ensureDaysIsMutable();
+            days_.addAll(other.days_);
           }
           onChanged();
         }
       } else {
-        if (!other.series_.isEmpty()) {
-          if (seriesBuilder_.isEmpty()) {
-            seriesBuilder_.dispose();
-            seriesBuilder_ = null;
-            series_ = other.series_;
-            bitField0_ |= 0x00000010;
-            seriesBuilder_ = 
+        if (!other.days_.isEmpty()) {
+          if (daysBuilder_.isEmpty()) {
+            daysBuilder_.dispose();
+            daysBuilder_ = null;
+            days_ = other.days_;
+            bitField0_ |= 0x00000040;
+            daysBuilder_ = 
               com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
-                 internalGetSeriesFieldBuilder() : null;
+                 internalGetDaysFieldBuilder() : null;
           } else {
-            seriesBuilder_.addAllMessages(other.series_);
-            bitField0_ |= 0x00000010;
+            daysBuilder_.addAllMessages(other.days_);
+            bitField0_ |= 0x00000040;
           }
           onChanged();
         }
@@ -697,20 +767,30 @@ private static final long serialVersionUID = 0L;
               bitField0_ |= 0x00000008;
               break;
             } // case 34
-            case 42: {
+            case 40: {
+              granularityMin_ = input.readInt32();
+              bitField0_ |= 0x00000010;
+              break;
+            } // case 40
+            case 50: {
+              measurement_ = input.readStringRequireUtf8();
+              bitField0_ |= 0x00000020;
+              break;
+            } // case 50
+            case 58: {
               final int oldLimit = input.pushLimitBeforeMessage();
-              com.fusion.ai.proto.prediction.PredictionAccuracySeries m = com.fusion.ai.proto.prediction.PredictionAccuracySeries.parser().parsePartialFrom(input, extensionRegistry);
+              com.fusion.ai.proto.prediction.AccuracyDay m = com.fusion.ai.proto.prediction.AccuracyDay.parser().parsePartialFrom(input, extensionRegistry);
               input.popLimitAfterMessage(oldLimit);
-              if (seriesBuilder_ == null) {
-                ensureSeriesIsMutable();
-                series_.add(m);
+              if (daysBuilder_ == null) {
+                ensureDaysIsMutable();
+                days_.add(m);
               } else {
-                seriesBuilder_.addMessage(m);
-                bitField0_ |= 0x00000010;
+                daysBuilder_.addMessage(m);
+                bitField0_ |= 0x00000040;
                 onChanged();
               }
               break;
-            } // case 42
+            } // case 58
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -1016,310 +1096,342 @@ private static final long serialVersionUID = 0L;
       return this;
     }
 
-    private com.google.protobuf.Internal.ProtobufList<com.fusion.ai.proto.prediction.PredictionAccuracySeries> series_ =
-        emptyList(com.fusion.ai.proto.prediction.PredictionAccuracySeries.class);
-    private void ensureSeriesIsMutable() {
-      if (!series_.isModifiable()) {
-        series_ = makeMutableCopy(series_);
-      }
+    private int granularityMin_ ;
+    /**
+     * <code>int32 granularity_min = 5 [json_name = "granularity_min"];</code>
+     * @return The granularityMin.
+     */
+    @java.lang.Override
+    public int getGranularityMin() {
+      return granularityMin_;
+    }
+    /**
+     * <code>int32 granularity_min = 5 [json_name = "granularity_min"];</code>
+     * @param value The granularityMin to set.
+     * @return This builder for chaining.
+     */
+    public Builder setGranularityMin(int value) {
+
+      granularityMin_ = value;
       bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>int32 granularity_min = 5 [json_name = "granularity_min"];</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearGranularityMin() {
+      bitField0_ = (bitField0_ & ~0x00000010);
+      granularityMin_ = 0;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object measurement_ = "";
+    /**
+     * <code>string measurement = 6 [json_name = "measurement"];</code>
+     * @return The measurement.
+     */
+    public java.lang.String getMeasurement() {
+      java.lang.Object ref = measurement_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        measurement_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <code>string measurement = 6 [json_name = "measurement"];</code>
+     * @return The bytes for measurement.
+     */
+    public com.google.protobuf.ByteString
+        getMeasurementBytes() {
+      java.lang.Object ref = measurement_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        measurement_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <code>string measurement = 6 [json_name = "measurement"];</code>
+     * @param value The measurement to set.
+     * @return This builder for chaining.
+     */
+    public Builder setMeasurement(
+        java.lang.String value) {
+      java.util.Objects.requireNonNull(value);
+      measurement_ = value;
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string measurement = 6 [json_name = "measurement"];</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearMeasurement() {
+      measurement_ = getDefaultInstance().getMeasurement();
+      bitField0_ = (bitField0_ & ~0x00000020);
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string measurement = 6 [json_name = "measurement"];</code>
+     * @param value The bytes for measurement to set.
+     * @return This builder for chaining.
+     */
+    public Builder setMeasurementBytes(
+        com.google.protobuf.ByteString value) {
+      java.util.Objects.requireNonNull(value);
+      checkByteStringIsUtf8(value);
+      measurement_ = value;
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+
+    private com.google.protobuf.Internal.ProtobufList<com.fusion.ai.proto.prediction.AccuracyDay> days_ =
+        emptyList(com.fusion.ai.proto.prediction.AccuracyDay.class);
+    private void ensureDaysIsMutable() {
+      if (!days_.isModifiable()) {
+        days_ = makeMutableCopy(days_);
+      }
+      bitField0_ |= 0x00000040;
     }
     private com.google.protobuf.RepeatedFieldBuilder<
-        com.fusion.ai.proto.prediction.PredictionAccuracySeries, com.fusion.ai.proto.prediction.PredictionAccuracySeries.Builder, com.fusion.ai.proto.prediction.PredictionAccuracySeriesOrBuilder> seriesBuilder_;
+        com.fusion.ai.proto.prediction.AccuracyDay, com.fusion.ai.proto.prediction.AccuracyDay.Builder, com.fusion.ai.proto.prediction.AccuracyDayOrBuilder> daysBuilder_;
 
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public java.util.List<com.fusion.ai.proto.prediction.PredictionAccuracySeries> getSeriesList() {
-      if (seriesBuilder_ == null) {
-        series_.makeImmutable();
-        return series_;
+    public java.util.List<com.fusion.ai.proto.prediction.AccuracyDay> getDaysList() {
+      if (daysBuilder_ == null) {
+        days_.makeImmutable();
+        return days_;
       } else {
-        return seriesBuilder_.getMessageList();
+        return daysBuilder_.getMessageList();
       }
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public int getSeriesCount() {
-      if (seriesBuilder_ == null) {
-        return series_.size();
+    public int getDaysCount() {
+      if (daysBuilder_ == null) {
+        return days_.size();
       } else {
-        return seriesBuilder_.getCount();
+        return daysBuilder_.getCount();
       }
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public com.fusion.ai.proto.prediction.PredictionAccuracySeries getSeries(int index) {
-      if (seriesBuilder_ == null) {
-        return series_.get(index);
+    public com.fusion.ai.proto.prediction.AccuracyDay getDays(int index) {
+      if (daysBuilder_ == null) {
+        return days_.get(index);
       } else {
-        return seriesBuilder_.getMessage(index);
+        return daysBuilder_.getMessage(index);
       }
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public Builder setSeries(
-        int index, com.fusion.ai.proto.prediction.PredictionAccuracySeries value) {
-      if (seriesBuilder_ == null) {
+    public Builder setDays(
+        int index, com.fusion.ai.proto.prediction.AccuracyDay value) {
+      if (daysBuilder_ == null) {
         java.util.Objects.requireNonNull(value);
-        ensureSeriesIsMutable();
-        series_.set(index, value);
+        ensureDaysIsMutable();
+        days_.set(index, value);
         onChanged();
       } else {
-        seriesBuilder_.setMessage(index, value);
-        bitField0_ |= 0x00000010;
+        daysBuilder_.setMessage(index, value);
+        bitField0_ |= 0x00000040;
         onChanged();
       }
       return this;
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public Builder setSeries(
-        int index, com.fusion.ai.proto.prediction.PredictionAccuracySeries.Builder builderForValue) {
+    public Builder setDays(
+        int index, com.fusion.ai.proto.prediction.AccuracyDay.Builder builderForValue) {
       java.util.Objects.requireNonNull(builderForValue);
-      return setSeries(index, builderForValue.build());
+      return setDays(index, builderForValue.build());
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public Builder addSeries(com.fusion.ai.proto.prediction.PredictionAccuracySeries value) {
-      if (seriesBuilder_ == null) {
+    public Builder addDays(com.fusion.ai.proto.prediction.AccuracyDay value) {
+      if (daysBuilder_ == null) {
         java.util.Objects.requireNonNull(value);
-        ensureSeriesIsMutable();
-        series_.add(value);
+        ensureDaysIsMutable();
+        days_.add(value);
         onChanged();
       } else {
-        seriesBuilder_.addMessage(value);
-        bitField0_ |= 0x00000010;
+        daysBuilder_.addMessage(value);
+        bitField0_ |= 0x00000040;
         onChanged();
       }
       return this;
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public Builder addSeries(
-        int index, com.fusion.ai.proto.prediction.PredictionAccuracySeries value) {
-      if (seriesBuilder_ == null) {
+    public Builder addDays(
+        int index, com.fusion.ai.proto.prediction.AccuracyDay value) {
+      if (daysBuilder_ == null) {
         java.util.Objects.requireNonNull(value);
-        ensureSeriesIsMutable();
-        series_.add(index, value);
+        ensureDaysIsMutable();
+        days_.add(index, value);
         onChanged();
       } else {
-        seriesBuilder_.addMessage(index, value);
-        bitField0_ |= 0x00000010;
+        daysBuilder_.addMessage(index, value);
+        bitField0_ |= 0x00000040;
         onChanged();
       }
       return this;
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public Builder addSeries(
-        com.fusion.ai.proto.prediction.PredictionAccuracySeries.Builder builderForValue) {
+    public Builder addDays(
+        com.fusion.ai.proto.prediction.AccuracyDay.Builder builderForValue) {
       java.util.Objects.requireNonNull(builderForValue);
-      return addSeries(builderForValue.build());
+      return addDays(builderForValue.build());
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public Builder addSeries(
-        int index, com.fusion.ai.proto.prediction.PredictionAccuracySeries.Builder builderForValue) {
+    public Builder addDays(
+        int index, com.fusion.ai.proto.prediction.AccuracyDay.Builder builderForValue) {
       java.util.Objects.requireNonNull(builderForValue);
-      return addSeries(index, builderForValue.build());
+      return addDays(index, builderForValue.build());
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public Builder addAllSeries(
-        java.lang.Iterable<? extends com.fusion.ai.proto.prediction.PredictionAccuracySeries> values) {
-      if (seriesBuilder_ == null) {
-        series_ = com.google.protobuf.Internal.ProtobufList.concatenate(
-            series_, values);
+    public Builder addAllDays(
+        java.lang.Iterable<? extends com.fusion.ai.proto.prediction.AccuracyDay> values) {
+      if (daysBuilder_ == null) {
+        days_ = com.google.protobuf.Internal.ProtobufList.concatenate(
+            days_, values);
       } else {
-        seriesBuilder_.addAllMessages(values);
+        daysBuilder_.addAllMessages(values);
       }
-      if (getSeriesCount() > 0) {
-        bitField0_ |= 0x00000010;;
+      if (getDaysCount() > 0) {
+        bitField0_ |= 0x00000040;;
       }
       onChanged();
       return this;
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public Builder clearSeries() {
-      if (seriesBuilder_ == null) {
-        series_ = emptyList(com.fusion.ai.proto.prediction.PredictionAccuracySeries.class);
+    public Builder clearDays() {
+      if (daysBuilder_ == null) {
+        days_ = emptyList(com.fusion.ai.proto.prediction.AccuracyDay.class);
       } else {
-        seriesBuilder_.clear();
+        daysBuilder_.clear();
       }
-      bitField0_ = (bitField0_ & ~0x00000010);
+      bitField0_ = (bitField0_ & ~0x00000040);
       onChanged();
       return this;
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public Builder removeSeries(int index) {
-      if (seriesBuilder_ == null) {
-        ensureSeriesIsMutable();
-        series_.remove(index);
+    public Builder removeDays(int index) {
+      if (daysBuilder_ == null) {
+        ensureDaysIsMutable();
+        days_.remove(index);
       } else {
-        seriesBuilder_.remove(index);
+        daysBuilder_.remove(index);
       }
-      if (getSeriesCount() == 0) {
-        bitField0_ = (bitField0_ & ~0x00000010);;
+      if (getDaysCount() == 0) {
+        bitField0_ = (bitField0_ & ~0x00000040);;
       }
       onChanged();
       return this;
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public com.fusion.ai.proto.prediction.PredictionAccuracySeries.Builder getSeriesBuilder(
+    public com.fusion.ai.proto.prediction.AccuracyDay.Builder getDaysBuilder(
         int index) {
-      return internalGetSeriesFieldBuilder().getBuilder(index);
+      return internalGetDaysFieldBuilder().getBuilder(index);
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public com.fusion.ai.proto.prediction.PredictionAccuracySeriesOrBuilder getSeriesOrBuilder(
+    public com.fusion.ai.proto.prediction.AccuracyDayOrBuilder getDaysOrBuilder(
         int index) {
-      if (seriesBuilder_ == null) {
-        return series_.get(index);  } else {
-        return seriesBuilder_.getMessageOrBuilder(index);
+      if (daysBuilder_ == null) {
+        return days_.get(index);  } else {
+        return daysBuilder_.getMessageOrBuilder(index);
       }
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public java.util.List<? extends com.fusion.ai.proto.prediction.PredictionAccuracySeriesOrBuilder> 
-         getSeriesOrBuilderList() {
-      if (seriesBuilder_ != null) {
-        return seriesBuilder_.getMessageOrBuilderList();
+    public java.util.List<? extends com.fusion.ai.proto.prediction.AccuracyDayOrBuilder> 
+         getDaysOrBuilderList() {
+      if (daysBuilder_ != null) {
+        return daysBuilder_.getMessageOrBuilderList();
       } else {
-        series_.makeImmutable();
-        return series_;
+        days_.makeImmutable();
+        return days_;
       }
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public com.fusion.ai.proto.prediction.PredictionAccuracySeries.Builder addSeriesBuilder() {
-      bitField0_ |= 0x00000010;
+    public com.fusion.ai.proto.prediction.AccuracyDay.Builder addDaysBuilder() {
+      bitField0_ |= 0x00000040;
       onChanged();
-      return internalGetSeriesFieldBuilder().addBuilder(
-          com.fusion.ai.proto.prediction.PredictionAccuracySeries.getDefaultInstance());
+      return internalGetDaysFieldBuilder().addBuilder(
+          com.fusion.ai.proto.prediction.AccuracyDay.getDefaultInstance());
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public com.fusion.ai.proto.prediction.PredictionAccuracySeries.Builder addSeriesBuilder(
+    public com.fusion.ai.proto.prediction.AccuracyDay.Builder addDaysBuilder(
         int index) {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000040;
       onChanged();
-      return internalGetSeriesFieldBuilder().addBuilder(
-          index, com.fusion.ai.proto.prediction.PredictionAccuracySeries.getDefaultInstance());
+      return internalGetDaysFieldBuilder().addBuilder(
+          index, com.fusion.ai.proto.prediction.AccuracyDay.getDefaultInstance());
     }
     /**
-     * <pre>
-     * 每个选中的颗粒度一组按日误差。
-     * </pre>
-     *
-     * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
      */
-    public java.util.List<com.fusion.ai.proto.prediction.PredictionAccuracySeries.Builder> 
-         getSeriesBuilderList() {
-      return internalGetSeriesFieldBuilder().getBuilderList();
+    public java.util.List<com.fusion.ai.proto.prediction.AccuracyDay.Builder> 
+         getDaysBuilderList() {
+      return internalGetDaysFieldBuilder().getBuilderList();
     }
     private com.google.protobuf.RepeatedFieldBuilder<
-        com.fusion.ai.proto.prediction.PredictionAccuracySeries, com.fusion.ai.proto.prediction.PredictionAccuracySeries.Builder, com.fusion.ai.proto.prediction.PredictionAccuracySeriesOrBuilder> 
-        internalGetSeriesFieldBuilder() {
-      if (seriesBuilder_ == null) {
-        seriesBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
-            com.fusion.ai.proto.prediction.PredictionAccuracySeries, com.fusion.ai.proto.prediction.PredictionAccuracySeries.Builder, com.fusion.ai.proto.prediction.PredictionAccuracySeriesOrBuilder>(
-                series_,
-                series_.isModifiable(),
+        com.fusion.ai.proto.prediction.AccuracyDay, com.fusion.ai.proto.prediction.AccuracyDay.Builder, com.fusion.ai.proto.prediction.AccuracyDayOrBuilder> 
+        internalGetDaysFieldBuilder() {
+      if (daysBuilder_ == null) {
+        daysBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+            com.fusion.ai.proto.prediction.AccuracyDay, com.fusion.ai.proto.prediction.AccuracyDay.Builder, com.fusion.ai.proto.prediction.AccuracyDayOrBuilder>(
+                days_,
+                days_.isModifiable(),
                 getParentForChildren(),
                 isClean());
-        series_ = null;
+        days_ = null;
       }
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000040;
       onChanged();
-      return seriesBuilder_;
+      return daysBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:fusion.ai.proto.prediction.GetPredictionAccuracyResponse)

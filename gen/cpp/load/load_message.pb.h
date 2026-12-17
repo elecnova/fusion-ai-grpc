@@ -52,9 +52,6 @@ namespace load {
 class LoadForecastPoint;
 struct LoadForecastPointGlobalsTypeInternal;
 extern const LoadForecastPointGlobalsTypeInternal LoadForecastPoint_globals_;
-class LoadForecastSeries;
-struct LoadForecastSeriesGlobalsTypeInternal;
-extern const LoadForecastSeriesGlobalsTypeInternal LoadForecastSeries_globals_;
 class LoadPowerData;
 struct LoadPowerDataGlobalsTypeInternal;
 extern const LoadPowerDataGlobalsTypeInternal LoadPowerData_globals_;
@@ -238,20 +235,11 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED QueryLoadForecastRequest final : pu
 
   // accessors -------------------------------------------------------
   enum : int {
-    kGranularityFieldNumber = 4,
     kRegistrationIdFieldNumber = 1,
     kStartTimeFieldNumber = 2,
     kEndTimeFieldNumber = 3,
+    kGranularityFieldNumber = 4,
   };
-  // repeated int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = {
-  [[nodiscard]] int granularity_size() const;
-  void clear_granularity() ;
-  [[nodiscard]] ::int32_t granularity(int index) const;
-  void set_granularity(int index, ::int32_t value);
-  void add_granularity(::int32_t value);
-  [[nodiscard]] const ::google::protobuf::RepeatedField<::int32_t>& granularity()
-      const;
-  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_granularity();
   // string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {
   void clear_registration_id() ;
   [[nodiscard]] const ::std::string& registration_id() const;
@@ -268,6 +256,10 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED QueryLoadForecastRequest final : pu
   void clear_end_time() ;
   [[nodiscard]] ::int64_t end_time() const;
   void set_end_time(::int64_t value);
+  // int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = {
+  void clear_granularity() ;
+  [[nodiscard]] ::int32_t granularity() const;
+  void set_granularity(::int32_t value);
   // @@protoc_insertion_point(class_scope:fusion.ai.proto.load.QueryLoadForecastRequest)
  private:
   class _Internal;
@@ -284,10 +276,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED QueryLoadForecastRequest final : pu
   using InternalArenaConstructable_ = void;
   using DestructorSkippable_ = void;
 
-  // repeated int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = {
-  int _internal_granularity_size() const;
-  const ::google::protobuf::RepeatedField<::int32_t>& _internal_granularity() const;
-  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_granularity();
   // string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {
   const ::std::string& _internal_registration_id() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_registration_id(const ::std::string& value);
@@ -298,6 +286,9 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED QueryLoadForecastRequest final : pu
   // int64 end_time = 3 [json_name = "end_time", (.buf.validate.field) = {
   ::int64_t _internal_end_time() const;
   void _internal_set_end_time(::int64_t value);
+  // int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = {
+  ::int32_t _internal_granularity() const;
+  void _internal_set_granularity(::int32_t value);
 
   struct Impl_ {
     inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
@@ -311,11 +302,10 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED QueryLoadForecastRequest final : pu
         const QueryLoadForecastRequest& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::RepeatedField<::int32_t> granularity_;
     ::google::protobuf::internal::ArenaStringPtr registration_id_;
     ::int64_t start_time_;
     ::int64_t end_time_;
-    ::google::protobuf::internal::CachedSize _granularity_cached_byte_size_;
+    ::int32_t granularity_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -731,6 +721,273 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED LoadForecastPoint final : public ::
 };
 // -------------------------------------------------------------------
 
+class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED QueryLoadForecastResponse final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:fusion.ai.proto.load.QueryLoadForecastResponse) */ {
+  using Super_ = ::google::protobuf::Message;
+
+ public:
+  QueryLoadForecastResponse() : QueryLoadForecastResponse(nullptr) {}
+  ~QueryLoadForecastResponse() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(QueryLoadForecastResponse* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(QueryLoadForecastResponse));
+  }
+#endif
+
+  template <typename = void>
+  explicit constexpr QueryLoadForecastResponse(::google::protobuf::internal::ConstantInitialized,
+                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+                               class_data);
+
+  QueryLoadForecastResponse(const QueryLoadForecastResponse& from) : QueryLoadForecastResponse(nullptr, from) {}
+  QueryLoadForecastResponse(QueryLoadForecastResponse&& from) noexcept : QueryLoadForecastResponse(nullptr, ::std::move(from)) {}
+  QueryLoadForecastResponse& operator=(const QueryLoadForecastResponse& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  QueryLoadForecastResponse& operator=(QueryLoadForecastResponse&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  [[nodiscard]] const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  [[nodiscard]] ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
+  GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  [[nodiscard]] static const QueryLoadForecastResponse& default_instance() {
+    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<QueryLoadForecastResponse>(&QueryLoadForecastResponse_globals_);
+  }
+  static constexpr int kIndexInFileMessages = 5;
+  friend void swap(QueryLoadForecastResponse& a, QueryLoadForecastResponse& b) { a.Swap(&b); }
+  void Swap(QueryLoadForecastResponse* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(QueryLoadForecastResponse* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  [[nodiscard]] QueryLoadForecastResponse* PROTOBUF_NONNULL
+  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return Super_::DefaultConstruct<QueryLoadForecastResponse>(arena);
+  }
+  using Super_::CopyFrom;
+  void CopyFrom(const QueryLoadForecastResponse& from);
+  using Super_::MergeFrom;
+  void MergeFrom(const QueryLoadForecastResponse& from) { QueryLoadForecastResponse::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  [[nodiscard]] bool IsInitialized() const {
+    return true;
+  }
+  private:
+  static void Clear(::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  [[nodiscard]] static ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NULLABLE target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  ABSL_ATTRIBUTE_REINITIALIZES PROTOBUF_ALWAYS_INLINE void Clear() {
+    Clear(*this);
+  }
+  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::size_t ByteSizeLong() const {
+    return ByteSizeLong(*this);
+  }
+  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE
+  _InternalSerialize(::uint8_t* PROTOBUF_NULLABLE target,
+                     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL
+                         stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() final;
+  [[nodiscard]] ::size_t ByteSizeLong() const final;
+  [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
+      ::uint8_t* PROTOBUF_NULLABLE target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  [[nodiscard]] int GetCachedSize() const {
+    return _impl_._cached_size_.Get();
+  }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(QueryLoadForecastResponse* PROTOBUF_NONNULL other);
+
+ private:
+  static ::absl::string_view FullMessageName() { return "fusion.ai.proto.load.QueryLoadForecastResponse"; }
+
+  explicit QueryLoadForecastResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  QueryLoadForecastResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const QueryLoadForecastResponse& from);
+  QueryLoadForecastResponse(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, QueryLoadForecastResponse&& from) noexcept
+      : QueryLoadForecastResponse(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+
+ public:
+
+  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kPointsFieldNumber = 6,
+    kRegistrationIdFieldNumber = 1,
+    kSiteIdFieldNumber = 2,
+    kModelVersionFieldNumber = 4,
+    kBatchIdFieldNumber = 5,
+    kGranularityFieldNumber = 3,
+  };
+  // repeated .fusion.ai.proto.load.LoadForecastPoint points = 6 [json_name = "points"];
+  [[nodiscard]] int points_size() const;
+  void clear_points() ;
+  [[nodiscard]] const ::fusion::ai::proto::load::LoadForecastPoint& points(int index) const;
+  [[nodiscard]] ::fusion::ai::proto::load::LoadForecastPoint* PROTOBUF_NONNULL mutable_points(int index);
+  ::fusion::ai::proto::load::LoadForecastPoint* PROTOBUF_NONNULL add_points();
+  [[nodiscard]] const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>&
+  points() const;
+  [[nodiscard]] ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>* PROTOBUF_NONNULL
+  mutable_points();
+  // string registration_id = 1 [json_name = "registration_id"];
+  void clear_registration_id() ;
+  [[nodiscard]] const ::std::string& registration_id() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_registration_id(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_registration_id();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_registration_id();
+  void set_allocated_registration_id(::std::string* PROTOBUF_NULLABLE value);
+  // string site_id = 2 [json_name = "site_id"];
+  void clear_site_id() ;
+  [[nodiscard]] const ::std::string& site_id() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_site_id(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_site_id();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_site_id();
+  void set_allocated_site_id(::std::string* PROTOBUF_NULLABLE value);
+  // string model_version = 4 [json_name = "model_version"];
+  void clear_model_version() ;
+  [[nodiscard]] const ::std::string& model_version() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_model_version(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_model_version();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_model_version();
+  void set_allocated_model_version(::std::string* PROTOBUF_NULLABLE value);
+  // string batch_id = 5 [json_name = "batch_id"];
+  void clear_batch_id() ;
+  [[nodiscard]] const ::std::string& batch_id() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_batch_id(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_batch_id();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_batch_id();
+  void set_allocated_batch_id(::std::string* PROTOBUF_NULLABLE value);
+  // int32 granularity = 3 [json_name = "granularity"];
+  void clear_granularity() ;
+  [[nodiscard]] ::int32_t granularity() const;
+  void set_granularity(::int32_t value);
+  // @@protoc_insertion_point(class_scope:fusion.ai.proto.load.QueryLoadForecastResponse)
+ private:
+  class _Internal;
+  using ParseTableT_ =
+      ::google::protobuf::internal::TcParseTable<3, 6,
+                          1, 98,
+                          2>;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  friend ::google::protobuf::internal::PrivateAccess;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+
+  // repeated .fusion.ai.proto.load.LoadForecastPoint points = 6 [json_name = "points"];
+  int _internal_points_size() const;
+  const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>& _internal_points() const;
+  ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>* PROTOBUF_NONNULL _internal_mutable_points();
+  // string registration_id = 1 [json_name = "registration_id"];
+  const ::std::string& _internal_registration_id() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_registration_id(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_registration_id();
+  // string site_id = 2 [json_name = "site_id"];
+  const ::std::string& _internal_site_id() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_site_id(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_site_id();
+  // string model_version = 4 [json_name = "model_version"];
+  const ::std::string& _internal_model_version() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_model_version(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_model_version();
+  // string batch_id = 5 [json_name = "batch_id"];
+  const ::std::string& _internal_batch_id() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_batch_id(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_batch_id();
+  // int32 granularity = 3 [json_name = "granularity"];
+  ::int32_t _internal_granularity() const;
+  void _internal_set_granularity(::int32_t value);
+
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                                    ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const QueryLoadForecastResponse& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedPtrField< ::fusion::ai::proto::load::LoadForecastPoint > points_;
+    ::google::protobuf::internal::ArenaStringPtr registration_id_;
+    ::google::protobuf::internal::ArenaStringPtr site_id_;
+    ::google::protobuf::internal::ArenaStringPtr model_version_;
+    ::google::protobuf::internal::ArenaStringPtr batch_id_;
+    ::int32_t granularity_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_load_2fload_5fmessage_2eproto;
+};
+// -------------------------------------------------------------------
+
 class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED LoadPowerData final : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:fusion.ai.proto.load.LoadPowerData) */ {
   using Super_ = ::google::protobuf::Message;
@@ -926,245 +1183,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED LoadPowerData final : public ::goog
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::RepeatedPtrField< ::fusion::ai::proto::load::LoadPowerPoint > load_list_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_load_2fload_5fmessage_2eproto;
-};
-// -------------------------------------------------------------------
-
-class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED LoadForecastSeries final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:fusion.ai.proto.load.LoadForecastSeries) */ {
-  using Super_ = ::google::protobuf::Message;
-
- public:
-  LoadForecastSeries() : LoadForecastSeries(nullptr) {}
-  ~LoadForecastSeries() PROTOBUF_FINAL;
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(LoadForecastSeries* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
-    SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(LoadForecastSeries));
-  }
-#endif
-
-  template <typename = void>
-  explicit constexpr LoadForecastSeries(::google::protobuf::internal::ConstantInitialized,
-                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
-                               class_data);
-
-  LoadForecastSeries(const LoadForecastSeries& from) : LoadForecastSeries(nullptr, from) {}
-  LoadForecastSeries(LoadForecastSeries&& from) noexcept : LoadForecastSeries(nullptr, ::std::move(from)) {}
-  LoadForecastSeries& operator=(const LoadForecastSeries& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  LoadForecastSeries& operator=(LoadForecastSeries&& from) noexcept {
-    if (this == &from) return *this;
-    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  [[nodiscard]] const ::google::protobuf::UnknownFieldSet& unknown_fields() const
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
-  }
-  [[nodiscard]] ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
-  }
-
-  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
-    return GetDescriptor();
-  }
-  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
-  GetDescriptor() {
-    return default_instance().GetMetadata().descriptor;
-  }
-  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
-    return default_instance().GetMetadata().reflection;
-  }
-  [[nodiscard]] static const LoadForecastSeries& default_instance() {
-    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<LoadForecastSeries>(&LoadForecastSeries_globals_);
-  }
-  static constexpr int kIndexInFileMessages = 5;
-  friend void swap(LoadForecastSeries& a, LoadForecastSeries& b) { a.Swap(&b); }
-  void Swap(LoadForecastSeries* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(LoadForecastSeries* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetArena() == other->GetArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  [[nodiscard]] LoadForecastSeries* PROTOBUF_NONNULL
-  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return Super_::DefaultConstruct<LoadForecastSeries>(arena);
-  }
-  using Super_::CopyFrom;
-  void CopyFrom(const LoadForecastSeries& from);
-  using Super_::MergeFrom;
-  void MergeFrom(const LoadForecastSeries& from) { LoadForecastSeries::MergeImpl(*this, from); }
-
-  private:
-  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
-                        const ::google::protobuf::MessageLite& from_msg);
-
-  public:
-  [[nodiscard]] bool IsInitialized() const {
-    return true;
-  }
-  private:
-  static void Clear(::google::protobuf::MessageLite& msg);
-  [[nodiscard]] static::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
-  [[nodiscard]] static ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
-      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NULLABLE target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
-
-  public:
-  #if defined(PROTOBUF_CUSTOM_VTABLE)
-  ABSL_ATTRIBUTE_REINITIALIZES PROTOBUF_ALWAYS_INLINE void Clear() {
-    Clear(*this);
-  }
-  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::size_t ByteSizeLong() const {
-    return ByteSizeLong(*this);
-  }
-  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE
-  _InternalSerialize(::uint8_t* PROTOBUF_NULLABLE target,
-                     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL
-                         stream) const {
-    return _InternalSerialize(*this, target, stream);
-  }
-  #else   // PROTOBUF_CUSTOM_VTABLE
-  ABSL_ATTRIBUTE_REINITIALIZES void Clear() final;
-  [[nodiscard]] ::size_t ByteSizeLong() const final;
-  [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
-      ::uint8_t* PROTOBUF_NULLABLE target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
-  #endif  // PROTOBUF_CUSTOM_VTABLE
-  [[nodiscard]] int GetCachedSize() const {
-    return _impl_._cached_size_.Get();
-  }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static void SharedDtor(MessageLite& self);
-  void InternalSwap(LoadForecastSeries* PROTOBUF_NONNULL other);
-
- private:
-  static ::absl::string_view FullMessageName() { return "fusion.ai.proto.load.LoadForecastSeries"; }
-
-  explicit LoadForecastSeries(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  LoadForecastSeries(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const LoadForecastSeries& from);
-  LoadForecastSeries(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, LoadForecastSeries&& from) noexcept
-      : LoadForecastSeries(arena) {
-    *this = ::std::move(from);
-  }
-  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
-
- public:
-
-  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-  enum : int {
-    kPointsFieldNumber = 4,
-    kModelVersionFieldNumber = 2,
-    kBatchIdFieldNumber = 3,
-    kGranularityFieldNumber = 1,
-  };
-  // repeated .fusion.ai.proto.load.LoadForecastPoint points = 4 [json_name = "points"];
-  [[nodiscard]] int points_size() const;
-  void clear_points() ;
-  [[nodiscard]] const ::fusion::ai::proto::load::LoadForecastPoint& points(int index) const;
-  [[nodiscard]] ::fusion::ai::proto::load::LoadForecastPoint* PROTOBUF_NONNULL mutable_points(int index);
-  ::fusion::ai::proto::load::LoadForecastPoint* PROTOBUF_NONNULL add_points();
-  [[nodiscard]] const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>&
-  points() const;
-  [[nodiscard]] ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>* PROTOBUF_NONNULL
-  mutable_points();
-  // string model_version = 2 [json_name = "model_version"];
-  void clear_model_version() ;
-  [[nodiscard]] const ::std::string& model_version() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_model_version(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_model_version();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_model_version();
-  void set_allocated_model_version(::std::string* PROTOBUF_NULLABLE value);
-  // string batch_id = 3 [json_name = "batch_id"];
-  void clear_batch_id() ;
-  [[nodiscard]] const ::std::string& batch_id() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_batch_id(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_batch_id();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_batch_id();
-  void set_allocated_batch_id(::std::string* PROTOBUF_NULLABLE value);
-  // int32 granularity = 1 [json_name = "granularity"];
-  void clear_granularity() ;
-  [[nodiscard]] ::int32_t granularity() const;
-  void set_granularity(::int32_t value);
-  // @@protoc_insertion_point(class_scope:fusion.ai.proto.load.LoadForecastSeries)
- private:
-  class _Internal;
-  using ParseTableT_ =
-      ::google::protobuf::internal::TcParseTable<2, 4,
-                          1, 69,
-                          2>;
-
-  friend class ::google::protobuf::MessageLite;
-  friend class ::google::protobuf::Arena;
-  friend ::google::protobuf::internal::PrivateAccess;
-  template <typename T>
-  friend class ::google::protobuf::Arena::InternalHelper;
-  using InternalArenaConstructable_ = void;
-  using DestructorSkippable_ = void;
-
-  // repeated .fusion.ai.proto.load.LoadForecastPoint points = 4 [json_name = "points"];
-  int _internal_points_size() const;
-  const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>& _internal_points() const;
-  ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>* PROTOBUF_NONNULL _internal_mutable_points();
-  // string model_version = 2 [json_name = "model_version"];
-  const ::std::string& _internal_model_version() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_model_version(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_model_version();
-  // string batch_id = 3 [json_name = "batch_id"];
-  const ::std::string& _internal_batch_id() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_batch_id(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_batch_id();
-  // int32 granularity = 1 [json_name = "granularity"];
-  ::int32_t _internal_granularity() const;
-  void _internal_set_granularity(::int32_t value);
-
-  struct Impl_ {
-    inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
-                                    ::google::protobuf::internal::ConstantInitialized) noexcept;
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const LoadForecastSeries& from_msg);
-    ::google::protobuf::internal::HasBits<1> _has_bits_;
-    ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::RepeatedPtrField< ::fusion::ai::proto::load::LoadForecastPoint > points_;
-    ::google::protobuf::internal::ArenaStringPtr model_version_;
-    ::google::protobuf::internal::ArenaStringPtr batch_id_;
-    ::int32_t granularity_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -1379,236 +1397,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED UploadLoadDataRequest final : publi
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::internal::ArenaStringPtr registration_id_;
     ::fusion::ai::proto::load::LoadPowerData* PROTOBUF_NULLABLE data_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_load_2fload_5fmessage_2eproto;
-};
-// -------------------------------------------------------------------
-
-class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED QueryLoadForecastResponse final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:fusion.ai.proto.load.QueryLoadForecastResponse) */ {
-  using Super_ = ::google::protobuf::Message;
-
- public:
-  QueryLoadForecastResponse() : QueryLoadForecastResponse(nullptr) {}
-  ~QueryLoadForecastResponse() PROTOBUF_FINAL;
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(QueryLoadForecastResponse* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
-    SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(QueryLoadForecastResponse));
-  }
-#endif
-
-  template <typename = void>
-  explicit constexpr QueryLoadForecastResponse(::google::protobuf::internal::ConstantInitialized,
-                           const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
-                               class_data);
-
-  QueryLoadForecastResponse(const QueryLoadForecastResponse& from) : QueryLoadForecastResponse(nullptr, from) {}
-  QueryLoadForecastResponse(QueryLoadForecastResponse&& from) noexcept : QueryLoadForecastResponse(nullptr, ::std::move(from)) {}
-  QueryLoadForecastResponse& operator=(const QueryLoadForecastResponse& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  QueryLoadForecastResponse& operator=(QueryLoadForecastResponse&& from) noexcept {
-    if (this == &from) return *this;
-    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  [[nodiscard]] const ::google::protobuf::UnknownFieldSet& unknown_fields() const
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
-  }
-  [[nodiscard]] ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
-  }
-
-  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
-    return GetDescriptor();
-  }
-  [[nodiscard]] static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL
-  GetDescriptor() {
-    return default_instance().GetMetadata().descriptor;
-  }
-  [[nodiscard]] static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
-    return default_instance().GetMetadata().reflection;
-  }
-  [[nodiscard]] static const QueryLoadForecastResponse& default_instance() {
-    return *::google::protobuf::internal::MessageGlobalsBase::ToDefaultInstance<QueryLoadForecastResponse>(&QueryLoadForecastResponse_globals_);
-  }
-  static constexpr int kIndexInFileMessages = 6;
-  friend void swap(QueryLoadForecastResponse& a, QueryLoadForecastResponse& b) { a.Swap(&b); }
-  void Swap(QueryLoadForecastResponse* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(QueryLoadForecastResponse* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetArena() == other->GetArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  [[nodiscard]] QueryLoadForecastResponse* PROTOBUF_NONNULL
-  New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return Super_::DefaultConstruct<QueryLoadForecastResponse>(arena);
-  }
-  using Super_::CopyFrom;
-  void CopyFrom(const QueryLoadForecastResponse& from);
-  using Super_::MergeFrom;
-  void MergeFrom(const QueryLoadForecastResponse& from) { QueryLoadForecastResponse::MergeImpl(*this, from); }
-
-  private:
-  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
-                        const ::google::protobuf::MessageLite& from_msg);
-
-  public:
-  [[nodiscard]] bool IsInitialized() const {
-    return true;
-  }
-  private:
-  static void Clear(::google::protobuf::MessageLite& msg);
-  [[nodiscard]] static::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
-  [[nodiscard]] static ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
-      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NULLABLE target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
-
-  public:
-  #if defined(PROTOBUF_CUSTOM_VTABLE)
-  ABSL_ATTRIBUTE_REINITIALIZES PROTOBUF_ALWAYS_INLINE void Clear() {
-    Clear(*this);
-  }
-  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::size_t ByteSizeLong() const {
-    return ByteSizeLong(*this);
-  }
-  PROTOBUF_ALWAYS_INLINE [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE
-  _InternalSerialize(::uint8_t* PROTOBUF_NULLABLE target,
-                     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL
-                         stream) const {
-    return _InternalSerialize(*this, target, stream);
-  }
-  #else   // PROTOBUF_CUSTOM_VTABLE
-  ABSL_ATTRIBUTE_REINITIALIZES void Clear() final;
-  [[nodiscard]] ::size_t ByteSizeLong() const final;
-  [[nodiscard]] ::uint8_t* PROTOBUF_NULLABLE _InternalSerialize(
-      ::uint8_t* PROTOBUF_NULLABLE target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
-  #endif  // PROTOBUF_CUSTOM_VTABLE
-  [[nodiscard]] int GetCachedSize() const {
-    return _impl_._cached_size_.Get();
-  }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static void SharedDtor(MessageLite& self);
-  void InternalSwap(QueryLoadForecastResponse* PROTOBUF_NONNULL other);
-
- private:
-  static ::absl::string_view FullMessageName() { return "fusion.ai.proto.load.QueryLoadForecastResponse"; }
-
-  explicit QueryLoadForecastResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  QueryLoadForecastResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const QueryLoadForecastResponse& from);
-  QueryLoadForecastResponse(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, QueryLoadForecastResponse&& from) noexcept
-      : QueryLoadForecastResponse(arena) {
-    *this = ::std::move(from);
-  }
-  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
-
- public:
-
-  [[nodiscard]] ::google::protobuf::Metadata GetMetadata() const;
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-  enum : int {
-    kSeriesFieldNumber = 3,
-    kRegistrationIdFieldNumber = 1,
-    kSiteIdFieldNumber = 2,
-  };
-  // repeated .fusion.ai.proto.load.LoadForecastSeries series = 3 [json_name = "series"];
-  [[nodiscard]] int series_size() const;
-  void clear_series() ;
-  [[nodiscard]] const ::fusion::ai::proto::load::LoadForecastSeries& series(int index) const;
-  [[nodiscard]] ::fusion::ai::proto::load::LoadForecastSeries* PROTOBUF_NONNULL mutable_series(int index);
-  ::fusion::ai::proto::load::LoadForecastSeries* PROTOBUF_NONNULL add_series();
-  [[nodiscard]] const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastSeries>&
-  series() const;
-  [[nodiscard]] ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastSeries>* PROTOBUF_NONNULL
-  mutable_series();
-  // string registration_id = 1 [json_name = "registration_id"];
-  void clear_registration_id() ;
-  [[nodiscard]] const ::std::string& registration_id() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_registration_id(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_registration_id();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_registration_id();
-  void set_allocated_registration_id(::std::string* PROTOBUF_NULLABLE value);
-  // string site_id = 2 [json_name = "site_id"];
-  void clear_site_id() ;
-  [[nodiscard]] const ::std::string& site_id() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_site_id(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_site_id();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_site_id();
-  void set_allocated_site_id(::std::string* PROTOBUF_NULLABLE value);
-  // @@protoc_insertion_point(class_scope:fusion.ai.proto.load.QueryLoadForecastResponse)
- private:
-  class _Internal;
-  using ParseTableT_ =
-      ::google::protobuf::internal::TcParseTable<2, 3,
-                          1, 77,
-                          2>;
-
-  friend class ::google::protobuf::MessageLite;
-  friend class ::google::protobuf::Arena;
-  friend ::google::protobuf::internal::PrivateAccess;
-  template <typename T>
-  friend class ::google::protobuf::Arena::InternalHelper;
-  using InternalArenaConstructable_ = void;
-  using DestructorSkippable_ = void;
-
-  // repeated .fusion.ai.proto.load.LoadForecastSeries series = 3 [json_name = "series"];
-  int _internal_series_size() const;
-  const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastSeries>& _internal_series() const;
-  ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastSeries>* PROTOBUF_NONNULL _internal_mutable_series();
-  // string registration_id = 1 [json_name = "registration_id"];
-  const ::std::string& _internal_registration_id() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_registration_id(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_registration_id();
-  // string site_id = 2 [json_name = "site_id"];
-  const ::std::string& _internal_site_id() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_site_id(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_site_id();
-
-  struct Impl_ {
-    inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
-                                    ::google::protobuf::internal::ConstantInitialized) noexcept;
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const QueryLoadForecastResponse& from_msg);
-    ::google::protobuf::internal::HasBits<1> _has_bits_;
-    ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::RepeatedPtrField< ::fusion::ai::proto::load::LoadForecastSeries > series_;
-    ::google::protobuf::internal::ArenaStringPtr registration_id_;
-    ::google::protobuf::internal::ArenaStringPtr site_id_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -1912,7 +1700,7 @@ inline void LoadPowerPoint::_internal_set_load(double value) {
 inline void QueryLoadForecastRequest::clear_registration_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.registration_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
 }
 inline const ::std::string& QueryLoadForecastRequest::registration_id() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -1922,13 +1710,13 @@ inline const ::std::string& QueryLoadForecastRequest::registration_id() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void QueryLoadForecastRequest::set_registration_id(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
   _impl_.registration_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.load.QueryLoadForecastRequest.registration_id)
 }
 inline ::std::string* PROTOBUF_NONNULL QueryLoadForecastRequest::mutable_registration_id()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
   ::std::string* _s = _internal_mutable_registration_id();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.load.QueryLoadForecastRequest.registration_id)
   return _s;
@@ -1948,10 +1736,10 @@ inline ::std::string* PROTOBUF_NONNULL QueryLoadForecastRequest::_internal_mutab
 inline ::std::string* PROTOBUF_NULLABLE QueryLoadForecastRequest::release_registration_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.load.QueryLoadForecastRequest.registration_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
   auto* released = _impl_.registration_id_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.registration_id_.Set("", *this);
@@ -1961,9 +1749,9 @@ inline ::std::string* PROTOBUF_NULLABLE QueryLoadForecastRequest::release_regist
 inline void QueryLoadForecastRequest::set_allocated_registration_id(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
   }
   _impl_.registration_id_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.registration_id_.IsDefault()) {
@@ -1976,7 +1764,7 @@ inline void QueryLoadForecastRequest::set_allocated_registration_id(::std::strin
 inline void QueryLoadForecastRequest::clear_start_time() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.start_time_ = ::int64_t{0};
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
 }
 inline ::int64_t QueryLoadForecastRequest::start_time() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.load.QueryLoadForecastRequest.start_time)
@@ -1984,7 +1772,7 @@ inline ::int64_t QueryLoadForecastRequest::start_time() const {
 }
 inline void QueryLoadForecastRequest::set_start_time(::int64_t value) {
   _internal_set_start_time(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.load.QueryLoadForecastRequest.start_time)
 }
 inline ::int64_t QueryLoadForecastRequest::_internal_start_time() const {
@@ -2000,7 +1788,7 @@ inline void QueryLoadForecastRequest::_internal_set_start_time(::int64_t value) 
 inline void QueryLoadForecastRequest::clear_end_time() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.end_time_ = ::int64_t{0};
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
 }
 inline ::int64_t QueryLoadForecastRequest::end_time() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.load.QueryLoadForecastRequest.end_time)
@@ -2008,7 +1796,7 @@ inline ::int64_t QueryLoadForecastRequest::end_time() const {
 }
 inline void QueryLoadForecastRequest::set_end_time(::int64_t value) {
   _internal_set_end_time(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.load.QueryLoadForecastRequest.end_time)
 }
 inline ::int64_t QueryLoadForecastRequest::_internal_end_time() const {
@@ -2020,55 +1808,28 @@ inline void QueryLoadForecastRequest::_internal_set_end_time(::int64_t value) {
   _impl_.end_time_ = value;
 }
 
-// repeated int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = {
-inline int QueryLoadForecastRequest::_internal_granularity_size() const {
-  return static_cast<int>(_internal_granularity().size());
-}
-inline int QueryLoadForecastRequest::granularity_size() const {
-  return _internal_granularity_size();
-}
+// int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = {
 inline void QueryLoadForecastRequest::clear_granularity() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.granularity_.Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.granularity_ = 0;
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
 }
-inline ::int32_t QueryLoadForecastRequest::granularity(int index) const {
+inline ::int32_t QueryLoadForecastRequest::granularity() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.load.QueryLoadForecastRequest.granularity)
-  return _internal_granularity().Get(index);
-}
-inline void QueryLoadForecastRequest::set_granularity(int index, ::int32_t value) {
-  _internal_mutable_granularity()->Set(index, value);
-  // @@protoc_insertion_point(field_set:fusion.ai.proto.load.QueryLoadForecastRequest.granularity)
-}
-inline void QueryLoadForecastRequest::add_granularity(::int32_t value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _internal_mutable_granularity()
-      ->InternalAddWithArena<const ::google::protobuf::MessageLite*>(
-          internal_visibility(), this, value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  // @@protoc_insertion_point(field_add:fusion.ai.proto.load.QueryLoadForecastRequest.granularity)
-}
-inline const ::google::protobuf::RepeatedField<::int32_t>& QueryLoadForecastRequest::granularity() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_list:fusion.ai.proto.load.QueryLoadForecastRequest.granularity)
   return _internal_granularity();
 }
-inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL QueryLoadForecastRequest::mutable_granularity()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.load.QueryLoadForecastRequest.granularity)
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _internal_mutable_granularity();
+inline void QueryLoadForecastRequest::set_granularity(::int32_t value) {
+  _internal_set_granularity(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:fusion.ai.proto.load.QueryLoadForecastRequest.granularity)
 }
-inline const ::google::protobuf::RepeatedField<::int32_t>&
-QueryLoadForecastRequest::_internal_granularity() const {
+inline ::int32_t QueryLoadForecastRequest::_internal_granularity() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return _impl_.granularity_;
 }
-inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL
-QueryLoadForecastRequest::_internal_mutable_granularity() {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return &_impl_.granularity_;
+inline void QueryLoadForecastRequest::_internal_set_granularity(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.granularity_ = value;
 }
 
 // -------------------------------------------------------------------
@@ -2121,217 +1882,6 @@ inline double LoadForecastPoint::_internal_load() const {
 inline void LoadForecastPoint::_internal_set_load(double value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.load_ = value;
-}
-
-// -------------------------------------------------------------------
-
-// LoadForecastSeries
-
-// int32 granularity = 1 [json_name = "granularity"];
-inline void LoadForecastSeries::clear_granularity() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.granularity_ = 0;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
-}
-inline ::int32_t LoadForecastSeries::granularity() const {
-  // @@protoc_insertion_point(field_get:fusion.ai.proto.load.LoadForecastSeries.granularity)
-  return _internal_granularity();
-}
-inline void LoadForecastSeries::set_granularity(::int32_t value) {
-  _internal_set_granularity(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
-  // @@protoc_insertion_point(field_set:fusion.ai.proto.load.LoadForecastSeries.granularity)
-}
-inline ::int32_t LoadForecastSeries::_internal_granularity() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.granularity_;
-}
-inline void LoadForecastSeries::_internal_set_granularity(::int32_t value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.granularity_ = value;
-}
-
-// string model_version = 2 [json_name = "model_version"];
-inline void LoadForecastSeries::clear_model_version() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.model_version_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-}
-inline const ::std::string& LoadForecastSeries::model_version() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:fusion.ai.proto.load.LoadForecastSeries.model_version)
-  return _internal_model_version();
-}
-template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void LoadForecastSeries::set_model_version(Arg_&& arg, Args_... args) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  _impl_.model_version_.Set(static_cast<Arg_&&>(arg), args..., *this);
-  // @@protoc_insertion_point(field_set:fusion.ai.proto.load.LoadForecastSeries.model_version)
-}
-inline ::std::string* PROTOBUF_NONNULL LoadForecastSeries::mutable_model_version()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  ::std::string* _s = _internal_mutable_model_version();
-  // @@protoc_insertion_point(field_mutable:fusion.ai.proto.load.LoadForecastSeries.model_version)
-  return _s;
-}
-inline const ::std::string& LoadForecastSeries::_internal_model_version() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.model_version_.Get();
-}
-inline void LoadForecastSeries::_internal_set_model_version(const ::std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.model_version_.Set(value, *this);
-}
-inline ::std::string* PROTOBUF_NONNULL LoadForecastSeries::_internal_mutable_model_version() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.model_version_.Mutable( *this);
-}
-inline ::std::string* PROTOBUF_NULLABLE LoadForecastSeries::release_model_version() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:fusion.ai.proto.load.LoadForecastSeries.model_version)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
-    return nullptr;
-  }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  auto* released = _impl_.model_version_.Release();
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
-    _impl_.model_version_.Set("", *this);
-  }
-  return released;
-}
-inline void LoadForecastSeries::set_allocated_model_version(::std::string* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  }
-  _impl_.model_version_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.model_version_.IsDefault()) {
-    _impl_.model_version_.Set("", *this);
-  }
-  // @@protoc_insertion_point(field_set_allocated:fusion.ai.proto.load.LoadForecastSeries.model_version)
-}
-
-// string batch_id = 3 [json_name = "batch_id"];
-inline void LoadForecastSeries::clear_batch_id() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.batch_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
-}
-inline const ::std::string& LoadForecastSeries::batch_id() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:fusion.ai.proto.load.LoadForecastSeries.batch_id)
-  return _internal_batch_id();
-}
-template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void LoadForecastSeries::set_batch_id(Arg_&& arg, Args_... args) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
-  _impl_.batch_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
-  // @@protoc_insertion_point(field_set:fusion.ai.proto.load.LoadForecastSeries.batch_id)
-}
-inline ::std::string* PROTOBUF_NONNULL LoadForecastSeries::mutable_batch_id()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
-  ::std::string* _s = _internal_mutable_batch_id();
-  // @@protoc_insertion_point(field_mutable:fusion.ai.proto.load.LoadForecastSeries.batch_id)
-  return _s;
-}
-inline const ::std::string& LoadForecastSeries::_internal_batch_id() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.batch_id_.Get();
-}
-inline void LoadForecastSeries::_internal_set_batch_id(const ::std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.batch_id_.Set(value, *this);
-}
-inline ::std::string* PROTOBUF_NONNULL LoadForecastSeries::_internal_mutable_batch_id() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.batch_id_.Mutable( *this);
-}
-inline ::std::string* PROTOBUF_NULLABLE LoadForecastSeries::release_batch_id() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:fusion.ai.proto.load.LoadForecastSeries.batch_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
-    return nullptr;
-  }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
-  auto* released = _impl_.batch_id_.Release();
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
-    _impl_.batch_id_.Set("", *this);
-  }
-  return released;
-}
-inline void LoadForecastSeries::set_allocated_batch_id(::std::string* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
-  }
-  _impl_.batch_id_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.batch_id_.IsDefault()) {
-    _impl_.batch_id_.Set("", *this);
-  }
-  // @@protoc_insertion_point(field_set_allocated:fusion.ai.proto.load.LoadForecastSeries.batch_id)
-}
-
-// repeated .fusion.ai.proto.load.LoadForecastPoint points = 4 [json_name = "points"];
-inline int LoadForecastSeries::_internal_points_size() const {
-  return static_cast<int>(_internal_points().size());
-}
-inline int LoadForecastSeries::points_size() const {
-  return _internal_points_size();
-}
-inline void LoadForecastSeries::clear_points() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.points_.Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
-}
-inline const ::fusion::ai::proto::load::LoadForecastPoint& LoadForecastSeries::points(int index) const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:fusion.ai.proto.load.LoadForecastSeries.points)
-  return _internal_points().Get(index);
-}
-inline ::fusion::ai::proto::load::LoadForecastPoint* PROTOBUF_NONNULL LoadForecastSeries::mutable_points(int index)
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_mutable:fusion.ai.proto.load.LoadForecastSeries.points)
-  return _internal_mutable_points()->Mutable(index);
-}
-inline ::fusion::ai::proto::load::LoadForecastPoint* PROTOBUF_NONNULL LoadForecastSeries::add_points()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  ::fusion::ai::proto::load::LoadForecastPoint* _add =
-      _internal_mutable_points()->InternalAddWithArena(
-          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  // @@protoc_insertion_point(field_add:fusion.ai.proto.load.LoadForecastSeries.points)
-  return _add;
-}
-inline const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>& LoadForecastSeries::points() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_list:fusion.ai.proto.load.LoadForecastSeries.points)
-  return _internal_points();
-}
-inline ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>* PROTOBUF_NONNULL
-LoadForecastSeries::mutable_points() ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.load.LoadForecastSeries.points)
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _internal_mutable_points();
-}
-inline const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>&
-LoadForecastSeries::_internal_points() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.points_;
-}
-inline ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>* PROTOBUF_NONNULL
-LoadForecastSeries::_internal_mutable_points() {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return &_impl_.points_;
 }
 
 // -------------------------------------------------------------------
@@ -2466,59 +2016,211 @@ inline void QueryLoadForecastResponse::set_allocated_site_id(::std::string* PROT
   // @@protoc_insertion_point(field_set_allocated:fusion.ai.proto.load.QueryLoadForecastResponse.site_id)
 }
 
-// repeated .fusion.ai.proto.load.LoadForecastSeries series = 3 [json_name = "series"];
-inline int QueryLoadForecastResponse::_internal_series_size() const {
-  return static_cast<int>(_internal_series().size());
-}
-inline int QueryLoadForecastResponse::series_size() const {
-  return _internal_series_size();
-}
-inline void QueryLoadForecastResponse::clear_series() {
+// int32 granularity = 3 [json_name = "granularity"];
+inline void QueryLoadForecastResponse::clear_granularity() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.series_.Clear();
+  _impl_.granularity_ = 0;
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+}
+inline ::int32_t QueryLoadForecastResponse::granularity() const {
+  // @@protoc_insertion_point(field_get:fusion.ai.proto.load.QueryLoadForecastResponse.granularity)
+  return _internal_granularity();
+}
+inline void QueryLoadForecastResponse::set_granularity(::int32_t value) {
+  _internal_set_granularity(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:fusion.ai.proto.load.QueryLoadForecastResponse.granularity)
+}
+inline ::int32_t QueryLoadForecastResponse::_internal_granularity() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.granularity_;
+}
+inline void QueryLoadForecastResponse::_internal_set_granularity(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.granularity_ = value;
+}
+
+// string model_version = 4 [json_name = "model_version"];
+inline void QueryLoadForecastResponse::clear_model_version() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.model_version_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+}
+inline const ::std::string& QueryLoadForecastResponse::model_version() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.ai.proto.load.QueryLoadForecastResponse.model_version)
+  return _internal_model_version();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void QueryLoadForecastResponse::set_model_version(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  _impl_.model_version_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  // @@protoc_insertion_point(field_set:fusion.ai.proto.load.QueryLoadForecastResponse.model_version)
+}
+inline ::std::string* PROTOBUF_NONNULL QueryLoadForecastResponse::mutable_model_version()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::std::string* _s = _internal_mutable_model_version();
+  // @@protoc_insertion_point(field_mutable:fusion.ai.proto.load.QueryLoadForecastResponse.model_version)
+  return _s;
+}
+inline const ::std::string& QueryLoadForecastResponse::_internal_model_version() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.model_version_.Get();
+}
+inline void QueryLoadForecastResponse::_internal_set_model_version(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.model_version_.Set(value, *this);
+}
+inline ::std::string* PROTOBUF_NONNULL QueryLoadForecastResponse::_internal_mutable_model_version() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.model_version_.Mutable( *this);
+}
+inline ::std::string* PROTOBUF_NULLABLE QueryLoadForecastResponse::release_model_version() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.ai.proto.load.QueryLoadForecastResponse.model_version)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000008U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  auto* released = _impl_.model_version_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.model_version_.Set("", *this);
+  }
+  return released;
+}
+inline void QueryLoadForecastResponse::set_allocated_model_version(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+  _impl_.model_version_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.model_version_.IsDefault()) {
+    _impl_.model_version_.Set("", *this);
+  }
+  // @@protoc_insertion_point(field_set_allocated:fusion.ai.proto.load.QueryLoadForecastResponse.model_version)
+}
+
+// string batch_id = 5 [json_name = "batch_id"];
+inline void QueryLoadForecastResponse::clear_batch_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.batch_id_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+}
+inline const ::std::string& QueryLoadForecastResponse::batch_id() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:fusion.ai.proto.load.QueryLoadForecastResponse.batch_id)
+  return _internal_batch_id();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void QueryLoadForecastResponse::set_batch_id(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  _impl_.batch_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  // @@protoc_insertion_point(field_set:fusion.ai.proto.load.QueryLoadForecastResponse.batch_id)
+}
+inline ::std::string* PROTOBUF_NONNULL QueryLoadForecastResponse::mutable_batch_id()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::std::string* _s = _internal_mutable_batch_id();
+  // @@protoc_insertion_point(field_mutable:fusion.ai.proto.load.QueryLoadForecastResponse.batch_id)
+  return _s;
+}
+inline const ::std::string& QueryLoadForecastResponse::_internal_batch_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.batch_id_.Get();
+}
+inline void QueryLoadForecastResponse::_internal_set_batch_id(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.batch_id_.Set(value, *this);
+}
+inline ::std::string* PROTOBUF_NONNULL QueryLoadForecastResponse::_internal_mutable_batch_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.batch_id_.Mutable( *this);
+}
+inline ::std::string* PROTOBUF_NULLABLE QueryLoadForecastResponse::release_batch_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:fusion.ai.proto.load.QueryLoadForecastResponse.batch_id)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000010U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  auto* released = _impl_.batch_id_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.batch_id_.Set("", *this);
+  }
+  return released;
+}
+inline void QueryLoadForecastResponse::set_allocated_batch_id(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  }
+  _impl_.batch_id_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.batch_id_.IsDefault()) {
+    _impl_.batch_id_.Set("", *this);
+  }
+  // @@protoc_insertion_point(field_set_allocated:fusion.ai.proto.load.QueryLoadForecastResponse.batch_id)
+}
+
+// repeated .fusion.ai.proto.load.LoadForecastPoint points = 6 [json_name = "points"];
+inline int QueryLoadForecastResponse::_internal_points_size() const {
+  return static_cast<int>(_internal_points().size());
+}
+inline int QueryLoadForecastResponse::points_size() const {
+  return _internal_points_size();
+}
+inline void QueryLoadForecastResponse::clear_points() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.points_.Clear();
   ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
 }
-inline const ::fusion::ai::proto::load::LoadForecastSeries& QueryLoadForecastResponse::series(int index) const
+inline const ::fusion::ai::proto::load::LoadForecastPoint& QueryLoadForecastResponse::points(int index) const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:fusion.ai.proto.load.QueryLoadForecastResponse.series)
-  return _internal_series().Get(index);
+  // @@protoc_insertion_point(field_get:fusion.ai.proto.load.QueryLoadForecastResponse.points)
+  return _internal_points().Get(index);
 }
-inline ::fusion::ai::proto::load::LoadForecastSeries* PROTOBUF_NONNULL QueryLoadForecastResponse::mutable_series(int index)
+inline ::fusion::ai::proto::load::LoadForecastPoint* PROTOBUF_NONNULL QueryLoadForecastResponse::mutable_points(int index)
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_mutable:fusion.ai.proto.load.QueryLoadForecastResponse.series)
-  return _internal_mutable_series()->Mutable(index);
+  // @@protoc_insertion_point(field_mutable:fusion.ai.proto.load.QueryLoadForecastResponse.points)
+  return _internal_mutable_points()->Mutable(index);
 }
-inline ::fusion::ai::proto::load::LoadForecastSeries* PROTOBUF_NONNULL QueryLoadForecastResponse::add_series()
+inline ::fusion::ai::proto::load::LoadForecastPoint* PROTOBUF_NONNULL QueryLoadForecastResponse::add_points()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  ::fusion::ai::proto::load::LoadForecastSeries* _add =
-      _internal_mutable_series()->InternalAddWithArena(
+  ::fusion::ai::proto::load::LoadForecastPoint* _add =
+      _internal_mutable_points()->InternalAddWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), GetArena());
   SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  // @@protoc_insertion_point(field_add:fusion.ai.proto.load.QueryLoadForecastResponse.series)
+  // @@protoc_insertion_point(field_add:fusion.ai.proto.load.QueryLoadForecastResponse.points)
   return _add;
 }
-inline const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastSeries>& QueryLoadForecastResponse::series() const
+inline const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>& QueryLoadForecastResponse::points() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_list:fusion.ai.proto.load.QueryLoadForecastResponse.series)
-  return _internal_series();
+  // @@protoc_insertion_point(field_list:fusion.ai.proto.load.QueryLoadForecastResponse.points)
+  return _internal_points();
 }
-inline ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastSeries>* PROTOBUF_NONNULL
-QueryLoadForecastResponse::mutable_series() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+inline ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>* PROTOBUF_NONNULL
+QueryLoadForecastResponse::mutable_points() ABSL_ATTRIBUTE_LIFETIME_BOUND {
   SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.load.QueryLoadForecastResponse.series)
+  // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.load.QueryLoadForecastResponse.points)
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _internal_mutable_series();
+  return _internal_mutable_points();
 }
-inline const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastSeries>&
-QueryLoadForecastResponse::_internal_series() const {
+inline const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>&
+QueryLoadForecastResponse::_internal_points() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.series_;
+  return _impl_.points_;
 }
-inline ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastSeries>* PROTOBUF_NONNULL
-QueryLoadForecastResponse::_internal_mutable_series() {
+inline ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::load::LoadForecastPoint>* PROTOBUF_NONNULL
+QueryLoadForecastResponse::_internal_mutable_points() {
   ::google::protobuf::internal::TSanRead(&_impl_);
-  return &_impl_.series_;
+  return &_impl_.points_;
 }
 
 #ifdef __GNUC__

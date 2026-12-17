@@ -36,10 +36,10 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type LoadServiceClient interface {
-	// 推送负荷功率。只接受负荷注册，且接入方式为 push。负值保留。
+	// 推送负荷功率。只接受负荷注册，且接入方式为 push。不按预测颗粒度卡步长。负值保留。
 	UploadLoadData(ctx context.Context, in *UploadLoadDataRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// 查询负荷功率预测曲线。只接受负荷注册（service_type=load_prediction）。
-	// 读 Influx/过渡表 measurement=load_power_forecast_{5|15|30|60}m。请求可多选颗粒度，响应按颗粒度分条。
+	// 读 Influx/过渡表 measurement=load_power_forecast_{5|15|30|60}m。granularity 单选，返回这一条。
 	QueryLoadForecast(ctx context.Context, in *QueryLoadForecastRequest, opts ...grpc.CallOption) (*QueryLoadForecastResponse, error)
 }
 
@@ -75,10 +75,10 @@ func (c *loadServiceClient) QueryLoadForecast(ctx context.Context, in *QueryLoad
 // All implementations must embed UnimplementedLoadServiceServer
 // for forward compatibility.
 type LoadServiceServer interface {
-	// 推送负荷功率。只接受负荷注册，且接入方式为 push。负值保留。
+	// 推送负荷功率。只接受负荷注册，且接入方式为 push。不按预测颗粒度卡步长。负值保留。
 	UploadLoadData(context.Context, *UploadLoadDataRequest) (*emptypb.Empty, error)
 	// 查询负荷功率预测曲线。只接受负荷注册（service_type=load_prediction）。
-	// 读 Influx/过渡表 measurement=load_power_forecast_{5|15|30|60}m。请求可多选颗粒度，响应按颗粒度分条。
+	// 读 Influx/过渡表 measurement=load_power_forecast_{5|15|30|60}m。granularity 单选，返回这一条。
 	QueryLoadForecast(context.Context, *QueryLoadForecastRequest) (*QueryLoadForecastResponse, error)
 	mustEmbedUnimplementedLoadServiceServer()
 }

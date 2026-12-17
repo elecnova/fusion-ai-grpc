@@ -25,7 +25,7 @@ _sym_db = _symbol_database.Default()
 from buf.validate import validate_pb2 as buf_dot_validate_dot_validate__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x13pv/pv_message.proto\x12\x12\x66usion.ai.proto.pv\x1a\x1b\x62uf/validate/validate.proto\"\x7f\n\x13UploadPvDataRequest\x12\x33\n\x0fregistration_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x0fregistration_id\x12\x33\n\x04\x64\x61ta\x18\x02 \x01(\x0b\x32\x1f.fusion.ai.proto.pv.PvPowerDataR\x04\x64\x61ta\"T\n\x0bPvPowerData\x12\x45\n\x07pv_list\x18\x01 \x03(\x0b\x32 .fusion.ai.proto.pv.PvPowerPointB\t\xbaH\x06\x92\x01\x03\x10\x88\'R\x07pv_list\"U\n\x0cPvPowerPoint\x12%\n\ttimestamp\x18\x01 \x01(\x03\x42\x07\xbaH\x04\"\x02 \x00R\ttimestamp\x12\x1e\n\x02pv\x18\x02 \x01(\x01\x42\x0e\xbaH\x0b\x12\t)\x00\x00\x00\x00\x00\x00\x00\x00R\x02pv\"\xd5\x01\n\x16QueryPvForecastRequest\x12\x33\n\x0fregistration_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x0fregistration_id\x12\'\n\nstart_time\x18\x02 \x01(\x03\x42\x07\xbaH\x04\"\x02 \x00R\nstart_time\x12#\n\x08\x65nd_time\x18\x03 \x01(\x03\x42\x07\xbaH\x04\"\x02 \x00R\x08\x65nd_time\x12\x38\n\x0bgranularity\x18\x04 \x03(\x05\x42\x16\xbaH\x13\x92\x01\x10\x10\x04\x18\x01\"\n\x1a\x08\x30\x05\x30\x0f\x30\x1e\x30<R\x0bgranularity\"O\n\x0fPvForecastPoint\x12\x1c\n\ttimestamp\x18\x01 \x01(\x03R\ttimestamp\x12\x1e\n\x02pv\x18\x02 \x01(\x01\x42\x0e\xbaH\x0b\x12\t)\x00\x00\x00\x00\x00\x00\x00\x00R\x02pv\"\xb3\x01\n\x10PvForecastSeries\x12 \n\x0bgranularity\x18\x01 \x01(\x05R\x0bgranularity\x12$\n\rmodel_version\x18\x02 \x01(\tR\rmodel_version\x12\x1a\n\x08\x62\x61tch_id\x18\x03 \x01(\tR\x08\x62\x61tch_id\x12;\n\x06points\x18\x04 \x03(\x0b\x32#.fusion.ai.proto.pv.PvForecastPointR\x06points\"\x9b\x01\n\x17QueryPvForecastResponse\x12(\n\x0fregistration_id\x18\x01 \x01(\tR\x0fregistration_id\x12\x18\n\x07site_id\x18\x02 \x01(\tR\x07site_id\x12<\n\x06series\x18\x03 \x03(\x0b\x32$.fusion.ai.proto.pv.PvForecastSeriesR\x06seriesB\xab\x01\n\x16\x63om.fusion.ai.proto.pvB\x0ePvMessageProtoP\x01Z\x15\x66usion.ai.proto.pv;pv\xa2\x02\x04\x46\x41PP\xaa\x02\x12\x46usion.Ai.Proto.Pv\xca\x02\x12\x46usion\\Ai\\Proto\\Pv\xe2\x02\x1e\x46usion\\Ai\\Proto\\Pv\\GPBMetadata\xea\x02\x15\x46usion::Ai::Proto::Pvb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x13pv/pv_message.proto\x12\x12\x66usion.ai.proto.pv\x1a\x1b\x62uf/validate/validate.proto\"\x7f\n\x13UploadPvDataRequest\x12\x33\n\x0fregistration_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x0fregistration_id\x12\x33\n\x04\x64\x61ta\x18\x02 \x01(\x0b\x32\x1f.fusion.ai.proto.pv.PvPowerDataR\x04\x64\x61ta\"T\n\x0bPvPowerData\x12\x45\n\x07pv_list\x18\x01 \x03(\x0b\x32 .fusion.ai.proto.pv.PvPowerPointB\t\xbaH\x06\x92\x01\x03\x10\x88\'R\x07pv_list\"U\n\x0cPvPowerPoint\x12%\n\ttimestamp\x18\x01 \x01(\x03\x42\x07\xbaH\x04\"\x02 \x00R\ttimestamp\x12\x1e\n\x02pv\x18\x02 \x01(\x01\x42\x0e\xbaH\x0b\x12\t)\x00\x00\x00\x00\x00\x00\x00\x00R\x02pv\"\xcc\x01\n\x16QueryPvForecastRequest\x12\x33\n\x0fregistration_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x0fregistration_id\x12\'\n\nstart_time\x18\x02 \x01(\x03\x42\x07\xbaH\x04\"\x02 \x00R\nstart_time\x12#\n\x08\x65nd_time\x18\x03 \x01(\x03\x42\x07\xbaH\x04\"\x02 \x00R\x08\x65nd_time\x12/\n\x0bgranularity\x18\x04 \x01(\x05\x42\r\xbaH\n\x1a\x08\x30\x05\x30\x0f\x30\x1e\x30<R\x0bgranularity\"O\n\x0fPvForecastPoint\x12\x1c\n\ttimestamp\x18\x01 \x01(\x03R\ttimestamp\x12\x1e\n\x02pv\x18\x02 \x01(\x01\x42\x0e\xbaH\x0b\x12\t)\x00\x00\x00\x00\x00\x00\x00\x00R\x02pv\"\xfe\x01\n\x17QueryPvForecastResponse\x12(\n\x0fregistration_id\x18\x01 \x01(\tR\x0fregistration_id\x12\x18\n\x07site_id\x18\x02 \x01(\tR\x07site_id\x12 \n\x0bgranularity\x18\x03 \x01(\x05R\x0bgranularity\x12$\n\rmodel_version\x18\x04 \x01(\tR\rmodel_version\x12\x1a\n\x08\x62\x61tch_id\x18\x05 \x01(\tR\x08\x62\x61tch_id\x12;\n\x06points\x18\x06 \x03(\x0b\x32#.fusion.ai.proto.pv.PvForecastPointR\x06pointsB\xab\x01\n\x16\x63om.fusion.ai.proto.pvB\x0ePvMessageProtoP\x01Z\x15\x66usion.ai.proto.pv;pv\xa2\x02\x04\x46\x41PP\xaa\x02\x12\x46usion.Ai.Proto.Pv\xca\x02\x12\x46usion\\Ai\\Proto\\Pv\xe2\x02\x1e\x46usion\\Ai\\Proto\\Pv\\GPBMetadata\xea\x02\x15\x46usion::Ai::Proto::Pvb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -48,7 +48,7 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_QUERYPVFORECASTREQUEST'].fields_by_name['end_time']._loaded_options = None
   _globals['_QUERYPVFORECASTREQUEST'].fields_by_name['end_time']._serialized_options = b'\272H\004\"\002 \000'
   _globals['_QUERYPVFORECASTREQUEST'].fields_by_name['granularity']._loaded_options = None
-  _globals['_QUERYPVFORECASTREQUEST'].fields_by_name['granularity']._serialized_options = b'\272H\023\222\001\020\020\004\030\001\"\n\032\0100\0050\0170\0360<'
+  _globals['_QUERYPVFORECASTREQUEST'].fields_by_name['granularity']._serialized_options = b'\272H\n\032\0100\0050\0170\0360<'
   _globals['_PVFORECASTPOINT'].fields_by_name['pv']._loaded_options = None
   _globals['_PVFORECASTPOINT'].fields_by_name['pv']._serialized_options = b'\272H\013\022\t)\000\000\000\000\000\000\000\000'
   _globals['_UPLOADPVDATAREQUEST']._serialized_start=72
@@ -58,11 +58,9 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_PVPOWERPOINT']._serialized_start=287
   _globals['_PVPOWERPOINT']._serialized_end=372
   _globals['_QUERYPVFORECASTREQUEST']._serialized_start=375
-  _globals['_QUERYPVFORECASTREQUEST']._serialized_end=588
-  _globals['_PVFORECASTPOINT']._serialized_start=590
-  _globals['_PVFORECASTPOINT']._serialized_end=669
-  _globals['_PVFORECASTSERIES']._serialized_start=672
-  _globals['_PVFORECASTSERIES']._serialized_end=851
-  _globals['_QUERYPVFORECASTRESPONSE']._serialized_start=854
-  _globals['_QUERYPVFORECASTRESPONSE']._serialized_end=1009
+  _globals['_QUERYPVFORECASTREQUEST']._serialized_end=579
+  _globals['_PVFORECASTPOINT']._serialized_start=581
+  _globals['_PVFORECASTPOINT']._serialized_end=660
+  _globals['_QUERYPVFORECASTRESPONSE']._serialized_start=663
+  _globals['_QUERYPVFORECASTRESPONSE']._serialized_end=917
 # @@protoc_insertion_point(module_scope)

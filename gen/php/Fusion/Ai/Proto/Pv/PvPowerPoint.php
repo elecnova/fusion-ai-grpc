@@ -10,7 +10,7 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
- * timestamp 仍是 Unix 秒。服务端按场站粒度对齐。
+ * timestamp 是 Unix 秒。不按预测颗粒度对齐，原样保存。点一般 5 分钟一档，15 分钟也可以。
  *
  * Generated from protobuf message <code>fusion.ai.proto.pv.PvPowerPoint</code>
  */

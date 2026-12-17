@@ -60,30 +60,11 @@ public interface GetPredictionSeriesRequestOrBuilder extends
 
   /**
    * <pre>
-   * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
+   * 单选。只能是 5、15、30、60。选哪个颗粒度就返回哪条曲线。
    * </pre>
    *
-   * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
-   * @return A list containing the granularityMin.
+   * <code>int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
+   * @return The granularityMin.
    */
-  java.util.List<java.lang.Integer> getGranularityMinList();
-  /**
-   * <pre>
-   * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
-   * </pre>
-   *
-   * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
-   * @return The count of granularityMin.
-   */
-  int getGranularityMinCount();
-  /**
-   * <pre>
-   * 空=该场站已登记的全部颗粒度。可多选 5、15、30、60。
-   * </pre>
-   *
-   * <code>repeated int32 granularity_min = 5 [json_name = "granularity_min", (.buf.validate.field) = { ... }</code>
-   * @param index The index of the element to return.
-   * @return The granularityMin at the given index.
-   */
-  int getGranularityMin(int index);
+  int getGranularityMin();
 }

@@ -10,7 +10,7 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
- * timestamp 是 Unix 秒。负荷功率可以为负，表示反向。
+ * timestamp 是 Unix 秒。不按预测颗粒度对齐，原样保存。点一般 5 分钟一档，15 分钟也可以。负荷功率可以为负，表示反向。
  *
  * Generated from protobuf message <code>fusion.ai.proto.load.LoadPowerPoint</code>
  */

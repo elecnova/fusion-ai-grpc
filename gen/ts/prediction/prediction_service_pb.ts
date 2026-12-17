@@ -80,7 +80,7 @@ export const PredictionService: GenService<{
     output: typeof GetPredictionBatchLogsResponseSchema;
   },
   /**
-   * 预测与实测曲线。
+   * 预测与实测曲线。granularity_min 单选，返回这一条。
    *
    * @generated from rpc fusion.ai.proto.prediction.PredictionService.GetPredictionSeries
    */

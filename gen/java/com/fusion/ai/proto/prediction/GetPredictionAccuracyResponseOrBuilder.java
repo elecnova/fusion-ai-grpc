@@ -59,46 +59,44 @@ public interface GetPredictionAccuracyResponseOrBuilder extends
       getToBytes();
 
   /**
-   * <pre>
-   * 每个选中的颗粒度一组按日误差。
-   * </pre>
-   *
-   * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+   * <code>int32 granularity_min = 5 [json_name = "granularity_min"];</code>
+   * @return The granularityMin.
    */
-  java.util.List<com.fusion.ai.proto.prediction.PredictionAccuracySeries> 
-      getSeriesList();
+  int getGranularityMin();
+
   /**
-   * <pre>
-   * 每个选中的颗粒度一组按日误差。
-   * </pre>
-   *
-   * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+   * <code>string measurement = 6 [json_name = "measurement"];</code>
+   * @return The measurement.
    */
-  com.fusion.ai.proto.prediction.PredictionAccuracySeries getSeries(int index);
+  java.lang.String getMeasurement();
   /**
-   * <pre>
-   * 每个选中的颗粒度一组按日误差。
-   * </pre>
-   *
-   * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+   * <code>string measurement = 6 [json_name = "measurement"];</code>
+   * @return The bytes for measurement.
    */
-  int getSeriesCount();
+  com.google.protobuf.ByteString
+      getMeasurementBytes();
+
   /**
-   * <pre>
-   * 每个选中的颗粒度一组按日误差。
-   * </pre>
-   *
-   * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+   * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
    */
-  java.util.List<? extends com.fusion.ai.proto.prediction.PredictionAccuracySeriesOrBuilder> 
-      getSeriesOrBuilderList();
+  java.util.List<com.fusion.ai.proto.prediction.AccuracyDay> 
+      getDaysList();
   /**
-   * <pre>
-   * 每个选中的颗粒度一组按日误差。
-   * </pre>
-   *
-   * <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+   * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
    */
-  com.fusion.ai.proto.prediction.PredictionAccuracySeriesOrBuilder getSeriesOrBuilder(
+  com.fusion.ai.proto.prediction.AccuracyDay getDays(int index);
+  /**
+   * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
+   */
+  int getDaysCount();
+  /**
+   * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
+   */
+  java.util.List<? extends com.fusion.ai.proto.prediction.AccuracyDayOrBuilder> 
+      getDaysOrBuilderList();
+  /**
+   * <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
+   */
+  com.fusion.ai.proto.prediction.AccuracyDayOrBuilder getDaysOrBuilder(
       int index);
 }

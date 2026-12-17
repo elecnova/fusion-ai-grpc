@@ -31,11 +31,17 @@ class GetPredictionAccuracyResponse extends \Google\Protobuf\Internal\Message
      */
     protected $to = '';
     /**
-     * 每个选中的颗粒度一组按日误差。
-     *
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
+     * Generated from protobuf field <code>int32 granularity_min = 5 [json_name = "granularity_min"];</code>
      */
-    private $series;
+    protected $granularity_min = 0;
+    /**
+     * Generated from protobuf field <code>string measurement = 6 [json_name = "measurement"];</code>
+     */
+    protected $measurement = '';
+    /**
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
+     */
+    private $days;
 
     /**
      * Constructor.
@@ -47,8 +53,9 @@ class GetPredictionAccuracyResponse extends \Google\Protobuf\Internal\Message
      *     @type string $module_id
      *     @type string $from
      *     @type string $to
-     *     @type \Fusion\Ai\Proto\Prediction\PredictionAccuracySeries[] $series
-     *           每个选中的颗粒度一组按日误差。
+     *     @type int $granularity_min
+     *     @type string $measurement
+     *     @type \Fusion\Ai\Proto\Prediction\AccuracyDay[] $days
      * }
      */
     public function __construct($data = null)
@@ -146,27 +153,67 @@ class GetPredictionAccuracyResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 每个选中的颗粒度一组按日误差。
-     *
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
-     * @return RepeatedField<\Fusion\Ai\Proto\Prediction\PredictionAccuracySeries>
+     * Generated from protobuf field <code>int32 granularity_min = 5 [json_name = "granularity_min"];</code>
+     * @return int
      */
-    public function getSeries()
+    public function getGranularityMin()
     {
-        return $this->series;
+        return $this->granularity_min;
     }
 
     /**
-     * 每个选中的颗粒度一组按日误差。
-     *
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.PredictionAccuracySeries series = 5 [json_name = "series"];</code>
-     * @param \Fusion\Ai\Proto\Prediction\PredictionAccuracySeries[] $var
+     * Generated from protobuf field <code>int32 granularity_min = 5 [json_name = "granularity_min"];</code>
+     * @param int $var
      * @return $this
      */
-    public function setSeries(array|RepeatedField $var)
+    public function setGranularityMin(int $var)
     {
-        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Fusion\Ai\Proto\Prediction\PredictionAccuracySeries::class);
-        $this->series = $arr;
+        GPBUtil::checkInt32($var);
+        $this->granularity_min = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>string measurement = 6 [json_name = "measurement"];</code>
+     * @return string
+     */
+    public function getMeasurement()
+    {
+        return $this->measurement;
+    }
+
+    /**
+     * Generated from protobuf field <code>string measurement = 6 [json_name = "measurement"];</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setMeasurement(string $var)
+    {
+        GPBUtil::checkString($var, true);
+        $this->measurement = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
+     * @return RepeatedField<\Fusion\Ai\Proto\Prediction\AccuracyDay>
+     */
+    public function getDays()
+    {
+        return $this->days;
+    }
+
+    /**
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.prediction.AccuracyDay days = 7 [json_name = "days"];</code>
+     * @param \Fusion\Ai\Proto\Prediction\AccuracyDay[] $var
+     * @return $this
+     */
+    public function setDays(array|RepeatedField $var)
+    {
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Fusion\Ai\Proto\Prediction\AccuracyDay::class);
+        $this->days = $arr;
 
         return $this;
     }

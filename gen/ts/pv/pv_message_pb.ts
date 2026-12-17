@@ -19,7 +19,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file pv/pv_message.proto.
  */
 export const file_pv_pv_message: GenFile = /*@__PURE__*/
-  fileDesc("ChNwdi9wdl9tZXNzYWdlLnByb3RvEhJmdXNpb24uYWkucHJvdG8ucHYieQoTVXBsb2FkUHZEYXRhUmVxdWVzdBIzCg9yZWdpc3RyYXRpb25faWQYASABKAlCCbpIBnIEEAEYQFIPcmVnaXN0cmF0aW9uX2lkEi0KBGRhdGEYAiABKAsyHy5mdXNpb24uYWkucHJvdG8ucHYuUHZQb3dlckRhdGEiVAoLUHZQb3dlckRhdGESRQoHcHZfbGlzdBgBIAMoCzIgLmZ1c2lvbi5haS5wcm90by5wdi5QdlBvd2VyUG9pbnRCCbpIBpIBAxCIJ1IHcHZfbGlzdCJGCgxQdlBvd2VyUG9pbnQSGgoJdGltZXN0YW1wGAEgASgDQge6SAQiAiAAEhoKAnB2GAIgASgBQg66SAsSCSkAAAAAAAAAACLIAQoWUXVlcnlQdkZvcmVjYXN0UmVxdWVzdBIzCg9yZWdpc3RyYXRpb25faWQYASABKAlCCbpIBnIEEAEYQFIPcmVnaXN0cmF0aW9uX2lkEicKCnN0YXJ0X3RpbWUYAiABKANCB7pIBCICIABSCnN0YXJ0X3RpbWUSIwoIZW5kX3RpbWUYAyABKANCB7pIBCICIABSCGVuZF90aW1lEisKC2dyYW51bGFyaXR5GAQgAygFQha6SBOSARAQBBgBIgoaCDAFMA8wHjA8IkAKD1B2Rm9yZWNhc3RQb2ludBIRCgl0aW1lc3RhbXAYASABKAMSGgoCcHYYAiABKAFCDrpICxIJKQAAAAAAAAAAIp4BChBQdkZvcmVjYXN0U2VyaWVzEhMKC2dyYW51bGFyaXR5GAEgASgFEiQKDW1vZGVsX3ZlcnNpb24YAiABKAlSDW1vZGVsX3ZlcnNpb24SGgoIYmF0Y2hfaWQYAyABKAlSCGJhdGNoX2lkEjMKBnBvaW50cxgEIAMoCzIjLmZ1c2lvbi5haS5wcm90by5wdi5QdkZvcmVjYXN0UG9pbnQikwEKF1F1ZXJ5UHZGb3JlY2FzdFJlc3BvbnNlEigKD3JlZ2lzdHJhdGlvbl9pZBgBIAEoCVIPcmVnaXN0cmF0aW9uX2lkEhgKB3NpdGVfaWQYAiABKAlSB3NpdGVfaWQSNAoGc2VyaWVzGAMgAygLMiQuZnVzaW9uLmFpLnByb3RvLnB2LlB2Rm9yZWNhc3RTZXJpZXNCqwEKFmNvbS5mdXNpb24uYWkucHJvdG8ucHZCDlB2TWVzc2FnZVByb3RvUAFaFWZ1c2lvbi5haS5wcm90by5wdjtwdqICBEZBUFCqAhJGdXNpb24uQWkuUHJvdG8uUHbKAhJGdXNpb25cQWlcUHJvdG9cUHbiAh5GdXNpb25cQWlcUHJvdG9cUHZcR1BCTWV0YWRhdGHqAhVGdXNpb246OkFpOjpQcm90bzo6UHZiBnByb3RvMw", [file_buf_validate_validate]);
+  fileDesc("ChNwdi9wdl9tZXNzYWdlLnByb3RvEhJmdXNpb24uYWkucHJvdG8ucHYieQoTVXBsb2FkUHZEYXRhUmVxdWVzdBIzCg9yZWdpc3RyYXRpb25faWQYASABKAlCCbpIBnIEEAEYQFIPcmVnaXN0cmF0aW9uX2lkEi0KBGRhdGEYAiABKAsyHy5mdXNpb24uYWkucHJvdG8ucHYuUHZQb3dlckRhdGEiVAoLUHZQb3dlckRhdGESRQoHcHZfbGlzdBgBIAMoCzIgLmZ1c2lvbi5haS5wcm90by5wdi5QdlBvd2VyUG9pbnRCCbpIBpIBAxCIJ1IHcHZfbGlzdCJGCgxQdlBvd2VyUG9pbnQSGgoJdGltZXN0YW1wGAEgASgDQge6SAQiAiAAEhoKAnB2GAIgASgBQg66SAsSCSkAAAAAAAAAACK/AQoWUXVlcnlQdkZvcmVjYXN0UmVxdWVzdBIzCg9yZWdpc3RyYXRpb25faWQYASABKAlCCbpIBnIEEAEYQFIPcmVnaXN0cmF0aW9uX2lkEicKCnN0YXJ0X3RpbWUYAiABKANCB7pIBCICIABSCnN0YXJ0X3RpbWUSIwoIZW5kX3RpbWUYAyABKANCB7pIBCICIABSCGVuZF90aW1lEiIKC2dyYW51bGFyaXR5GAQgASgFQg26SAoaCDAFMA8wHjA8IkAKD1B2Rm9yZWNhc3RQb2ludBIRCgl0aW1lc3RhbXAYASABKAMSGgoCcHYYAiABKAFCDrpICxIJKQAAAAAAAAAAIukBChdRdWVyeVB2Rm9yZWNhc3RSZXNwb25zZRIoCg9yZWdpc3RyYXRpb25faWQYASABKAlSD3JlZ2lzdHJhdGlvbl9pZBIYCgdzaXRlX2lkGAIgASgJUgdzaXRlX2lkEhMKC2dyYW51bGFyaXR5GAMgASgFEiQKDW1vZGVsX3ZlcnNpb24YBCABKAlSDW1vZGVsX3ZlcnNpb24SGgoIYmF0Y2hfaWQYBSABKAlSCGJhdGNoX2lkEjMKBnBvaW50cxgGIAMoCzIjLmZ1c2lvbi5haS5wcm90by5wdi5QdkZvcmVjYXN0UG9pbnRCqwEKFmNvbS5mdXNpb24uYWkucHJvdG8ucHZCDlB2TWVzc2FnZVByb3RvUAFaFWZ1c2lvbi5haS5wcm90by5wdjtwdqICBEZBUFCqAhJGdXNpb24uQWkuUHJvdG8uUHbKAhJGdXNpb25cQWlcUHJvdG9cUHbiAh5GdXNpb25cQWlcUHJvdG9cUHZcR1BCTWV0YWRhdGHqAhVGdXNpb246OkFpOjpQcm90bzo6UHZiBnByb3RvMw", [file_buf_validate_validate]);
 
 /**
  * @generated from message fusion.ai.proto.pv.UploadPvDataRequest
@@ -61,7 +61,7 @@ export const PvPowerDataSchema: GenMessage<PvPowerData> = /*@__PURE__*/
   messageDesc(file_pv_pv_message, 1);
 
 /**
- * timestamp 仍是 Unix 秒。服务端按场站粒度对齐。
+ * timestamp 是 Unix 秒。不按预测颗粒度对齐，原样保存。点一般 5 分钟一档，15 分钟也可以。
  *
  * @generated from message fusion.ai.proto.pv.PvPowerPoint
  */
@@ -110,11 +110,11 @@ export type QueryPvForecastRequest = Message<"fusion.ai.proto.pv.QueryPvForecast
   endTime: bigint;
 
   /**
-   * 空=该注册的全部颗粒度。可多选 5、15、30、60。
+   * 单选。只能是 5、15、30、60。选哪个颗粒度就返回哪条预测曲线。
    *
-   * @generated from field: repeated int32 granularity = 4;
+   * @generated from field: int32 granularity = 4;
    */
-  granularity: number[];
+  granularity: number;
 };
 
 /**
@@ -149,46 +149,6 @@ export const PvForecastPointSchema: GenMessage<PvForecastPoint> = /*@__PURE__*/
   messageDesc(file_pv_pv_message, 4);
 
 /**
- * @generated from message fusion.ai.proto.pv.PvForecastSeries
- */
-export type PvForecastSeries = Message<"fusion.ai.proto.pv.PvForecastSeries"> & {
-  /**
-   * 这一条曲线的颗粒度：5、15、30、60。
-   *
-   * @generated from field: int32 granularity = 1;
-   */
-  granularity: number;
-
-  /**
-   * 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
-   *
-   * @generated from field: string model_version = 2 [json_name = "model_version"];
-   */
-  modelVersion: string;
-
-  /**
-   * 点上主流批次；可空。
-   *
-   * @generated from field: string batch_id = 3 [json_name = "batch_id"];
-   */
-  batchId: string;
-
-  /**
-   * 按 timestamp 升序；缺测槽位不补点。
-   *
-   * @generated from field: repeated fusion.ai.proto.pv.PvForecastPoint points = 4;
-   */
-  points: PvForecastPoint[];
-};
-
-/**
- * Describes the message fusion.ai.proto.pv.PvForecastSeries.
- * Use `create(PvForecastSeriesSchema)` to create a new message.
- */
-export const PvForecastSeriesSchema: GenMessage<PvForecastSeries> = /*@__PURE__*/
-  messageDesc(file_pv_pv_message, 5);
-
-/**
  * @generated from message fusion.ai.proto.pv.QueryPvForecastResponse
  */
 export type QueryPvForecastResponse = Message<"fusion.ai.proto.pv.QueryPvForecastResponse"> & {
@@ -203,11 +163,32 @@ export type QueryPvForecastResponse = Message<"fusion.ai.proto.pv.QueryPvForecas
   siteId: string;
 
   /**
-   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+   * 本次返回的颗粒度，与请求一致。
    *
-   * @generated from field: repeated fusion.ai.proto.pv.PvForecastSeries series = 3;
+   * @generated from field: int32 granularity = 3;
    */
-  series: PvForecastSeries[];
+  granularity: number;
+
+  /**
+   * 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
+   *
+   * @generated from field: string model_version = 4 [json_name = "model_version"];
+   */
+  modelVersion: string;
+
+  /**
+   * 点上主流批次；可空。
+   *
+   * @generated from field: string batch_id = 5 [json_name = "batch_id"];
+   */
+  batchId: string;
+
+  /**
+   * 按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
+   *
+   * @generated from field: repeated fusion.ai.proto.pv.PvForecastPoint points = 6;
+   */
+  points: PvForecastPoint[];
 };
 
 /**
@@ -215,5 +196,5 @@ export type QueryPvForecastResponse = Message<"fusion.ai.proto.pv.QueryPvForecas
  * Use `create(QueryPvForecastResponseSchema)` to create a new message.
  */
 export const QueryPvForecastResponseSchema: GenMessage<QueryPvForecastResponse> = /*@__PURE__*/
-  messageDesc(file_pv_pv_message, 6);
+  messageDesc(file_pv_pv_message, 5);
 

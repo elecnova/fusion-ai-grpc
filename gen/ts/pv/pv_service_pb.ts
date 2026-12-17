@@ -30,7 +30,7 @@ export const file_pv_pv_service: GenFile = /*@__PURE__*/
  */
 export const PvService: GenService<{
   /**
-   * 推送光伏发电功率。只接受光伏注册，且接入方式为 push。
+   * 推送光伏发电功率。只接受光伏注册，且接入方式为 push。不按预测颗粒度卡步长。
    *
    * @generated from rpc fusion.ai.proto.pv.PvService.UploadPvData
    */
@@ -41,7 +41,7 @@ export const PvService: GenService<{
   },
   /**
    * 查询光伏功率预测曲线。只接受光伏注册（service_type=pv_prediction）。
-   * 读 Influx/过渡表 measurement=pv_power_forecast_{5|15|30|60}m。请求可多选颗粒度，响应按颗粒度分条。
+   * 读 Influx/过渡表 measurement=pv_power_forecast_{5|15|30|60}m。granularity 单选，返回这一条。
    *
    * @generated from rpc fusion.ai.proto.pv.PvService.QueryPvForecast
    */

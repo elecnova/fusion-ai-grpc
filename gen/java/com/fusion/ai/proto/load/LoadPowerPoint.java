@@ -7,7 +7,7 @@ package com.fusion.ai.proto.load;
 
 /**
  * <pre>
- * timestamp 是 Unix 秒。负荷功率可以为负，表示反向。
+ * timestamp 是 Unix 秒。不按预测颗粒度对齐，原样保存。点一般 5 分钟一档，15 分钟也可以。负荷功率可以为负，表示反向。
  * </pre>
  *
  * Protobuf type {@code fusion.ai.proto.load.LoadPowerPoint}
@@ -252,7 +252,7 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * timestamp 是 Unix 秒。负荷功率可以为负，表示反向。
+   * timestamp 是 Unix 秒。不按预测颗粒度对齐，原样保存。点一般 5 分钟一档，15 分钟也可以。负荷功率可以为负，表示反向。
    * </pre>
    *
    * Protobuf type {@code fusion.ai.proto.load.LoadPowerPoint}

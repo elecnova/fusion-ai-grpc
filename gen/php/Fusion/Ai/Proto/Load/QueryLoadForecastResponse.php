@@ -23,11 +23,23 @@ class QueryLoadForecastResponse extends \Google\Protobuf\Internal\Message
      */
     protected $site_id = '';
     /**
-     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
-     *
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.load.LoadForecastSeries series = 3 [json_name = "series"];</code>
+     * Generated from protobuf field <code>int32 granularity = 3 [json_name = "granularity"];</code>
      */
-    private $series;
+    protected $granularity = 0;
+    /**
+     * Generated from protobuf field <code>string model_version = 4 [json_name = "model_version"];</code>
+     */
+    protected $model_version = '';
+    /**
+     * Generated from protobuf field <code>string batch_id = 5 [json_name = "batch_id"];</code>
+     */
+    protected $batch_id = '';
+    /**
+     * 按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
+     *
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.load.LoadForecastPoint points = 6 [json_name = "points"];</code>
+     */
+    private $points;
 
     /**
      * Constructor.
@@ -37,8 +49,11 @@ class QueryLoadForecastResponse extends \Google\Protobuf\Internal\Message
      *
      *     @type string $registration_id
      *     @type string $site_id
-     *     @type \Fusion\Ai\Proto\Load\LoadForecastSeries[] $series
-     *           每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+     *     @type int $granularity
+     *     @type string $model_version
+     *     @type string $batch_id
+     *     @type \Fusion\Ai\Proto\Load\LoadForecastPoint[] $points
+     *           按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
      * }
      */
     public function __construct($data = null)
@@ -92,27 +107,93 @@ class QueryLoadForecastResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
-     *
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.load.LoadForecastSeries series = 3 [json_name = "series"];</code>
-     * @return RepeatedField<\Fusion\Ai\Proto\Load\LoadForecastSeries>
+     * Generated from protobuf field <code>int32 granularity = 3 [json_name = "granularity"];</code>
+     * @return int
      */
-    public function getSeries()
+    public function getGranularity()
     {
-        return $this->series;
+        return $this->granularity;
     }
 
     /**
-     * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
-     *
-     * Generated from protobuf field <code>repeated .fusion.ai.proto.load.LoadForecastSeries series = 3 [json_name = "series"];</code>
-     * @param \Fusion\Ai\Proto\Load\LoadForecastSeries[] $var
+     * Generated from protobuf field <code>int32 granularity = 3 [json_name = "granularity"];</code>
+     * @param int $var
      * @return $this
      */
-    public function setSeries(array|RepeatedField $var)
+    public function setGranularity(int $var)
     {
-        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Fusion\Ai\Proto\Load\LoadForecastSeries::class);
-        $this->series = $arr;
+        GPBUtil::checkInt32($var);
+        $this->granularity = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>string model_version = 4 [json_name = "model_version"];</code>
+     * @return string
+     */
+    public function getModelVersion()
+    {
+        return $this->model_version;
+    }
+
+    /**
+     * Generated from protobuf field <code>string model_version = 4 [json_name = "model_version"];</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setModelVersion(string $var)
+    {
+        GPBUtil::checkString($var, true);
+        $this->model_version = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>string batch_id = 5 [json_name = "batch_id"];</code>
+     * @return string
+     */
+    public function getBatchId()
+    {
+        return $this->batch_id;
+    }
+
+    /**
+     * Generated from protobuf field <code>string batch_id = 5 [json_name = "batch_id"];</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setBatchId(string $var)
+    {
+        GPBUtil::checkString($var, true);
+        $this->batch_id = $var;
+
+        return $this;
+    }
+
+    /**
+     * 按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
+     *
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.load.LoadForecastPoint points = 6 [json_name = "points"];</code>
+     * @return RepeatedField<\Fusion\Ai\Proto\Load\LoadForecastPoint>
+     */
+    public function getPoints()
+    {
+        return $this->points;
+    }
+
+    /**
+     * 按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
+     *
+     * Generated from protobuf field <code>repeated .fusion.ai.proto.load.LoadForecastPoint points = 6 [json_name = "points"];</code>
+     * @param \Fusion\Ai\Proto\Load\LoadForecastPoint[] $var
+     * @return $this
+     */
+    public function setPoints(array|RepeatedField $var)
+    {
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Fusion\Ai\Proto\Load\LoadForecastPoint::class);
+        $this->points = $arr;
 
         return $this;
     }

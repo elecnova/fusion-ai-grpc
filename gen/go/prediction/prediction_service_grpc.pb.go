@@ -53,7 +53,7 @@ type PredictionServiceClient interface {
 	GetPredictionBatch(ctx context.Context, in *GetPredictionBatchRequest, opts ...grpc.CallOption) (*GetPredictionBatchResponse, error)
 	// 批次运行日志（算法容器末尾）。
 	GetPredictionBatchLogs(ctx context.Context, in *GetPredictionBatchLogsRequest, opts ...grpc.CallOption) (*GetPredictionBatchLogsResponse, error)
-	// 预测与实测曲线。
+	// 预测与实测曲线。granularity_min 单选，返回这一条。
 	GetPredictionSeries(ctx context.Context, in *GetPredictionSeriesRequest, opts ...grpc.CallOption) (*GetPredictionSeriesResponse, error)
 	// 按日误差（MAPE）。
 	GetPredictionAccuracy(ctx context.Context, in *GetPredictionAccuracyRequest, opts ...grpc.CallOption) (*GetPredictionAccuracyResponse, error)
@@ -165,7 +165,7 @@ type PredictionServiceServer interface {
 	GetPredictionBatch(context.Context, *GetPredictionBatchRequest) (*GetPredictionBatchResponse, error)
 	// 批次运行日志（算法容器末尾）。
 	GetPredictionBatchLogs(context.Context, *GetPredictionBatchLogsRequest) (*GetPredictionBatchLogsResponse, error)
-	// 预测与实测曲线。
+	// 预测与实测曲线。granularity_min 单选，返回这一条。
 	GetPredictionSeries(context.Context, *GetPredictionSeriesRequest) (*GetPredictionSeriesResponse, error)
 	// 按日误差（MAPE）。
 	GetPredictionAccuracy(context.Context, *GetPredictionAccuracyRequest) (*GetPredictionAccuracyResponse, error)

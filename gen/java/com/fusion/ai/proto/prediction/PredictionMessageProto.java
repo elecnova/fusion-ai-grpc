@@ -77,11 +77,6 @@ public final class PredictionMessageProto extends com.google.protobuf.GeneratedF
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_fusion_ai_proto_prediction_SeriesPoint_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_fusion_ai_proto_prediction_PredictionSeries_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_fusion_ai_proto_prediction_PredictionSeries_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
     internal_static_fusion_ai_proto_prediction_GetPredictionSeriesResponse_descriptor;
   static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -126,11 +121,6 @@ public final class PredictionMessageProto extends com.google.protobuf.GeneratedF
   static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_fusion_ai_proto_prediction_AccuracyDay_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_fusion_ai_proto_prediction_PredictionAccuracySeries_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_fusion_ai_proto_prediction_PredictionAccuracySeries_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
     internal_static_fusion_ai_proto_prediction_GetPredictionAccuracyResponse_descriptor;
   static final 
@@ -218,79 +208,74 @@ public final class PredictionMessageProto extends com.google.protobuf.GeneratedF
         "prediction.MissingSiteR\007missing\022$\n\rerror" +
         "_message\030\025 \001(\tR\rerror_message\022&\n\016reprodu" +
         "ce_hint\030\026 \001(\tR\016reproduce_hint\022\036\n\ncreated" +
-        "_at\030\027 \001(\tR\ncreated_at\"\215\002\n\032GetPredictionS" +
+        "_at\030\027 \001(\tR\ncreated_at\"\204\002\n\032GetPredictionS" +
         "eriesRequest\022!\n\007site_id\030\001 \001(\tB\007\272H\004r\002\020\001R\007" +
         "site_id\022\034\n\tmodule_id\030\002 \001(\tR\tmodule_id\0227\n" +
         "\004from\030\003 \001(\tB#\272H r\0362\034^[0-9]{4}-[0-9]{2}-[" +
         "0-9]{2}$R\004from\0223\n\002to\030\004 \001(\tB#\272H r\0362\034^[0-9" +
-        "]{4}-[0-9]{2}-[0-9]{2}$R\002to\022@\n\017granulari" +
-        "ty_min\030\005 \003(\005B\026\272H\023\222\001\020\020\004\030\001\"\n\032\0100\0050\0170\0360<R\017gr" +
-        "anularity_min\"S\n\013SeriesPoint\022\024\n\005ts_ms\030\001 " +
-        "\001(\003R\005ts_ms\022\032\n\010power_kw\030\002 \001(\001R\010power_kw\022\022" +
-        "\n\004kind\030\003 \001(\tR\004kind\"\237\001\n\020PredictionSeries\022" +
-        "(\n\017granularity_min\030\001 \001(\005R\017granularity_mi" +
-        "n\022 \n\013measurement\030\002 \001(\tR\013measurement\022?\n\006p" +
-        "oints\030\003 \003(\0132\'.fusion.ai.proto.prediction" +
-        ".SeriesPointR\006points\"\233\001\n\033GetPredictionSe" +
-        "riesResponse\022\030\n\007site_id\030\001 \001(\tR\007site_id\022\034" +
-        "\n\tmodule_id\030\002 \001(\tR\tmodule_id\022D\n\006series\030\003" +
-        " \003(\0132,.fusion.ai.proto.prediction.Predic" +
-        "tionSeriesR\006series\"\036\n\034GetPredictionOverv" +
-        "iewRequest\"\342\002\n\026PredictionOverviewCard\022\034\n" +
-        "\tmodule_id\030\001 \001(\tR\tmodule_id\022\022\n\004name\030\002 \001(" +
-        "\tR\004name\022.\n\022production_version\030\003 \001(\tR\022pro" +
-        "duction_version\022\022\n\004cron\030\004 \001(\tR\004cron\022\"\n\014c" +
-        "ron_display\030\005 \001(\tR\014cron_display\022$\n\rlast_" +
-        "batch_id\030\006 \001(\tR\rlast_batch_id\022 \n\013last_st" +
-        "atus\030\007 \001(\tR\013last_status\022\"\n\014last_site_ok\030" +
-        "\010 \001(\005R\014last_site_ok\022(\n\017last_site_total\030\t" +
-        " \001(\005R\017last_site_total\022\030\n\007last_at\030\n \001(\tR\007" +
-        "last_at\"i\n\035GetPredictionOverviewResponse" +
-        "\022H\n\005cards\030\001 \003(\01322.fusion.ai.proto.predic" +
-        "tion.PredictionOverviewCardR\005cards\"X\n\035Ge" +
-        "tPredictionBatchLogsRequest\022#\n\010batch_id\030" +
-        "\001 \001(\tB\007\272H\004r\002\020\001R\010batch_id\022\022\n\004tail\030\002 \001(\005R\004" +
-        "tail\"e\n\021PredictionLogLine\022\020\n\003seq\030\001 \001(\003R\003" +
-        "seq\022\024\n\005level\030\002 \001(\tR\005level\022\030\n\007message\030\003 \001" +
-        "(\tR\007message\022\016\n\002at\030\004 \001(\tR\002at\"\311\001\n\036GetPredi" +
-        "ctionBatchLogsResponse\022\032\n\010batch_id\030\001 \001(\t" +
-        "R\010batch_id\022\026\n\006job_id\030\002 \001(\tR\006job_id\022\026\n\006ru" +
-        "n_id\030\003 \001(\tR\006run_id\022\026\n\006status\030\004 \001(\tR\006stat" +
-        "us\022C\n\005lines\030\005 \003(\0132-.fusion.ai.proto.pred" +
-        "iction.PredictionLogLineR\005lines\"\217\002\n\034GetP" +
-        "redictionAccuracyRequest\022!\n\007site_id\030\001 \001(" +
-        "\tB\007\272H\004r\002\020\001R\007site_id\022\034\n\tmodule_id\030\002 \001(\tR\t" +
-        "module_id\0227\n\004from\030\003 \001(\tB#\272H r\0362\034^[0-9]{4" +
-        "}-[0-9]{2}-[0-9]{2}$R\004from\0223\n\002to\030\004 \001(\tB#" +
-        "\272H r\0362\034^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\002to\022" +
-        "@\n\017granularity_min\030\005 \003(\005B\026\272H\023\222\001\020\020\004\030\001\"\n\032\010" +
-        "0\0050\0170\0360<R\017granularity_min\"\261\001\n\013AccuracyDa" +
-        "y\022\022\n\004date\030\001 \001(\tR\004date\022\022\n\004mape\030\002 \001(\001R\004map" +
-        "e\022\014\n\001n\030\003 \001(\005R\001n\022\036\n\nforecast_n\030\004 \001(\005R\nfor" +
-        "ecast_n\022\032\n\010actual_n\030\005 \001(\005R\010actual_n\022\022\n\004r" +
-        "mse\030\006 \001(\001R\004rmse\022\034\n\tpass_rate\030\007 \001(\001R\tpass" +
-        "_rate\"\243\001\n\030PredictionAccuracySeries\022(\n\017gr" +
-        "anularity_min\030\001 \001(\005R\017granularity_min\022 \n\013" +
-        "measurement\030\002 \001(\tR\013measurement\022;\n\004days\030\003" +
-        " \003(\0132\'.fusion.ai.proto.prediction.Accura" +
-        "cyDayR\004days\"\311\001\n\035GetPredictionAccuracyRes" +
-        "ponse\022\030\n\007site_id\030\001 \001(\tR\007site_id\022\034\n\tmodul" +
-        "e_id\030\002 \001(\tR\tmodule_id\022\022\n\004from\030\003 \001(\tR\004fro" +
-        "m\022\016\n\002to\030\004 \001(\tR\002to\022L\n\006series\030\005 \003(\01324.fusi" +
-        "on.ai.proto.prediction.PredictionAccurac" +
-        "ySeriesR\006series\"\036\n\034GetPredictionSchedule" +
-        "Request\"\333\001\n\035GetPredictionScheduleRespons" +
-        "e\022\"\n\014predict_cron\030\001 \001(\tR\014predict_cron\022(\n" +
-        "\017predict_display\030\002 \001(\tR\017predict_display\022" +
-        "$\n\rmidnight_cron\030\003 \001(\tR\rmidnight_cron\022*\n" +
-        "\020midnight_display\030\004 \001(\tR\020midnight_displa" +
-        "y\022\032\n\010per_site\030\005 \001(\010R\010per_siteB\353\001\n\036com.fu" +
-        "sion.ai.proto.predictionB\026PredictionMess" +
-        "ageProtoP\001Z%fusion.ai.proto.prediction;p" +
-        "rediction\242\002\004FAPP\252\002\032Fusion.Ai.Proto.Predi" +
-        "ction\312\002\032Fusion\\Ai\\Proto\\Prediction\342\002&Fus" +
-        "ion\\Ai\\Proto\\Prediction\\GPBMetadata\352\002\035Fu" +
-        "sion::Ai::Proto::Predictionb\006proto3"
+        "]{4}-[0-9]{2}-[0-9]{2}$R\002to\0227\n\017granulari" +
+        "ty_min\030\005 \001(\005B\r\272H\n\032\0100\0050\0170\0360<R\017granularity" +
+        "_min\"S\n\013SeriesPoint\022\024\n\005ts_ms\030\001 \001(\003R\005ts_m" +
+        "s\022\032\n\010power_kw\030\002 \001(\001R\010power_kw\022\022\n\004kind\030\003 " +
+        "\001(\tR\004kind\"\342\001\n\033GetPredictionSeriesRespons" +
+        "e\022\030\n\007site_id\030\001 \001(\tR\007site_id\022\034\n\tmodule_id" +
+        "\030\002 \001(\tR\tmodule_id\022(\n\017granularity_min\030\003 \001" +
+        "(\005R\017granularity_min\022 \n\013measurement\030\004 \001(\t" +
+        "R\013measurement\022?\n\006points\030\005 \003(\0132\'.fusion.a" +
+        "i.proto.prediction.SeriesPointR\006points\"\036" +
+        "\n\034GetPredictionOverviewRequest\"\342\002\n\026Predi" +
+        "ctionOverviewCard\022\034\n\tmodule_id\030\001 \001(\tR\tmo" +
+        "dule_id\022\022\n\004name\030\002 \001(\tR\004name\022.\n\022productio" +
+        "n_version\030\003 \001(\tR\022production_version\022\022\n\004c" +
+        "ron\030\004 \001(\tR\004cron\022\"\n\014cron_display\030\005 \001(\tR\014c" +
+        "ron_display\022$\n\rlast_batch_id\030\006 \001(\tR\rlast" +
+        "_batch_id\022 \n\013last_status\030\007 \001(\tR\013last_sta" +
+        "tus\022\"\n\014last_site_ok\030\010 \001(\005R\014last_site_ok\022" +
+        "(\n\017last_site_total\030\t \001(\005R\017last_site_tota" +
+        "l\022\030\n\007last_at\030\n \001(\tR\007last_at\"i\n\035GetPredic" +
+        "tionOverviewResponse\022H\n\005cards\030\001 \003(\01322.fu" +
+        "sion.ai.proto.prediction.PredictionOverv" +
+        "iewCardR\005cards\"X\n\035GetPredictionBatchLogs" +
+        "Request\022#\n\010batch_id\030\001 \001(\tB\007\272H\004r\002\020\001R\010batc" +
+        "h_id\022\022\n\004tail\030\002 \001(\005R\004tail\"e\n\021PredictionLo" +
+        "gLine\022\020\n\003seq\030\001 \001(\003R\003seq\022\024\n\005level\030\002 \001(\tR\005" +
+        "level\022\030\n\007message\030\003 \001(\tR\007message\022\016\n\002at\030\004 " +
+        "\001(\tR\002at\"\311\001\n\036GetPredictionBatchLogsRespon" +
+        "se\022\032\n\010batch_id\030\001 \001(\tR\010batch_id\022\026\n\006job_id" +
+        "\030\002 \001(\tR\006job_id\022\026\n\006run_id\030\003 \001(\tR\006run_id\022\026" +
+        "\n\006status\030\004 \001(\tR\006status\022C\n\005lines\030\005 \003(\0132-." +
+        "fusion.ai.proto.prediction.PredictionLog" +
+        "LineR\005lines\"\206\002\n\034GetPredictionAccuracyReq" +
+        "uest\022!\n\007site_id\030\001 \001(\tB\007\272H\004r\002\020\001R\007site_id\022" +
+        "\034\n\tmodule_id\030\002 \001(\tR\tmodule_id\0227\n\004from\030\003 " +
+        "\001(\tB#\272H r\0362\034^[0-9]{4}-[0-9]{2}-[0-9]{2}$" +
+        "R\004from\0223\n\002to\030\004 \001(\tB#\272H r\0362\034^[0-9]{4}-[0-" +
+        "9]{2}-[0-9]{2}$R\002to\0227\n\017granularity_min\030\005" +
+        " \001(\005B\r\272H\n\032\0100\0050\0170\0360<R\017granularity_min\"\261\001\n" +
+        "\013AccuracyDay\022\022\n\004date\030\001 \001(\tR\004date\022\022\n\004mape" +
+        "\030\002 \001(\001R\004mape\022\014\n\001n\030\003 \001(\005R\001n\022\036\n\nforecast_n" +
+        "\030\004 \001(\005R\nforecast_n\022\032\n\010actual_n\030\005 \001(\005R\010ac" +
+        "tual_n\022\022\n\004rmse\030\006 \001(\001R\004rmse\022\034\n\tpass_rate\030" +
+        "\007 \001(\001R\tpass_rate\"\204\002\n\035GetPredictionAccura" +
+        "cyResponse\022\030\n\007site_id\030\001 \001(\tR\007site_id\022\034\n\t" +
+        "module_id\030\002 \001(\tR\tmodule_id\022\022\n\004from\030\003 \001(\t" +
+        "R\004from\022\016\n\002to\030\004 \001(\tR\002to\022(\n\017granularity_mi" +
+        "n\030\005 \001(\005R\017granularity_min\022 \n\013measurement\030" +
+        "\006 \001(\tR\013measurement\022;\n\004days\030\007 \003(\0132\'.fusio" +
+        "n.ai.proto.prediction.AccuracyDayR\004days\"" +
+        "\036\n\034GetPredictionScheduleRequest\"\333\001\n\035GetP" +
+        "redictionScheduleResponse\022\"\n\014predict_cro" +
+        "n\030\001 \001(\tR\014predict_cron\022(\n\017predict_display" +
+        "\030\002 \001(\tR\017predict_display\022$\n\rmidnight_cron" +
+        "\030\003 \001(\tR\rmidnight_cron\022*\n\020midnight_displa" +
+        "y\030\004 \001(\tR\020midnight_display\022\032\n\010per_site\030\005 " +
+        "\001(\010R\010per_siteB\353\001\n\036com.fusion.ai.proto.pr" +
+        "edictionB\026PredictionMessageProtoP\001Z%fusi" +
+        "on.ai.proto.prediction;prediction\242\002\004FAPP" +
+        "\252\002\032Fusion.Ai.Proto.Prediction\312\002\032Fusion\\A" +
+        "i\\Proto\\Prediction\342\002&Fusion\\Ai\\Proto\\Pre" +
+        "diction\\GPBMetadata\352\002\035Fusion::Ai::Proto:" +
+        ":Predictionb\006proto3"
       };
       descriptor = com.google.protobuf.Descriptors.FileDescriptor
         .internalBuildGeneratedFileFrom(descriptorData,
@@ -362,86 +347,74 @@ public final class PredictionMessageProto extends com.google.protobuf.GeneratedF
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_prediction_SeriesPoint_descriptor,
         new java.lang.String[] { "TsMs", "PowerKw", "Kind", });
-    internal_static_fusion_ai_proto_prediction_PredictionSeries_descriptor =
-      getDescriptor().getMessageType(10);
-    internal_static_fusion_ai_proto_prediction_PredictionSeries_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_fusion_ai_proto_prediction_PredictionSeries_descriptor,
-        new java.lang.String[] { "GranularityMin", "Measurement", "Points", });
     internal_static_fusion_ai_proto_prediction_GetPredictionSeriesResponse_descriptor =
-      getDescriptor().getMessageType(11);
+      getDescriptor().getMessageType(10);
     internal_static_fusion_ai_proto_prediction_GetPredictionSeriesResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_prediction_GetPredictionSeriesResponse_descriptor,
-        new java.lang.String[] { "SiteId", "ModuleId", "Series", });
+        new java.lang.String[] { "SiteId", "ModuleId", "GranularityMin", "Measurement", "Points", });
     internal_static_fusion_ai_proto_prediction_GetPredictionOverviewRequest_descriptor =
-      getDescriptor().getMessageType(12);
+      getDescriptor().getMessageType(11);
     internal_static_fusion_ai_proto_prediction_GetPredictionOverviewRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_prediction_GetPredictionOverviewRequest_descriptor,
         new java.lang.String[] { });
     internal_static_fusion_ai_proto_prediction_PredictionOverviewCard_descriptor =
-      getDescriptor().getMessageType(13);
+      getDescriptor().getMessageType(12);
     internal_static_fusion_ai_proto_prediction_PredictionOverviewCard_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_prediction_PredictionOverviewCard_descriptor,
         new java.lang.String[] { "ModuleId", "Name", "ProductionVersion", "Cron", "CronDisplay", "LastBatchId", "LastStatus", "LastSiteOk", "LastSiteTotal", "LastAt", });
     internal_static_fusion_ai_proto_prediction_GetPredictionOverviewResponse_descriptor =
-      getDescriptor().getMessageType(14);
+      getDescriptor().getMessageType(13);
     internal_static_fusion_ai_proto_prediction_GetPredictionOverviewResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_prediction_GetPredictionOverviewResponse_descriptor,
         new java.lang.String[] { "Cards", });
     internal_static_fusion_ai_proto_prediction_GetPredictionBatchLogsRequest_descriptor =
-      getDescriptor().getMessageType(15);
+      getDescriptor().getMessageType(14);
     internal_static_fusion_ai_proto_prediction_GetPredictionBatchLogsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_prediction_GetPredictionBatchLogsRequest_descriptor,
         new java.lang.String[] { "BatchId", "Tail", });
     internal_static_fusion_ai_proto_prediction_PredictionLogLine_descriptor =
-      getDescriptor().getMessageType(16);
+      getDescriptor().getMessageType(15);
     internal_static_fusion_ai_proto_prediction_PredictionLogLine_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_prediction_PredictionLogLine_descriptor,
         new java.lang.String[] { "Seq", "Level", "Message", "At", });
     internal_static_fusion_ai_proto_prediction_GetPredictionBatchLogsResponse_descriptor =
-      getDescriptor().getMessageType(17);
+      getDescriptor().getMessageType(16);
     internal_static_fusion_ai_proto_prediction_GetPredictionBatchLogsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_prediction_GetPredictionBatchLogsResponse_descriptor,
         new java.lang.String[] { "BatchId", "JobId", "RunId", "Status", "Lines", });
     internal_static_fusion_ai_proto_prediction_GetPredictionAccuracyRequest_descriptor =
-      getDescriptor().getMessageType(18);
+      getDescriptor().getMessageType(17);
     internal_static_fusion_ai_proto_prediction_GetPredictionAccuracyRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_prediction_GetPredictionAccuracyRequest_descriptor,
         new java.lang.String[] { "SiteId", "ModuleId", "From", "To", "GranularityMin", });
     internal_static_fusion_ai_proto_prediction_AccuracyDay_descriptor =
-      getDescriptor().getMessageType(19);
+      getDescriptor().getMessageType(18);
     internal_static_fusion_ai_proto_prediction_AccuracyDay_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_prediction_AccuracyDay_descriptor,
         new java.lang.String[] { "Date", "Mape", "N", "ForecastN", "ActualN", "Rmse", "PassRate", });
-    internal_static_fusion_ai_proto_prediction_PredictionAccuracySeries_descriptor =
-      getDescriptor().getMessageType(20);
-    internal_static_fusion_ai_proto_prediction_PredictionAccuracySeries_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_fusion_ai_proto_prediction_PredictionAccuracySeries_descriptor,
-        new java.lang.String[] { "GranularityMin", "Measurement", "Days", });
     internal_static_fusion_ai_proto_prediction_GetPredictionAccuracyResponse_descriptor =
-      getDescriptor().getMessageType(21);
+      getDescriptor().getMessageType(19);
     internal_static_fusion_ai_proto_prediction_GetPredictionAccuracyResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_prediction_GetPredictionAccuracyResponse_descriptor,
-        new java.lang.String[] { "SiteId", "ModuleId", "From", "To", "Series", });
+        new java.lang.String[] { "SiteId", "ModuleId", "From", "To", "GranularityMin", "Measurement", "Days", });
     internal_static_fusion_ai_proto_prediction_GetPredictionScheduleRequest_descriptor =
-      getDescriptor().getMessageType(22);
+      getDescriptor().getMessageType(20);
     internal_static_fusion_ai_proto_prediction_GetPredictionScheduleRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_prediction_GetPredictionScheduleRequest_descriptor,
         new java.lang.String[] { });
     internal_static_fusion_ai_proto_prediction_GetPredictionScheduleResponse_descriptor =
-      getDescriptor().getMessageType(23);
+      getDescriptor().getMessageType(21);
     internal_static_fusion_ai_proto_prediction_GetPredictionScheduleResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_prediction_GetPredictionScheduleResponse_descriptor,

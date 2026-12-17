@@ -45,8 +45,6 @@ PROTOBUF_CONSTINIT ::google::protobuf::internal::ReflectionData
         {&::_pbi::kDescriptorMethods, &::descriptor_table_pv_2fpv_5fmessage_2eproto, /* tracker*/ nullptr,},
         // ::fusion::ai::proto::pv::PvForecastPoint
         {&::_pbi::kDescriptorMethods, &::descriptor_table_pv_2fpv_5fmessage_2eproto, /* tracker*/ nullptr,},
-        // ::fusion::ai::proto::pv::PvForecastSeries
-        {&::_pbi::kDescriptorMethods, &::descriptor_table_pv_2fpv_5fmessage_2eproto, /* tracker*/ nullptr,},
         // ::fusion::ai::proto::pv::QueryPvForecastResponse
         {&::_pbi::kDescriptorMethods, &::descriptor_table_pv_2fpv_5fmessage_2eproto, /* tracker*/ nullptr,},
 };
@@ -87,33 +85,33 @@ constexpr QueryPvForecastRequest::ParseTableT_ QueryPvForecastRequest::_Internal
       nullptr,  // post_loop_handler
       ::_pbi::TcParser::MpUnknownFields,  // fallback
     }, {{
-      // repeated int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = {
-      {::_pbi::TcParser::FastV32P1,
-       {34, 0, 0,
+      // int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = {
+      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(QueryPvForecastRequest, _impl_.granularity_), 3>(),
+       {32, 3, 0,
         PROTOBUF_FIELD_OFFSET(QueryPvForecastRequest, _impl_.granularity_)}},
       // string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {10, 1, 0,
+       {10, 0, 0,
         PROTOBUF_FIELD_OFFSET(QueryPvForecastRequest, _impl_.registration_id_)}},
       // int64 start_time = 2 [json_name = "start_time", (.buf.validate.field) = {
-      {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(QueryPvForecastRequest, _impl_.start_time_), 2>(),
-       {16, 2, 0,
+      {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(QueryPvForecastRequest, _impl_.start_time_), 1>(),
+       {16, 1, 0,
         PROTOBUF_FIELD_OFFSET(QueryPvForecastRequest, _impl_.start_time_)}},
       // int64 end_time = 3 [json_name = "end_time", (.buf.validate.field) = {
-      {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(QueryPvForecastRequest, _impl_.end_time_), 3>(),
-       {24, 3, 0,
+      {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(QueryPvForecastRequest, _impl_.end_time_), 2>(),
+       {24, 2, 0,
         PROTOBUF_FIELD_OFFSET(QueryPvForecastRequest, _impl_.end_time_)}},
     }}, {{
       65535, 65535
     }}, {{
       // string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(QueryPvForecastRequest, _impl_.registration_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(QueryPvForecastRequest, _impl_.registration_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // int64 start_time = 2 [json_name = "start_time", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(QueryPvForecastRequest, _impl_.start_time_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
+      {PROTOBUF_FIELD_OFFSET(QueryPvForecastRequest, _impl_.start_time_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
       // int64 end_time = 3 [json_name = "end_time", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(QueryPvForecastRequest, _impl_.end_time_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
-      // repeated int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(QueryPvForecastRequest, _impl_.granularity_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
+      {PROTOBUF_FIELD_OFFSET(QueryPvForecastRequest, _impl_.end_time_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
+      // int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = {
+      {PROTOBUF_FIELD_OFFSET(QueryPvForecastRequest, _impl_.granularity_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     }},
     // no aux_entries
     {{
@@ -128,16 +126,12 @@ constexpr QueryPvForecastRequest::ParseTableT_ QueryPvForecastRequest::_Internal
 inline constexpr QueryPvForecastRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     ::_pbi::ConstantInitialized) noexcept
-      : granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
-            ::fusion::ai::proto::pv::QueryPvForecastRequest,
-            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastRequest, _impl_.granularity_)>()
-         }
-        ,
-        registration_id_(
+      : registration_id_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         start_time_{::int64_t{0}},
-        end_time_{::int64_t{0}} {}
+        end_time_{::int64_t{0}},
+        granularity_{0} {}
 
 template <typename>
 constexpr QueryPvForecastRequest::QueryPvForecastRequest(::_pbi::ConstantInitialized,
@@ -417,6 +411,169 @@ static_assert(PROTOBUF_FIELD_OFFSET(PvForecastPointGlobalsTypeInternal, _default
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const PvForecastPointGlobalsTypeInternal PvForecastPoint_globals_
         PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
+class QueryPvForecastResponse::_Internal {
+ public:
+  using HasBits = decltype(::std::declval<QueryPvForecastResponse>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_._has_bits_);
+
+  static constexpr QueryPvForecastResponse::ParseTableT_ GenerateParseTable(
+      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
+  static constexpr auto GenerateClassData();
+
+  static void* PROTOBUF_NONNULL PlacementNew(const void* PROTOBUF_NONNULL,
+                                      void* PROTOBUF_NONNULL mem,
+                                      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto NewImpl();
+};
+
+constexpr QueryPvForecastResponse::ParseTableT_ QueryPvForecastResponse::_Internal::GenerateParseTable(const ::_pbi::ClassData* class_data) {
+  return ParseTableT_{
+    {
+      PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_._has_bits_),
+      0, // no _extensions_
+      6, 56,  // max_field_number, fast_idx_mask
+      offsetof(ParseTableT_, field_lookup_table),
+      4294967232,  // skipmap
+      offsetof(ParseTableT_, field_entries),
+      6,  // num_field_entries
+      1,  // num_aux_entries
+      offsetof(ParseTableT_, aux_entries),
+      class_data,
+      nullptr,  // post_loop_handler
+      ::_pbi::TcParser::MpUnknownFields,  // fallback
+    }, {{
+      {::_pbi::TcParser::MiniParse, {}},
+      // string registration_id = 1 [json_name = "registration_id"];
+      {::_pbi::TcParser::FastUS1,
+       {10, 1, 0,
+        PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.registration_id_)}},
+      // string site_id = 2 [json_name = "site_id"];
+      {::_pbi::TcParser::FastUS1,
+       {18, 2, 0,
+        PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.site_id_)}},
+      // int32 granularity = 3 [json_name = "granularity"];
+      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(QueryPvForecastResponse, _impl_.granularity_), 5>(),
+       {24, 5, 0,
+        PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.granularity_)}},
+      // string model_version = 4 [json_name = "model_version"];
+      {::_pbi::TcParser::FastUS1,
+       {34, 3, 0,
+        PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.model_version_)}},
+      // string batch_id = 5 [json_name = "batch_id"];
+      {::_pbi::TcParser::FastUS1,
+       {42, 4, 0,
+        PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.batch_id_)}},
+      // repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];
+      {::_pbi::TcParser::FastMcR1,
+       {50, 0, 0,
+        PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.points_)}},
+      {::_pbi::TcParser::MiniParse, {}},
+    }}, {{
+      65535, 65535
+    }}, {{
+      // string registration_id = 1 [json_name = "registration_id"];
+      {PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.registration_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // string site_id = 2 [json_name = "site_id"];
+      {PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.site_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // int32 granularity = 3 [json_name = "granularity"];
+      {PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.granularity_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+      // string model_version = 4 [json_name = "model_version"];
+      {PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.model_version_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // string batch_id = 5 [json_name = "batch_id"];
+      {PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.batch_id_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];
+      {PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.points_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
+    }},
+    {{
+        {::_pbi::FieldAuxClassData(), &::fusion::ai::proto::pv::PvForecastPoint_globals_},
+    }},
+    {{
+      "\52\17\7\0\15\10\0\0"
+      "fusion.ai.proto.pv.QueryPvForecastResponse"
+      "registration_id"
+      "site_id"
+      "model_version"
+      "batch_id"
+    }},
+  };
+}
+
+
+inline constexpr QueryPvForecastResponse::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    ::_pbi::ConstantInitialized) noexcept
+      : points_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+            ::fusion::ai::proto::pv::QueryPvForecastResponse,
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastResponse, _impl_.points_)>()
+         }
+        ,
+        registration_id_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        site_id_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        model_version_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        batch_id_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        granularity_{0} {}
+
+template <typename>
+constexpr QueryPvForecastResponse::QueryPvForecastResponse(::_pbi::ConstantInitialized,
+                       const ::_pbi::ClassData* PROTOBUF_NONNULL class_data)
+    : Super_(
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          class_data
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          ),
+      _impl_(internal_visibility(), ::_pbi::ConstantInitialized()) {
+}
+inline void* PROTOBUF_NONNULL QueryPvForecastResponse::_Internal::PlacementNew(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) QueryPvForecastResponse(arena);
+}
+constexpr auto QueryPvForecastResponse::_Internal::NewImpl() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(QueryPvForecastResponse), alignof(QueryPvForecastResponse));
+}
+constexpr auto QueryPvForecastResponse::_Internal::GenerateClassData() {
+  return ::google::protobuf::internal::ClassData{
+      nullptr,  // IsInitialized
+      &QueryPvForecastResponse::MergeImpl,
+      Super_::GetNewImpl<QueryPvForecastResponse>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+      &QueryPvForecastResponse::SharedDtor,
+      &Clear, &ByteSizeLong, &_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_._cached_size_),
+      &file_reflection_data[5],
+  };
+}
+struct QueryPvForecastResponseGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
+  constexpr QueryPvForecastResponseGlobalsTypeInternal()
+      : MessageGlobalsBase(
+            ::_pbi::PrivateAccess::GenerateClassData<QueryPvForecastResponse>()),
+        _default(::_pbi::ConstantInitialized{}, GetClassData()),
+         _table(
+            ::_pbi::PrivateAccess::GenerateParseTable<QueryPvForecastResponse>(
+                GetClassData())) {}
+  ~QueryPvForecastResponseGlobalsTypeInternal() {}
+  union {
+    alignas(::_pbi::kMaxMessageAlignment) QueryPvForecastResponse _default;
+  };
+  decltype(::_pbi::PrivateAccess::GenerateParseTable<QueryPvForecastResponse>(
+      ::std::declval<const ::_pbi::ClassData*>())) _table;
+};
+static_assert(PROTOBUF_FIELD_OFFSET(QueryPvForecastResponseGlobalsTypeInternal, _default) ==
+              ::_pbi::MessageGlobalsBase::OffsetToDefault());
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const QueryPvForecastResponseGlobalsTypeInternal QueryPvForecastResponse_globals_
+        PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
 class PvPowerData::_Internal {
  public:
   using HasBits = decltype(::std::declval<PvPowerData>()._impl_._has_bits_);
@@ -528,147 +685,6 @@ static_assert(PROTOBUF_FIELD_OFFSET(PvPowerDataGlobalsTypeInternal, _default) ==
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const PvPowerDataGlobalsTypeInternal PvPowerData_globals_
-        PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
-class PvForecastSeries::_Internal {
- public:
-  using HasBits = decltype(::std::declval<PvForecastSeries>()._impl_._has_bits_);
-  static constexpr ::int32_t kHasBitsOffset =
-      8 * PROTOBUF_FIELD_OFFSET(PvForecastSeries, _impl_._has_bits_);
-
-  static constexpr PvForecastSeries::ParseTableT_ GenerateParseTable(
-      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
-  static constexpr auto GenerateClassData();
-
-  static void* PROTOBUF_NONNULL PlacementNew(const void* PROTOBUF_NONNULL,
-                                      void* PROTOBUF_NONNULL mem,
-                                      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static constexpr auto NewImpl();
-};
-
-constexpr PvForecastSeries::ParseTableT_ PvForecastSeries::_Internal::GenerateParseTable(const ::_pbi::ClassData* class_data) {
-  return ParseTableT_{
-    {
-      PROTOBUF_FIELD_OFFSET(PvForecastSeries, _impl_._has_bits_),
-      0, // no _extensions_
-      4, 24,  // max_field_number, fast_idx_mask
-      offsetof(ParseTableT_, field_lookup_table),
-      4294967280,  // skipmap
-      offsetof(ParseTableT_, field_entries),
-      4,  // num_field_entries
-      1,  // num_aux_entries
-      offsetof(ParseTableT_, aux_entries),
-      class_data,
-      nullptr,  // post_loop_handler
-      ::_pbi::TcParser::MpUnknownFields,  // fallback
-    }, {{
-      // repeated .fusion.ai.proto.pv.PvForecastPoint points = 4 [json_name = "points"];
-      {::_pbi::TcParser::FastMcR1,
-       {34, 0, 0,
-        PROTOBUF_FIELD_OFFSET(PvForecastSeries, _impl_.points_)}},
-      // int32 granularity = 1 [json_name = "granularity"];
-      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(PvForecastSeries, _impl_.granularity_), 3>(),
-       {8, 3, 0,
-        PROTOBUF_FIELD_OFFSET(PvForecastSeries, _impl_.granularity_)}},
-      // string model_version = 2 [json_name = "model_version"];
-      {::_pbi::TcParser::FastUS1,
-       {18, 1, 0,
-        PROTOBUF_FIELD_OFFSET(PvForecastSeries, _impl_.model_version_)}},
-      // string batch_id = 3 [json_name = "batch_id"];
-      {::_pbi::TcParser::FastUS1,
-       {26, 2, 0,
-        PROTOBUF_FIELD_OFFSET(PvForecastSeries, _impl_.batch_id_)}},
-    }}, {{
-      65535, 65535
-    }}, {{
-      // int32 granularity = 1 [json_name = "granularity"];
-      {PROTOBUF_FIELD_OFFSET(PvForecastSeries, _impl_.granularity_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-      // string model_version = 2 [json_name = "model_version"];
-      {PROTOBUF_FIELD_OFFSET(PvForecastSeries, _impl_.model_version_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // string batch_id = 3 [json_name = "batch_id"];
-      {PROTOBUF_FIELD_OFFSET(PvForecastSeries, _impl_.batch_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // repeated .fusion.ai.proto.pv.PvForecastPoint points = 4 [json_name = "points"];
-      {PROTOBUF_FIELD_OFFSET(PvForecastSeries, _impl_.points_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
-    }},
-    {{
-        {::_pbi::FieldAuxClassData(), &::fusion::ai::proto::pv::PvForecastPoint_globals_},
-    }},
-    {{
-      "\43\0\15\10\0\0\0\0"
-      "fusion.ai.proto.pv.PvForecastSeries"
-      "model_version"
-      "batch_id"
-    }},
-  };
-}
-
-
-inline constexpr PvForecastSeries::Impl_::Impl_(
-    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
-    ::_pbi::ConstantInitialized) noexcept
-      : points_ { visibility, ::_pbi::InternalMetadataOffset::Build<
-            ::fusion::ai::proto::pv::PvForecastSeries,
-            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::PvForecastSeries, _impl_.points_)>()
-         }
-        ,
-        model_version_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        batch_id_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        granularity_{0} {}
-
-template <typename>
-constexpr PvForecastSeries::PvForecastSeries(::_pbi::ConstantInitialized,
-                       const ::_pbi::ClassData* PROTOBUF_NONNULL class_data)
-    : Super_(
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-          class_data
-#endif  // PROTOBUF_CUSTOM_VTABLE
-          ),
-      _impl_(internal_visibility(), ::_pbi::ConstantInitialized()) {
-}
-inline void* PROTOBUF_NONNULL PvForecastSeries::_Internal::PlacementNew(
-    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
-  return ::new (mem) PvForecastSeries(arena);
-}
-constexpr auto PvForecastSeries::_Internal::NewImpl() {
-  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(PvForecastSeries), alignof(PvForecastSeries));
-}
-constexpr auto PvForecastSeries::_Internal::GenerateClassData() {
-  return ::google::protobuf::internal::ClassData{
-      nullptr,  // IsInitialized
-      &PvForecastSeries::MergeImpl,
-      Super_::GetNewImpl<PvForecastSeries>(),
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-      &PvForecastSeries::SharedDtor,
-      &Clear, &ByteSizeLong, &_InternalSerialize,
-#endif  // PROTOBUF_CUSTOM_VTABLE
-      PROTOBUF_FIELD_OFFSET(PvForecastSeries, _impl_._cached_size_),
-      &file_reflection_data[5],
-  };
-}
-struct PvForecastSeriesGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
-  constexpr PvForecastSeriesGlobalsTypeInternal()
-      : MessageGlobalsBase(
-            ::_pbi::PrivateAccess::GenerateClassData<PvForecastSeries>()),
-        _default(::_pbi::ConstantInitialized{}, GetClassData()),
-         _table(
-            ::_pbi::PrivateAccess::GenerateParseTable<PvForecastSeries>(
-                GetClassData())) {}
-  ~PvForecastSeriesGlobalsTypeInternal() {}
-  union {
-    alignas(::_pbi::kMaxMessageAlignment) PvForecastSeries _default;
-  };
-  decltype(::_pbi::PrivateAccess::GenerateParseTable<PvForecastSeries>(
-      ::std::declval<const ::_pbi::ClassData*>())) _table;
-};
-static_assert(PROTOBUF_FIELD_OFFSET(PvForecastSeriesGlobalsTypeInternal, _default) ==
-              ::_pbi::MessageGlobalsBase::OffsetToDefault());
-
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const PvForecastSeriesGlobalsTypeInternal PvForecastSeries_globals_
         PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
 class UploadPvDataRequest::_Internal {
  public:
@@ -790,141 +806,6 @@ static_assert(PROTOBUF_FIELD_OFFSET(UploadPvDataRequestGlobalsTypeInternal, _def
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const UploadPvDataRequestGlobalsTypeInternal UploadPvDataRequest_globals_
         PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
-class QueryPvForecastResponse::_Internal {
- public:
-  using HasBits = decltype(::std::declval<QueryPvForecastResponse>()._impl_._has_bits_);
-  static constexpr ::int32_t kHasBitsOffset =
-      8 * PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_._has_bits_);
-
-  static constexpr QueryPvForecastResponse::ParseTableT_ GenerateParseTable(
-      const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL class_data);
-  static constexpr auto GenerateClassData();
-
-  static void* PROTOBUF_NONNULL PlacementNew(const void* PROTOBUF_NONNULL,
-                                      void* PROTOBUF_NONNULL mem,
-                                      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static constexpr auto NewImpl();
-};
-
-constexpr QueryPvForecastResponse::ParseTableT_ QueryPvForecastResponse::_Internal::GenerateParseTable(const ::_pbi::ClassData* class_data) {
-  return ParseTableT_{
-    {
-      PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_._has_bits_),
-      0, // no _extensions_
-      3, 24,  // max_field_number, fast_idx_mask
-      offsetof(ParseTableT_, field_lookup_table),
-      4294967288,  // skipmap
-      offsetof(ParseTableT_, field_entries),
-      3,  // num_field_entries
-      1,  // num_aux_entries
-      offsetof(ParseTableT_, aux_entries),
-      class_data,
-      nullptr,  // post_loop_handler
-      ::_pbi::TcParser::MpUnknownFields,  // fallback
-    }, {{
-      {::_pbi::TcParser::MiniParse, {}},
-      // string registration_id = 1 [json_name = "registration_id"];
-      {::_pbi::TcParser::FastUS1,
-       {10, 1, 0,
-        PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.registration_id_)}},
-      // string site_id = 2 [json_name = "site_id"];
-      {::_pbi::TcParser::FastUS1,
-       {18, 2, 0,
-        PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.site_id_)}},
-      // repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];
-      {::_pbi::TcParser::FastMcR1,
-       {26, 0, 0,
-        PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.series_)}},
-    }}, {{
-      65535, 65535
-    }}, {{
-      // string registration_id = 1 [json_name = "registration_id"];
-      {PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.registration_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // string site_id = 2 [json_name = "site_id"];
-      {PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.site_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];
-      {PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_.series_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
-    }},
-    {{
-        {::_pbi::FieldAuxClassData(), &::fusion::ai::proto::pv::PvForecastSeries_globals_},
-    }},
-    {{
-      "\52\17\7\0\0\0\0\0"
-      "fusion.ai.proto.pv.QueryPvForecastResponse"
-      "registration_id"
-      "site_id"
-    }},
-  };
-}
-
-
-inline constexpr QueryPvForecastResponse::Impl_::Impl_(
-    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
-    ::_pbi::ConstantInitialized) noexcept
-      : series_ { visibility, ::_pbi::InternalMetadataOffset::Build<
-            ::fusion::ai::proto::pv::QueryPvForecastResponse,
-            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastResponse, _impl_.series_)>()
-         }
-        ,
-        registration_id_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        site_id_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()) {}
-
-template <typename>
-constexpr QueryPvForecastResponse::QueryPvForecastResponse(::_pbi::ConstantInitialized,
-                       const ::_pbi::ClassData* PROTOBUF_NONNULL class_data)
-    : Super_(
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-          class_data
-#endif  // PROTOBUF_CUSTOM_VTABLE
-          ),
-      _impl_(internal_visibility(), ::_pbi::ConstantInitialized()) {
-}
-inline void* PROTOBUF_NONNULL QueryPvForecastResponse::_Internal::PlacementNew(
-    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
-  return ::new (mem) QueryPvForecastResponse(arena);
-}
-constexpr auto QueryPvForecastResponse::_Internal::NewImpl() {
-  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(QueryPvForecastResponse), alignof(QueryPvForecastResponse));
-}
-constexpr auto QueryPvForecastResponse::_Internal::GenerateClassData() {
-  return ::google::protobuf::internal::ClassData{
-      nullptr,  // IsInitialized
-      &QueryPvForecastResponse::MergeImpl,
-      Super_::GetNewImpl<QueryPvForecastResponse>(),
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-      &QueryPvForecastResponse::SharedDtor,
-      &Clear, &ByteSizeLong, &_InternalSerialize,
-#endif  // PROTOBUF_CUSTOM_VTABLE
-      PROTOBUF_FIELD_OFFSET(QueryPvForecastResponse, _impl_._cached_size_),
-      &file_reflection_data[6],
-  };
-}
-struct QueryPvForecastResponseGlobalsTypeInternal : ::_pbi::MessageGlobalsBase {
-  constexpr QueryPvForecastResponseGlobalsTypeInternal()
-      : MessageGlobalsBase(
-            ::_pbi::PrivateAccess::GenerateClassData<QueryPvForecastResponse>()),
-        _default(::_pbi::ConstantInitialized{}, GetClassData()),
-         _table(
-            ::_pbi::PrivateAccess::GenerateParseTable<QueryPvForecastResponse>(
-                GetClassData())) {}
-  ~QueryPvForecastResponseGlobalsTypeInternal() {}
-  union {
-    alignas(::_pbi::kMaxMessageAlignment) QueryPvForecastResponse _default;
-  };
-  decltype(::_pbi::PrivateAccess::GenerateParseTable<QueryPvForecastResponse>(
-      ::std::declval<const ::_pbi::ClassData*>())) _table;
-};
-static_assert(PROTOBUF_FIELD_OFFSET(QueryPvForecastResponseGlobalsTypeInternal, _default) ==
-              ::_pbi::MessageGlobalsBase::OffsetToDefault());
-
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const QueryPvForecastResponseGlobalsTypeInternal QueryPvForecastResponse_globals_
-        PROTOBUF_MESSAGE_GLOBALS_SECTION(.data.rel.ro);
 }  // namespace pv
 }  // namespace proto
 }  // namespace ai
@@ -962,10 +843,10 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastRequest, _impl_.start_time_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastRequest, _impl_.end_time_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastRequest, _impl_.granularity_),
+        0,
         1,
         2,
         3,
-        0,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::PvForecastPoint, _impl_._has_bits_),
         5, // hasbit index offset
@@ -974,24 +855,19 @@ const ::uint32_t
         0,
         1,
         0x081, // bitmap
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::PvForecastSeries, _impl_._has_bits_),
-        7, // hasbit index offset
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::PvForecastSeries, _impl_.granularity_),
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::PvForecastSeries, _impl_.model_version_),
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::PvForecastSeries, _impl_.batch_id_),
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::PvForecastSeries, _impl_.points_),
-        3,
-        1,
-        2,
-        0,
-        0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastResponse, _impl_._has_bits_),
-        6, // hasbit index offset
+        9, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastResponse, _impl_.registration_id_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastResponse, _impl_.site_id_),
-        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastResponse, _impl_.series_),
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastResponse, _impl_.granularity_),
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastResponse, _impl_.model_version_),
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastResponse, _impl_.batch_id_),
+        PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastResponse, _impl_.points_),
         1,
         2,
+        5,
+        3,
+        4,
         0,
 };
 
@@ -1002,8 +878,7 @@ static const ::_pbi::MigrationSchema
         {12, sizeof(::fusion::ai::proto::pv::PvPowerPoint)},
         {19, sizeof(::fusion::ai::proto::pv::QueryPvForecastRequest)},
         {30, sizeof(::fusion::ai::proto::pv::PvForecastPoint)},
-        {37, sizeof(::fusion::ai::proto::pv::PvForecastSeries)},
-        {48, sizeof(::fusion::ai::proto::pv::QueryPvForecastResponse)},
+        {37, sizeof(::fusion::ai::proto::pv::QueryPvForecastResponse)},
 };
 static const ::_pbi::MessageGlobalsBase* PROTOBUF_NONNULL const
     file_message_globals[] = {
@@ -1012,7 +887,6 @@ static const ::_pbi::MessageGlobalsBase* PROTOBUF_NONNULL const
         &::fusion::ai::proto::pv::PvPowerPoint_globals_,
         &::fusion::ai::proto::pv::QueryPvForecastRequest_globals_,
         &::fusion::ai::proto::pv::PvForecastPoint_globals_,
-        &::fusion::ai::proto::pv::PvForecastSeries_globals_,
         &::fusion::ai::proto::pv::QueryPvForecastResponse_globals_,
 };
 const char descriptor_table_protodef_pv_2fpv_5fmessage_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
@@ -1026,27 +900,25 @@ const char descriptor_table_protodef_pv_2fpv_5fmessage_2eproto[] ABSL_ATTRIBUTE_
     ".ai.proto.pv.PvPowerPointB\t\272H\006\222\001\003\020\210\'R\007pv"
     "_list\"U\n\014PvPowerPoint\022%\n\ttimestamp\030\001 \001(\003"
     "B\007\272H\004\"\002 \000R\ttimestamp\022\036\n\002pv\030\002 \001(\001B\016\272H\013\022\t)"
-    "\000\000\000\000\000\000\000\000R\002pv\"\325\001\n\026QueryPvForecastRequest\022"
+    "\000\000\000\000\000\000\000\000R\002pv\"\314\001\n\026QueryPvForecastRequest\022"
     "3\n\017registration_id\030\001 \001(\tB\t\272H\006r\004\020\001\030@R\017reg"
     "istration_id\022\'\n\nstart_time\030\002 \001(\003B\007\272H\004\"\002 "
     "\000R\nstart_time\022#\n\010end_time\030\003 \001(\003B\007\272H\004\"\002 \000"
-    "R\010end_time\0228\n\013granularity\030\004 \003(\005B\026\272H\023\222\001\020\020"
-    "\004\030\001\"\n\032\0100\0050\0170\0360<R\013granularity\"O\n\017PvForeca"
-    "stPoint\022\034\n\ttimestamp\030\001 \001(\003R\ttimestamp\022\036\n"
-    "\002pv\030\002 \001(\001B\016\272H\013\022\t)\000\000\000\000\000\000\000\000R\002pv\"\263\001\n\020PvFore"
-    "castSeries\022 \n\013granularity\030\001 \001(\005R\013granula"
-    "rity\022$\n\rmodel_version\030\002 \001(\tR\rmodel_versi"
-    "on\022\032\n\010batch_id\030\003 \001(\tR\010batch_id\022;\n\006points"
-    "\030\004 \003(\0132#.fusion.ai.proto.pv.PvForecastPo"
-    "intR\006points\"\233\001\n\027QueryPvForecastResponse\022"
-    "(\n\017registration_id\030\001 \001(\tR\017registration_i"
-    "d\022\030\n\007site_id\030\002 \001(\tR\007site_id\022<\n\006series\030\003 "
-    "\003(\0132$.fusion.ai.proto.pv.PvForecastSerie"
-    "sR\006seriesB\253\001\n\026com.fusion.ai.proto.pvB\016Pv"
-    "MessageProtoP\001Z\025fusion.ai.proto.pv;pv\242\002\004"
-    "FAPP\252\002\022Fusion.Ai.Proto.Pv\312\002\022Fusion\\Ai\\Pr"
-    "oto\\Pv\342\002\036Fusion\\Ai\\Proto\\Pv\\GPBMetadata\352"
-    "\002\025Fusion::Ai::Proto::Pvb\006proto3"
+    "R\010end_time\022/\n\013granularity\030\004 \001(\005B\r\272H\n\032\0100\005"
+    "0\0170\0360<R\013granularity\"O\n\017PvForecastPoint\022\034"
+    "\n\ttimestamp\030\001 \001(\003R\ttimestamp\022\036\n\002pv\030\002 \001(\001"
+    "B\016\272H\013\022\t)\000\000\000\000\000\000\000\000R\002pv\"\376\001\n\027QueryPvForecast"
+    "Response\022(\n\017registration_id\030\001 \001(\tR\017regis"
+    "tration_id\022\030\n\007site_id\030\002 \001(\tR\007site_id\022 \n\013"
+    "granularity\030\003 \001(\005R\013granularity\022$\n\rmodel_"
+    "version\030\004 \001(\tR\rmodel_version\022\032\n\010batch_id"
+    "\030\005 \001(\tR\010batch_id\022;\n\006points\030\006 \003(\0132#.fusio"
+    "n.ai.proto.pv.PvForecastPointR\006pointsB\253\001"
+    "\n\026com.fusion.ai.proto.pvB\016PvMessageProto"
+    "P\001Z\025fusion.ai.proto.pv;pv\242\002\004FAPP\252\002\022Fusio"
+    "n.Ai.Proto.Pv\312\002\022Fusion\\Ai\\Proto\\Pv\342\002\036Fus"
+    "ion\\Ai\\Proto\\Pv\\GPBMetadata\352\002\025Fusion::Ai"
+    "::Proto::Pvb\006proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_pv_2fpv_5fmessage_2eproto_deps[1] = {
@@ -1056,13 +928,13 @@ static ::absl::once_flag descriptor_table_pv_2fpv_5fmessage_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_pv_2fpv_5fmessage_2eproto = {
     false,
     false,
-    1191,
+    1099,
     descriptor_table_protodef_pv_2fpv_5fmessage_2eproto,
     "pv/pv_message.proto",
     &descriptor_table_pv_2fpv_5fmessage_2eproto_once,
     descriptor_table_pv_2fpv_5fmessage_2eproto_deps,
     1,
-    7,
+    6,
     schemas,
     file_message_globals,
     TableStruct_pv_2fpv_5fmessage_2eproto::offsets,
@@ -1739,13 +1611,6 @@ PROTOBUF_NDEBUG_INLINE QueryPvForecastRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
     [[maybe_unused]] const ::fusion::ai::proto::pv::QueryPvForecastRequest& from_msg)
       : _has_bits_{from._has_bits_},
-        granularity_ {
-          visibility, ::_pbi::InternalMetadataOffset::Build<
-              ::fusion::ai::proto::pv::QueryPvForecastRequest,
-              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastRequest, _impl_.granularity_)>()
-          , arena, from.granularity_
-        }
-        ,
         registration_id_(arena, from.registration_id_) {}
 
 QueryPvForecastRequest::QueryPvForecastRequest(
@@ -1765,30 +1630,25 @@ QueryPvForecastRequest::QueryPvForecastRequest(
                offsetof(Impl_, start_time_),
            reinterpret_cast<const char*>(&from._impl_) +
                offsetof(Impl_, start_time_),
-           offsetof(Impl_, end_time_) -
+           offsetof(Impl_, granularity_) -
                offsetof(Impl_, start_time_) +
-               sizeof(Impl_::end_time_));
+               sizeof(Impl_::granularity_));
 
   // @@protoc_insertion_point(copy_constructor:fusion.ai.proto.pv.QueryPvForecastRequest)
 }
 PROTOBUF_NDEBUG_INLINE QueryPvForecastRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
-            ::fusion::ai::proto::pv::QueryPvForecastRequest,
-            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastRequest, _impl_.granularity_)>()
-         }
-        ,
-        registration_id_(arena) {}
+      : registration_id_(arena) {}
 
 inline void QueryPvForecastRequest::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
   ::memset(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, start_time_),
            0,
-           offsetof(Impl_, end_time_) -
+           offsetof(Impl_, granularity_) -
                offsetof(Impl_, start_time_) +
-               sizeof(Impl_::end_time_));
+               sizeof(Impl_::granularity_));
 }
 QueryPvForecastRequest::~QueryPvForecastRequest() {
   // @@protoc_insertion_point(destructor:fusion.ai.proto.pv.QueryPvForecastRequest)
@@ -1822,20 +1682,15 @@ void QueryPvForecastRequest::Clear(MessageLite& base) {
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._impl_.granularity_.Clear();
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      this_._impl_.registration_id_.ClearNonDefaultToEmpty();
-    }
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    this_._impl_.registration_id_.ClearNonDefaultToEmpty();
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x0000000cU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000eU)) {
     ::memset(&this_._impl_.start_time_, 0,
              static_cast<::size_t>(
-                 reinterpret_cast<char*>(&this_._impl_.end_time_) -
+                 reinterpret_cast<char*>(&this_._impl_.granularity_) -
                  reinterpret_cast<char*>(&this_._impl_.start_time_)) +
-                 sizeof(_impl_.end_time_));
+                 sizeof(_impl_.granularity_));
   }
   this_._impl_._has_bits_.Clear();
   this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
@@ -1859,7 +1714,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     // string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_registration_id().empty()) {
         const ::std::string& _s = this_._internal_registration_id();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -1869,7 +1724,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // int64 start_time = 2 [json_name = "start_time", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (this_._internal_start_time() != 0) {
         target =
             ::google::protobuf::internal::WireFormatLite::WriteInt64ToArrayWithField<2>(
@@ -1878,7 +1733,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // int64 end_time = 3 [json_name = "end_time", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (this_._internal_end_time() != 0) {
         target =
             ::google::protobuf::internal::WireFormatLite::WriteInt64ToArrayWithField<3>(
@@ -1886,14 +1741,12 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
 
-    // repeated int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      {
-        int byte_size = this_._impl_._granularity_cached_byte_size_.Get();
-        if (byte_size > 0) {
-          target = stream->WriteInt32Packed(
-              4, this_._internal_granularity(), byte_size, target);
-        }
+    // int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (this_._internal_granularity() != 0) {
+        target =
+            ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<4>(
+                stream, this_._internal_granularity(), target);
       }
     }
 
@@ -1925,32 +1778,32 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // repeated int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      total_size +=
-          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
-              this_._internal_granularity(), 1,
-              this_._impl_._granularity_cached_byte_size_);
-    }
     // string registration_id = 1 [json_name = "registration_id", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_registration_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_registration_id());
       }
     }
     // int64 start_time = 2 [json_name = "start_time", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (this_._internal_start_time() != 0) {
         total_size += ::_pbi::WireFormatLite::Int64SizePlusOne(
             this_._internal_start_time());
       }
     }
     // int64 end_time = 3 [json_name = "end_time", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (this_._internal_end_time() != 0) {
         total_size += ::_pbi::WireFormatLite::Int64SizePlusOne(
             this_._internal_end_time());
+      }
+    }
+    // int32 granularity = 4 [json_name = "granularity", (.buf.validate.field) = {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (this_._internal_granularity() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+            this_._internal_granularity());
       }
     }
   }
@@ -1976,23 +1829,25 @@ void QueryPvForecastRequest::MergeImpl(::google::protobuf::MessageLite& to_msg,
   cached_has_bits = from._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._internal_mutable_granularity()->MergeFrom(from._internal_granularity());
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!from._internal_registration_id().empty()) {
         this_._internal_set_registration_id(from._internal_registration_id());
       } else if (this_._impl_.registration_id_.IsDefault()) {
         this_._internal_set_registration_id("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (from._internal_start_time() != 0) {
         this_._impl_.start_time_ = from._impl_.start_time_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (from._internal_end_time() != 0) {
         this_._impl_.end_time_ = from._impl_.end_time_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (from._internal_granularity() != 0) {
+        this_._impl_.granularity_ = from._impl_.granularity_;
       }
     }
   }
@@ -2015,11 +1870,10 @@ void QueryPvForecastRequest::InternalSwap(QueryPvForecastRequest* PROTOBUF_RESTR
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
-  _impl_.granularity_.InternalSwap(&other->_impl_.granularity_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.registration_id_, &other->_impl_.registration_id_, arena);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(QueryPvForecastRequest, _impl_.end_time_)
-      + sizeof(QueryPvForecastRequest::_impl_.end_time_)
+      PROTOBUF_FIELD_OFFSET(QueryPvForecastRequest, _impl_.granularity_)
+      + sizeof(QueryPvForecastRequest::_impl_.granularity_)
       - PROTOBUF_FIELD_OFFSET(QueryPvForecastRequest, _impl_.start_time_)>(
           reinterpret_cast<char*>(&_impl_.start_time_),
           reinterpret_cast<char*>(&other->_impl_.start_time_));
@@ -2245,299 +2099,6 @@ void PvForecastPoint::InternalSwap(PvForecastPoint* PROTOBUF_RESTRICT PROTOBUF_N
 }
 // ===================================================================
 
-PvForecastSeries::PvForecastSeries(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : Super_(arena, &PvForecastSeries_globals_.class_data) {
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : Super_(arena) {
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  SharedCtor(arena);
-  // @@protoc_insertion_point(arena_constructor:fusion.ai.proto.pv.PvForecastSeries)
-}
-PROTOBUF_NDEBUG_INLINE PvForecastSeries::Impl_::Impl_(
-    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
-    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-    [[maybe_unused]] const ::fusion::ai::proto::pv::PvForecastSeries& from_msg)
-      : _has_bits_{from._has_bits_},
-        points_ {
-          visibility, ::_pbi::InternalMetadataOffset::Build<
-              ::fusion::ai::proto::pv::PvForecastSeries,
-              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::PvForecastSeries, _impl_.points_)>()
-          , arena, from.points_
-        }
-        ,
-        model_version_(arena, from.model_version_),
-        batch_id_(arena, from.batch_id_) {}
-
-PvForecastSeries::PvForecastSeries(
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
-    const PvForecastSeries& from)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : Super_(arena, &PvForecastSeries_globals_.class_data) {
-
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : Super_(arena) {
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  PvForecastSeries& this_ [[maybe_unused]] = *this;
-  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
-      from._internal_metadata_);
-  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
-  _impl_.granularity_ = from._impl_.granularity_;
-
-  // @@protoc_insertion_point(copy_constructor:fusion.ai.proto.pv.PvForecastSeries)
-}
-PROTOBUF_NDEBUG_INLINE PvForecastSeries::Impl_::Impl_(
-    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
-    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : points_ { visibility, ::_pbi::InternalMetadataOffset::Build<
-            ::fusion::ai::proto::pv::PvForecastSeries,
-            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::PvForecastSeries, _impl_.points_)>()
-         }
-        ,
-        model_version_(arena),
-        batch_id_(arena) {}
-
-inline void PvForecastSeries::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
-  new (&_impl_) Impl_(internal_visibility(), arena);
-  _impl_.granularity_ = {};
-}
-PvForecastSeries::~PvForecastSeries() {
-  // @@protoc_insertion_point(destructor:fusion.ai.proto.pv.PvForecastSeries)
-  SharedDtor(*this);
-}
-PROTOBUF_NO_CUSTOM_VTABLE_INLINE void PvForecastSeries::SharedDtor(
-    MessageLite& self) {
-  PvForecastSeries& this_ = static_cast<PvForecastSeries&>(self);
-  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
-    this_.CheckHasBitConsistency();
-  }
-  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
-  ABSL_DCHECK(!::_pbi::HasArena(this_));
-  this_._impl_.model_version_.Destroy();
-  this_._impl_.batch_id_.Destroy();
-  this_._impl_.~Impl_();
-}
-
-PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
-PvForecastSeries::GetClassData() const {
-  ::google::protobuf::internal::PrefetchToLocalCache(&PvForecastSeries_globals_);
-  ::google::protobuf::internal::PrefetchToLocalCache(
-      ::google::protobuf::internal::MessageGlobalsBase::ToParseTableBase(&PvForecastSeries_globals_));
-  return &PvForecastSeries_globals_.class_data;
-}
-PROTOBUF_NO_CUSTOM_VTABLE_INLINE
-void PvForecastSeries::Clear(MessageLite& base) {
-  PvForecastSeries& this_ = static_cast<PvForecastSeries&>(base);
-
-  // @@protoc_insertion_point(message_clear_start:fusion.ai.proto.pv.PvForecastSeries)
-  ::google::protobuf::internal::TSanWrite(&this_._impl_);
-  ::uint32_t cached_has_bits [[maybe_unused]] = 0;
-
-  cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._impl_.points_.Clear();
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      this_._impl_.model_version_.ClearNonDefaultToEmpty();
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      this_._impl_.batch_id_.ClearNonDefaultToEmpty();
-    }
-  }
-  this_._impl_.granularity_ = 0;
-  this_._impl_._has_bits_.Clear();
-  this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
-}
-#if !defined(PROTOBUF_CUSTOM_VTABLE)
-PROTOBUF_NOINLINE void PvForecastSeries::Clear() { Clear(*this); }
-#endif  // PROTOBUF_CUSTOM_VTABLE
-
-PROTOBUF_NO_CUSTOM_VTABLE_INLINE
-::uint8_t* PROTOBUF_NULLABLE PvForecastSeries::_InternalSerialize(
-    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NULLABLE target,
-    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
-  const PvForecastSeries& this_ = static_cast<const PvForecastSeries&>(base);
-  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
-    this_.CheckHasBitConsistency();
-  }
-  // @@protoc_insertion_point(serialize_to_array_start:fusion.ai.proto.pv.PvForecastSeries)
-  ::uint32_t cached_has_bits = 0;
-  (void)cached_has_bits;
-
-  cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // int32 granularity = 1 [json_name = "granularity"];
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      if (this_._internal_granularity() != 0) {
-        target =
-            ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<1>(
-                stream, this_._internal_granularity(), target);
-      }
-    }
-
-    // string model_version = 2 [json_name = "model_version"];
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!this_._internal_model_version().empty()) {
-        const ::std::string& _s = this_._internal_model_version();
-        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.pv.PvForecastSeries.model_version");
-        target = stream->WriteStringMaybeAliased(2, _s, target);
-      }
-    }
-
-    // string batch_id = 3 [json_name = "batch_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      if (!this_._internal_batch_id().empty()) {
-        const ::std::string& _s = this_._internal_batch_id();
-        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.pv.PvForecastSeries.batch_id");
-        target = stream->WriteStringMaybeAliased(3, _s, target);
-      }
-    }
-
-    // repeated .fusion.ai.proto.pv.PvForecastPoint points = 4 [json_name = "points"];
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      for (const auto& sub : this_._impl_.points_) {
-        target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
-            4, sub, sub.GetCachedSize(), target, stream);
-      }
-    }
-
-  }
-  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
-    target =
-        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
-            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
-  }
-  // @@protoc_insertion_point(serialize_to_array_end:fusion.ai.proto.pv.PvForecastSeries)
-  return target;
-}
-#if !defined(PROTOBUF_CUSTOM_VTABLE)
-::uint8_t* PROTOBUF_NULLABLE PvForecastSeries::_InternalSerialize(
-    ::uint8_t* PROTOBUF_NULLABLE target,
-    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-  return _InternalSerialize(*this, target, stream);
-}
-#endif  // !PROTOBUF_CUSTOM_VTABLE
-
-PROTOBUF_NO_CUSTOM_VTABLE_INLINE
-::size_t PvForecastSeries::ByteSizeLong(const MessageLite& base) {
-  const PvForecastSeries& this_ = static_cast<const PvForecastSeries&>(base);
-  // @@protoc_insertion_point(message_byte_size_start:fusion.ai.proto.pv.PvForecastSeries)
-  ::size_t total_size = 0;
-
-  ::uint32_t cached_has_bits [[maybe_unused]] = 0;
-
-  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
-  cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // repeated .fusion.ai.proto.pv.PvForecastPoint points = 4 [json_name = "points"];
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      total_size += 1UL * this_._internal_points_size();
-      for (const auto& msg : this_._internal_points()) {
-        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
-      }
-    }
-    // string model_version = 2 [json_name = "model_version"];
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!this_._internal_model_version().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_model_version());
-      }
-    }
-    // string batch_id = 3 [json_name = "batch_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      if (!this_._internal_batch_id().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_batch_id());
-      }
-    }
-    // int32 granularity = 1 [json_name = "granularity"];
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      if (this_._internal_granularity() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-            this_._internal_granularity());
-      }
-    }
-  }
-  return this_.MaybeComputeUnknownFieldsSize(total_size,
-                                             &this_._impl_._cached_size_);
-}
-#if !defined(PROTOBUF_CUSTOM_VTABLE)
-::size_t PvForecastSeries::ByteSizeLong() const { return ByteSizeLong(*this); }
-#endif  // !PROTOBUF_CUSTOM_VTABLE
-
-void PvForecastSeries::MergeImpl(::google::protobuf::MessageLite& to_msg,
-                      const ::google::protobuf::MessageLite& from_msg) {
-  PvForecastSeries& this_ = static_cast<PvForecastSeries&>(to_msg);
-  auto& from = static_cast<const PvForecastSeries&>(from_msg);
-  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
-    from.CheckHasBitConsistency();
-  }
-  ::google::protobuf::Arena* arena = this_.GetArena();
-  // @@protoc_insertion_point(class_specific_merge_from_start:fusion.ai.proto.pv.PvForecastSeries)
-  ABSL_DCHECK_NE(&from, &this_);
-  ::uint32_t cached_has_bits = 0;
-  (void)cached_has_bits;
-
-  cached_has_bits = from._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._internal_mutable_points()->InternalMergeFromWithArena(
-          ::google::protobuf::MessageLite::internal_visibility(), arena,
-          from._internal_points());
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!from._internal_model_version().empty()) {
-        this_._internal_set_model_version(from._internal_model_version());
-      } else if (this_._impl_.model_version_.IsDefault()) {
-        this_._internal_set_model_version("");
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      if (!from._internal_batch_id().empty()) {
-        this_._internal_set_batch_id(from._internal_batch_id());
-      } else if (this_._impl_.batch_id_.IsDefault()) {
-        this_._internal_set_batch_id("");
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      if (from._internal_granularity() != 0) {
-        this_._impl_.granularity_ = from._impl_.granularity_;
-      }
-    }
-  }
-  this_._impl_._has_bits_[0] |= cached_has_bits;
-  this_._internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
-      from._internal_metadata_);
-}
-
-void PvForecastSeries::CopyFrom(const PvForecastSeries& from) {
-  // @@protoc_insertion_point(class_specific_copy_from_start:fusion.ai.proto.pv.PvForecastSeries)
-  if (&from == this) return;
-  Clear();
-  MergeFrom(from);
-}
-
-
-void PvForecastSeries::InternalSwap(PvForecastSeries* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
-  using ::std::swap;
-  auto* arena = GetArena();
-  ABSL_DCHECK_EQ(arena, other->GetArena());
-  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
-  _impl_.points_.InternalSwap(&other->_impl_.points_);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.model_version_, &other->_impl_.model_version_, arena);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.batch_id_, &other->_impl_.batch_id_, arena);
-  swap(_impl_.granularity_, other->_impl_.granularity_);
-}
-
-::google::protobuf::Metadata PvForecastSeries::GetMetadata() const {
-  return Super_::GetMetadataImpl(PvForecastSeries_globals_.class_data);
-}
-// ===================================================================
-
 QueryPvForecastResponse::QueryPvForecastResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
     : Super_(arena, &QueryPvForecastResponse_globals_.class_data) {
@@ -2552,15 +2113,17 @@ PROTOBUF_NDEBUG_INLINE QueryPvForecastResponse::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
     [[maybe_unused]] const ::fusion::ai::proto::pv::QueryPvForecastResponse& from_msg)
       : _has_bits_{from._has_bits_},
-        series_ {
+        points_ {
           visibility, ::_pbi::InternalMetadataOffset::Build<
               ::fusion::ai::proto::pv::QueryPvForecastResponse,
-              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastResponse, _impl_.series_)>()
-          , arena, from.series_
+              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastResponse, _impl_.points_)>()
+          , arena, from.points_
         }
         ,
         registration_id_(arena, from.registration_id_),
-        site_id_(arena, from.site_id_) {}
+        site_id_(arena, from.site_id_),
+        model_version_(arena, from.model_version_),
+        batch_id_(arena, from.batch_id_) {}
 
 QueryPvForecastResponse::QueryPvForecastResponse(
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
@@ -2575,22 +2138,26 @@ QueryPvForecastResponse::QueryPvForecastResponse(
   _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  _impl_.granularity_ = from._impl_.granularity_;
 
   // @@protoc_insertion_point(copy_constructor:fusion.ai.proto.pv.QueryPvForecastResponse)
 }
 PROTOBUF_NDEBUG_INLINE QueryPvForecastResponse::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : series_ { visibility, ::_pbi::InternalMetadataOffset::Build<
+      : points_ { visibility, ::_pbi::InternalMetadataOffset::Build<
             ::fusion::ai::proto::pv::QueryPvForecastResponse,
-            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastResponse, _impl_.series_)>()
+            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::pv::QueryPvForecastResponse, _impl_.points_)>()
          }
         ,
         registration_id_(arena),
-        site_id_(arena) {}
+        site_id_(arena),
+        model_version_(arena),
+        batch_id_(arena) {}
 
 inline void QueryPvForecastResponse::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.granularity_ = {};
 }
 QueryPvForecastResponse::~QueryPvForecastResponse() {
   // @@protoc_insertion_point(destructor:fusion.ai.proto.pv.QueryPvForecastResponse)
@@ -2606,6 +2173,8 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE void QueryPvForecastResponse::SharedDtor(
   ABSL_DCHECK(!::_pbi::HasArena(this_));
   this_._impl_.registration_id_.Destroy();
   this_._impl_.site_id_.Destroy();
+  this_._impl_.model_version_.Destroy();
+  this_._impl_.batch_id_.Destroy();
   this_._impl_.~Impl_();
 }
 
@@ -2625,9 +2194,9 @@ void QueryPvForecastResponse::Clear(MessageLite& base) {
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._impl_.series_.Clear();
+      this_._impl_.points_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       this_._impl_.registration_id_.ClearNonDefaultToEmpty();
@@ -2635,7 +2204,14 @@ void QueryPvForecastResponse::Clear(MessageLite& base) {
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       this_._impl_.site_id_.ClearNonDefaultToEmpty();
     }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      this_._impl_.model_version_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      this_._impl_.batch_id_.ClearNonDefaultToEmpty();
+    }
   }
+  this_._impl_.granularity_ = 0;
   this_._impl_._has_bits_.Clear();
   this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -2677,11 +2253,40 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
 
-    // repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];
+    // int32 granularity = 3 [json_name = "granularity"];
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (this_._internal_granularity() != 0) {
+        target =
+            ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<3>(
+                stream, this_._internal_granularity(), target);
+      }
+    }
+
+    // string model_version = 4 [json_name = "model_version"];
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (!this_._internal_model_version().empty()) {
+        const ::std::string& _s = this_._internal_model_version();
+        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.pv.QueryPvForecastResponse.model_version");
+        target = stream->WriteStringMaybeAliased(4, _s, target);
+      }
+    }
+
+    // string batch_id = 5 [json_name = "batch_id"];
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (!this_._internal_batch_id().empty()) {
+        const ::std::string& _s = this_._internal_batch_id();
+        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "fusion.ai.proto.pv.QueryPvForecastResponse.batch_id");
+        target = stream->WriteStringMaybeAliased(5, _s, target);
+      }
+    }
+
+    // repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      for (const auto& sub : this_._impl_.series_) {
+      for (const auto& sub : this_._impl_.points_) {
         target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
-            3, sub, sub.GetCachedSize(), target, stream);
+            6, sub, sub.GetCachedSize(), target, stream);
       }
     }
 
@@ -2713,10 +2318,10 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];
+    // repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      total_size += 1UL * this_._internal_series_size();
-      for (const auto& msg : this_._internal_series()) {
+      total_size += 1UL * this_._internal_points_size();
+      for (const auto& msg : this_._internal_points()) {
         total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
       }
     }
@@ -2732,6 +2337,27 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       if (!this_._internal_site_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_site_id());
+      }
+    }
+    // string model_version = 4 [json_name = "model_version"];
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (!this_._internal_model_version().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_model_version());
+      }
+    }
+    // string batch_id = 5 [json_name = "batch_id"];
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (!this_._internal_batch_id().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_batch_id());
+      }
+    }
+    // int32 granularity = 3 [json_name = "granularity"];
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (this_._internal_granularity() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+            this_._internal_granularity());
       }
     }
   }
@@ -2758,9 +2384,9 @@ void QueryPvForecastResponse::MergeImpl(::google::protobuf::MessageLite& to_msg,
   cached_has_bits = from._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._internal_mutable_series()->InternalMergeFromWithArena(
+      this_._internal_mutable_points()->InternalMergeFromWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), arena,
-          from._internal_series());
+          from._internal_points());
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!from._internal_registration_id().empty()) {
@@ -2774,6 +2400,25 @@ void QueryPvForecastResponse::MergeImpl(::google::protobuf::MessageLite& to_msg,
         this_._internal_set_site_id(from._internal_site_id());
       } else if (this_._impl_.site_id_.IsDefault()) {
         this_._internal_set_site_id("");
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (!from._internal_model_version().empty()) {
+        this_._internal_set_model_version(from._internal_model_version());
+      } else if (this_._impl_.model_version_.IsDefault()) {
+        this_._internal_set_model_version("");
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (!from._internal_batch_id().empty()) {
+        this_._internal_set_batch_id(from._internal_batch_id());
+      } else if (this_._impl_.batch_id_.IsDefault()) {
+        this_._internal_set_batch_id("");
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (from._internal_granularity() != 0) {
+        this_._impl_.granularity_ = from._impl_.granularity_;
       }
     }
   }
@@ -2796,9 +2441,12 @@ void QueryPvForecastResponse::InternalSwap(QueryPvForecastResponse* PROTOBUF_RES
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
-  _impl_.series_.InternalSwap(&other->_impl_.series_);
+  _impl_.points_.InternalSwap(&other->_impl_.points_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.registration_id_, &other->_impl_.registration_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.site_id_, &other->_impl_.site_id_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.model_version_, &other->_impl_.model_version_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.batch_id_, &other->_impl_.batch_id_, arena);
+  swap(_impl_.granularity_, other->_impl_.granularity_);
 }
 
 ::google::protobuf::Metadata QueryPvForecastResponse::GetMetadata() const {

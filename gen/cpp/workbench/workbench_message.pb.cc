@@ -1097,23 +1097,23 @@ constexpr GetWorkbenchDayRequest::ParseTableT_ GetWorkbenchDayRequest::_Internal
       {::_pbi::TcParser::MiniParse, {}},
       // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {10, 1, 0,
+       {10, 0, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.site_id_)}},
       // string module_id = 2 [json_name = "module_id"];
       {::_pbi::TcParser::FastUS1,
-       {18, 2, 0,
+       {18, 1, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.module_id_)}},
       // string date = 3 [json_name = "date", (.buf.validate.field) = {
       {::_pbi::TcParser::FastUS1,
-       {26, 3, 0,
+       {26, 2, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.date_)}},
       // int32 history_days = 4 [json_name = "history_days", (.buf.validate.field) = {
-      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(GetWorkbenchDayRequest, _impl_.history_days_), 4>(),
-       {32, 4, 0,
+      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(GetWorkbenchDayRequest, _impl_.history_days_), 3>(),
+       {32, 3, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.history_days_)}},
-      // repeated int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {
-      {::_pbi::TcParser::FastV32P1,
-       {42, 0, 0,
+      // int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {
+      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(GetWorkbenchDayRequest, _impl_.granularity_), 4>(),
+       {40, 4, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.granularity_)}},
       {::_pbi::TcParser::MiniParse, {}},
       {::_pbi::TcParser::MiniParse, {}},
@@ -1121,15 +1121,15 @@ constexpr GetWorkbenchDayRequest::ParseTableT_ GetWorkbenchDayRequest::_Internal
       65535, 65535
     }}, {{
       // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.site_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.site_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string module_id = 2 [json_name = "module_id"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.module_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.module_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string date = 3 [json_name = "date", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.date_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.date_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // int32 history_days = 4 [json_name = "history_days", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.history_days_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-      // repeated int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.granularity_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.history_days_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+      // int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.granularity_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     }},
     // no aux_entries
     {{
@@ -1146,12 +1146,7 @@ constexpr GetWorkbenchDayRequest::ParseTableT_ GetWorkbenchDayRequest::_Internal
 inline constexpr GetWorkbenchDayRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     ::_pbi::ConstantInitialized) noexcept
-      : granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
-            ::fusion::ai::proto::workbench::GetWorkbenchDayRequest,
-            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::GetWorkbenchDayRequest, _impl_.granularity_)>()
-         }
-        ,
-        site_id_(
+      : site_id_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         module_id_(
@@ -1160,7 +1155,8 @@ inline constexpr GetWorkbenchDayRequest::Impl_::Impl_(
         date_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
-        history_days_{0} {}
+        history_days_{0},
+        granularity_{0} {}
 
 template <typename>
 constexpr GetWorkbenchDayRequest::GetWorkbenchDayRequest(::_pbi::ConstantInitialized,
@@ -1785,27 +1781,27 @@ constexpr GetWorkbenchDayResponse::ParseTableT_ GetWorkbenchDayResponse::_Intern
       {::_pbi::TcParser::MiniParse, {}},
       // string site_id = 1 [json_name = "site_id"];
       {::_pbi::TcParser::FastUS1,
-       {10, 5, 0,
+       {10, 4, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.site_id_)}},
       // string site_name = 2 [json_name = "site_name"];
       {::_pbi::TcParser::FastUS1,
-       {18, 6, 0,
+       {18, 5, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.site_name_)}},
       // string module_id = 3 [json_name = "module_id"];
       {::_pbi::TcParser::FastUS1,
-       {26, 7, 0,
+       {26, 6, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.module_id_)}},
       // string registration_id = 4 [json_name = "registration_id"];
       {::_pbi::TcParser::FastUS1,
-       {34, 8, 0,
+       {34, 7, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.registration_id_)}},
       // string date = 5 [json_name = "date"];
       {::_pbi::TcParser::FastUS1,
-       {42, 9, 0,
+       {42, 8, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.date_)}},
       // string kind = 6 [json_name = "kind"];
       {::_pbi::TcParser::FastUS1,
-       {50, 10, 0,
+       {50, 9, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.kind_)}},
       // repeated .fusion.ai.proto.workbench.WorkbenchModuleCard cards = 7 [json_name = "cards"];
       {::_pbi::TcParser::FastMcR1,
@@ -1813,47 +1809,47 @@ constexpr GetWorkbenchDayResponse::ParseTableT_ GetWorkbenchDayResponse::_Intern
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.cards_)}},
       // string chart_title = 8 [json_name = "chart_title"];
       {::_pbi::TcParser::FastUS1,
-       {66, 11, 0,
+       {66, 10, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.chart_title_)}},
-      // repeated int32 granularity = 9 [json_name = "granularity"];
-      {::_pbi::TcParser::FastV32P1,
-       {74, 1, 0,
+      // int32 granularity = 9 [json_name = "granularity"];
+      {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(GetWorkbenchDayResponse, _impl_.granularity_), 17>(),
+       {72, 17, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.granularity_)}},
       // string horizon_hint = 10 [json_name = "horizon_hint"];
       {::_pbi::TcParser::FastUS1,
-       {82, 12, 0,
+       {82, 11, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.horizon_hint_)}},
       // string batch_id = 11 [json_name = "batch_id"];
       {::_pbi::TcParser::FastUS1,
-       {90, 13, 0,
+       {90, 12, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.batch_id_)}},
       // string model_version = 12 [json_name = "model_version"];
       {::_pbi::TcParser::FastUS1,
-       {98, 14, 0,
+       {98, 13, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.model_version_)}},
       // repeated .fusion.ai.proto.workbench.WorkbenchSeriesPoint points = 13 [json_name = "points"];
       {::_pbi::TcParser::FastMcR1,
-       {106, 2, 1,
+       {106, 1, 1,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.points_)}},
       // .fusion.ai.proto.workbench.ForecastEffect day_forecast = 14 [json_name = "day_forecast"];
       {::_pbi::TcParser::FastMcS1,
-       {114, 16, 2,
+       {114, 15, 2,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.day_forecast_)}},
       // .fusion.ai.proto.workbench.StrategyEffect day_strategy = 15 [json_name = "day_strategy"];
       {::_pbi::TcParser::FastMcS1,
-       {122, 17, 3,
+       {122, 16, 3,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.day_strategy_)}},
       // string gap_note = 16 [json_name = "gap_note"];
       {::_pbi::TcParser::FastUS2,
-       {386, 15, 0,
+       {386, 14, 0,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.gap_note_)}},
       // repeated .fusion.ai.proto.workbench.WorkbenchInput inputs = 17 [json_name = "inputs"];
       {::_pbi::TcParser::FastMcR2,
-       {394, 3, 4,
+       {394, 2, 4,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.inputs_)}},
       // repeated .fusion.ai.proto.workbench.WorkbenchHistoryRow history = 18 [json_name = "history"];
       {::_pbi::TcParser::FastMcR2,
-       {402, 4, 5,
+       {402, 3, 5,
         PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.history_)}},
       {::_pbi::TcParser::MiniParse, {}},
       {::_pbi::TcParser::MiniParse, {}},
@@ -1872,41 +1868,41 @@ constexpr GetWorkbenchDayResponse::ParseTableT_ GetWorkbenchDayResponse::_Intern
       65535, 65535
     }}, {{
       // string site_id = 1 [json_name = "site_id"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.site_id_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.site_id_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string site_name = 2 [json_name = "site_name"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.site_name_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.site_name_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string module_id = 3 [json_name = "module_id"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.module_id_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.module_id_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string registration_id = 4 [json_name = "registration_id"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.registration_id_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.registration_id_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string date = 5 [json_name = "date"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.date_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.date_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string kind = 6 [json_name = "kind"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.kind_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.kind_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // repeated .fusion.ai.proto.workbench.WorkbenchModuleCard cards = 7 [json_name = "cards"];
       {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.cards_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
       // string chart_title = 8 [json_name = "chart_title"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.chart_title_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // repeated int32 granularity = 9 [json_name = "granularity"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.granularity_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.chart_title_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // int32 granularity = 9 [json_name = "granularity"];
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.granularity_), _Internal::kHasBitsOffset + 17, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
       // string horizon_hint = 10 [json_name = "horizon_hint"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.horizon_hint_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.horizon_hint_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string batch_id = 11 [json_name = "batch_id"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.batch_id_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.batch_id_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // string model_version = 12 [json_name = "model_version"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.model_version_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.model_version_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // repeated .fusion.ai.proto.workbench.WorkbenchSeriesPoint points = 13 [json_name = "points"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.points_), _Internal::kHasBitsOffset + 2, 1, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.points_), _Internal::kHasBitsOffset + 1, 1, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
       // .fusion.ai.proto.workbench.ForecastEffect day_forecast = 14 [json_name = "day_forecast"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.day_forecast_), _Internal::kHasBitsOffset + 16, 2, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvClassData)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.day_forecast_), _Internal::kHasBitsOffset + 15, 2, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvClassData)},
       // .fusion.ai.proto.workbench.StrategyEffect day_strategy = 15 [json_name = "day_strategy"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.day_strategy_), _Internal::kHasBitsOffset + 17, 3, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvClassData)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.day_strategy_), _Internal::kHasBitsOffset + 16, 3, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvClassData)},
       // string gap_note = 16 [json_name = "gap_note"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.gap_note_), _Internal::kHasBitsOffset + 15, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.gap_note_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
       // repeated .fusion.ai.proto.workbench.WorkbenchInput inputs = 17 [json_name = "inputs"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.inputs_), _Internal::kHasBitsOffset + 3, 4, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.inputs_), _Internal::kHasBitsOffset + 2, 4, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
       // repeated .fusion.ai.proto.workbench.WorkbenchHistoryRow history = 18 [json_name = "history"];
-      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.history_), _Internal::kHasBitsOffset + 4, 5, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
+      {PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.history_), _Internal::kHasBitsOffset + 3, 5, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvClassData)},
     }},
     {{
         {::_pbi::FieldAuxClassData(), &::fusion::ai::proto::workbench::WorkbenchModuleCard_globals_},
@@ -1941,11 +1937,6 @@ inline constexpr GetWorkbenchDayResponse::Impl_::Impl_(
       : cards_ { visibility, ::_pbi::InternalMetadataOffset::Build<
             ::fusion::ai::proto::workbench::GetWorkbenchDayResponse,
             PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::GetWorkbenchDayResponse, _impl_.cards_)>()
-         }
-        ,
-        granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
-            ::fusion::ai::proto::workbench::GetWorkbenchDayResponse,
-            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::GetWorkbenchDayResponse, _impl_.granularity_)>()
          }
         ,
         points_ { visibility, ::_pbi::InternalMetadataOffset::Build<
@@ -1997,7 +1988,8 @@ inline constexpr GetWorkbenchDayResponse::Impl_::Impl_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         day_forecast_{nullptr},
-        day_strategy_{nullptr} {}
+        day_strategy_{nullptr},
+        granularity_{0} {}
 
 template <typename>
 constexpr GetWorkbenchDayResponse::GetWorkbenchDayResponse(::_pbi::ConstantInitialized,
@@ -2091,11 +2083,11 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::GetWorkbenchDayRequest, _impl_.date_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::GetWorkbenchDayRequest, _impl_.history_days_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::GetWorkbenchDayRequest, _impl_.granularity_),
+        0,
         1,
         2,
         3,
         4,
-        0,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::WorkbenchModuleCard, _impl_._has_bits_),
         14, // hasbit index offset
@@ -2197,24 +2189,24 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::GetWorkbenchDayResponse, _impl_.gap_note_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::GetWorkbenchDayResponse, _impl_.inputs_),
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::GetWorkbenchDayResponse, _impl_.history_),
+        4,
         5,
         6,
         7,
         8,
         9,
-        10,
         0,
+        10,
+        17,
         11,
-        1,
         12,
         13,
+        1,
+        15,
+        16,
         14,
         2,
-        16,
-        17,
-        15,
         3,
-        4,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::ListWorkbenchHistoryRequest, _impl_._has_bits_),
         7, // hasbit index offset
@@ -2281,77 +2273,77 @@ const char descriptor_table_protodef_workbench_2fworkbench_5fmessage_2eproto[] A
     "\022\022\n\004tags\030\003 \003(\tR\004tags\022\036\n\nmodule_ids\030\004 \003(\t"
     "R\nmodule_ids\"]\n\032ListWorkbenchSitesRespon"
     "se\022\?\n\004rows\030\001 \003(\0132+.fusion.ai.proto.workb"
-    "ench.WorkbenchSiteRowR\004rows\"\376\001\n\026GetWorkb"
+    "ench.WorkbenchSiteRowR\004rows\"\365\001\n\026GetWorkb"
     "enchDayRequest\022!\n\007site_id\030\001 \001(\tB\007\272H\004r\002\020\001"
     "R\007site_id\022\034\n\tmodule_id\030\002 \001(\tR\tmodule_id\022"
     ":\n\004date\030\003 \001(\tB&\272H#r!2\037^$|^[0-9]{4}-[0-9]"
     "{2}-[0-9]{2}$R\004date\022-\n\014history_days\030\004 \001("
-    "\005B\t\272H\006\032\004\030\037(\000R\014history_days\0228\n\013granularit"
-    "y\030\005 \003(\005B\026\272H\023\222\001\020\020\004\030\001\"\n\032\0100\0050\0170\0360<R\013granula"
-    "rity\"\351\002\n\023WorkbenchModuleCard\022\034\n\tmodule_i"
-    "d\030\001 \001(\tR\tmodule_id\022\022\n\004name\030\002 \001(\tR\004name\022\022"
-    "\n\004kind\030\003 \001(\tR\004kind\022\030\n\007enabled\030\004 \001(\010R\007ena"
-    "bled\022\026\n\006status\030\005 \001(\tR\006status\022.\n\022producti"
-    "on_version\030\006 \001(\tR\022production_version\022&\n\016"
-    "headline_label\030\007 \001(\tR\016headline_label\022&\n\016"
-    "headline_value\030\010 \001(\001R\016headline_value\022\"\n\014"
-    "has_headline\030\t \001(\010R\014has_headline\022\032\n\010batc"
-    "h_id\030\n \001(\tR\010batch_id\022\032\n\010batch_at\030\013 \001(\tR\010"
-    "batch_at\"V\n\024WorkbenchSeriesPoint\022\024\n\005ts_m"
-    "s\030\001 \001(\003R\005ts_ms\022\024\n\005value\030\002 \001(\001R\005value\022\022\n\004"
-    "kind\030\003 \001(\tR\004kind\"\204\001\n\016ForecastEffect\022\022\n\004m"
-    "ape\030\001 \001(\001R\004mape\022\022\n\004rmse\030\002 \001(\001R\004rmse\022\034\n\tp"
-    "ass_rate\030\003 \001(\001R\tpass_rate\022\014\n\001n\030\004 \001(\005R\001n\022"
-    "\036\n\ntrend_hint\030\005 \001(\tR\ntrend_hint\"\252\001\n\016Stra"
-    "tegyEffect\022\"\n\014plan_revenue\030\001 \001(\001R\014plan_r"
-    "evenue\022&\n\016actual_revenue\030\002 \001(\001R\016actual_r"
-    "evenue\022&\n\016exec_deviation\030\003 \001(\001R\016exec_dev"
-    "iation\022$\n\rcomplete_rate\030\004 \001(\001R\rcomplete_"
-    "rate\"f\n\016WorkbenchInput\022\022\n\004item\030\001 \001(\tR\004it"
-    "em\022\024\n\005label\030\002 \001(\tR\005label\022\022\n\004rate\030\003 \001(\001R\004"
-    "rate\022\026\n\006status\030\004 \001(\tR\006status\"\335\001\n\023Workben"
-    "chHistoryRow\022\022\n\004date\030\001 \001(\tR\004date\022$\n\rmode"
-    "l_version\030\002 \001(\tR\rmodel_version\022E\n\010foreca"
-    "st\030\003 \001(\0132).fusion.ai.proto.workbench.For"
-    "ecastEffectR\010forecast\022E\n\010strategy\030\004 \001(\0132"
-    ").fusion.ai.proto.workbench.StrategyEffe"
-    "ctR\010strategy\"\301\006\n\027GetWorkbenchDayResponse"
-    "\022\030\n\007site_id\030\001 \001(\tR\007site_id\022\034\n\tsite_name\030"
-    "\002 \001(\tR\tsite_name\022\034\n\tmodule_id\030\003 \001(\tR\tmod"
-    "ule_id\022(\n\017registration_id\030\004 \001(\tR\017registr"
-    "ation_id\022\022\n\004date\030\005 \001(\tR\004date\022\022\n\004kind\030\006 \001"
-    "(\tR\004kind\022D\n\005cards\030\007 \003(\0132..fusion.ai.prot"
-    "o.workbench.WorkbenchModuleCardR\005cards\022 "
-    "\n\013chart_title\030\010 \001(\tR\013chart_title\022 \n\013gran"
-    "ularity\030\t \003(\005R\013granularity\022\"\n\014horizon_hi"
-    "nt\030\n \001(\tR\014horizon_hint\022\032\n\010batch_id\030\013 \001(\t"
-    "R\010batch_id\022$\n\rmodel_version\030\014 \001(\tR\rmodel"
-    "_version\022G\n\006points\030\r \003(\0132/.fusion.ai.pro"
-    "to.workbench.WorkbenchSeriesPointR\006point"
-    "s\022M\n\014day_forecast\030\016 \001(\0132).fusion.ai.prot"
-    "o.workbench.ForecastEffectR\014day_forecast"
-    "\022M\n\014day_strategy\030\017 \001(\0132).fusion.ai.proto"
-    ".workbench.StrategyEffectR\014day_strategy\022"
-    "\032\n\010gap_note\030\020 \001(\tR\010gap_note\022A\n\006inputs\030\021 "
-    "\003(\0132).fusion.ai.proto.workbench.Workbenc"
-    "hInputR\006inputs\022H\n\007history\030\022 \003(\0132..fusion"
-    ".ai.proto.workbench.WorkbenchHistoryRowR"
-    "\007history\"\325\001\n\033ListWorkbenchHistoryRequest"
-    "\022!\n\007site_id\030\001 \001(\tB\007\272H\004r\002\020\001R\007site_id\022%\n\tm"
-    "odule_id\030\002 \001(\tB\007\272H\004r\002\020\001R\tmodule_id\0227\n\004fr"
-    "om\030\003 \001(\tB#\272H r\0362\034^[0-9]{4}-[0-9]{2}-[0-9"
-    "]{2}$R\004from\0223\n\002to\030\004 \001(\tB#\272H r\0362\034^[0-9]{4"
-    "}-[0-9]{2}-[0-9]{2}$R\002to\"\256\001\n\034ListWorkben"
-    "chHistoryResponse\022\030\n\007site_id\030\001 \001(\tR\007site"
-    "_id\022\034\n\tmodule_id\030\002 \001(\tR\tmodule_id\022\022\n\004kin"
-    "d\030\003 \001(\tR\004kind\022B\n\004rows\030\004 \003(\0132..fusion.ai."
-    "proto.workbench.WorkbenchHistoryRowR\004row"
-    "sB\343\001\n\035com.fusion.ai.proto.workbenchB\025Wor"
-    "kbenchMessageProtoP\001Z#fusion.ai.proto.wo"
-    "rkbench;workbench\242\002\004FAPW\252\002\031Fusion.Ai.Pro"
-    "to.Workbench\312\002\031Fusion\\Ai\\Proto\\Workbench"
-    "\342\002%Fusion\\Ai\\Proto\\Workbench\\GPBMetadata"
-    "\352\002\034Fusion::Ai::Proto::Workbenchb\006proto3"
+    "\005B\t\272H\006\032\004\030\037(\000R\014history_days\022/\n\013granularit"
+    "y\030\005 \001(\005B\r\272H\n\032\0100\0050\0170\0360<R\013granularity\"\351\002\n\023"
+    "WorkbenchModuleCard\022\034\n\tmodule_id\030\001 \001(\tR\t"
+    "module_id\022\022\n\004name\030\002 \001(\tR\004name\022\022\n\004kind\030\003 "
+    "\001(\tR\004kind\022\030\n\007enabled\030\004 \001(\010R\007enabled\022\026\n\006s"
+    "tatus\030\005 \001(\tR\006status\022.\n\022production_versio"
+    "n\030\006 \001(\tR\022production_version\022&\n\016headline_"
+    "label\030\007 \001(\tR\016headline_label\022&\n\016headline_"
+    "value\030\010 \001(\001R\016headline_value\022\"\n\014has_headl"
+    "ine\030\t \001(\010R\014has_headline\022\032\n\010batch_id\030\n \001("
+    "\tR\010batch_id\022\032\n\010batch_at\030\013 \001(\tR\010batch_at\""
+    "V\n\024WorkbenchSeriesPoint\022\024\n\005ts_ms\030\001 \001(\003R\005"
+    "ts_ms\022\024\n\005value\030\002 \001(\001R\005value\022\022\n\004kind\030\003 \001("
+    "\tR\004kind\"\204\001\n\016ForecastEffect\022\022\n\004mape\030\001 \001(\001"
+    "R\004mape\022\022\n\004rmse\030\002 \001(\001R\004rmse\022\034\n\tpass_rate\030"
+    "\003 \001(\001R\tpass_rate\022\014\n\001n\030\004 \001(\005R\001n\022\036\n\ntrend_"
+    "hint\030\005 \001(\tR\ntrend_hint\"\252\001\n\016StrategyEffec"
+    "t\022\"\n\014plan_revenue\030\001 \001(\001R\014plan_revenue\022&\n"
+    "\016actual_revenue\030\002 \001(\001R\016actual_revenue\022&\n"
+    "\016exec_deviation\030\003 \001(\001R\016exec_deviation\022$\n"
+    "\rcomplete_rate\030\004 \001(\001R\rcomplete_rate\"f\n\016W"
+    "orkbenchInput\022\022\n\004item\030\001 \001(\tR\004item\022\024\n\005lab"
+    "el\030\002 \001(\tR\005label\022\022\n\004rate\030\003 \001(\001R\004rate\022\026\n\006s"
+    "tatus\030\004 \001(\tR\006status\"\335\001\n\023WorkbenchHistory"
+    "Row\022\022\n\004date\030\001 \001(\tR\004date\022$\n\rmodel_version"
+    "\030\002 \001(\tR\rmodel_version\022E\n\010forecast\030\003 \001(\0132"
+    ").fusion.ai.proto.workbench.ForecastEffe"
+    "ctR\010forecast\022E\n\010strategy\030\004 \001(\0132).fusion."
+    "ai.proto.workbench.StrategyEffectR\010strat"
+    "egy\"\301\006\n\027GetWorkbenchDayResponse\022\030\n\007site_"
+    "id\030\001 \001(\tR\007site_id\022\034\n\tsite_name\030\002 \001(\tR\tsi"
+    "te_name\022\034\n\tmodule_id\030\003 \001(\tR\tmodule_id\022(\n"
+    "\017registration_id\030\004 \001(\tR\017registration_id\022"
+    "\022\n\004date\030\005 \001(\tR\004date\022\022\n\004kind\030\006 \001(\tR\004kind\022"
+    "D\n\005cards\030\007 \003(\0132..fusion.ai.proto.workben"
+    "ch.WorkbenchModuleCardR\005cards\022 \n\013chart_t"
+    "itle\030\010 \001(\tR\013chart_title\022 \n\013granularity\030\t"
+    " \001(\005R\013granularity\022\"\n\014horizon_hint\030\n \001(\tR"
+    "\014horizon_hint\022\032\n\010batch_id\030\013 \001(\tR\010batch_i"
+    "d\022$\n\rmodel_version\030\014 \001(\tR\rmodel_version\022"
+    "G\n\006points\030\r \003(\0132/.fusion.ai.proto.workbe"
+    "nch.WorkbenchSeriesPointR\006points\022M\n\014day_"
+    "forecast\030\016 \001(\0132).fusion.ai.proto.workben"
+    "ch.ForecastEffectR\014day_forecast\022M\n\014day_s"
+    "trategy\030\017 \001(\0132).fusion.ai.proto.workbenc"
+    "h.StrategyEffectR\014day_strategy\022\032\n\010gap_no"
+    "te\030\020 \001(\tR\010gap_note\022A\n\006inputs\030\021 \003(\0132).fus"
+    "ion.ai.proto.workbench.WorkbenchInputR\006i"
+    "nputs\022H\n\007history\030\022 \003(\0132..fusion.ai.proto"
+    ".workbench.WorkbenchHistoryRowR\007history\""
+    "\325\001\n\033ListWorkbenchHistoryRequest\022!\n\007site_"
+    "id\030\001 \001(\tB\007\272H\004r\002\020\001R\007site_id\022%\n\tmodule_id\030"
+    "\002 \001(\tB\007\272H\004r\002\020\001R\tmodule_id\0227\n\004from\030\003 \001(\tB"
+    "#\272H r\0362\034^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\004fr"
+    "om\0223\n\002to\030\004 \001(\tB#\272H r\0362\034^[0-9]{4}-[0-9]{2"
+    "}-[0-9]{2}$R\002to\"\256\001\n\034ListWorkbenchHistory"
+    "Response\022\030\n\007site_id\030\001 \001(\tR\007site_id\022\034\n\tmo"
+    "dule_id\030\002 \001(\tR\tmodule_id\022\022\n\004kind\030\003 \001(\tR\004"
+    "kind\022B\n\004rows\030\004 \003(\0132..fusion.ai.proto.wor"
+    "kbench.WorkbenchHistoryRowR\004rowsB\343\001\n\035com"
+    ".fusion.ai.proto.workbenchB\025WorkbenchMes"
+    "sageProtoP\001Z#fusion.ai.proto.workbench;w"
+    "orkbench\242\002\004FAPW\252\002\031Fusion.Ai.Proto.Workbe"
+    "nch\312\002\031Fusion\\Ai\\Proto\\Workbench\342\002%Fusion"
+    "\\Ai\\Proto\\Workbench\\GPBMetadata\352\002\034Fusion"
+    "::Ai::Proto::Workbenchb\006proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_workbench_2fworkbench_5fmessage_2eproto_deps[1] = {
@@ -2361,7 +2353,7 @@ static ::absl::once_flag descriptor_table_workbench_2fworkbench_5fmessage_2eprot
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_workbench_2fworkbench_5fmessage_2eproto = {
     false,
     false,
-    3159,
+    3150,
     descriptor_table_protodef_workbench_2fworkbench_5fmessage_2eproto,
     "workbench/workbench_message.proto",
     &descriptor_table_workbench_2fworkbench_5fmessage_2eproto_once,
@@ -3097,13 +3089,6 @@ PROTOBUF_NDEBUG_INLINE GetWorkbenchDayRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
     [[maybe_unused]] const ::fusion::ai::proto::workbench::GetWorkbenchDayRequest& from_msg)
       : _has_bits_{from._has_bits_},
-        granularity_ {
-          visibility, ::_pbi::InternalMetadataOffset::Build<
-              ::fusion::ai::proto::workbench::GetWorkbenchDayRequest,
-              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::GetWorkbenchDayRequest, _impl_.granularity_)>()
-          , arena, from.granularity_
-        }
-        ,
         site_id_(arena, from.site_id_),
         module_id_(arena, from.module_id_),
         date_(arena, from.date_) {}
@@ -3121,25 +3106,31 @@ GetWorkbenchDayRequest::GetWorkbenchDayRequest(
   _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
-  _impl_.history_days_ = from._impl_.history_days_;
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, history_days_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, history_days_),
+           offsetof(Impl_, granularity_) -
+               offsetof(Impl_, history_days_) +
+               sizeof(Impl_::granularity_));
 
   // @@protoc_insertion_point(copy_constructor:fusion.ai.proto.workbench.GetWorkbenchDayRequest)
 }
 PROTOBUF_NDEBUG_INLINE GetWorkbenchDayRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
-            ::fusion::ai::proto::workbench::GetWorkbenchDayRequest,
-            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::GetWorkbenchDayRequest, _impl_.granularity_)>()
-         }
-        ,
-        site_id_(arena),
+      : site_id_(arena),
         module_id_(arena),
         date_(arena) {}
 
 inline void GetWorkbenchDayRequest::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
-  _impl_.history_days_ = {};
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, history_days_),
+           0,
+           offsetof(Impl_, granularity_) -
+               offsetof(Impl_, history_days_) +
+               sizeof(Impl_::granularity_));
 }
 GetWorkbenchDayRequest::~GetWorkbenchDayRequest() {
   // @@protoc_insertion_point(destructor:fusion.ai.proto.workbench.GetWorkbenchDayRequest)
@@ -3175,21 +3166,24 @@ void GetWorkbenchDayRequest::Clear(MessageLite& base) {
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._impl_.granularity_.Clear();
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       this_._impl_.site_id_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       this_._impl_.module_id_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       this_._impl_.date_.ClearNonDefaultToEmpty();
     }
   }
-  this_._impl_.history_days_ = 0;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000018U)) {
+    ::memset(&this_._impl_.history_days_, 0,
+             static_cast<::size_t>(
+                 reinterpret_cast<char*>(&this_._impl_.granularity_) -
+                 reinterpret_cast<char*>(&this_._impl_.history_days_)) +
+                 sizeof(_impl_.granularity_));
+  }
   this_._impl_._has_bits_.Clear();
   this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -3212,7 +3206,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_site_id().empty()) {
         const ::std::string& _s = this_._internal_site_id();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -3222,7 +3216,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string module_id = 2 [json_name = "module_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_module_id().empty()) {
         const ::std::string& _s = this_._internal_module_id();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -3232,7 +3226,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string date = 3 [json_name = "date", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_date().empty()) {
         const ::std::string& _s = this_._internal_date();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -3242,7 +3236,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // int32 history_days = 4 [json_name = "history_days", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (this_._internal_history_days() != 0) {
         target =
             ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<4>(
@@ -3250,14 +3244,12 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
 
-    // repeated int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      {
-        int byte_size = this_._impl_._granularity_cached_byte_size_.Get();
-        if (byte_size > 0) {
-          target = stream->WriteInt32Packed(
-              5, this_._internal_granularity(), byte_size, target);
-        }
+    // int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (this_._internal_granularity() != 0) {
+        target =
+            ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<5>(
+                stream, this_._internal_granularity(), target);
       }
     }
 
@@ -3289,39 +3281,39 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // repeated int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      total_size +=
-          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
-              this_._internal_granularity(), 1,
-              this_._impl_._granularity_cached_byte_size_);
-    }
     // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_site_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_site_id());
       }
     }
     // string module_id = 2 [json_name = "module_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_module_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_module_id());
       }
     }
     // string date = 3 [json_name = "date", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_date().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_date());
       }
     }
     // int32 history_days = 4 [json_name = "history_days", (.buf.validate.field) = {
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (this_._internal_history_days() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_history_days());
+      }
+    }
+    // int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (this_._internal_granularity() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+            this_._internal_granularity());
       }
     }
   }
@@ -3347,32 +3339,34 @@ void GetWorkbenchDayRequest::MergeImpl(::google::protobuf::MessageLite& to_msg,
   cached_has_bits = from._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      this_._internal_mutable_granularity()->MergeFrom(from._internal_granularity());
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!from._internal_site_id().empty()) {
         this_._internal_set_site_id(from._internal_site_id());
       } else if (this_._impl_.site_id_.IsDefault()) {
         this_._internal_set_site_id("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!from._internal_module_id().empty()) {
         this_._internal_set_module_id(from._internal_module_id());
       } else if (this_._impl_.module_id_.IsDefault()) {
         this_._internal_set_module_id("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!from._internal_date().empty()) {
         this_._internal_set_date(from._internal_date());
       } else if (this_._impl_.date_.IsDefault()) {
         this_._internal_set_date("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (from._internal_history_days() != 0) {
         this_._impl_.history_days_ = from._impl_.history_days_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (from._internal_granularity() != 0) {
+        this_._impl_.granularity_ = from._impl_.granularity_;
       }
     }
   }
@@ -3395,11 +3389,15 @@ void GetWorkbenchDayRequest::InternalSwap(GetWorkbenchDayRequest* PROTOBUF_RESTR
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
-  _impl_.granularity_.InternalSwap(&other->_impl_.granularity_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.site_id_, &other->_impl_.site_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.module_id_, &other->_impl_.module_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.date_, &other->_impl_.date_, arena);
-  swap(_impl_.history_days_, other->_impl_.history_days_);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.granularity_)
+      + sizeof(GetWorkbenchDayRequest::_impl_.granularity_)
+      - PROTOBUF_FIELD_OFFSET(GetWorkbenchDayRequest, _impl_.history_days_)>(
+          reinterpret_cast<char*>(&_impl_.history_days_),
+          reinterpret_cast<char*>(&other->_impl_.history_days_));
 }
 
 ::google::protobuf::Metadata GetWorkbenchDayRequest::GetMetadata() const {
@@ -5352,13 +5350,6 @@ PROTOBUF_NDEBUG_INLINE GetWorkbenchDayResponse::Impl_::Impl_(
           , arena, from.cards_
         }
         ,
-        granularity_ {
-          visibility, ::_pbi::InternalMetadataOffset::Build<
-              ::fusion::ai::proto::workbench::GetWorkbenchDayResponse,
-              PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::GetWorkbenchDayResponse, _impl_.granularity_)>()
-          , arena, from.granularity_
-        }
-        ,
         points_ {
           visibility, ::_pbi::InternalMetadataOffset::Build<
               ::fusion::ai::proto::workbench::GetWorkbenchDayResponse,
@@ -5406,12 +5397,13 @@ GetWorkbenchDayResponse::GetWorkbenchDayResponse(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
   ::uint32_t cached_has_bits = _impl_._has_bits_[0];
-  _impl_.day_forecast_ = (CheckHasBit(cached_has_bits, 0x00010000U))
+  _impl_.day_forecast_ = (CheckHasBit(cached_has_bits, 0x00008000U))
                  ? Super_::CopyConstruct(arena, *from._impl_.day_forecast_)
                  : nullptr;
-  _impl_.day_strategy_ = (CheckHasBit(cached_has_bits, 0x00020000U))
+  _impl_.day_strategy_ = (CheckHasBit(cached_has_bits, 0x00010000U))
                  ? Super_::CopyConstruct(arena, *from._impl_.day_strategy_)
                  : nullptr;
+  _impl_.granularity_ = from._impl_.granularity_;
 
   // @@protoc_insertion_point(copy_constructor:fusion.ai.proto.workbench.GetWorkbenchDayResponse)
 }
@@ -5421,11 +5413,6 @@ PROTOBUF_NDEBUG_INLINE GetWorkbenchDayResponse::Impl_::Impl_(
       : cards_ { visibility, ::_pbi::InternalMetadataOffset::Build<
             ::fusion::ai::proto::workbench::GetWorkbenchDayResponse,
             PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::GetWorkbenchDayResponse, _impl_.cards_)>()
-         }
-        ,
-        granularity_ { visibility, ::_pbi::InternalMetadataOffset::Build<
-            ::fusion::ai::proto::workbench::GetWorkbenchDayResponse,
-            PROTOBUF_FIELD_OFFSET(::fusion::ai::proto::workbench::GetWorkbenchDayResponse, _impl_.granularity_)>()
          }
         ,
         points_ { visibility, ::_pbi::InternalMetadataOffset::Build<
@@ -5460,9 +5447,9 @@ inline void GetWorkbenchDayResponse::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE 
   ::memset(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, day_forecast_),
            0,
-           offsetof(Impl_, day_strategy_) -
+           offsetof(Impl_, granularity_) -
                offsetof(Impl_, day_forecast_) +
-               sizeof(Impl_::day_strategy_));
+               sizeof(Impl_::granularity_));
 }
 GetWorkbenchDayResponse::~GetWorkbenchDayResponse() {
   // @@protoc_insertion_point(destructor:fusion.ai.proto.workbench.GetWorkbenchDayResponse)
@@ -5508,64 +5495,62 @@ void GetWorkbenchDayResponse::Clear(MessageLite& base) {
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0001ffffU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       this_._impl_.cards_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      this_._impl_.granularity_.Clear();
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       this_._impl_.points_.Clear();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       this_._impl_.inputs_.Clear();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       this_._impl_.history_.Clear();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       this_._impl_.site_id_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       this_._impl_.site_name_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       this_._impl_.module_id_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       this_._impl_.registration_id_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       this_._impl_.date_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       this_._impl_.kind_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
       this_._impl_.chart_title_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       this_._impl_.horizon_hint_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       this_._impl_.batch_id_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
       this_._impl_.model_version_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
       this_._impl_.gap_note_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
       ABSL_DCHECK(this_._impl_.day_forecast_ != nullptr);
       this_._impl_.day_forecast_->Clear();
     }
-    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
       ABSL_DCHECK(this_._impl_.day_strategy_ != nullptr);
       this_._impl_.day_strategy_->Clear();
     }
   }
+  this_._impl_.granularity_ = 0;
   this_._impl_._has_bits_.Clear();
   this_._internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -5588,7 +5573,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
     // string site_id = 1 [json_name = "site_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_site_id().empty()) {
         const ::std::string& _s = this_._internal_site_id();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -5598,7 +5583,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string site_name = 2 [json_name = "site_name"];
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (!this_._internal_site_name().empty()) {
         const ::std::string& _s = this_._internal_site_name();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -5608,7 +5593,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string module_id = 3 [json_name = "module_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       if (!this_._internal_module_id().empty()) {
         const ::std::string& _s = this_._internal_module_id();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -5618,7 +5603,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string registration_id = 4 [json_name = "registration_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (!this_._internal_registration_id().empty()) {
         const ::std::string& _s = this_._internal_registration_id();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -5628,7 +5613,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string date = 5 [json_name = "date"];
-    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (!this_._internal_date().empty()) {
         const ::std::string& _s = this_._internal_date();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -5638,7 +5623,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string kind = 6 [json_name = "kind"];
-    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       if (!this_._internal_kind().empty()) {
         const ::std::string& _s = this_._internal_kind();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -5656,7 +5641,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string chart_title = 8 [json_name = "chart_title"];
-    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
       if (!this_._internal_chart_title().empty()) {
         const ::std::string& _s = this_._internal_chart_title();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -5665,19 +5650,17 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
       }
     }
 
-    // repeated int32 granularity = 9 [json_name = "granularity"];
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      {
-        int byte_size = this_._impl_._granularity_cached_byte_size_.Get();
-        if (byte_size > 0) {
-          target = stream->WriteInt32Packed(
-              9, this_._internal_granularity(), byte_size, target);
-        }
+    // int32 granularity = 9 [json_name = "granularity"];
+    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+      if (this_._internal_granularity() != 0) {
+        target =
+            ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<9>(
+                stream, this_._internal_granularity(), target);
       }
     }
 
     // string horizon_hint = 10 [json_name = "horizon_hint"];
-    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       if (!this_._internal_horizon_hint().empty()) {
         const ::std::string& _s = this_._internal_horizon_hint();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -5687,7 +5670,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string batch_id = 11 [json_name = "batch_id"];
-    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       if (!this_._internal_batch_id().empty()) {
         const ::std::string& _s = this_._internal_batch_id();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -5697,7 +5680,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string model_version = 12 [json_name = "model_version"];
-    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
       if (!this_._internal_model_version().empty()) {
         const ::std::string& _s = this_._internal_model_version();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -5707,7 +5690,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // repeated .fusion.ai.proto.workbench.WorkbenchSeriesPoint points = 13 [json_name = "points"];
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       for (const auto& sub : this_._impl_.points_) {
         target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
             13, sub, sub.GetCachedSize(), target, stream);
@@ -5715,7 +5698,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // .fusion.ai.proto.workbench.ForecastEffect day_forecast = 14 [json_name = "day_forecast"];
-    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
       {
         auto* sub = this_._impl_.day_forecast_;
         target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
@@ -5724,7 +5707,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // .fusion.ai.proto.workbench.StrategyEffect day_strategy = 15 [json_name = "day_strategy"];
-    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
       {
         auto* sub = this_._impl_.day_strategy_;
         target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
@@ -5733,7 +5716,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // string gap_note = 16 [json_name = "gap_note"];
-    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
       if (!this_._internal_gap_note().empty()) {
         const ::std::string& _s = this_._internal_gap_note();
         ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -5743,7 +5726,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // repeated .fusion.ai.proto.workbench.WorkbenchInput inputs = 17 [json_name = "inputs"];
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       for (const auto& sub : this_._impl_.inputs_) {
         target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
             17, sub, sub.GetCachedSize(), target, stream);
@@ -5751,7 +5734,7 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
     }
 
     // repeated .fusion.ai.proto.workbench.WorkbenchHistoryRow history = 18 [json_name = "history"];
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       for (const auto& sub : this_._impl_.history_) {
         target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
             18, sub, sub.GetCachedSize(), target, stream);
@@ -5793,120 +5776,120 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
         total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
       }
     }
-    // repeated int32 granularity = 9 [json_name = "granularity"];
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      total_size +=
-          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
-              this_._internal_granularity(), 1,
-              this_._impl_._granularity_cached_byte_size_);
-    }
     // repeated .fusion.ai.proto.workbench.WorkbenchSeriesPoint points = 13 [json_name = "points"];
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       total_size += 1UL * this_._internal_points_size();
       for (const auto& msg : this_._internal_points()) {
         total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
       }
     }
     // repeated .fusion.ai.proto.workbench.WorkbenchInput inputs = 17 [json_name = "inputs"];
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       total_size += 2UL * this_._internal_inputs_size();
       for (const auto& msg : this_._internal_inputs()) {
         total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
       }
     }
     // repeated .fusion.ai.proto.workbench.WorkbenchHistoryRow history = 18 [json_name = "history"];
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       total_size += 2UL * this_._internal_history_size();
       for (const auto& msg : this_._internal_history()) {
         total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
       }
     }
     // string site_id = 1 [json_name = "site_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_site_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_site_id());
       }
     }
     // string site_name = 2 [json_name = "site_name"];
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (!this_._internal_site_name().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_site_name());
       }
     }
     // string module_id = 3 [json_name = "module_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       if (!this_._internal_module_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_module_id());
       }
     }
     // string registration_id = 4 [json_name = "registration_id"];
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (!this_._internal_registration_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_registration_id());
       }
     }
     // string date = 5 [json_name = "date"];
-    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (!this_._internal_date().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_date());
       }
     }
     // string kind = 6 [json_name = "kind"];
-    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       if (!this_._internal_kind().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_kind());
       }
     }
     // string chart_title = 8 [json_name = "chart_title"];
-    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
       if (!this_._internal_chart_title().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_chart_title());
       }
     }
     // string horizon_hint = 10 [json_name = "horizon_hint"];
-    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       if (!this_._internal_horizon_hint().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_horizon_hint());
       }
     }
     // string batch_id = 11 [json_name = "batch_id"];
-    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       if (!this_._internal_batch_id().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_batch_id());
       }
     }
     // string model_version = 12 [json_name = "model_version"];
-    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
       if (!this_._internal_model_version().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_model_version());
       }
     }
     // string gap_note = 16 [json_name = "gap_note"];
-    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
       if (!this_._internal_gap_note().empty()) {
         total_size += 2 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_gap_note());
       }
     }
     // .fusion.ai.proto.workbench.ForecastEffect day_forecast = 14 [json_name = "day_forecast"];
-    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
       total_size +=
           1 + ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.day_forecast_);
     }
     // .fusion.ai.proto.workbench.StrategyEffect day_strategy = 15 [json_name = "day_strategy"];
-    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
       total_size +=
           1 + ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.day_strategy_);
+    }
+    // int32 granularity = 9 [json_name = "granularity"];
+    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+      if (this_._internal_granularity() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+            this_._internal_granularity());
+      }
     }
   }
   return this_.MaybeComputeUnknownFieldsSize(total_size,
@@ -5937,101 +5920,98 @@ void GetWorkbenchDayResponse::MergeImpl(::google::protobuf::MessageLite& to_msg,
           from._internal_cards());
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      this_._internal_mutable_granularity()->MergeFrom(from._internal_granularity());
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       this_._internal_mutable_points()->InternalMergeFromWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), arena,
           from._internal_points());
     }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       this_._internal_mutable_inputs()->InternalMergeFromWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), arena,
           from._internal_inputs());
     }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       this_._internal_mutable_history()->InternalMergeFromWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), arena,
           from._internal_history());
     }
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!from._internal_site_id().empty()) {
         this_._internal_set_site_id(from._internal_site_id());
       } else if (this_._impl_.site_id_.IsDefault()) {
         this_._internal_set_site_id("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (!from._internal_site_name().empty()) {
         this_._internal_set_site_name(from._internal_site_name());
       } else if (this_._impl_.site_name_.IsDefault()) {
         this_._internal_set_site_name("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       if (!from._internal_module_id().empty()) {
         this_._internal_set_module_id(from._internal_module_id());
       } else if (this_._impl_.module_id_.IsDefault()) {
         this_._internal_set_module_id("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (!from._internal_registration_id().empty()) {
         this_._internal_set_registration_id(from._internal_registration_id());
       } else if (this_._impl_.registration_id_.IsDefault()) {
         this_._internal_set_registration_id("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (!from._internal_date().empty()) {
         this_._internal_set_date(from._internal_date());
       } else if (this_._impl_.date_.IsDefault()) {
         this_._internal_set_date("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       if (!from._internal_kind().empty()) {
         this_._internal_set_kind(from._internal_kind());
       } else if (this_._impl_.kind_.IsDefault()) {
         this_._internal_set_kind("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
       if (!from._internal_chart_title().empty()) {
         this_._internal_set_chart_title(from._internal_chart_title());
       } else if (this_._impl_.chart_title_.IsDefault()) {
         this_._internal_set_chart_title("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       if (!from._internal_horizon_hint().empty()) {
         this_._internal_set_horizon_hint(from._internal_horizon_hint());
       } else if (this_._impl_.horizon_hint_.IsDefault()) {
         this_._internal_set_horizon_hint("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       if (!from._internal_batch_id().empty()) {
         this_._internal_set_batch_id(from._internal_batch_id());
       } else if (this_._impl_.batch_id_.IsDefault()) {
         this_._internal_set_batch_id("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
       if (!from._internal_model_version().empty()) {
         this_._internal_set_model_version(from._internal_model_version());
       } else if (this_._impl_.model_version_.IsDefault()) {
         this_._internal_set_model_version("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
       if (!from._internal_gap_note().empty()) {
         this_._internal_set_gap_note(from._internal_gap_note());
       } else if (this_._impl_.gap_note_.IsDefault()) {
         this_._internal_set_gap_note("");
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
       ABSL_DCHECK(from._impl_.day_forecast_ != nullptr);
       {
         auto*& sub = this_._impl_.day_forecast_;
@@ -6042,7 +6022,7 @@ void GetWorkbenchDayResponse::MergeImpl(::google::protobuf::MessageLite& to_msg,
         }
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
       ABSL_DCHECK(from._impl_.day_strategy_ != nullptr);
       {
         auto*& sub = this_._impl_.day_strategy_;
@@ -6051,6 +6031,11 @@ void GetWorkbenchDayResponse::MergeImpl(::google::protobuf::MessageLite& to_msg,
         } else {
           sub->MergeFrom(*from._impl_.day_strategy_);
         }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+      if (from._internal_granularity() != 0) {
+        this_._impl_.granularity_ = from._impl_.granularity_;
       }
     }
   }
@@ -6074,7 +6059,6 @@ void GetWorkbenchDayResponse::InternalSwap(GetWorkbenchDayResponse* PROTOBUF_RES
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   _impl_.cards_.InternalSwap(&other->_impl_.cards_);
-  _impl_.granularity_.InternalSwap(&other->_impl_.granularity_);
   _impl_.points_.InternalSwap(&other->_impl_.points_);
   _impl_.inputs_.InternalSwap(&other->_impl_.inputs_);
   _impl_.history_.InternalSwap(&other->_impl_.history_);
@@ -6090,8 +6074,8 @@ void GetWorkbenchDayResponse::InternalSwap(GetWorkbenchDayResponse* PROTOBUF_RES
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.model_version_, &other->_impl_.model_version_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.gap_note_, &other->_impl_.gap_note_, arena);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.day_strategy_)
-      + sizeof(GetWorkbenchDayResponse::_impl_.day_strategy_)
+      PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.granularity_)
+      + sizeof(GetWorkbenchDayResponse::_impl_.granularity_)
       - PROTOBUF_FIELD_OFFSET(GetWorkbenchDayResponse, _impl_.day_forecast_)>(
           reinterpret_cast<char*>(&_impl_.day_forecast_),
           reinterpret_cast<char*>(&other->_impl_.day_forecast_));

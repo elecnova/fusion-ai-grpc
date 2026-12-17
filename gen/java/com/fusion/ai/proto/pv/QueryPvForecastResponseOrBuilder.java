@@ -36,45 +36,95 @@ public interface QueryPvForecastResponseOrBuilder extends
 
   /**
    * <pre>
-   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+   * 本次返回的颗粒度，与请求一致。
    * </pre>
    *
-   * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+   * <code>int32 granularity = 3 [json_name = "granularity"];</code>
+   * @return The granularity.
    */
-  java.util.List<com.fusion.ai.proto.pv.PvForecastSeries> 
-      getSeriesList();
+  int getGranularity();
+
   /**
    * <pre>
-   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+   * 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
    * </pre>
    *
-   * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+   * <code>string model_version = 4 [json_name = "model_version"];</code>
+   * @return The modelVersion.
    */
-  com.fusion.ai.proto.pv.PvForecastSeries getSeries(int index);
+  java.lang.String getModelVersion();
   /**
    * <pre>
-   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+   * 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
    * </pre>
    *
-   * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+   * <code>string model_version = 4 [json_name = "model_version"];</code>
+   * @return The bytes for modelVersion.
    */
-  int getSeriesCount();
+  com.google.protobuf.ByteString
+      getModelVersionBytes();
+
   /**
    * <pre>
-   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+   * 点上主流批次；可空。
    * </pre>
    *
-   * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+   * <code>string batch_id = 5 [json_name = "batch_id"];</code>
+   * @return The batchId.
    */
-  java.util.List<? extends com.fusion.ai.proto.pv.PvForecastSeriesOrBuilder> 
-      getSeriesOrBuilderList();
+  java.lang.String getBatchId();
   /**
    * <pre>
-   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+   * 点上主流批次；可空。
    * </pre>
    *
-   * <code>repeated .fusion.ai.proto.pv.PvForecastSeries series = 3 [json_name = "series"];</code>
+   * <code>string batch_id = 5 [json_name = "batch_id"];</code>
+   * @return The bytes for batchId.
    */
-  com.fusion.ai.proto.pv.PvForecastSeriesOrBuilder getSeriesOrBuilder(
+  com.google.protobuf.ByteString
+      getBatchIdBytes();
+
+  /**
+   * <pre>
+   * 按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
+   */
+  java.util.List<com.fusion.ai.proto.pv.PvForecastPoint> 
+      getPointsList();
+  /**
+   * <pre>
+   * 按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
+   */
+  com.fusion.ai.proto.pv.PvForecastPoint getPoints(int index);
+  /**
+   * <pre>
+   * 按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
+   */
+  int getPointsCount();
+  /**
+   * <pre>
+   * 按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
+   */
+  java.util.List<? extends com.fusion.ai.proto.pv.PvForecastPointOrBuilder> 
+      getPointsOrBuilderList();
+  /**
+   * <pre>
+   * 按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.pv.PvForecastPoint points = 6 [json_name = "points"];</code>
+   */
+  com.fusion.ai.proto.pv.PvForecastPointOrBuilder getPointsOrBuilder(
       int index);
 }

@@ -126,7 +126,7 @@ func (x *PvPowerData) GetPvList() []*PvPowerPoint {
 	return nil
 }
 
-// timestamp 仍是 Unix 秒。服务端按场站粒度对齐。
+// timestamp 是 Unix 秒。不按预测颗粒度对齐，原样保存。点一般 5 分钟一档，15 分钟也可以。
 type PvPowerPoint struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	Timestamp int64                  `protobuf:"varint,1,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
@@ -187,8 +187,8 @@ type QueryPvForecastRequest struct {
 	StartTime int64 `protobuf:"varint,2,opt,name=start_time,proto3" json:"start_time,omitempty"`
 	// 时段终点 Unix 秒（含）；须 ≥ start_time。
 	EndTime int64 `protobuf:"varint,3,opt,name=end_time,proto3" json:"end_time,omitempty"`
-	// 空=该注册的全部颗粒度。可多选 5、15、30、60。
-	Granularity   []int32 `protobuf:"varint,4,rep,packed,name=granularity,proto3" json:"granularity,omitempty"`
+	// 单选。只能是 5、15、30、60。选哪个颗粒度就返回哪条预测曲线。
+	Granularity   int32 `protobuf:"varint,4,opt,name=granularity,proto3" json:"granularity,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -244,11 +244,11 @@ func (x *QueryPvForecastRequest) GetEndTime() int64 {
 	return 0
 }
 
-func (x *QueryPvForecastRequest) GetGranularity() []int32 {
+func (x *QueryPvForecastRequest) GetGranularity() int32 {
 	if x != nil {
 		return x.Granularity
 	}
-	return nil
+	return 0
 }
 
 // 预测点：timestamp 为时段起点 Unix 秒；pv 为预测发电功率 kW。
@@ -304,91 +304,25 @@ func (x *PvForecastPoint) GetPv() float64 {
 	return 0
 }
 
-type PvForecastSeries struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 这一条曲线的颗粒度：5、15、30、60。
-	Granularity int32 `protobuf:"varint,1,opt,name=granularity,proto3" json:"granularity,omitempty"`
-	// 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
-	ModelVersion string `protobuf:"bytes,2,opt,name=model_version,proto3" json:"model_version,omitempty"`
-	// 点上主流批次；可空。
-	BatchId string `protobuf:"bytes,3,opt,name=batch_id,proto3" json:"batch_id,omitempty"`
-	// 按 timestamp 升序；缺测槽位不补点。
-	Points        []*PvForecastPoint `protobuf:"bytes,4,rep,name=points,proto3" json:"points,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PvForecastSeries) Reset() {
-	*x = PvForecastSeries{}
-	mi := &file_pv_pv_message_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PvForecastSeries) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PvForecastSeries) ProtoMessage() {}
-
-func (x *PvForecastSeries) ProtoReflect() protoreflect.Message {
-	mi := &file_pv_pv_message_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PvForecastSeries.ProtoReflect.Descriptor instead.
-func (*PvForecastSeries) Descriptor() ([]byte, []int) {
-	return file_pv_pv_message_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *PvForecastSeries) GetGranularity() int32 {
-	if x != nil {
-		return x.Granularity
-	}
-	return 0
-}
-
-func (x *PvForecastSeries) GetModelVersion() string {
-	if x != nil {
-		return x.ModelVersion
-	}
-	return ""
-}
-
-func (x *PvForecastSeries) GetBatchId() string {
-	if x != nil {
-		return x.BatchId
-	}
-	return ""
-}
-
-func (x *PvForecastSeries) GetPoints() []*PvForecastPoint {
-	if x != nil {
-		return x.Points
-	}
-	return nil
-}
-
 type QueryPvForecastResponse struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	RegistrationId string                 `protobuf:"bytes,1,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
 	SiteId         string                 `protobuf:"bytes,2,opt,name=site_id,proto3" json:"site_id,omitempty"`
-	// 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
-	Series        []*PvForecastSeries `protobuf:"bytes,3,rep,name=series,proto3" json:"series,omitempty"`
+	// 本次返回的颗粒度，与请求一致。
+	Granularity int32 `protobuf:"varint,3,opt,name=granularity,proto3" json:"granularity,omitempty"`
+	// 点上主流模型版本（同窗多批时取最新点所用版本）；可空。
+	ModelVersion string `protobuf:"bytes,4,opt,name=model_version,proto3" json:"model_version,omitempty"`
+	// 点上主流批次；可空。
+	BatchId string `protobuf:"bytes,5,opt,name=batch_id,proto3" json:"batch_id,omitempty"`
+	// 按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
+	Points        []*PvForecastPoint `protobuf:"bytes,6,rep,name=points,proto3" json:"points,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *QueryPvForecastResponse) Reset() {
 	*x = QueryPvForecastResponse{}
-	mi := &file_pv_pv_message_proto_msgTypes[6]
+	mi := &file_pv_pv_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -400,7 +334,7 @@ func (x *QueryPvForecastResponse) String() string {
 func (*QueryPvForecastResponse) ProtoMessage() {}
 
 func (x *QueryPvForecastResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pv_pv_message_proto_msgTypes[6]
+	mi := &file_pv_pv_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -413,7 +347,7 @@ func (x *QueryPvForecastResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryPvForecastResponse.ProtoReflect.Descriptor instead.
 func (*QueryPvForecastResponse) Descriptor() ([]byte, []int) {
-	return file_pv_pv_message_proto_rawDescGZIP(), []int{6}
+	return file_pv_pv_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *QueryPvForecastResponse) GetRegistrationId() string {
@@ -430,9 +364,30 @@ func (x *QueryPvForecastResponse) GetSiteId() string {
 	return ""
 }
 
-func (x *QueryPvForecastResponse) GetSeries() []*PvForecastSeries {
+func (x *QueryPvForecastResponse) GetGranularity() int32 {
 	if x != nil {
-		return x.Series
+		return x.Granularity
+	}
+	return 0
+}
+
+func (x *QueryPvForecastResponse) GetModelVersion() string {
+	if x != nil {
+		return x.ModelVersion
+	}
+	return ""
+}
+
+func (x *QueryPvForecastResponse) GetBatchId() string {
+	if x != nil {
+		return x.BatchId
+	}
+	return ""
+}
+
+func (x *QueryPvForecastResponse) GetPoints() []*PvForecastPoint {
+	if x != nil {
+		return x.Points
 	}
 	return nil
 }
@@ -449,27 +404,25 @@ const file_pv_pv_message_proto_rawDesc = "" +
 	"\apv_list\x18\x01 \x03(\v2 .fusion.ai.proto.pv.PvPowerPointB\t\xbaH\x06\x92\x01\x03\x10\x88'R\apv_list\"U\n" +
 	"\fPvPowerPoint\x12%\n" +
 	"\ttimestamp\x18\x01 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\ttimestamp\x12\x1e\n" +
-	"\x02pv\x18\x02 \x01(\x01B\x0e\xbaH\v\x12\t)\x00\x00\x00\x00\x00\x00\x00\x00R\x02pv\"\xd5\x01\n" +
+	"\x02pv\x18\x02 \x01(\x01B\x0e\xbaH\v\x12\t)\x00\x00\x00\x00\x00\x00\x00\x00R\x02pv\"\xcc\x01\n" +
 	"\x16QueryPvForecastRequest\x123\n" +
 	"\x0fregistration_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x0fregistration_id\x12'\n" +
 	"\n" +
 	"start_time\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\n" +
 	"start_time\x12#\n" +
-	"\bend_time\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\bend_time\x128\n" +
-	"\vgranularity\x18\x04 \x03(\x05B\x16\xbaH\x13\x92\x01\x10\x10\x04\x18\x01\"\n" +
+	"\bend_time\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\bend_time\x12/\n" +
+	"\vgranularity\x18\x04 \x01(\x05B\r\xbaH\n" +
 	"\x1a\b0\x050\x0f0\x1e0<R\vgranularity\"O\n" +
 	"\x0fPvForecastPoint\x12\x1c\n" +
 	"\ttimestamp\x18\x01 \x01(\x03R\ttimestamp\x12\x1e\n" +
-	"\x02pv\x18\x02 \x01(\x01B\x0e\xbaH\v\x12\t)\x00\x00\x00\x00\x00\x00\x00\x00R\x02pv\"\xb3\x01\n" +
-	"\x10PvForecastSeries\x12 \n" +
-	"\vgranularity\x18\x01 \x01(\x05R\vgranularity\x12$\n" +
-	"\rmodel_version\x18\x02 \x01(\tR\rmodel_version\x12\x1a\n" +
-	"\bbatch_id\x18\x03 \x01(\tR\bbatch_id\x12;\n" +
-	"\x06points\x18\x04 \x03(\v2#.fusion.ai.proto.pv.PvForecastPointR\x06points\"\x9b\x01\n" +
+	"\x02pv\x18\x02 \x01(\x01B\x0e\xbaH\v\x12\t)\x00\x00\x00\x00\x00\x00\x00\x00R\x02pv\"\xfe\x01\n" +
 	"\x17QueryPvForecastResponse\x12(\n" +
 	"\x0fregistration_id\x18\x01 \x01(\tR\x0fregistration_id\x12\x18\n" +
-	"\asite_id\x18\x02 \x01(\tR\asite_id\x12<\n" +
-	"\x06series\x18\x03 \x03(\v2$.fusion.ai.proto.pv.PvForecastSeriesR\x06seriesB\xab\x01\n" +
+	"\asite_id\x18\x02 \x01(\tR\asite_id\x12 \n" +
+	"\vgranularity\x18\x03 \x01(\x05R\vgranularity\x12$\n" +
+	"\rmodel_version\x18\x04 \x01(\tR\rmodel_version\x12\x1a\n" +
+	"\bbatch_id\x18\x05 \x01(\tR\bbatch_id\x12;\n" +
+	"\x06points\x18\x06 \x03(\v2#.fusion.ai.proto.pv.PvForecastPointR\x06pointsB\xab\x01\n" +
 	"\x16com.fusion.ai.proto.pvB\x0ePvMessageProtoP\x01Z\x15fusion.ai.proto.pv;pv\xa2\x02\x04FAPP\xaa\x02\x12Fusion.Ai.Proto.Pv\xca\x02\x12Fusion\\Ai\\Proto\\Pv\xe2\x02\x1eFusion\\Ai\\Proto\\Pv\\GPBMetadata\xea\x02\x15Fusion::Ai::Proto::Pvb\x06proto3"
 
 var (
@@ -484,26 +437,24 @@ func file_pv_pv_message_proto_rawDescGZIP() []byte {
 	return file_pv_pv_message_proto_rawDescData
 }
 
-var file_pv_pv_message_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_pv_pv_message_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_pv_pv_message_proto_goTypes = []any{
 	(*UploadPvDataRequest)(nil),     // 0: fusion.ai.proto.pv.UploadPvDataRequest
 	(*PvPowerData)(nil),             // 1: fusion.ai.proto.pv.PvPowerData
 	(*PvPowerPoint)(nil),            // 2: fusion.ai.proto.pv.PvPowerPoint
 	(*QueryPvForecastRequest)(nil),  // 3: fusion.ai.proto.pv.QueryPvForecastRequest
 	(*PvForecastPoint)(nil),         // 4: fusion.ai.proto.pv.PvForecastPoint
-	(*PvForecastSeries)(nil),        // 5: fusion.ai.proto.pv.PvForecastSeries
-	(*QueryPvForecastResponse)(nil), // 6: fusion.ai.proto.pv.QueryPvForecastResponse
+	(*QueryPvForecastResponse)(nil), // 5: fusion.ai.proto.pv.QueryPvForecastResponse
 }
 var file_pv_pv_message_proto_depIdxs = []int32{
 	1, // 0: fusion.ai.proto.pv.UploadPvDataRequest.data:type_name -> fusion.ai.proto.pv.PvPowerData
 	2, // 1: fusion.ai.proto.pv.PvPowerData.pv_list:type_name -> fusion.ai.proto.pv.PvPowerPoint
-	4, // 2: fusion.ai.proto.pv.PvForecastSeries.points:type_name -> fusion.ai.proto.pv.PvForecastPoint
-	5, // 3: fusion.ai.proto.pv.QueryPvForecastResponse.series:type_name -> fusion.ai.proto.pv.PvForecastSeries
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	4, // 2: fusion.ai.proto.pv.QueryPvForecastResponse.points:type_name -> fusion.ai.proto.pv.PvForecastPoint
+	3, // [3:3] is the sub-list for method output_type
+	3, // [3:3] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_pv_pv_message_proto_init() }
@@ -517,7 +468,7 @@ func file_pv_pv_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pv_pv_message_proto_rawDesc), len(file_pv_pv_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

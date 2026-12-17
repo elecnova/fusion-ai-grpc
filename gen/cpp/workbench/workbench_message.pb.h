@@ -1958,21 +1958,12 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetWorkbenchDayRequest final : publ
 
   // accessors -------------------------------------------------------
   enum : int {
-    kGranularityFieldNumber = 5,
     kSiteIdFieldNumber = 1,
     kModuleIdFieldNumber = 2,
     kDateFieldNumber = 3,
     kHistoryDaysFieldNumber = 4,
+    kGranularityFieldNumber = 5,
   };
-  // repeated int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {
-  [[nodiscard]] int granularity_size() const;
-  void clear_granularity() ;
-  [[nodiscard]] ::int32_t granularity(int index) const;
-  void set_granularity(int index, ::int32_t value);
-  void add_granularity(::int32_t value);
-  [[nodiscard]] const ::google::protobuf::RepeatedField<::int32_t>& granularity()
-      const;
-  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_granularity();
   // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
   void clear_site_id() ;
   [[nodiscard]] const ::std::string& site_id() const;
@@ -2001,6 +1992,10 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetWorkbenchDayRequest final : publ
   void clear_history_days() ;
   [[nodiscard]] ::int32_t history_days() const;
   void set_history_days(::int32_t value);
+  // int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {
+  void clear_granularity() ;
+  [[nodiscard]] ::int32_t granularity() const;
+  void set_granularity(::int32_t value);
   // @@protoc_insertion_point(class_scope:fusion.ai.proto.workbench.GetWorkbenchDayRequest)
  private:
   class _Internal;
@@ -2017,10 +2012,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetWorkbenchDayRequest final : publ
   using InternalArenaConstructable_ = void;
   using DestructorSkippable_ = void;
 
-  // repeated int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {
-  int _internal_granularity_size() const;
-  const ::google::protobuf::RepeatedField<::int32_t>& _internal_granularity() const;
-  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_granularity();
   // string site_id = 1 [json_name = "site_id", (.buf.validate.field) = {
   const ::std::string& _internal_site_id() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_site_id(const ::std::string& value);
@@ -2036,6 +2027,9 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetWorkbenchDayRequest final : publ
   // int32 history_days = 4 [json_name = "history_days", (.buf.validate.field) = {
   ::int32_t _internal_history_days() const;
   void _internal_set_history_days(::int32_t value);
+  // int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {
+  ::int32_t _internal_granularity() const;
+  void _internal_set_granularity(::int32_t value);
 
   struct Impl_ {
     inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
@@ -2049,12 +2043,11 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetWorkbenchDayRequest final : publ
         const GetWorkbenchDayRequest& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::RepeatedField<::int32_t> granularity_;
     ::google::protobuf::internal::ArenaStringPtr site_id_;
     ::google::protobuf::internal::ArenaStringPtr module_id_;
     ::google::protobuf::internal::ArenaStringPtr date_;
     ::int32_t history_days_;
-    ::google::protobuf::internal::CachedSize _granularity_cached_byte_size_;
+    ::int32_t granularity_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -3136,7 +3129,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetWorkbenchDayResponse final : pub
   // accessors -------------------------------------------------------
   enum : int {
     kCardsFieldNumber = 7,
-    kGranularityFieldNumber = 9,
     kPointsFieldNumber = 13,
     kInputsFieldNumber = 17,
     kHistoryFieldNumber = 18,
@@ -3153,6 +3145,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetWorkbenchDayResponse final : pub
     kGapNoteFieldNumber = 16,
     kDayForecastFieldNumber = 14,
     kDayStrategyFieldNumber = 15,
+    kGranularityFieldNumber = 9,
   };
   // repeated .fusion.ai.proto.workbench.WorkbenchModuleCard cards = 7 [json_name = "cards"];
   [[nodiscard]] int cards_size() const;
@@ -3164,15 +3157,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetWorkbenchDayResponse final : pub
   cards() const;
   [[nodiscard]] ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::workbench::WorkbenchModuleCard>* PROTOBUF_NONNULL
   mutable_cards();
-  // repeated int32 granularity = 9 [json_name = "granularity"];
-  [[nodiscard]] int granularity_size() const;
-  void clear_granularity() ;
-  [[nodiscard]] ::int32_t granularity(int index) const;
-  void set_granularity(int index, ::int32_t value);
-  void add_granularity(::int32_t value);
-  [[nodiscard]] const ::google::protobuf::RepeatedField<::int32_t>& granularity()
-      const;
-  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_granularity();
   // repeated .fusion.ai.proto.workbench.WorkbenchSeriesPoint points = 13 [json_name = "points"];
   [[nodiscard]] int points_size() const;
   void clear_points() ;
@@ -3309,6 +3293,10 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetWorkbenchDayResponse final : pub
   void set_allocated_day_strategy(::fusion::ai::proto::workbench::StrategyEffect* PROTOBUF_NULLABLE value);
   void unsafe_arena_set_allocated_day_strategy(::fusion::ai::proto::workbench::StrategyEffect* PROTOBUF_NULLABLE value);
   ::fusion::ai::proto::workbench::StrategyEffect* PROTOBUF_NULLABLE unsafe_arena_release_day_strategy();
+  // int32 granularity = 9 [json_name = "granularity"];
+  void clear_granularity() ;
+  [[nodiscard]] ::int32_t granularity() const;
+  void set_granularity(::int32_t value);
   // @@protoc_insertion_point(class_scope:fusion.ai.proto.workbench.GetWorkbenchDayResponse)
  private:
   class _Internal;
@@ -3329,10 +3317,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetWorkbenchDayResponse final : pub
   int _internal_cards_size() const;
   const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::workbench::WorkbenchModuleCard>& _internal_cards() const;
   ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::workbench::WorkbenchModuleCard>* PROTOBUF_NONNULL _internal_mutable_cards();
-  // repeated int32 granularity = 9 [json_name = "granularity"];
-  int _internal_granularity_size() const;
-  const ::google::protobuf::RepeatedField<::int32_t>& _internal_granularity() const;
-  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_granularity();
   // repeated .fusion.ai.proto.workbench.WorkbenchSeriesPoint points = 13 [json_name = "points"];
   int _internal_points_size() const;
   const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::workbench::WorkbenchSeriesPoint>& _internal_points() const;
@@ -3395,6 +3379,9 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetWorkbenchDayResponse final : pub
   // .fusion.ai.proto.workbench.StrategyEffect day_strategy = 15 [json_name = "day_strategy"];
   const ::fusion::ai::proto::workbench::StrategyEffect& _internal_day_strategy() const;
   ::fusion::ai::proto::workbench::StrategyEffect* PROTOBUF_NONNULL _internal_mutable_day_strategy();
+  // int32 granularity = 9 [json_name = "granularity"];
+  ::int32_t _internal_granularity() const;
+  void _internal_set_granularity(::int32_t value);
 
   struct Impl_ {
     inline explicit constexpr Impl_(::google::protobuf::internal::InternalVisibility visibility,
@@ -3409,7 +3396,6 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetWorkbenchDayResponse final : pub
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::RepeatedPtrField< ::fusion::ai::proto::workbench::WorkbenchModuleCard > cards_;
-    ::google::protobuf::RepeatedField<::int32_t> granularity_;
     ::google::protobuf::RepeatedPtrField< ::fusion::ai::proto::workbench::WorkbenchSeriesPoint > points_;
     ::google::protobuf::RepeatedPtrField< ::fusion::ai::proto::workbench::WorkbenchInput > inputs_;
     ::google::protobuf::RepeatedPtrField< ::fusion::ai::proto::workbench::WorkbenchHistoryRow > history_;
@@ -3426,7 +3412,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GetWorkbenchDayResponse final : pub
     ::google::protobuf::internal::ArenaStringPtr gap_note_;
     ::fusion::ai::proto::workbench::ForecastEffect* PROTOBUF_NULLABLE day_forecast_;
     ::fusion::ai::proto::workbench::StrategyEffect* PROTOBUF_NULLABLE day_strategy_;
-    ::google::protobuf::internal::CachedSize _granularity_cached_byte_size_;
+    ::int32_t granularity_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -3856,7 +3842,7 @@ ListWorkbenchSitesResponse::_internal_mutable_rows() {
 inline void GetWorkbenchDayRequest::clear_site_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.site_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
 }
 inline const ::std::string& GetWorkbenchDayRequest::site_id() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -3866,13 +3852,13 @@ inline const ::std::string& GetWorkbenchDayRequest::site_id() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetWorkbenchDayRequest::set_site_id(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
   _impl_.site_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayRequest.site_id)
 }
 inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayRequest::mutable_site_id()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
   ::std::string* _s = _internal_mutable_site_id();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayRequest.site_id)
   return _s;
@@ -3892,10 +3878,10 @@ inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayRequest::_internal_mutable
 inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayRequest::release_site_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayRequest.site_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
   auto* released = _impl_.site_id_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.site_id_.Set("", *this);
@@ -3905,9 +3891,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayRequest::release_site_id(
 inline void GetWorkbenchDayRequest::set_allocated_site_id(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
   }
   _impl_.site_id_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.site_id_.IsDefault()) {
@@ -3920,7 +3906,7 @@ inline void GetWorkbenchDayRequest::set_allocated_site_id(::std::string* PROTOBU
 inline void GetWorkbenchDayRequest::clear_module_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.module_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
 }
 inline const ::std::string& GetWorkbenchDayRequest::module_id() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -3930,13 +3916,13 @@ inline const ::std::string& GetWorkbenchDayRequest::module_id() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetWorkbenchDayRequest::set_module_id(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   _impl_.module_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayRequest.module_id)
 }
 inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayRequest::mutable_module_id()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   ::std::string* _s = _internal_mutable_module_id();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayRequest.module_id)
   return _s;
@@ -3956,10 +3942,10 @@ inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayRequest::_internal_mutable
 inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayRequest::release_module_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayRequest.module_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
   auto* released = _impl_.module_id_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.module_id_.Set("", *this);
@@ -3969,9 +3955,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayRequest::release_module_i
 inline void GetWorkbenchDayRequest::set_allocated_module_id(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
   }
   _impl_.module_id_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.module_id_.IsDefault()) {
@@ -3984,7 +3970,7 @@ inline void GetWorkbenchDayRequest::set_allocated_module_id(::std::string* PROTO
 inline void GetWorkbenchDayRequest::clear_date() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.date_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
 }
 inline const ::std::string& GetWorkbenchDayRequest::date() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -3994,13 +3980,13 @@ inline const ::std::string& GetWorkbenchDayRequest::date() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetWorkbenchDayRequest::set_date(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   _impl_.date_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayRequest.date)
 }
 inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayRequest::mutable_date()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   ::std::string* _s = _internal_mutable_date();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayRequest.date)
   return _s;
@@ -4020,10 +4006,10 @@ inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayRequest::_internal_mutable
 inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayRequest::release_date() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayRequest.date)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000008U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
   auto* released = _impl_.date_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.date_.Set("", *this);
@@ -4033,9 +4019,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayRequest::release_date() {
 inline void GetWorkbenchDayRequest::set_allocated_date(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
   }
   _impl_.date_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.date_.IsDefault()) {
@@ -4048,7 +4034,7 @@ inline void GetWorkbenchDayRequest::set_allocated_date(::std::string* PROTOBUF_N
 inline void GetWorkbenchDayRequest::clear_history_days() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.history_days_ = 0;
-  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
 }
 inline ::int32_t GetWorkbenchDayRequest::history_days() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.workbench.GetWorkbenchDayRequest.history_days)
@@ -4056,7 +4042,7 @@ inline ::int32_t GetWorkbenchDayRequest::history_days() const {
 }
 inline void GetWorkbenchDayRequest::set_history_days(::int32_t value) {
   _internal_set_history_days(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayRequest.history_days)
 }
 inline ::int32_t GetWorkbenchDayRequest::_internal_history_days() const {
@@ -4068,55 +4054,28 @@ inline void GetWorkbenchDayRequest::_internal_set_history_days(::int32_t value) 
   _impl_.history_days_ = value;
 }
 
-// repeated int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {
-inline int GetWorkbenchDayRequest::_internal_granularity_size() const {
-  return static_cast<int>(_internal_granularity().size());
-}
-inline int GetWorkbenchDayRequest::granularity_size() const {
-  return _internal_granularity_size();
-}
+// int32 granularity = 5 [json_name = "granularity", (.buf.validate.field) = {
 inline void GetWorkbenchDayRequest::clear_granularity() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.granularity_.Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.granularity_ = 0;
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
 }
-inline ::int32_t GetWorkbenchDayRequest::granularity(int index) const {
+inline ::int32_t GetWorkbenchDayRequest::granularity() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.workbench.GetWorkbenchDayRequest.granularity)
-  return _internal_granularity().Get(index);
-}
-inline void GetWorkbenchDayRequest::set_granularity(int index, ::int32_t value) {
-  _internal_mutable_granularity()->Set(index, value);
-  // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayRequest.granularity)
-}
-inline void GetWorkbenchDayRequest::add_granularity(::int32_t value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _internal_mutable_granularity()
-      ->InternalAddWithArena<const ::google::protobuf::MessageLite*>(
-          internal_visibility(), this, value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  // @@protoc_insertion_point(field_add:fusion.ai.proto.workbench.GetWorkbenchDayRequest.granularity)
-}
-inline const ::google::protobuf::RepeatedField<::int32_t>& GetWorkbenchDayRequest::granularity() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_list:fusion.ai.proto.workbench.GetWorkbenchDayRequest.granularity)
   return _internal_granularity();
 }
-inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL GetWorkbenchDayRequest::mutable_granularity()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.workbench.GetWorkbenchDayRequest.granularity)
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _internal_mutable_granularity();
+inline void GetWorkbenchDayRequest::set_granularity(::int32_t value) {
+  _internal_set_granularity(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayRequest.granularity)
 }
-inline const ::google::protobuf::RepeatedField<::int32_t>&
-GetWorkbenchDayRequest::_internal_granularity() const {
+inline ::int32_t GetWorkbenchDayRequest::_internal_granularity() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return _impl_.granularity_;
 }
-inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL
-GetWorkbenchDayRequest::_internal_mutable_granularity() {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return &_impl_.granularity_;
+inline void GetWorkbenchDayRequest::_internal_set_granularity(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.granularity_ = value;
 }
 
 // -------------------------------------------------------------------
@@ -5643,7 +5602,7 @@ inline void WorkbenchHistoryRow::set_allocated_strategy(::fusion::ai::proto::wor
 inline void GetWorkbenchDayResponse::clear_site_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.site_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
 }
 inline const ::std::string& GetWorkbenchDayResponse::site_id() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -5653,13 +5612,13 @@ inline const ::std::string& GetWorkbenchDayResponse::site_id() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetWorkbenchDayResponse::set_site_id(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   _impl_.site_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayResponse.site_id)
 }
 inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::mutable_site_id()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   ::std::string* _s = _internal_mutable_site_id();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayResponse.site_id)
   return _s;
@@ -5679,10 +5638,10 @@ inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::_internal_mutabl
 inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_site_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayResponse.site_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000020U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000010U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   auto* released = _impl_.site_id_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.site_id_.Set("", *this);
@@ -5692,9 +5651,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_site_id
 inline void GetWorkbenchDayResponse::set_allocated_site_id(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   }
   _impl_.site_id_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.site_id_.IsDefault()) {
@@ -5707,7 +5666,7 @@ inline void GetWorkbenchDayResponse::set_allocated_site_id(::std::string* PROTOB
 inline void GetWorkbenchDayResponse::clear_site_name() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.site_name_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
 }
 inline const ::std::string& GetWorkbenchDayResponse::site_name() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -5717,13 +5676,13 @@ inline const ::std::string& GetWorkbenchDayResponse::site_name() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetWorkbenchDayResponse::set_site_name(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   _impl_.site_name_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayResponse.site_name)
 }
 inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::mutable_site_name()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   ::std::string* _s = _internal_mutable_site_name();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayResponse.site_name)
   return _s;
@@ -5743,10 +5702,10 @@ inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::_internal_mutabl
 inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_site_name() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayResponse.site_name)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000040U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000020U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   auto* released = _impl_.site_name_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.site_name_.Set("", *this);
@@ -5756,9 +5715,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_site_na
 inline void GetWorkbenchDayResponse::set_allocated_site_name(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   }
   _impl_.site_name_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.site_name_.IsDefault()) {
@@ -5771,7 +5730,7 @@ inline void GetWorkbenchDayResponse::set_allocated_site_name(::std::string* PROT
 inline void GetWorkbenchDayResponse::clear_module_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.module_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
 }
 inline const ::std::string& GetWorkbenchDayResponse::module_id() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -5781,13 +5740,13 @@ inline const ::std::string& GetWorkbenchDayResponse::module_id() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetWorkbenchDayResponse::set_module_id(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   _impl_.module_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayResponse.module_id)
 }
 inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::mutable_module_id()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::std::string* _s = _internal_mutable_module_id();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayResponse.module_id)
   return _s;
@@ -5807,10 +5766,10 @@ inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::_internal_mutabl
 inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_module_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayResponse.module_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000080U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000040U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   auto* released = _impl_.module_id_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.module_id_.Set("", *this);
@@ -5820,9 +5779,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_module_
 inline void GetWorkbenchDayResponse::set_allocated_module_id(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   }
   _impl_.module_id_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.module_id_.IsDefault()) {
@@ -5835,7 +5794,7 @@ inline void GetWorkbenchDayResponse::set_allocated_module_id(::std::string* PROT
 inline void GetWorkbenchDayResponse::clear_registration_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.registration_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
 }
 inline const ::std::string& GetWorkbenchDayResponse::registration_id() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -5845,13 +5804,13 @@ inline const ::std::string& GetWorkbenchDayResponse::registration_id() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetWorkbenchDayResponse::set_registration_id(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   _impl_.registration_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayResponse.registration_id)
 }
 inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::mutable_registration_id()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   ::std::string* _s = _internal_mutable_registration_id();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayResponse.registration_id)
   return _s;
@@ -5871,10 +5830,10 @@ inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::_internal_mutabl
 inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_registration_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayResponse.registration_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000100U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000080U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
   auto* released = _impl_.registration_id_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.registration_id_.Set("", *this);
@@ -5884,9 +5843,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_registr
 inline void GetWorkbenchDayResponse::set_allocated_registration_id(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
   }
   _impl_.registration_id_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.registration_id_.IsDefault()) {
@@ -5899,7 +5858,7 @@ inline void GetWorkbenchDayResponse::set_allocated_registration_id(::std::string
 inline void GetWorkbenchDayResponse::clear_date() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.date_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
 }
 inline const ::std::string& GetWorkbenchDayResponse::date() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -5909,13 +5868,13 @@ inline const ::std::string& GetWorkbenchDayResponse::date() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetWorkbenchDayResponse::set_date(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   _impl_.date_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayResponse.date)
 }
 inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::mutable_date()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   ::std::string* _s = _internal_mutable_date();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayResponse.date)
   return _s;
@@ -5935,10 +5894,10 @@ inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::_internal_mutabl
 inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_date() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayResponse.date)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000200U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000100U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
   auto* released = _impl_.date_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.date_.Set("", *this);
@@ -5948,9 +5907,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_date() 
 inline void GetWorkbenchDayResponse::set_allocated_date(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
   }
   _impl_.date_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.date_.IsDefault()) {
@@ -5963,7 +5922,7 @@ inline void GetWorkbenchDayResponse::set_allocated_date(::std::string* PROTOBUF_
 inline void GetWorkbenchDayResponse::clear_kind() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.kind_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
 }
 inline const ::std::string& GetWorkbenchDayResponse::kind() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -5973,13 +5932,13 @@ inline const ::std::string& GetWorkbenchDayResponse::kind() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetWorkbenchDayResponse::set_kind(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   _impl_.kind_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayResponse.kind)
 }
 inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::mutable_kind()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   ::std::string* _s = _internal_mutable_kind();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayResponse.kind)
   return _s;
@@ -5999,10 +5958,10 @@ inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::_internal_mutabl
 inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_kind() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayResponse.kind)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000400U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000200U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   auto* released = _impl_.kind_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.kind_.Set("", *this);
@@ -6012,9 +5971,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_kind() 
 inline void GetWorkbenchDayResponse::set_allocated_kind(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   }
   _impl_.kind_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.kind_.IsDefault()) {
@@ -6082,7 +6041,7 @@ GetWorkbenchDayResponse::_internal_mutable_cards() {
 inline void GetWorkbenchDayResponse::clear_chart_title() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.chart_title_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
 }
 inline const ::std::string& GetWorkbenchDayResponse::chart_title() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6092,13 +6051,13 @@ inline const ::std::string& GetWorkbenchDayResponse::chart_title() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetWorkbenchDayResponse::set_chart_title(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
   _impl_.chart_title_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayResponse.chart_title)
 }
 inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::mutable_chart_title()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
   ::std::string* _s = _internal_mutable_chart_title();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayResponse.chart_title)
   return _s;
@@ -6118,10 +6077,10 @@ inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::_internal_mutabl
 inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_chart_title() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayResponse.chart_title)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000800U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000400U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
   auto* released = _impl_.chart_title_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.chart_title_.Set("", *this);
@@ -6131,9 +6090,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_chart_t
 inline void GetWorkbenchDayResponse::set_allocated_chart_title(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000400U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
   }
   _impl_.chart_title_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.chart_title_.IsDefault()) {
@@ -6142,62 +6101,35 @@ inline void GetWorkbenchDayResponse::set_allocated_chart_title(::std::string* PR
   // @@protoc_insertion_point(field_set_allocated:fusion.ai.proto.workbench.GetWorkbenchDayResponse.chart_title)
 }
 
-// repeated int32 granularity = 9 [json_name = "granularity"];
-inline int GetWorkbenchDayResponse::_internal_granularity_size() const {
-  return static_cast<int>(_internal_granularity().size());
-}
-inline int GetWorkbenchDayResponse::granularity_size() const {
-  return _internal_granularity_size();
-}
+// int32 granularity = 9 [json_name = "granularity"];
 inline void GetWorkbenchDayResponse::clear_granularity() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.granularity_.Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  _impl_.granularity_ = 0;
+  ClearHasBit(_impl_._has_bits_[0], 0x00020000U);
 }
-inline ::int32_t GetWorkbenchDayResponse::granularity(int index) const {
+inline ::int32_t GetWorkbenchDayResponse::granularity() const {
   // @@protoc_insertion_point(field_get:fusion.ai.proto.workbench.GetWorkbenchDayResponse.granularity)
-  return _internal_granularity().Get(index);
-}
-inline void GetWorkbenchDayResponse::set_granularity(int index, ::int32_t value) {
-  _internal_mutable_granularity()->Set(index, value);
-  // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayResponse.granularity)
-}
-inline void GetWorkbenchDayResponse::add_granularity(::int32_t value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _internal_mutable_granularity()
-      ->InternalAddWithArena<const ::google::protobuf::MessageLite*>(
-          internal_visibility(), this, value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  // @@protoc_insertion_point(field_add:fusion.ai.proto.workbench.GetWorkbenchDayResponse.granularity)
-}
-inline const ::google::protobuf::RepeatedField<::int32_t>& GetWorkbenchDayResponse::granularity() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_list:fusion.ai.proto.workbench.GetWorkbenchDayResponse.granularity)
   return _internal_granularity();
 }
-inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL GetWorkbenchDayResponse::mutable_granularity()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.workbench.GetWorkbenchDayResponse.granularity)
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _internal_mutable_granularity();
+inline void GetWorkbenchDayResponse::set_granularity(::int32_t value) {
+  _internal_set_granularity(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00020000U);
+  // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayResponse.granularity)
 }
-inline const ::google::protobuf::RepeatedField<::int32_t>&
-GetWorkbenchDayResponse::_internal_granularity() const {
+inline ::int32_t GetWorkbenchDayResponse::_internal_granularity() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return _impl_.granularity_;
 }
-inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL
-GetWorkbenchDayResponse::_internal_mutable_granularity() {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return &_impl_.granularity_;
+inline void GetWorkbenchDayResponse::_internal_set_granularity(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.granularity_ = value;
 }
 
 // string horizon_hint = 10 [json_name = "horizon_hint"];
 inline void GetWorkbenchDayResponse::clear_horizon_hint() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.horizon_hint_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
 }
 inline const ::std::string& GetWorkbenchDayResponse::horizon_hint() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6207,13 +6139,13 @@ inline const ::std::string& GetWorkbenchDayResponse::horizon_hint() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetWorkbenchDayResponse::set_horizon_hint(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
   _impl_.horizon_hint_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayResponse.horizon_hint)
 }
 inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::mutable_horizon_hint()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
   ::std::string* _s = _internal_mutable_horizon_hint();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayResponse.horizon_hint)
   return _s;
@@ -6233,10 +6165,10 @@ inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::_internal_mutabl
 inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_horizon_hint() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayResponse.horizon_hint)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00001000U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000800U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
   auto* released = _impl_.horizon_hint_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.horizon_hint_.Set("", *this);
@@ -6246,9 +6178,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_horizon
 inline void GetWorkbenchDayResponse::set_allocated_horizon_hint(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000800U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
   }
   _impl_.horizon_hint_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.horizon_hint_.IsDefault()) {
@@ -6261,7 +6193,7 @@ inline void GetWorkbenchDayResponse::set_allocated_horizon_hint(::std::string* P
 inline void GetWorkbenchDayResponse::clear_batch_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.batch_id_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00002000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
 }
 inline const ::std::string& GetWorkbenchDayResponse::batch_id() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6271,13 +6203,13 @@ inline const ::std::string& GetWorkbenchDayResponse::batch_id() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetWorkbenchDayResponse::set_batch_id(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
   _impl_.batch_id_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayResponse.batch_id)
 }
 inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::mutable_batch_id()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
   ::std::string* _s = _internal_mutable_batch_id();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayResponse.batch_id)
   return _s;
@@ -6297,10 +6229,10 @@ inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::_internal_mutabl
 inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_batch_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayResponse.batch_id)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00002000U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00001000U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00002000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
   auto* released = _impl_.batch_id_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.batch_id_.Set("", *this);
@@ -6310,9 +6242,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_batch_i
 inline void GetWorkbenchDayResponse::set_allocated_batch_id(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+    SetHasBit(_impl_._has_bits_[0], 0x00001000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00002000U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
   }
   _impl_.batch_id_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.batch_id_.IsDefault()) {
@@ -6325,7 +6257,7 @@ inline void GetWorkbenchDayResponse::set_allocated_batch_id(::std::string* PROTO
 inline void GetWorkbenchDayResponse::clear_model_version() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.model_version_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00002000U);
 }
 inline const ::std::string& GetWorkbenchDayResponse::model_version() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6335,13 +6267,13 @@ inline const ::std::string& GetWorkbenchDayResponse::model_version() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetWorkbenchDayResponse::set_model_version(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
   _impl_.model_version_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayResponse.model_version)
 }
 inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::mutable_model_version()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
   ::std::string* _s = _internal_mutable_model_version();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayResponse.model_version)
   return _s;
@@ -6361,10 +6293,10 @@ inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::_internal_mutabl
 inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_model_version() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayResponse.model_version)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00004000U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00002000U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00002000U);
   auto* released = _impl_.model_version_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.model_version_.Set("", *this);
@@ -6374,9 +6306,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_model_v
 inline void GetWorkbenchDayResponse::set_allocated_model_version(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+    SetHasBit(_impl_._has_bits_[0], 0x00002000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00002000U);
   }
   _impl_.model_version_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.model_version_.IsDefault()) {
@@ -6395,7 +6327,7 @@ inline int GetWorkbenchDayResponse::points_size() const {
 inline void GetWorkbenchDayResponse::clear_points() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.points_.Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
 }
 inline const ::fusion::ai::proto::workbench::WorkbenchSeriesPoint& GetWorkbenchDayResponse::points(int index) const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6413,7 +6345,7 @@ inline ::fusion::ai::proto::workbench::WorkbenchSeriesPoint* PROTOBUF_NONNULL Ge
   ::fusion::ai::proto::workbench::WorkbenchSeriesPoint* _add =
       _internal_mutable_points()->InternalAddWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), GetArena());
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   // @@protoc_insertion_point(field_add:fusion.ai.proto.workbench.GetWorkbenchDayResponse.points)
   return _add;
 }
@@ -6424,7 +6356,7 @@ inline const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::workbench
 }
 inline ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::workbench::WorkbenchSeriesPoint>* PROTOBUF_NONNULL
 GetWorkbenchDayResponse::mutable_points() ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.workbench.GetWorkbenchDayResponse.points)
   ::google::protobuf::internal::TSanWrite(&_impl_);
   return _internal_mutable_points();
@@ -6442,14 +6374,14 @@ GetWorkbenchDayResponse::_internal_mutable_points() {
 
 // .fusion.ai.proto.workbench.ForecastEffect day_forecast = 14 [json_name = "day_forecast"];
 inline bool GetWorkbenchDayResponse::has_day_forecast() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00010000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00008000U);
   PROTOBUF_ASSUME(!value || _impl_.day_forecast_ != nullptr);
   return value;
 }
 inline void GetWorkbenchDayResponse::clear_day_forecast() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.day_forecast_ != nullptr) _impl_.day_forecast_->Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00010000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00008000U);
 }
 inline const ::fusion::ai::proto::workbench::ForecastEffect& GetWorkbenchDayResponse::_internal_day_forecast() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -6468,16 +6400,16 @@ inline void GetWorkbenchDayResponse::unsafe_arena_set_allocated_day_forecast(
   }
   _impl_.day_forecast_ = reinterpret_cast<::fusion::ai::proto::workbench::ForecastEffect*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00010000U);
+    SetHasBit(_impl_._has_bits_[0], 0x00008000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00010000U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00008000U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:fusion.ai.proto.workbench.GetWorkbenchDayResponse.day_forecast)
 }
 inline ::fusion::ai::proto::workbench::ForecastEffect* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_day_forecast() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00010000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00008000U);
   ::fusion::ai::proto::workbench::ForecastEffect* released = _impl_.day_forecast_;
   _impl_.day_forecast_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -6497,7 +6429,7 @@ inline ::fusion::ai::proto::workbench::ForecastEffect* PROTOBUF_NULLABLE GetWork
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayResponse.day_forecast)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00010000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00008000U);
   ::fusion::ai::proto::workbench::ForecastEffect* temp = _impl_.day_forecast_;
   _impl_.day_forecast_ = nullptr;
   return temp;
@@ -6512,7 +6444,7 @@ inline ::fusion::ai::proto::workbench::ForecastEffect* PROTOBUF_NONNULL GetWorkb
 }
 inline ::fusion::ai::proto::workbench::ForecastEffect* PROTOBUF_NONNULL GetWorkbenchDayResponse::mutable_day_forecast()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
   ::fusion::ai::proto::workbench::ForecastEffect* _msg = _internal_mutable_day_forecast();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayResponse.day_forecast)
   return _msg;
@@ -6529,9 +6461,9 @@ inline void GetWorkbenchDayResponse::set_allocated_day_forecast(::fusion::ai::pr
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00010000U);
+    SetHasBit(_impl_._has_bits_[0], 0x00008000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00010000U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00008000U);
   }
 
   _impl_.day_forecast_ = reinterpret_cast<::fusion::ai::proto::workbench::ForecastEffect*>(value);
@@ -6540,14 +6472,14 @@ inline void GetWorkbenchDayResponse::set_allocated_day_forecast(::fusion::ai::pr
 
 // .fusion.ai.proto.workbench.StrategyEffect day_strategy = 15 [json_name = "day_strategy"];
 inline bool GetWorkbenchDayResponse::has_day_strategy() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00020000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00010000U);
   PROTOBUF_ASSUME(!value || _impl_.day_strategy_ != nullptr);
   return value;
 }
 inline void GetWorkbenchDayResponse::clear_day_strategy() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.day_strategy_ != nullptr) _impl_.day_strategy_->Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00020000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00010000U);
 }
 inline const ::fusion::ai::proto::workbench::StrategyEffect& GetWorkbenchDayResponse::_internal_day_strategy() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -6566,16 +6498,16 @@ inline void GetWorkbenchDayResponse::unsafe_arena_set_allocated_day_strategy(
   }
   _impl_.day_strategy_ = reinterpret_cast<::fusion::ai::proto::workbench::StrategyEffect*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00020000U);
+    SetHasBit(_impl_._has_bits_[0], 0x00010000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00020000U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00010000U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:fusion.ai.proto.workbench.GetWorkbenchDayResponse.day_strategy)
 }
 inline ::fusion::ai::proto::workbench::StrategyEffect* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_day_strategy() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00020000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00010000U);
   ::fusion::ai::proto::workbench::StrategyEffect* released = _impl_.day_strategy_;
   _impl_.day_strategy_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -6595,7 +6527,7 @@ inline ::fusion::ai::proto::workbench::StrategyEffect* PROTOBUF_NULLABLE GetWork
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayResponse.day_strategy)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00020000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00010000U);
   ::fusion::ai::proto::workbench::StrategyEffect* temp = _impl_.day_strategy_;
   _impl_.day_strategy_ = nullptr;
   return temp;
@@ -6610,7 +6542,7 @@ inline ::fusion::ai::proto::workbench::StrategyEffect* PROTOBUF_NONNULL GetWorkb
 }
 inline ::fusion::ai::proto::workbench::StrategyEffect* PROTOBUF_NONNULL GetWorkbenchDayResponse::mutable_day_strategy()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00020000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
   ::fusion::ai::proto::workbench::StrategyEffect* _msg = _internal_mutable_day_strategy();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayResponse.day_strategy)
   return _msg;
@@ -6627,9 +6559,9 @@ inline void GetWorkbenchDayResponse::set_allocated_day_strategy(::fusion::ai::pr
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00020000U);
+    SetHasBit(_impl_._has_bits_[0], 0x00010000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00020000U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00010000U);
   }
 
   _impl_.day_strategy_ = reinterpret_cast<::fusion::ai::proto::workbench::StrategyEffect*>(value);
@@ -6640,7 +6572,7 @@ inline void GetWorkbenchDayResponse::set_allocated_day_strategy(::fusion::ai::pr
 inline void GetWorkbenchDayResponse::clear_gap_note() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.gap_note_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0], 0x00008000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
 }
 inline const ::std::string& GetWorkbenchDayResponse::gap_note() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6650,13 +6582,13 @@ inline const ::std::string& GetWorkbenchDayResponse::gap_note() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void GetWorkbenchDayResponse::set_gap_note(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
   _impl_.gap_note_.Set(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:fusion.ai.proto.workbench.GetWorkbenchDayResponse.gap_note)
 }
 inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::mutable_gap_note()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
   ::std::string* _s = _internal_mutable_gap_note();
   // @@protoc_insertion_point(field_mutable:fusion.ai.proto.workbench.GetWorkbenchDayResponse.gap_note)
   return _s;
@@ -6676,10 +6608,10 @@ inline ::std::string* PROTOBUF_NONNULL GetWorkbenchDayResponse::_internal_mutabl
 inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_gap_note() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:fusion.ai.proto.workbench.GetWorkbenchDayResponse.gap_note)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00008000U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00004000U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00008000U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
   auto* released = _impl_.gap_note_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.gap_note_.Set("", *this);
@@ -6689,9 +6621,9 @@ inline ::std::string* PROTOBUF_NULLABLE GetWorkbenchDayResponse::release_gap_not
 inline void GetWorkbenchDayResponse::set_allocated_gap_note(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00008000U);
+    SetHasBit(_impl_._has_bits_[0], 0x00004000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00008000U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
   }
   _impl_.gap_note_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.gap_note_.IsDefault()) {
@@ -6710,7 +6642,7 @@ inline int GetWorkbenchDayResponse::inputs_size() const {
 inline void GetWorkbenchDayResponse::clear_inputs() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.inputs_.Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
 }
 inline const ::fusion::ai::proto::workbench::WorkbenchInput& GetWorkbenchDayResponse::inputs(int index) const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6728,7 +6660,7 @@ inline ::fusion::ai::proto::workbench::WorkbenchInput* PROTOBUF_NONNULL GetWorkb
   ::fusion::ai::proto::workbench::WorkbenchInput* _add =
       _internal_mutable_inputs()->InternalAddWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), GetArena());
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   // @@protoc_insertion_point(field_add:fusion.ai.proto.workbench.GetWorkbenchDayResponse.inputs)
   return _add;
 }
@@ -6739,7 +6671,7 @@ inline const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::workbench
 }
 inline ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::workbench::WorkbenchInput>* PROTOBUF_NONNULL
 GetWorkbenchDayResponse::mutable_inputs() ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.workbench.GetWorkbenchDayResponse.inputs)
   ::google::protobuf::internal::TSanWrite(&_impl_);
   return _internal_mutable_inputs();
@@ -6765,7 +6697,7 @@ inline int GetWorkbenchDayResponse::history_size() const {
 inline void GetWorkbenchDayResponse::clear_history() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.history_.Clear();
-  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
 }
 inline const ::fusion::ai::proto::workbench::WorkbenchHistoryRow& GetWorkbenchDayResponse::history(int index) const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6783,7 +6715,7 @@ inline ::fusion::ai::proto::workbench::WorkbenchHistoryRow* PROTOBUF_NONNULL Get
   ::fusion::ai::proto::workbench::WorkbenchHistoryRow* _add =
       _internal_mutable_history()->InternalAddWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), GetArena());
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   // @@protoc_insertion_point(field_add:fusion.ai.proto.workbench.GetWorkbenchDayResponse.history)
   return _add;
 }
@@ -6794,7 +6726,7 @@ inline const ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::workbench
 }
 inline ::google::protobuf::RepeatedPtrField<::fusion::ai::proto::workbench::WorkbenchHistoryRow>* PROTOBUF_NONNULL
 GetWorkbenchDayResponse::mutable_history() ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   // @@protoc_insertion_point(field_mutable_list:fusion.ai.proto.workbench.GetWorkbenchDayResponse.history)
   ::google::protobuf::internal::TSanWrite(&_impl_);
   return _internal_mutable_history();

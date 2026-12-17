@@ -35,46 +35,76 @@ public interface QueryLoadForecastResponseOrBuilder extends
       getSiteIdBytes();
 
   /**
-   * <pre>
-   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
-   * </pre>
-   *
-   * <code>repeated .fusion.ai.proto.load.LoadForecastSeries series = 3 [json_name = "series"];</code>
+   * <code>int32 granularity = 3 [json_name = "granularity"];</code>
+   * @return The granularity.
    */
-  java.util.List<com.fusion.ai.proto.load.LoadForecastSeries> 
-      getSeriesList();
+  int getGranularity();
+
+  /**
+   * <code>string model_version = 4 [json_name = "model_version"];</code>
+   * @return The modelVersion.
+   */
+  java.lang.String getModelVersion();
+  /**
+   * <code>string model_version = 4 [json_name = "model_version"];</code>
+   * @return The bytes for modelVersion.
+   */
+  com.google.protobuf.ByteString
+      getModelVersionBytes();
+
+  /**
+   * <code>string batch_id = 5 [json_name = "batch_id"];</code>
+   * @return The batchId.
+   */
+  java.lang.String getBatchId();
+  /**
+   * <code>string batch_id = 5 [json_name = "batch_id"];</code>
+   * @return The bytes for batchId.
+   */
+  com.google.protobuf.ByteString
+      getBatchIdBytes();
+
   /**
    * <pre>
-   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+   * 按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
    * </pre>
    *
-   * <code>repeated .fusion.ai.proto.load.LoadForecastSeries series = 3 [json_name = "series"];</code>
+   * <code>repeated .fusion.ai.proto.load.LoadForecastPoint points = 6 [json_name = "points"];</code>
    */
-  com.fusion.ai.proto.load.LoadForecastSeries getSeries(int index);
+  java.util.List<com.fusion.ai.proto.load.LoadForecastPoint> 
+      getPointsList();
   /**
    * <pre>
-   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+   * 按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
    * </pre>
    *
-   * <code>repeated .fusion.ai.proto.load.LoadForecastSeries series = 3 [json_name = "series"];</code>
+   * <code>repeated .fusion.ai.proto.load.LoadForecastPoint points = 6 [json_name = "points"];</code>
    */
-  int getSeriesCount();
+  com.fusion.ai.proto.load.LoadForecastPoint getPoints(int index);
   /**
    * <pre>
-   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+   * 按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
    * </pre>
    *
-   * <code>repeated .fusion.ai.proto.load.LoadForecastSeries series = 3 [json_name = "series"];</code>
+   * <code>repeated .fusion.ai.proto.load.LoadForecastPoint points = 6 [json_name = "points"];</code>
    */
-  java.util.List<? extends com.fusion.ai.proto.load.LoadForecastSeriesOrBuilder> 
-      getSeriesOrBuilderList();
+  int getPointsCount();
   /**
    * <pre>
-   * 每个选中的颗粒度一条曲线。各条合计最多约 5000 点。
+   * 按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
    * </pre>
    *
-   * <code>repeated .fusion.ai.proto.load.LoadForecastSeries series = 3 [json_name = "series"];</code>
+   * <code>repeated .fusion.ai.proto.load.LoadForecastPoint points = 6 [json_name = "points"];</code>
    */
-  com.fusion.ai.proto.load.LoadForecastSeriesOrBuilder getSeriesOrBuilder(
+  java.util.List<? extends com.fusion.ai.proto.load.LoadForecastPointOrBuilder> 
+      getPointsOrBuilderList();
+  /**
+   * <pre>
+   * 按 timestamp 升序；缺测槽位不补点。最多约 5000 点。
+   * </pre>
+   *
+   * <code>repeated .fusion.ai.proto.load.LoadForecastPoint points = 6 [json_name = "points"];</code>
+   */
+  com.fusion.ai.proto.load.LoadForecastPointOrBuilder getPointsOrBuilder(
       int index);
 }
