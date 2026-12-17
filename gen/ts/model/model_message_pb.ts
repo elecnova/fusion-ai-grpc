@@ -19,7 +19,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file model/model_message.proto.
  */
 export const file_model_model_message: GenFile = /*@__PURE__*/
-  fileDesc("Chltb2RlbC9tb2RlbF9tZXNzYWdlLnByb3RvEhVmdXNpb24uYWkucHJvdG8ubW9kZWwiQAoRTGlzdE1vZGVsc1JlcXVlc3QSHAoJbW9kdWxlX2lkGAEgASgJUgltb2R1bGVfaWQSDQoFc3RhZ2UYAiABKAki4QEKDE1vZGVsTWV0cmljcxIiCgxwcmltYXJ5X25hbWUYASABKAlSDHByaW1hcnlfbmFtZRIkCg1wcmltYXJ5X3ZhbHVlGAIgASgBUg1wcmltYXJ5X3ZhbHVlEhoKCGdhdGVfbWV0GAMgASgIUghnYXRlX21ldBI9CgVleHRyYRgEIAMoCzIuLmZ1c2lvbi5haS5wcm90by5tb2RlbC5Nb2RlbE1ldHJpY3MuRXh0cmFFbnRyeRosCgpFeHRyYUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoAToCOAEikgMKCE1vZGVsUm93EhwKCW1vZHVsZV9pZBgBIAEoCVIJbW9kdWxlX2lkEg8KB3ZlcnNpb24YAiABKAkSDQoFc3RhZ2UYAyABKAkSDgoGc291cmNlGAQgASgJEh4KCmRhdGFzZXRfaWQYBSABKAlSCmRhdGFzZXRfaWQSKAoPcmVsZWFzZV92ZXJzaW9uGAYgASgJUg9yZWxlYXNlX3ZlcnNpb24SIgoMaW1hZ2VfZGlnZXN0GAcgASgJUgxpbWFnZV9kaWdlc3QSIgoMYXJ0aWZhY3RfdXJpGAggASgJUgxhcnRpZmFjdF91cmkSHgoKY29tbWl0X3NoYRgJIAEoCVIKY29tbWl0X3NoYRIQCghvcGVyYXRvchgKIAEoCRI0CgdtZXRyaWNzGAsgASgLMiMuZnVzaW9uLmFpLnByb3RvLm1vZGVsLk1vZGVsTWV0cmljcxIeCgpjcmVhdGVkX2F0GAwgASgJUgpjcmVhdGVkX2F0Eh4KCnVwZGF0ZWRfYXQYDSABKAlSCnVwZGF0ZWRfYXQiQwoSTGlzdE1vZGVsc1Jlc3BvbnNlEi0KBHJvd3MYASADKAsyHy5mdXNpb24uYWkucHJvdG8ubW9kZWwuTW9kZWxSb3ciVgoPR2V0TW9kZWxSZXF1ZXN0EicKCW1vZHVsZV9pZBgBIAEoCUIJukgGcgQQARhAUgltb2R1bGVfaWQSGgoHdmVyc2lvbhgCIAEoCUIJukgGcgQQARggIskBCgxQcm9tb3Rpb25Sb3cSHAoJbW9kdWxlX2lkGAEgASgJUgltb2R1bGVfaWQSDwoHdmVyc2lvbhgCIAEoCRIeCgpmcm9tX3N0YWdlGAMgASgJUgpmcm9tX3N0YWdlEhoKCHRvX3N0YWdlGAQgASgJUgh0b19zdGFnZRIOCgZhY3Rpb24YBSABKAkSEAoIb3BlcmF0b3IYBiABKAkSDgoGcmVhc29uGAcgASgJEhAKCHByZXZpb3VzGAggASgJEgoKAmF0GAkgASgJInsKEEdldE1vZGVsUmVzcG9uc2USLgoFbW9kZWwYASABKAsyHy5mdXNpb24uYWkucHJvdG8ubW9kZWwuTW9kZWxSb3cSNwoKcHJvbW90aW9ucxgCIAMoCzIjLmZ1c2lvbi5haS5wcm90by5tb2RlbC5Qcm9tb3Rpb25Sb3ciUgoOVXBsb2FkRmlsZVNwZWMSGAoEcGF0aBgBIAEoCUIKukgHcgUQARiAAhIMCgRzaXplGAIgASgDEhgKBnNoYTI1NhgDIAEoCUIIukgFcgOYAUAilwEKF0JlZ2luTW9kZWxVcGxvYWRSZXF1ZXN0EicKCW1vZHVsZV9pZBgBIAEoCUIJukgGcgQQARhAUgltb2R1bGVfaWQSQQoFZmlsZXMYAiADKAsyJS5mdXNpb24uYWkucHJvdG8ubW9kZWwuVXBsb2FkRmlsZVNwZWNCC7pICJIBBQgBEMgBEhAKCG9wZXJhdG9yGAMgASgJIl0KDVVwbG9hZEZpbGVVUkwSDAoEcGF0aBgBIAEoCRIeCgp1cGxvYWRfdXJsGAIgASgJUgp1cGxvYWRfdXJsEh4KCm9iamVjdF9rZXkYAyABKAlSCm9iamVjdF9rZXkibQoYQmVnaW5Nb2RlbFVwbG9hZFJlc3BvbnNlEhwKCXVwbG9hZF9pZBgBIAEoCVIJdXBsb2FkX2lkEjMKBWZpbGVzGAIgAygLMiQuZnVzaW9uLmFpLnByb3RvLm1vZGVsLlVwbG9hZEZpbGVVUkwitAIKGENvbW1pdE1vZGVsVXBsb2FkUmVxdWVzdBInCgltb2R1bGVfaWQYASABKAlCCbpIBnIEEAEYQFIJbW9kdWxlX2lkEicKCXVwbG9hZF9pZBgCIAEoCUIJukgGcgQQARhAUgl1cGxvYWRfaWQSKQoKZGF0YXNldF9pZBgDIAEoCUIJukgGcgQQARhAUgpkYXRhc2V0X2lkEjMKD3JlbGVhc2VfdmVyc2lvbhgEIAEoCUIJukgGcgQQARggUg9yZWxlYXNlX3ZlcnNpb24SHgoKY29tbWl0X3NoYRgFIAEoCVIKY29tbWl0X3NoYRIQCghvcGVyYXRvchgGIAEoCRI0CgdtZXRyaWNzGAcgASgLMiMuZnVzaW9uLmFpLnByb3RvLm1vZGVsLk1vZGVsTWV0cmljcyJLChlDb21taXRNb2RlbFVwbG9hZFJlc3BvbnNlEi4KBW1vZGVsGAEgASgLMh8uZnVzaW9uLmFpLnByb3RvLm1vZGVsLk1vZGVsUm93IocBChJSZWplY3RNb2RlbFJlcXVlc3QSJwoJbW9kdWxlX2lkGAEgASgJQgm6SAZyBBABGEBSCW1vZHVsZV9pZBIaCgd2ZXJzaW9uGAIgASgJQgm6SAZyBBABGCASGgoGcmVhc29uGAMgASgJQgq6SAdyBRABGIAEEhAKCG9wZXJhdG9yGAQgASgJIkUKE1JlamVjdE1vZGVsUmVzcG9uc2USLgoFbW9kZWwYASABKAsyHy5mdXNpb24uYWkucHJvdG8ubW9kZWwuTW9kZWxSb3cikwEKE1Byb21vdGVNb2RlbFJlcXVlc3QSJwoJbW9kdWxlX2lkGAEgASgJQgm6SAZyBBABGEBSCW1vZHVsZV9pZBIaCgd2ZXJzaW9uGAIgASgJQgm6SAZyBBABGCASGgoGcmVhc29uGAMgASgJQgq6SAdyBRABGIAEEhsKCG9wZXJhdG9yGAQgASgJQgm6SAZyBBABGEAi5AEKD1BvaW50ZXJSZXNwb25zZRIcCgltb2R1bGVfaWQYASABKAlSCW1vZHVsZV9pZBIPCgd2ZXJzaW9uGAIgASgJEhAKCHByZXZpb3VzGAMgASgJEiIKDGltYWdlX2RpZ2VzdBgEIAEoCVIMaW1hZ2VfZGlnZXN0EigKD3JlbGVhc2VfdmVyc2lvbhgFIAEoCVIPcmVsZWFzZV92ZXJzaW9uEiIKDGFydGlmYWN0X3VyaRgGIAEoCVIMYXJ0aWZhY3RfdXJpEh4KCnVwZGF0ZWRfYXQYByABKAlSCnVwZGF0ZWRfYXQieAoUUm9sbGJhY2tNb2RlbFJlcXVlc3QSJwoJbW9kdWxlX2lkGAEgASgJQgm6SAZyBBABGEBSCW1vZHVsZV9pZBIaCgZyZWFzb24YAiABKAlCCrpIB3IFEAEYgAQSGwoIb3BlcmF0b3IYAyABKAlCCbpIBnIEEAEYQCI/ChRHZXRQcm9kdWN0aW9uUmVxdWVzdBInCgltb2R1bGVfaWQYASABKAlCCbpIBnIEEAEYQFIJbW9kdWxlX2lkIj4KFUxpc3RQcm9tb3Rpb25zUmVxdWVzdBIlCgltb2R1bGVfaWQYASABKAlCB7pIBHICGEBSCW1vZHVsZV9pZCJLChZMaXN0UHJvbW90aW9uc1Jlc3BvbnNlEjEKBHJvd3MYASADKAsyIy5mdXNpb24uYWkucHJvdG8ubW9kZWwuUHJvbW90aW9uUm93ImUKHkNyZWF0ZU1vZGVsRG93bmxvYWRVcmxzUmVxdWVzdBInCgltb2R1bGVfaWQYASABKAlCCbpIBnIEEAEYQFIJbW9kdWxlX2lkEhoKB3ZlcnNpb24YAiABKAlCCbpIBnIEEAEYICJWCh9DcmVhdGVNb2RlbERvd25sb2FkVXJsc1Jlc3BvbnNlEjMKBWZpbGVzGAEgAygLMiQuZnVzaW9uLmFpLnByb3RvLm1vZGVsLlVwbG9hZEZpbGVVUkxCwwEKGWNvbS5mdXNpb24uYWkucHJvdG8ubW9kZWxCEU1vZGVsTWVzc2FnZVByb3RvUAFaG2Z1c2lvbi5haS5wcm90by5tb2RlbDttb2RlbKICBEZBUE2qAhVGdXNpb24uQWkuUHJvdG8uTW9kZWzKAhVGdXNpb25cQWlcUHJvdG9cTW9kZWziAiFGdXNpb25cQWlcUHJvdG9cTW9kZWxcR1BCTWV0YWRhdGHqAhhGdXNpb246OkFpOjpQcm90bzo6TW9kZWxiBnByb3RvMw", [file_buf_validate_validate]);
+  fileDesc("Chltb2RlbC9tb2RlbF9tZXNzYWdlLnByb3RvEhVmdXNpb24uYWkucHJvdG8ubW9kZWwiQAoRTGlzdE1vZGVsc1JlcXVlc3QSHAoJbW9kdWxlX2lkGAEgASgJUgltb2R1bGVfaWQSDQoFc3RhZ2UYAiABKAki4QEKDE1vZGVsTWV0cmljcxIiCgxwcmltYXJ5X25hbWUYASABKAlSDHByaW1hcnlfbmFtZRIkCg1wcmltYXJ5X3ZhbHVlGAIgASgBUg1wcmltYXJ5X3ZhbHVlEhoKCGdhdGVfbWV0GAMgASgIUghnYXRlX21ldBI9CgVleHRyYRgEIAMoCzIuLmZ1c2lvbi5haS5wcm90by5tb2RlbC5Nb2RlbE1ldHJpY3MuRXh0cmFFbnRyeRosCgpFeHRyYUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoAToCOAEikgMKCE1vZGVsUm93EhwKCW1vZHVsZV9pZBgBIAEoCVIJbW9kdWxlX2lkEg8KB3ZlcnNpb24YAiABKAkSDQoFc3RhZ2UYAyABKAkSDgoGc291cmNlGAQgASgJEh4KCmRhdGFzZXRfaWQYBSABKAlSCmRhdGFzZXRfaWQSKAoPcmVsZWFzZV92ZXJzaW9uGAYgASgJUg9yZWxlYXNlX3ZlcnNpb24SIgoMaW1hZ2VfZGlnZXN0GAcgASgJUgxpbWFnZV9kaWdlc3QSIgoMYXJ0aWZhY3RfdXJpGAggASgJUgxhcnRpZmFjdF91cmkSHgoKY29tbWl0X3NoYRgJIAEoCVIKY29tbWl0X3NoYRIQCghvcGVyYXRvchgKIAEoCRI0CgdtZXRyaWNzGAsgASgLMiMuZnVzaW9uLmFpLnByb3RvLm1vZGVsLk1vZGVsTWV0cmljcxIeCgpjcmVhdGVkX2F0GAwgASgJUgpjcmVhdGVkX2F0Eh4KCnVwZGF0ZWRfYXQYDSABKAlSCnVwZGF0ZWRfYXQiQwoSTGlzdE1vZGVsc1Jlc3BvbnNlEi0KBHJvd3MYASADKAsyHy5mdXNpb24uYWkucHJvdG8ubW9kZWwuTW9kZWxSb3ciVgoPR2V0TW9kZWxSZXF1ZXN0EicKCW1vZHVsZV9pZBgBIAEoCUIJukgGcgQQARhAUgltb2R1bGVfaWQSGgoHdmVyc2lvbhgCIAEoCUIJukgGcgQQARggIskBCgxQcm9tb3Rpb25Sb3cSHAoJbW9kdWxlX2lkGAEgASgJUgltb2R1bGVfaWQSDwoHdmVyc2lvbhgCIAEoCRIeCgpmcm9tX3N0YWdlGAMgASgJUgpmcm9tX3N0YWdlEhoKCHRvX3N0YWdlGAQgASgJUgh0b19zdGFnZRIOCgZhY3Rpb24YBSABKAkSEAoIb3BlcmF0b3IYBiABKAkSDgoGcmVhc29uGAcgASgJEhAKCHByZXZpb3VzGAggASgJEgoKAmF0GAkgASgJInsKEEdldE1vZGVsUmVzcG9uc2USLgoFbW9kZWwYASABKAsyHy5mdXNpb24uYWkucHJvdG8ubW9kZWwuTW9kZWxSb3cSNwoKcHJvbW90aW9ucxgCIAMoCzIjLmZ1c2lvbi5haS5wcm90by5tb2RlbC5Qcm9tb3Rpb25Sb3ciXQoNVXBsb2FkRmlsZVVSTBIMCgRwYXRoGAEgASgJEh4KCnVwbG9hZF91cmwYAiABKAlSCnVwbG9hZF91cmwSHgoKb2JqZWN0X2tleRgDIAEoCVIKb2JqZWN0X2tleSKHAQoSUmVqZWN0TW9kZWxSZXF1ZXN0EicKCW1vZHVsZV9pZBgBIAEoCUIJukgGcgQQARhAUgltb2R1bGVfaWQSGgoHdmVyc2lvbhgCIAEoCUIJukgGcgQQARggEhoKBnJlYXNvbhgDIAEoCUIKukgHcgUQARiABBIQCghvcGVyYXRvchgEIAEoCSJFChNSZWplY3RNb2RlbFJlc3BvbnNlEi4KBW1vZGVsGAEgASgLMh8uZnVzaW9uLmFpLnByb3RvLm1vZGVsLk1vZGVsUm93IpMBChNQcm9tb3RlTW9kZWxSZXF1ZXN0EicKCW1vZHVsZV9pZBgBIAEoCUIJukgGcgQQARhAUgltb2R1bGVfaWQSGgoHdmVyc2lvbhgCIAEoCUIJukgGcgQQARggEhoKBnJlYXNvbhgDIAEoCUIKukgHcgUQARiABBIbCghvcGVyYXRvchgEIAEoCUIJukgGcgQQARhAIuQBCg9Qb2ludGVyUmVzcG9uc2USHAoJbW9kdWxlX2lkGAEgASgJUgltb2R1bGVfaWQSDwoHdmVyc2lvbhgCIAEoCRIQCghwcmV2aW91cxgDIAEoCRIiCgxpbWFnZV9kaWdlc3QYBCABKAlSDGltYWdlX2RpZ2VzdBIoCg9yZWxlYXNlX3ZlcnNpb24YBSABKAlSD3JlbGVhc2VfdmVyc2lvbhIiCgxhcnRpZmFjdF91cmkYBiABKAlSDGFydGlmYWN0X3VyaRIeCgp1cGRhdGVkX2F0GAcgASgJUgp1cGRhdGVkX2F0IngKFFJvbGxiYWNrTW9kZWxSZXF1ZXN0EicKCW1vZHVsZV9pZBgBIAEoCUIJukgGcgQQARhAUgltb2R1bGVfaWQSGgoGcmVhc29uGAIgASgJQgq6SAdyBRABGIAEEhsKCG9wZXJhdG9yGAMgASgJQgm6SAZyBBABGEAiPwoUR2V0UHJvZHVjdGlvblJlcXVlc3QSJwoJbW9kdWxlX2lkGAEgASgJQgm6SAZyBBABGEBSCW1vZHVsZV9pZCI+ChVMaXN0UHJvbW90aW9uc1JlcXVlc3QSJQoJbW9kdWxlX2lkGAEgASgJQge6SARyAhhAUgltb2R1bGVfaWQiSwoWTGlzdFByb21vdGlvbnNSZXNwb25zZRIxCgRyb3dzGAEgAygLMiMuZnVzaW9uLmFpLnByb3RvLm1vZGVsLlByb21vdGlvblJvdyJlCh5DcmVhdGVNb2RlbERvd25sb2FkVXJsc1JlcXVlc3QSJwoJbW9kdWxlX2lkGAEgASgJQgm6SAZyBBABGEBSCW1vZHVsZV9pZBIaCgd2ZXJzaW9uGAIgASgJQgm6SAZyBBABGCAiVgofQ3JlYXRlTW9kZWxEb3dubG9hZFVybHNSZXNwb25zZRIzCgVmaWxlcxgBIAMoCzIkLmZ1c2lvbi5haS5wcm90by5tb2RlbC5VcGxvYWRGaWxlVVJMQsMBChljb20uZnVzaW9uLmFpLnByb3RvLm1vZGVsQhFNb2RlbE1lc3NhZ2VQcm90b1ABWhtmdXNpb24uYWkucHJvdG8ubW9kZWw7bW9kZWyiAgRGQVBNqgIVRnVzaW9uLkFpLlByb3RvLk1vZGVsygIVRnVzaW9uXEFpXFByb3RvXE1vZGVs4gIhRnVzaW9uXEFpXFByb3RvXE1vZGVsXEdQQk1ldGFkYXRh6gIYRnVzaW9uOjpBaTo6UHJvdG86Ok1vZGVsYgZwcm90bzM", [file_buf_validate_validate]);
 
 /**
  * @generated from message fusion.ai.proto.model.ListModelsRequest
@@ -271,60 +271,6 @@ export const GetModelResponseSchema: GenMessage<GetModelResponse> = /*@__PURE__*
   messageDesc(file_model_model_message, 6);
 
 /**
- * @generated from message fusion.ai.proto.model.UploadFileSpec
- */
-export type UploadFileSpec = Message<"fusion.ai.proto.model.UploadFileSpec"> & {
-  /**
-   * @generated from field: string path = 1;
-   */
-  path: string;
-
-  /**
-   * @generated from field: int64 size = 2;
-   */
-  size: bigint;
-
-  /**
-   * @generated from field: string sha256 = 3;
-   */
-  sha256: string;
-};
-
-/**
- * Describes the message fusion.ai.proto.model.UploadFileSpec.
- * Use `create(UploadFileSpecSchema)` to create a new message.
- */
-export const UploadFileSpecSchema: GenMessage<UploadFileSpec> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 7);
-
-/**
- * @generated from message fusion.ai.proto.model.BeginModelUploadRequest
- */
-export type BeginModelUploadRequest = Message<"fusion.ai.proto.model.BeginModelUploadRequest"> & {
-  /**
-   * @generated from field: string module_id = 1 [json_name = "module_id"];
-   */
-  moduleId: string;
-
-  /**
-   * @generated from field: repeated fusion.ai.proto.model.UploadFileSpec files = 2;
-   */
-  files: UploadFileSpec[];
-
-  /**
-   * @generated from field: string operator = 3;
-   */
-  operator: string;
-};
-
-/**
- * Describes the message fusion.ai.proto.model.BeginModelUploadRequest.
- * Use `create(BeginModelUploadRequestSchema)` to create a new message.
- */
-export const BeginModelUploadRequestSchema: GenMessage<BeginModelUploadRequest> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 8);
-
-/**
  * @generated from message fusion.ai.proto.model.UploadFileURL
  */
 export type UploadFileURL = Message<"fusion.ai.proto.model.UploadFileURL"> & {
@@ -349,93 +295,7 @@ export type UploadFileURL = Message<"fusion.ai.proto.model.UploadFileURL"> & {
  * Use `create(UploadFileURLSchema)` to create a new message.
  */
 export const UploadFileURLSchema: GenMessage<UploadFileURL> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 9);
-
-/**
- * @generated from message fusion.ai.proto.model.BeginModelUploadResponse
- */
-export type BeginModelUploadResponse = Message<"fusion.ai.proto.model.BeginModelUploadResponse"> & {
-  /**
-   * @generated from field: string upload_id = 1 [json_name = "upload_id"];
-   */
-  uploadId: string;
-
-  /**
-   * @generated from field: repeated fusion.ai.proto.model.UploadFileURL files = 2;
-   */
-  files: UploadFileURL[];
-};
-
-/**
- * Describes the message fusion.ai.proto.model.BeginModelUploadResponse.
- * Use `create(BeginModelUploadResponseSchema)` to create a new message.
- */
-export const BeginModelUploadResponseSchema: GenMessage<BeginModelUploadResponse> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 10);
-
-/**
- * @generated from message fusion.ai.proto.model.CommitModelUploadRequest
- */
-export type CommitModelUploadRequest = Message<"fusion.ai.proto.model.CommitModelUploadRequest"> & {
-  /**
-   * @generated from field: string module_id = 1 [json_name = "module_id"];
-   */
-  moduleId: string;
-
-  /**
-   * @generated from field: string upload_id = 2 [json_name = "upload_id"];
-   */
-  uploadId: string;
-
-  /**
-   * @generated from field: string dataset_id = 3 [json_name = "dataset_id"];
-   */
-  datasetId: string;
-
-  /**
-   * @generated from field: string release_version = 4 [json_name = "release_version"];
-   */
-  releaseVersion: string;
-
-  /**
-   * @generated from field: string commit_sha = 5 [json_name = "commit_sha"];
-   */
-  commitSha: string;
-
-  /**
-   * @generated from field: string operator = 6;
-   */
-  operator: string;
-
-  /**
-   * @generated from field: fusion.ai.proto.model.ModelMetrics metrics = 7;
-   */
-  metrics?: ModelMetrics | undefined;
-};
-
-/**
- * Describes the message fusion.ai.proto.model.CommitModelUploadRequest.
- * Use `create(CommitModelUploadRequestSchema)` to create a new message.
- */
-export const CommitModelUploadRequestSchema: GenMessage<CommitModelUploadRequest> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 11);
-
-/**
- * @generated from message fusion.ai.proto.model.CommitModelUploadResponse
- */
-export type CommitModelUploadResponse = Message<"fusion.ai.proto.model.CommitModelUploadResponse"> & {
-  /**
-   * @generated from field: fusion.ai.proto.model.ModelRow model = 1;
-   */
-  model?: ModelRow | undefined;
-};
-
-/**
- * Describes the message fusion.ai.proto.model.CommitModelUploadResponse.
- * Use `create(CommitModelUploadResponseSchema)` to create a new message.
- */
-export const CommitModelUploadResponseSchema: GenMessage<CommitModelUploadResponse> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 12);
+  messageDesc(file_model_model_message, 7);
 
 /**
  * @generated from message fusion.ai.proto.model.RejectModelRequest
@@ -467,7 +327,7 @@ export type RejectModelRequest = Message<"fusion.ai.proto.model.RejectModelReque
  * Use `create(RejectModelRequestSchema)` to create a new message.
  */
 export const RejectModelRequestSchema: GenMessage<RejectModelRequest> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 13);
+  messageDesc(file_model_model_message, 8);
 
 /**
  * @generated from message fusion.ai.proto.model.RejectModelResponse
@@ -484,7 +344,7 @@ export type RejectModelResponse = Message<"fusion.ai.proto.model.RejectModelResp
  * Use `create(RejectModelResponseSchema)` to create a new message.
  */
 export const RejectModelResponseSchema: GenMessage<RejectModelResponse> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 14);
+  messageDesc(file_model_model_message, 9);
 
 /**
  * @generated from message fusion.ai.proto.model.PromoteModelRequest
@@ -516,7 +376,7 @@ export type PromoteModelRequest = Message<"fusion.ai.proto.model.PromoteModelReq
  * Use `create(PromoteModelRequestSchema)` to create a new message.
  */
 export const PromoteModelRequestSchema: GenMessage<PromoteModelRequest> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 15);
+  messageDesc(file_model_model_message, 10);
 
 /**
  * @generated from message fusion.ai.proto.model.PointerResponse
@@ -563,7 +423,7 @@ export type PointerResponse = Message<"fusion.ai.proto.model.PointerResponse"> &
  * Use `create(PointerResponseSchema)` to create a new message.
  */
 export const PointerResponseSchema: GenMessage<PointerResponse> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 16);
+  messageDesc(file_model_model_message, 11);
 
 /**
  * @generated from message fusion.ai.proto.model.RollbackModelRequest
@@ -590,7 +450,7 @@ export type RollbackModelRequest = Message<"fusion.ai.proto.model.RollbackModelR
  * Use `create(RollbackModelRequestSchema)` to create a new message.
  */
 export const RollbackModelRequestSchema: GenMessage<RollbackModelRequest> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 17);
+  messageDesc(file_model_model_message, 12);
 
 /**
  * @generated from message fusion.ai.proto.model.GetProductionRequest
@@ -607,7 +467,7 @@ export type GetProductionRequest = Message<"fusion.ai.proto.model.GetProductionR
  * Use `create(GetProductionRequestSchema)` to create a new message.
  */
 export const GetProductionRequestSchema: GenMessage<GetProductionRequest> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 18);
+  messageDesc(file_model_model_message, 13);
 
 /**
  * @generated from message fusion.ai.proto.model.ListPromotionsRequest
@@ -626,7 +486,7 @@ export type ListPromotionsRequest = Message<"fusion.ai.proto.model.ListPromotion
  * Use `create(ListPromotionsRequestSchema)` to create a new message.
  */
 export const ListPromotionsRequestSchema: GenMessage<ListPromotionsRequest> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 19);
+  messageDesc(file_model_model_message, 14);
 
 /**
  * @generated from message fusion.ai.proto.model.ListPromotionsResponse
@@ -643,7 +503,7 @@ export type ListPromotionsResponse = Message<"fusion.ai.proto.model.ListPromotio
  * Use `create(ListPromotionsResponseSchema)` to create a new message.
  */
 export const ListPromotionsResponseSchema: GenMessage<ListPromotionsResponse> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 20);
+  messageDesc(file_model_model_message, 15);
 
 /**
  * @generated from message fusion.ai.proto.model.CreateModelDownloadUrlsRequest
@@ -665,7 +525,7 @@ export type CreateModelDownloadUrlsRequest = Message<"fusion.ai.proto.model.Crea
  * Use `create(CreateModelDownloadUrlsRequestSchema)` to create a new message.
  */
 export const CreateModelDownloadUrlsRequestSchema: GenMessage<CreateModelDownloadUrlsRequest> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 21);
+  messageDesc(file_model_model_message, 16);
 
 /**
  * @generated from message fusion.ai.proto.model.CreateModelDownloadUrlsResponse
@@ -682,5 +542,5 @@ export type CreateModelDownloadUrlsResponse = Message<"fusion.ai.proto.model.Cre
  * Use `create(CreateModelDownloadUrlsResponseSchema)` to create a new message.
  */
 export const CreateModelDownloadUrlsResponseSchema: GenMessage<CreateModelDownloadUrlsResponse> = /*@__PURE__*/
-  messageDesc(file_model_model_message, 22);
+  messageDesc(file_model_model_message, 17);
 

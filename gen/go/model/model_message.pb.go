@@ -546,126 +546,6 @@ func (x *GetModelResponse) GetPromotions() []*PromotionRow {
 	return nil
 }
 
-type UploadFileSpec struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Path          string                 `protobuf:"bytes,1,opt,name=path,proto3" json:"path,omitempty"`
-	Size          int64                  `protobuf:"varint,2,opt,name=size,proto3" json:"size,omitempty"`
-	Sha256        string                 `protobuf:"bytes,3,opt,name=sha256,proto3" json:"sha256,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *UploadFileSpec) Reset() {
-	*x = UploadFileSpec{}
-	mi := &file_model_model_message_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *UploadFileSpec) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*UploadFileSpec) ProtoMessage() {}
-
-func (x *UploadFileSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use UploadFileSpec.ProtoReflect.Descriptor instead.
-func (*UploadFileSpec) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *UploadFileSpec) GetPath() string {
-	if x != nil {
-		return x.Path
-	}
-	return ""
-}
-
-func (x *UploadFileSpec) GetSize() int64 {
-	if x != nil {
-		return x.Size
-	}
-	return 0
-}
-
-func (x *UploadFileSpec) GetSha256() string {
-	if x != nil {
-		return x.Sha256
-	}
-	return ""
-}
-
-type BeginModelUploadRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ModuleId      string                 `protobuf:"bytes,1,opt,name=module_id,proto3" json:"module_id,omitempty"`
-	Files         []*UploadFileSpec      `protobuf:"bytes,2,rep,name=files,proto3" json:"files,omitempty"`
-	Operator      string                 `protobuf:"bytes,3,opt,name=operator,proto3" json:"operator,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BeginModelUploadRequest) Reset() {
-	*x = BeginModelUploadRequest{}
-	mi := &file_model_model_message_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BeginModelUploadRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BeginModelUploadRequest) ProtoMessage() {}
-
-func (x *BeginModelUploadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BeginModelUploadRequest.ProtoReflect.Descriptor instead.
-func (*BeginModelUploadRequest) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *BeginModelUploadRequest) GetModuleId() string {
-	if x != nil {
-		return x.ModuleId
-	}
-	return ""
-}
-
-func (x *BeginModelUploadRequest) GetFiles() []*UploadFileSpec {
-	if x != nil {
-		return x.Files
-	}
-	return nil
-}
-
-func (x *BeginModelUploadRequest) GetOperator() string {
-	if x != nil {
-		return x.Operator
-	}
-	return ""
-}
-
 type UploadFileURL struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Path          string                 `protobuf:"bytes,1,opt,name=path,proto3" json:"path,omitempty"`
@@ -677,7 +557,7 @@ type UploadFileURL struct {
 
 func (x *UploadFileURL) Reset() {
 	*x = UploadFileURL{}
-	mi := &file_model_model_message_proto_msgTypes[9]
+	mi := &file_model_model_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -689,7 +569,7 @@ func (x *UploadFileURL) String() string {
 func (*UploadFileURL) ProtoMessage() {}
 
 func (x *UploadFileURL) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[9]
+	mi := &file_model_model_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -702,7 +582,7 @@ func (x *UploadFileURL) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadFileURL.ProtoReflect.Descriptor instead.
 func (*UploadFileURL) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{9}
+	return file_model_model_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *UploadFileURL) GetPath() string {
@@ -726,194 +606,6 @@ func (x *UploadFileURL) GetObjectKey() string {
 	return ""
 }
 
-type BeginModelUploadResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	UploadId      string                 `protobuf:"bytes,1,opt,name=upload_id,proto3" json:"upload_id,omitempty"`
-	Files         []*UploadFileURL       `protobuf:"bytes,2,rep,name=files,proto3" json:"files,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BeginModelUploadResponse) Reset() {
-	*x = BeginModelUploadResponse{}
-	mi := &file_model_model_message_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BeginModelUploadResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BeginModelUploadResponse) ProtoMessage() {}
-
-func (x *BeginModelUploadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BeginModelUploadResponse.ProtoReflect.Descriptor instead.
-func (*BeginModelUploadResponse) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *BeginModelUploadResponse) GetUploadId() string {
-	if x != nil {
-		return x.UploadId
-	}
-	return ""
-}
-
-func (x *BeginModelUploadResponse) GetFiles() []*UploadFileURL {
-	if x != nil {
-		return x.Files
-	}
-	return nil
-}
-
-type CommitModelUploadRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	ModuleId       string                 `protobuf:"bytes,1,opt,name=module_id,proto3" json:"module_id,omitempty"`
-	UploadId       string                 `protobuf:"bytes,2,opt,name=upload_id,proto3" json:"upload_id,omitempty"`
-	DatasetId      string                 `protobuf:"bytes,3,opt,name=dataset_id,proto3" json:"dataset_id,omitempty"`
-	ReleaseVersion string                 `protobuf:"bytes,4,opt,name=release_version,proto3" json:"release_version,omitempty"`
-	CommitSha      string                 `protobuf:"bytes,5,opt,name=commit_sha,proto3" json:"commit_sha,omitempty"`
-	Operator       string                 `protobuf:"bytes,6,opt,name=operator,proto3" json:"operator,omitempty"`
-	Metrics        *ModelMetrics          `protobuf:"bytes,7,opt,name=metrics,proto3" json:"metrics,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *CommitModelUploadRequest) Reset() {
-	*x = CommitModelUploadRequest{}
-	mi := &file_model_model_message_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CommitModelUploadRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CommitModelUploadRequest) ProtoMessage() {}
-
-func (x *CommitModelUploadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[11]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CommitModelUploadRequest.ProtoReflect.Descriptor instead.
-func (*CommitModelUploadRequest) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{11}
-}
-
-func (x *CommitModelUploadRequest) GetModuleId() string {
-	if x != nil {
-		return x.ModuleId
-	}
-	return ""
-}
-
-func (x *CommitModelUploadRequest) GetUploadId() string {
-	if x != nil {
-		return x.UploadId
-	}
-	return ""
-}
-
-func (x *CommitModelUploadRequest) GetDatasetId() string {
-	if x != nil {
-		return x.DatasetId
-	}
-	return ""
-}
-
-func (x *CommitModelUploadRequest) GetReleaseVersion() string {
-	if x != nil {
-		return x.ReleaseVersion
-	}
-	return ""
-}
-
-func (x *CommitModelUploadRequest) GetCommitSha() string {
-	if x != nil {
-		return x.CommitSha
-	}
-	return ""
-}
-
-func (x *CommitModelUploadRequest) GetOperator() string {
-	if x != nil {
-		return x.Operator
-	}
-	return ""
-}
-
-func (x *CommitModelUploadRequest) GetMetrics() *ModelMetrics {
-	if x != nil {
-		return x.Metrics
-	}
-	return nil
-}
-
-type CommitModelUploadResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Model         *ModelRow              `protobuf:"bytes,1,opt,name=model,proto3" json:"model,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CommitModelUploadResponse) Reset() {
-	*x = CommitModelUploadResponse{}
-	mi := &file_model_model_message_proto_msgTypes[12]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CommitModelUploadResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CommitModelUploadResponse) ProtoMessage() {}
-
-func (x *CommitModelUploadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[12]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CommitModelUploadResponse.ProtoReflect.Descriptor instead.
-func (*CommitModelUploadResponse) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{12}
-}
-
-func (x *CommitModelUploadResponse) GetModel() *ModelRow {
-	if x != nil {
-		return x.Model
-	}
-	return nil
-}
-
 type RejectModelRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ModuleId      string                 `protobuf:"bytes,1,opt,name=module_id,proto3" json:"module_id,omitempty"`
@@ -926,7 +618,7 @@ type RejectModelRequest struct {
 
 func (x *RejectModelRequest) Reset() {
 	*x = RejectModelRequest{}
-	mi := &file_model_model_message_proto_msgTypes[13]
+	mi := &file_model_model_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -938,7 +630,7 @@ func (x *RejectModelRequest) String() string {
 func (*RejectModelRequest) ProtoMessage() {}
 
 func (x *RejectModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[13]
+	mi := &file_model_model_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -951,7 +643,7 @@ func (x *RejectModelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RejectModelRequest.ProtoReflect.Descriptor instead.
 func (*RejectModelRequest) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{13}
+	return file_model_model_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *RejectModelRequest) GetModuleId() string {
@@ -991,7 +683,7 @@ type RejectModelResponse struct {
 
 func (x *RejectModelResponse) Reset() {
 	*x = RejectModelResponse{}
-	mi := &file_model_model_message_proto_msgTypes[14]
+	mi := &file_model_model_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1003,7 +695,7 @@ func (x *RejectModelResponse) String() string {
 func (*RejectModelResponse) ProtoMessage() {}
 
 func (x *RejectModelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[14]
+	mi := &file_model_model_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1016,7 +708,7 @@ func (x *RejectModelResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RejectModelResponse.ProtoReflect.Descriptor instead.
 func (*RejectModelResponse) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{14}
+	return file_model_model_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *RejectModelResponse) GetModel() *ModelRow {
@@ -1038,7 +730,7 @@ type PromoteModelRequest struct {
 
 func (x *PromoteModelRequest) Reset() {
 	*x = PromoteModelRequest{}
-	mi := &file_model_model_message_proto_msgTypes[15]
+	mi := &file_model_model_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1050,7 +742,7 @@ func (x *PromoteModelRequest) String() string {
 func (*PromoteModelRequest) ProtoMessage() {}
 
 func (x *PromoteModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[15]
+	mi := &file_model_model_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1063,7 +755,7 @@ func (x *PromoteModelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PromoteModelRequest.ProtoReflect.Descriptor instead.
 func (*PromoteModelRequest) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{15}
+	return file_model_model_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *PromoteModelRequest) GetModuleId() string {
@@ -1109,7 +801,7 @@ type PointerResponse struct {
 
 func (x *PointerResponse) Reset() {
 	*x = PointerResponse{}
-	mi := &file_model_model_message_proto_msgTypes[16]
+	mi := &file_model_model_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1121,7 +813,7 @@ func (x *PointerResponse) String() string {
 func (*PointerResponse) ProtoMessage() {}
 
 func (x *PointerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[16]
+	mi := &file_model_model_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1134,7 +826,7 @@ func (x *PointerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PointerResponse.ProtoReflect.Descriptor instead.
 func (*PointerResponse) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{16}
+	return file_model_model_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *PointerResponse) GetModuleId() string {
@@ -1197,7 +889,7 @@ type RollbackModelRequest struct {
 
 func (x *RollbackModelRequest) Reset() {
 	*x = RollbackModelRequest{}
-	mi := &file_model_model_message_proto_msgTypes[17]
+	mi := &file_model_model_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1209,7 +901,7 @@ func (x *RollbackModelRequest) String() string {
 func (*RollbackModelRequest) ProtoMessage() {}
 
 func (x *RollbackModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[17]
+	mi := &file_model_model_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1222,7 +914,7 @@ func (x *RollbackModelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RollbackModelRequest.ProtoReflect.Descriptor instead.
 func (*RollbackModelRequest) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{17}
+	return file_model_model_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *RollbackModelRequest) GetModuleId() string {
@@ -1255,7 +947,7 @@ type GetProductionRequest struct {
 
 func (x *GetProductionRequest) Reset() {
 	*x = GetProductionRequest{}
-	mi := &file_model_model_message_proto_msgTypes[18]
+	mi := &file_model_model_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1267,7 +959,7 @@ func (x *GetProductionRequest) String() string {
 func (*GetProductionRequest) ProtoMessage() {}
 
 func (x *GetProductionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[18]
+	mi := &file_model_model_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1280,7 +972,7 @@ func (x *GetProductionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductionRequest.ProtoReflect.Descriptor instead.
 func (*GetProductionRequest) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{18}
+	return file_model_model_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetProductionRequest) GetModuleId() string {
@@ -1300,7 +992,7 @@ type ListPromotionsRequest struct {
 
 func (x *ListPromotionsRequest) Reset() {
 	*x = ListPromotionsRequest{}
-	mi := &file_model_model_message_proto_msgTypes[19]
+	mi := &file_model_model_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1312,7 +1004,7 @@ func (x *ListPromotionsRequest) String() string {
 func (*ListPromotionsRequest) ProtoMessage() {}
 
 func (x *ListPromotionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[19]
+	mi := &file_model_model_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1325,7 +1017,7 @@ func (x *ListPromotionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPromotionsRequest.ProtoReflect.Descriptor instead.
 func (*ListPromotionsRequest) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{19}
+	return file_model_model_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ListPromotionsRequest) GetModuleId() string {
@@ -1344,7 +1036,7 @@ type ListPromotionsResponse struct {
 
 func (x *ListPromotionsResponse) Reset() {
 	*x = ListPromotionsResponse{}
-	mi := &file_model_model_message_proto_msgTypes[20]
+	mi := &file_model_model_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1356,7 +1048,7 @@ func (x *ListPromotionsResponse) String() string {
 func (*ListPromotionsResponse) ProtoMessage() {}
 
 func (x *ListPromotionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[20]
+	mi := &file_model_model_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1369,7 +1061,7 @@ func (x *ListPromotionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPromotionsResponse.ProtoReflect.Descriptor instead.
 func (*ListPromotionsResponse) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{20}
+	return file_model_model_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListPromotionsResponse) GetRows() []*PromotionRow {
@@ -1389,7 +1081,7 @@ type CreateModelDownloadUrlsRequest struct {
 
 func (x *CreateModelDownloadUrlsRequest) Reset() {
 	*x = CreateModelDownloadUrlsRequest{}
-	mi := &file_model_model_message_proto_msgTypes[21]
+	mi := &file_model_model_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1401,7 +1093,7 @@ func (x *CreateModelDownloadUrlsRequest) String() string {
 func (*CreateModelDownloadUrlsRequest) ProtoMessage() {}
 
 func (x *CreateModelDownloadUrlsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[21]
+	mi := &file_model_model_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1414,7 +1106,7 @@ func (x *CreateModelDownloadUrlsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateModelDownloadUrlsRequest.ProtoReflect.Descriptor instead.
 func (*CreateModelDownloadUrlsRequest) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{21}
+	return file_model_model_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *CreateModelDownloadUrlsRequest) GetModuleId() string {
@@ -1440,7 +1132,7 @@ type CreateModelDownloadUrlsResponse struct {
 
 func (x *CreateModelDownloadUrlsResponse) Reset() {
 	*x = CreateModelDownloadUrlsResponse{}
-	mi := &file_model_model_message_proto_msgTypes[22]
+	mi := &file_model_model_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1452,7 +1144,7 @@ func (x *CreateModelDownloadUrlsResponse) String() string {
 func (*CreateModelDownloadUrlsResponse) ProtoMessage() {}
 
 func (x *CreateModelDownloadUrlsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_model_model_message_proto_msgTypes[22]
+	mi := &file_model_model_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1465,7 +1157,7 @@ func (x *CreateModelDownloadUrlsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateModelDownloadUrlsResponse.ProtoReflect.Descriptor instead.
 func (*CreateModelDownloadUrlsResponse) Descriptor() ([]byte, []int) {
-	return file_model_model_message_proto_rawDescGZIP(), []int{22}
+	return file_model_model_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *CreateModelDownloadUrlsResponse) GetFiles() []*UploadFileURL {
@@ -1536,16 +1228,7 @@ const file_model_model_message_proto_rawDesc = "" +
 	"\x05model\x18\x01 \x01(\v2\x1f.fusion.ai.proto.model.ModelRowR\x05model\x12C\n" +
 	"\n" +
 	"promotions\x18\x02 \x03(\v2#.fusion.ai.proto.model.PromotionRowR\n" +
-	"promotions\"f\n" +
-	"\x0eUploadFileSpec\x12\x1e\n" +
-	"\x04path\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80\x02R\x04path\x12\x12\n" +
-	"\x04size\x18\x02 \x01(\x03R\x04size\x12 \n" +
-	"\x06sha256\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x06sha256\"\xa8\x01\n" +
-	"\x17BeginModelUploadRequest\x12'\n" +
-	"\tmodule_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\tmodule_id\x12H\n" +
-	"\x05files\x18\x02 \x03(\v2%.fusion.ai.proto.model.UploadFileSpecB\v\xbaH\b\x92\x01\x05\b\x01\x10\xc8\x01R\x05files\x12\x1a\n" +
-	"\boperator\x18\x03 \x01(\tR\boperator\"c\n" +
+	"promotions\"c\n" +
 	"\rUploadFileURL\x12\x12\n" +
 	"\x04path\x18\x01 \x01(\tR\x04path\x12\x1e\n" +
 	"\n" +
@@ -1553,24 +1236,7 @@ const file_model_model_message_proto_rawDesc = "" +
 	"upload_url\x12\x1e\n" +
 	"\n" +
 	"object_key\x18\x03 \x01(\tR\n" +
-	"object_key\"t\n" +
-	"\x18BeginModelUploadResponse\x12\x1c\n" +
-	"\tupload_id\x18\x01 \x01(\tR\tupload_id\x12:\n" +
-	"\x05files\x18\x02 \x03(\v2$.fusion.ai.proto.model.UploadFileURLR\x05files\"\xc7\x02\n" +
-	"\x18CommitModelUploadRequest\x12'\n" +
-	"\tmodule_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\tmodule_id\x12'\n" +
-	"\tupload_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\tupload_id\x12)\n" +
-	"\n" +
-	"dataset_id\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\n" +
-	"dataset_id\x123\n" +
-	"\x0frelease_version\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18 R\x0frelease_version\x12\x1e\n" +
-	"\n" +
-	"commit_sha\x18\x05 \x01(\tR\n" +
-	"commit_sha\x12\x1a\n" +
-	"\boperator\x18\x06 \x01(\tR\boperator\x12=\n" +
-	"\ametrics\x18\a \x01(\v2#.fusion.ai.proto.model.ModelMetricsR\ametrics\"R\n" +
-	"\x19CommitModelUploadResponse\x125\n" +
-	"\x05model\x18\x01 \x01(\v2\x1f.fusion.ai.proto.model.ModelRowR\x05model\"\xa2\x01\n" +
+	"object_key\"\xa2\x01\n" +
 	"\x12RejectModelRequest\x12'\n" +
 	"\tmodule_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\tmodule_id\x12#\n" +
 	"\aversion\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18 R\aversion\x12\"\n" +
@@ -1625,7 +1291,7 @@ func file_model_model_message_proto_rawDescGZIP() []byte {
 	return file_model_model_message_proto_rawDescData
 }
 
-var file_model_model_message_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_model_model_message_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
 var file_model_model_message_proto_goTypes = []any{
 	(*ListModelsRequest)(nil),               // 0: fusion.ai.proto.model.ListModelsRequest
 	(*ModelMetrics)(nil),                    // 1: fusion.ai.proto.model.ModelMetrics
@@ -1634,42 +1300,33 @@ var file_model_model_message_proto_goTypes = []any{
 	(*GetModelRequest)(nil),                 // 4: fusion.ai.proto.model.GetModelRequest
 	(*PromotionRow)(nil),                    // 5: fusion.ai.proto.model.PromotionRow
 	(*GetModelResponse)(nil),                // 6: fusion.ai.proto.model.GetModelResponse
-	(*UploadFileSpec)(nil),                  // 7: fusion.ai.proto.model.UploadFileSpec
-	(*BeginModelUploadRequest)(nil),         // 8: fusion.ai.proto.model.BeginModelUploadRequest
-	(*UploadFileURL)(nil),                   // 9: fusion.ai.proto.model.UploadFileURL
-	(*BeginModelUploadResponse)(nil),        // 10: fusion.ai.proto.model.BeginModelUploadResponse
-	(*CommitModelUploadRequest)(nil),        // 11: fusion.ai.proto.model.CommitModelUploadRequest
-	(*CommitModelUploadResponse)(nil),       // 12: fusion.ai.proto.model.CommitModelUploadResponse
-	(*RejectModelRequest)(nil),              // 13: fusion.ai.proto.model.RejectModelRequest
-	(*RejectModelResponse)(nil),             // 14: fusion.ai.proto.model.RejectModelResponse
-	(*PromoteModelRequest)(nil),             // 15: fusion.ai.proto.model.PromoteModelRequest
-	(*PointerResponse)(nil),                 // 16: fusion.ai.proto.model.PointerResponse
-	(*RollbackModelRequest)(nil),            // 17: fusion.ai.proto.model.RollbackModelRequest
-	(*GetProductionRequest)(nil),            // 18: fusion.ai.proto.model.GetProductionRequest
-	(*ListPromotionsRequest)(nil),           // 19: fusion.ai.proto.model.ListPromotionsRequest
-	(*ListPromotionsResponse)(nil),          // 20: fusion.ai.proto.model.ListPromotionsResponse
-	(*CreateModelDownloadUrlsRequest)(nil),  // 21: fusion.ai.proto.model.CreateModelDownloadUrlsRequest
-	(*CreateModelDownloadUrlsResponse)(nil), // 22: fusion.ai.proto.model.CreateModelDownloadUrlsResponse
-	nil,                                     // 23: fusion.ai.proto.model.ModelMetrics.ExtraEntry
+	(*UploadFileURL)(nil),                   // 7: fusion.ai.proto.model.UploadFileURL
+	(*RejectModelRequest)(nil),              // 8: fusion.ai.proto.model.RejectModelRequest
+	(*RejectModelResponse)(nil),             // 9: fusion.ai.proto.model.RejectModelResponse
+	(*PromoteModelRequest)(nil),             // 10: fusion.ai.proto.model.PromoteModelRequest
+	(*PointerResponse)(nil),                 // 11: fusion.ai.proto.model.PointerResponse
+	(*RollbackModelRequest)(nil),            // 12: fusion.ai.proto.model.RollbackModelRequest
+	(*GetProductionRequest)(nil),            // 13: fusion.ai.proto.model.GetProductionRequest
+	(*ListPromotionsRequest)(nil),           // 14: fusion.ai.proto.model.ListPromotionsRequest
+	(*ListPromotionsResponse)(nil),          // 15: fusion.ai.proto.model.ListPromotionsResponse
+	(*CreateModelDownloadUrlsRequest)(nil),  // 16: fusion.ai.proto.model.CreateModelDownloadUrlsRequest
+	(*CreateModelDownloadUrlsResponse)(nil), // 17: fusion.ai.proto.model.CreateModelDownloadUrlsResponse
+	nil,                                     // 18: fusion.ai.proto.model.ModelMetrics.ExtraEntry
 }
 var file_model_model_message_proto_depIdxs = []int32{
-	23, // 0: fusion.ai.proto.model.ModelMetrics.extra:type_name -> fusion.ai.proto.model.ModelMetrics.ExtraEntry
+	18, // 0: fusion.ai.proto.model.ModelMetrics.extra:type_name -> fusion.ai.proto.model.ModelMetrics.ExtraEntry
 	1,  // 1: fusion.ai.proto.model.ModelRow.metrics:type_name -> fusion.ai.proto.model.ModelMetrics
 	2,  // 2: fusion.ai.proto.model.ListModelsResponse.rows:type_name -> fusion.ai.proto.model.ModelRow
 	2,  // 3: fusion.ai.proto.model.GetModelResponse.model:type_name -> fusion.ai.proto.model.ModelRow
 	5,  // 4: fusion.ai.proto.model.GetModelResponse.promotions:type_name -> fusion.ai.proto.model.PromotionRow
-	7,  // 5: fusion.ai.proto.model.BeginModelUploadRequest.files:type_name -> fusion.ai.proto.model.UploadFileSpec
-	9,  // 6: fusion.ai.proto.model.BeginModelUploadResponse.files:type_name -> fusion.ai.proto.model.UploadFileURL
-	1,  // 7: fusion.ai.proto.model.CommitModelUploadRequest.metrics:type_name -> fusion.ai.proto.model.ModelMetrics
-	2,  // 8: fusion.ai.proto.model.CommitModelUploadResponse.model:type_name -> fusion.ai.proto.model.ModelRow
-	2,  // 9: fusion.ai.proto.model.RejectModelResponse.model:type_name -> fusion.ai.proto.model.ModelRow
-	5,  // 10: fusion.ai.proto.model.ListPromotionsResponse.rows:type_name -> fusion.ai.proto.model.PromotionRow
-	9,  // 11: fusion.ai.proto.model.CreateModelDownloadUrlsResponse.files:type_name -> fusion.ai.proto.model.UploadFileURL
-	12, // [12:12] is the sub-list for method output_type
-	12, // [12:12] is the sub-list for method input_type
-	12, // [12:12] is the sub-list for extension type_name
-	12, // [12:12] is the sub-list for extension extendee
-	0,  // [0:12] is the sub-list for field type_name
+	2,  // 5: fusion.ai.proto.model.RejectModelResponse.model:type_name -> fusion.ai.proto.model.ModelRow
+	5,  // 6: fusion.ai.proto.model.ListPromotionsResponse.rows:type_name -> fusion.ai.proto.model.PromotionRow
+	7,  // 7: fusion.ai.proto.model.CreateModelDownloadUrlsResponse.files:type_name -> fusion.ai.proto.model.UploadFileURL
+	8,  // [8:8] is the sub-list for method output_type
+	8,  // [8:8] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_model_model_message_proto_init() }
@@ -1683,7 +1340,7 @@ func file_model_model_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_model_model_message_proto_rawDesc), len(file_model_model_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   24,
+			NumMessages:   19,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

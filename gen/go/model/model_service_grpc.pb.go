@@ -29,8 +29,6 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	ModelService_ListModels_FullMethodName              = "/fusion.ai.proto.model.ModelService/ListModels"
 	ModelService_GetModel_FullMethodName                = "/fusion.ai.proto.model.ModelService/GetModel"
-	ModelService_BeginModelUpload_FullMethodName        = "/fusion.ai.proto.model.ModelService/BeginModelUpload"
-	ModelService_CommitModelUpload_FullMethodName       = "/fusion.ai.proto.model.ModelService/CommitModelUpload"
 	ModelService_RejectModel_FullMethodName             = "/fusion.ai.proto.model.ModelService/RejectModel"
 	ModelService_PromoteModel_FullMethodName            = "/fusion.ai.proto.model.ModelService/PromoteModel"
 	ModelService_RollbackModel_FullMethodName           = "/fusion.ai.proto.model.ModelService/RollbackModel"
@@ -47,8 +45,6 @@ const (
 type ModelServiceClient interface {
 	ListModels(ctx context.Context, in *ListModelsRequest, opts ...grpc.CallOption) (*ListModelsResponse, error)
 	GetModel(ctx context.Context, in *GetModelRequest, opts ...grpc.CallOption) (*GetModelResponse, error)
-	BeginModelUpload(ctx context.Context, in *BeginModelUploadRequest, opts ...grpc.CallOption) (*BeginModelUploadResponse, error)
-	CommitModelUpload(ctx context.Context, in *CommitModelUploadRequest, opts ...grpc.CallOption) (*CommitModelUploadResponse, error)
 	// 作废（设计中的 POST .../stage，语义为 reject）。
 	RejectModel(ctx context.Context, in *RejectModelRequest, opts ...grpc.CallOption) (*RejectModelResponse, error)
 	PromoteModel(ctx context.Context, in *PromoteModelRequest, opts ...grpc.CallOption) (*PointerResponse, error)
@@ -81,26 +77,6 @@ func (c *modelServiceClient) GetModel(ctx context.Context, in *GetModelRequest, 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetModelResponse)
 	err := c.cc.Invoke(ctx, ModelService_GetModel_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *modelServiceClient) BeginModelUpload(ctx context.Context, in *BeginModelUploadRequest, opts ...grpc.CallOption) (*BeginModelUploadResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(BeginModelUploadResponse)
-	err := c.cc.Invoke(ctx, ModelService_BeginModelUpload_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *modelServiceClient) CommitModelUpload(ctx context.Context, in *CommitModelUploadRequest, opts ...grpc.CallOption) (*CommitModelUploadResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CommitModelUploadResponse)
-	err := c.cc.Invoke(ctx, ModelService_CommitModelUpload_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -175,8 +151,6 @@ func (c *modelServiceClient) CreateModelDownloadUrls(ctx context.Context, in *Cr
 type ModelServiceServer interface {
 	ListModels(context.Context, *ListModelsRequest) (*ListModelsResponse, error)
 	GetModel(context.Context, *GetModelRequest) (*GetModelResponse, error)
-	BeginModelUpload(context.Context, *BeginModelUploadRequest) (*BeginModelUploadResponse, error)
-	CommitModelUpload(context.Context, *CommitModelUploadRequest) (*CommitModelUploadResponse, error)
 	// 作废（设计中的 POST .../stage，语义为 reject）。
 	RejectModel(context.Context, *RejectModelRequest) (*RejectModelResponse, error)
 	PromoteModel(context.Context, *PromoteModelRequest) (*PointerResponse, error)
@@ -200,12 +174,6 @@ func (UnimplementedModelServiceServer) ListModels(context.Context, *ListModelsRe
 }
 func (UnimplementedModelServiceServer) GetModel(context.Context, *GetModelRequest) (*GetModelResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetModel not implemented")
-}
-func (UnimplementedModelServiceServer) BeginModelUpload(context.Context, *BeginModelUploadRequest) (*BeginModelUploadResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method BeginModelUpload not implemented")
-}
-func (UnimplementedModelServiceServer) CommitModelUpload(context.Context, *CommitModelUploadRequest) (*CommitModelUploadResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CommitModelUpload not implemented")
 }
 func (UnimplementedModelServiceServer) RejectModel(context.Context, *RejectModelRequest) (*RejectModelResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RejectModel not implemented")
@@ -278,42 +246,6 @@ func _ModelService_GetModel_Handler(srv interface{}, ctx context.Context, dec fu
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ModelServiceServer).GetModel(ctx, req.(*GetModelRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _ModelService_BeginModelUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(BeginModelUploadRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ModelServiceServer).BeginModelUpload(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ModelService_BeginModelUpload_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ModelServiceServer).BeginModelUpload(ctx, req.(*BeginModelUploadRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _ModelService_CommitModelUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CommitModelUploadRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ModelServiceServer).CommitModelUpload(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ModelService_CommitModelUpload_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ModelServiceServer).CommitModelUpload(ctx, req.(*CommitModelUploadRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -440,14 +372,6 @@ var ModelService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetModel",
 			Handler:    _ModelService_GetModel_Handler,
-		},
-		{
-			MethodName: "BeginModelUpload",
-			Handler:    _ModelService_BeginModelUpload_Handler,
-		},
-		{
-			MethodName: "CommitModelUpload",
-			Handler:    _ModelService_CommitModelUpload_Handler,
 		},
 		{
 			MethodName: "RejectModel",

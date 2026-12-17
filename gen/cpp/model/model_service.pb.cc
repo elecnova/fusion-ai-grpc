@@ -53,23 +53,14 @@ const char descriptor_table_protodef_model_2fmodel_5fservice_2eproto[] ABSL_ATTR
     "\n\031model/model_service.proto\022\025fusion.ai.p"
     "roto.model\032\034google/api/annotations.proto"
     "\032\027google/api/client.proto\032\031model/model_m"
-    "essage.proto2\202\r\n\014ModelService\022}\n\nListMod"
+    "essage.proto2\232\n\n\014ModelService\022}\n\nListMod"
     "els\022(.fusion.ai.proto.model.ListModelsRe"
     "quest\032).fusion.ai.proto.model.ListModels"
     "Response\"\032\332A\001*\202\323\344\223\002\020\022\016/api/v2/models\022\215\001\n"
     "\010GetModel\022&.fusion.ai.proto.model.GetMod"
     "elRequest\032\'.fusion.ai.proto.model.GetMod"
     "elResponse\"0\332A\001*\202\323\344\223\002&\022$/api/v2/models/{"
-    "module_id}/{version}\022\246\001\n\020BeginModelUploa"
-    "d\022..fusion.ai.proto.model.BeginModelUplo"
-    "adRequest\032/.fusion.ai.proto.model.BeginM"
-    "odelUploadResponse\"1\332A\001*\202\323\344\223\002\'\"\"/api/v2/"
-    "models/{module_id}/uploads:\001*\022\274\001\n\021Commit"
-    "ModelUpload\022/.fusion.ai.proto.model.Comm"
-    "itModelUploadRequest\0320.fusion.ai.proto.m"
-    "odel.CommitModelUploadResponse\"D\332A\001*\202\323\344\223"
-    "\002:\"5/api/v2/models/{module_id}/uploads/{"
-    "upload_id}/commit:\001*\022\237\001\n\013RejectModel\022).f"
+    "module_id}/{version}\022\237\001\n\013RejectModel\022).f"
     "usion.ai.proto.model.RejectModelRequest\032"
     "*.fusion.ai.proto.model.RejectModelRespo"
     "nse\"9\332A\001*\202\323\344\223\002/\"*/api/v2/models/{module_"
@@ -112,7 +103,7 @@ static ::absl::once_flag descriptor_table_model_2fmodel_5fservice_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_model_2fmodel_5fservice_2eproto = {
     false,
     false,
-    2007,
+    1647,
     descriptor_table_protodef_model_2fmodel_5fservice_2eproto,
     "model/model_service.proto",
     &descriptor_table_model_2fmodel_5fservice_2eproto_once,

@@ -33,13 +33,12 @@ var File_model_model_service_proto protoreflect.FileDescriptor
 
 const file_model_model_service_proto_rawDesc = "" +
 	"\n" +
-	"\x19model/model_service.proto\x12\x15fusion.ai.proto.model\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x19model/model_message.proto2\x82\r\n" +
+	"\x19model/model_service.proto\x12\x15fusion.ai.proto.model\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x19model/model_message.proto2\x9a\n" +
+	"\n" +
 	"\fModelService\x12}\n" +
 	"\n" +
 	"ListModels\x12(.fusion.ai.proto.model.ListModelsRequest\x1a).fusion.ai.proto.model.ListModelsResponse\"\x1a\xdaA\x01*\x82\xd3\xe4\x93\x02\x10\x12\x0e/api/v2/models\x12\x8d\x01\n" +
-	"\bGetModel\x12&.fusion.ai.proto.model.GetModelRequest\x1a'.fusion.ai.proto.model.GetModelResponse\"0\xdaA\x01*\x82\xd3\xe4\x93\x02&\x12$/api/v2/models/{module_id}/{version}\x12\xa6\x01\n" +
-	"\x10BeginModelUpload\x12..fusion.ai.proto.model.BeginModelUploadRequest\x1a/.fusion.ai.proto.model.BeginModelUploadResponse\"1\xdaA\x01*\x82\xd3\xe4\x93\x02':\x01*\"\"/api/v2/models/{module_id}/uploads\x12\xbc\x01\n" +
-	"\x11CommitModelUpload\x12/.fusion.ai.proto.model.CommitModelUploadRequest\x1a0.fusion.ai.proto.model.CommitModelUploadResponse\"D\xdaA\x01*\x82\xd3\xe4\x93\x02::\x01*\"5/api/v2/models/{module_id}/uploads/{upload_id}/commit\x12\x9f\x01\n" +
+	"\bGetModel\x12&.fusion.ai.proto.model.GetModelRequest\x1a'.fusion.ai.proto.model.GetModelResponse\"0\xdaA\x01*\x82\xd3\xe4\x93\x02&\x12$/api/v2/models/{module_id}/{version}\x12\x9f\x01\n" +
 	"\vRejectModel\x12).fusion.ai.proto.model.RejectModelRequest\x1a*.fusion.ai.proto.model.RejectModelResponse\"9\xdaA\x01*\x82\xd3\xe4\x93\x02/:\x01*\"*/api/v2/models/{module_id}/{version}/stage\x12\x95\x01\n" +
 	"\fPromoteModel\x12*.fusion.ai.proto.model.PromoteModelRequest\x1a&.fusion.ai.proto.model.PointerResponse\"1\xdaA\x01*\x82\xd3\xe4\x93\x02':\x01*\"\"/api/v2/models/{module_id}/promote\x12\x98\x01\n" +
 	"\rRollbackModel\x12+.fusion.ai.proto.model.RollbackModelRequest\x1a&.fusion.ai.proto.model.PointerResponse\"2\xdaA\x01*\x82\xd3\xe4\x93\x02(:\x01*\"#/api/v2/models/{module_id}/rollback\x12\x97\x01\n" +
@@ -51,46 +50,38 @@ const file_model_model_service_proto_rawDesc = "" +
 var file_model_model_service_proto_goTypes = []any{
 	(*ListModelsRequest)(nil),               // 0: fusion.ai.proto.model.ListModelsRequest
 	(*GetModelRequest)(nil),                 // 1: fusion.ai.proto.model.GetModelRequest
-	(*BeginModelUploadRequest)(nil),         // 2: fusion.ai.proto.model.BeginModelUploadRequest
-	(*CommitModelUploadRequest)(nil),        // 3: fusion.ai.proto.model.CommitModelUploadRequest
-	(*RejectModelRequest)(nil),              // 4: fusion.ai.proto.model.RejectModelRequest
-	(*PromoteModelRequest)(nil),             // 5: fusion.ai.proto.model.PromoteModelRequest
-	(*RollbackModelRequest)(nil),            // 6: fusion.ai.proto.model.RollbackModelRequest
-	(*GetProductionRequest)(nil),            // 7: fusion.ai.proto.model.GetProductionRequest
-	(*ListPromotionsRequest)(nil),           // 8: fusion.ai.proto.model.ListPromotionsRequest
-	(*CreateModelDownloadUrlsRequest)(nil),  // 9: fusion.ai.proto.model.CreateModelDownloadUrlsRequest
-	(*ListModelsResponse)(nil),              // 10: fusion.ai.proto.model.ListModelsResponse
-	(*GetModelResponse)(nil),                // 11: fusion.ai.proto.model.GetModelResponse
-	(*BeginModelUploadResponse)(nil),        // 12: fusion.ai.proto.model.BeginModelUploadResponse
-	(*CommitModelUploadResponse)(nil),       // 13: fusion.ai.proto.model.CommitModelUploadResponse
-	(*RejectModelResponse)(nil),             // 14: fusion.ai.proto.model.RejectModelResponse
-	(*PointerResponse)(nil),                 // 15: fusion.ai.proto.model.PointerResponse
-	(*ListPromotionsResponse)(nil),          // 16: fusion.ai.proto.model.ListPromotionsResponse
-	(*CreateModelDownloadUrlsResponse)(nil), // 17: fusion.ai.proto.model.CreateModelDownloadUrlsResponse
+	(*RejectModelRequest)(nil),              // 2: fusion.ai.proto.model.RejectModelRequest
+	(*PromoteModelRequest)(nil),             // 3: fusion.ai.proto.model.PromoteModelRequest
+	(*RollbackModelRequest)(nil),            // 4: fusion.ai.proto.model.RollbackModelRequest
+	(*GetProductionRequest)(nil),            // 5: fusion.ai.proto.model.GetProductionRequest
+	(*ListPromotionsRequest)(nil),           // 6: fusion.ai.proto.model.ListPromotionsRequest
+	(*CreateModelDownloadUrlsRequest)(nil),  // 7: fusion.ai.proto.model.CreateModelDownloadUrlsRequest
+	(*ListModelsResponse)(nil),              // 8: fusion.ai.proto.model.ListModelsResponse
+	(*GetModelResponse)(nil),                // 9: fusion.ai.proto.model.GetModelResponse
+	(*RejectModelResponse)(nil),             // 10: fusion.ai.proto.model.RejectModelResponse
+	(*PointerResponse)(nil),                 // 11: fusion.ai.proto.model.PointerResponse
+	(*ListPromotionsResponse)(nil),          // 12: fusion.ai.proto.model.ListPromotionsResponse
+	(*CreateModelDownloadUrlsResponse)(nil), // 13: fusion.ai.proto.model.CreateModelDownloadUrlsResponse
 }
 var file_model_model_service_proto_depIdxs = []int32{
 	0,  // 0: fusion.ai.proto.model.ModelService.ListModels:input_type -> fusion.ai.proto.model.ListModelsRequest
 	1,  // 1: fusion.ai.proto.model.ModelService.GetModel:input_type -> fusion.ai.proto.model.GetModelRequest
-	2,  // 2: fusion.ai.proto.model.ModelService.BeginModelUpload:input_type -> fusion.ai.proto.model.BeginModelUploadRequest
-	3,  // 3: fusion.ai.proto.model.ModelService.CommitModelUpload:input_type -> fusion.ai.proto.model.CommitModelUploadRequest
-	4,  // 4: fusion.ai.proto.model.ModelService.RejectModel:input_type -> fusion.ai.proto.model.RejectModelRequest
-	5,  // 5: fusion.ai.proto.model.ModelService.PromoteModel:input_type -> fusion.ai.proto.model.PromoteModelRequest
-	6,  // 6: fusion.ai.proto.model.ModelService.RollbackModel:input_type -> fusion.ai.proto.model.RollbackModelRequest
-	7,  // 7: fusion.ai.proto.model.ModelService.GetProduction:input_type -> fusion.ai.proto.model.GetProductionRequest
-	8,  // 8: fusion.ai.proto.model.ModelService.ListPromotions:input_type -> fusion.ai.proto.model.ListPromotionsRequest
-	9,  // 9: fusion.ai.proto.model.ModelService.CreateModelDownloadUrls:input_type -> fusion.ai.proto.model.CreateModelDownloadUrlsRequest
-	10, // 10: fusion.ai.proto.model.ModelService.ListModels:output_type -> fusion.ai.proto.model.ListModelsResponse
-	11, // 11: fusion.ai.proto.model.ModelService.GetModel:output_type -> fusion.ai.proto.model.GetModelResponse
-	12, // 12: fusion.ai.proto.model.ModelService.BeginModelUpload:output_type -> fusion.ai.proto.model.BeginModelUploadResponse
-	13, // 13: fusion.ai.proto.model.ModelService.CommitModelUpload:output_type -> fusion.ai.proto.model.CommitModelUploadResponse
-	14, // 14: fusion.ai.proto.model.ModelService.RejectModel:output_type -> fusion.ai.proto.model.RejectModelResponse
-	15, // 15: fusion.ai.proto.model.ModelService.PromoteModel:output_type -> fusion.ai.proto.model.PointerResponse
-	15, // 16: fusion.ai.proto.model.ModelService.RollbackModel:output_type -> fusion.ai.proto.model.PointerResponse
-	15, // 17: fusion.ai.proto.model.ModelService.GetProduction:output_type -> fusion.ai.proto.model.PointerResponse
-	16, // 18: fusion.ai.proto.model.ModelService.ListPromotions:output_type -> fusion.ai.proto.model.ListPromotionsResponse
-	17, // 19: fusion.ai.proto.model.ModelService.CreateModelDownloadUrls:output_type -> fusion.ai.proto.model.CreateModelDownloadUrlsResponse
-	10, // [10:20] is the sub-list for method output_type
-	0,  // [0:10] is the sub-list for method input_type
+	2,  // 2: fusion.ai.proto.model.ModelService.RejectModel:input_type -> fusion.ai.proto.model.RejectModelRequest
+	3,  // 3: fusion.ai.proto.model.ModelService.PromoteModel:input_type -> fusion.ai.proto.model.PromoteModelRequest
+	4,  // 4: fusion.ai.proto.model.ModelService.RollbackModel:input_type -> fusion.ai.proto.model.RollbackModelRequest
+	5,  // 5: fusion.ai.proto.model.ModelService.GetProduction:input_type -> fusion.ai.proto.model.GetProductionRequest
+	6,  // 6: fusion.ai.proto.model.ModelService.ListPromotions:input_type -> fusion.ai.proto.model.ListPromotionsRequest
+	7,  // 7: fusion.ai.proto.model.ModelService.CreateModelDownloadUrls:input_type -> fusion.ai.proto.model.CreateModelDownloadUrlsRequest
+	8,  // 8: fusion.ai.proto.model.ModelService.ListModels:output_type -> fusion.ai.proto.model.ListModelsResponse
+	9,  // 9: fusion.ai.proto.model.ModelService.GetModel:output_type -> fusion.ai.proto.model.GetModelResponse
+	10, // 10: fusion.ai.proto.model.ModelService.RejectModel:output_type -> fusion.ai.proto.model.RejectModelResponse
+	11, // 11: fusion.ai.proto.model.ModelService.PromoteModel:output_type -> fusion.ai.proto.model.PointerResponse
+	11, // 12: fusion.ai.proto.model.ModelService.RollbackModel:output_type -> fusion.ai.proto.model.PointerResponse
+	11, // 13: fusion.ai.proto.model.ModelService.GetProduction:output_type -> fusion.ai.proto.model.PointerResponse
+	12, // 14: fusion.ai.proto.model.ModelService.ListPromotions:output_type -> fusion.ai.proto.model.ListPromotionsResponse
+	13, // 15: fusion.ai.proto.model.ModelService.CreateModelDownloadUrls:output_type -> fusion.ai.proto.model.CreateModelDownloadUrlsResponse
+	8,  // [8:16] is the sub-list for method output_type
+	0,  // [0:8] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

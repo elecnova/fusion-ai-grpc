@@ -67,35 +67,10 @@ public final class ModelMessageProto extends com.google.protobuf.GeneratedFile {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_fusion_ai_proto_model_GetModelResponse_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_fusion_ai_proto_model_UploadFileSpec_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_fusion_ai_proto_model_UploadFileSpec_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_fusion_ai_proto_model_BeginModelUploadRequest_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_fusion_ai_proto_model_BeginModelUploadRequest_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
     internal_static_fusion_ai_proto_model_UploadFileURL_descriptor;
   static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_fusion_ai_proto_model_UploadFileURL_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_fusion_ai_proto_model_BeginModelUploadResponse_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_fusion_ai_proto_model_BeginModelUploadResponse_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_fusion_ai_proto_model_CommitModelUploadRequest_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_fusion_ai_proto_model_CommitModelUploadRequest_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_fusion_ai_proto_model_CommitModelUploadResponse_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_fusion_ai_proto_model_CommitModelUploadResponse_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
     internal_static_fusion_ai_proto_model_RejectModelRequest_descriptor;
   static final 
@@ -193,66 +168,45 @@ public final class ModelMessageProto extends com.google.protobuf.GeneratedFile {
         "ModelResponse\0225\n\005model\030\001 \001(\0132\037.fusion.ai" +
         ".proto.model.ModelRowR\005model\022C\n\npromotio" +
         "ns\030\002 \003(\0132#.fusion.ai.proto.model.Promoti" +
-        "onRowR\npromotions\"f\n\016UploadFileSpec\022\036\n\004p" +
-        "ath\030\001 \001(\tB\n\272H\007r\005\020\001\030\200\002R\004path\022\022\n\004size\030\002 \001(" +
-        "\003R\004size\022 \n\006sha256\030\003 \001(\tB\010\272H\005r\003\230\001@R\006sha25" +
-        "6\"\250\001\n\027BeginModelUploadRequest\022\'\n\tmodule_" +
-        "id\030\001 \001(\tB\t\272H\006r\004\020\001\030@R\tmodule_id\022H\n\005files\030" +
-        "\002 \003(\0132%.fusion.ai.proto.model.UploadFile" +
-        "SpecB\013\272H\010\222\001\005\010\001\020\310\001R\005files\022\032\n\010operator\030\003 \001" +
-        "(\tR\010operator\"c\n\rUploadFileURL\022\022\n\004path\030\001 " +
-        "\001(\tR\004path\022\036\n\nupload_url\030\002 \001(\tR\nupload_ur" +
-        "l\022\036\n\nobject_key\030\003 \001(\tR\nobject_key\"t\n\030Beg" +
-        "inModelUploadResponse\022\034\n\tupload_id\030\001 \001(\t" +
-        "R\tupload_id\022:\n\005files\030\002 \003(\0132$.fusion.ai.p" +
-        "roto.model.UploadFileURLR\005files\"\307\002\n\030Comm" +
-        "itModelUploadRequest\022\'\n\tmodule_id\030\001 \001(\tB" +
-        "\t\272H\006r\004\020\001\030@R\tmodule_id\022\'\n\tupload_id\030\002 \001(\t" +
-        "B\t\272H\006r\004\020\001\030@R\tupload_id\022)\n\ndataset_id\030\003 \001" +
-        "(\tB\t\272H\006r\004\020\001\030@R\ndataset_id\0223\n\017release_ver" +
-        "sion\030\004 \001(\tB\t\272H\006r\004\020\001\030 R\017release_version\022\036" +
-        "\n\ncommit_sha\030\005 \001(\tR\ncommit_sha\022\032\n\010operat" +
-        "or\030\006 \001(\tR\010operator\022=\n\007metrics\030\007 \001(\0132#.fu" +
-        "sion.ai.proto.model.ModelMetricsR\007metric" +
-        "s\"R\n\031CommitModelUploadResponse\0225\n\005model\030" +
-        "\001 \001(\0132\037.fusion.ai.proto.model.ModelRowR\005" +
-        "model\"\242\001\n\022RejectModelRequest\022\'\n\tmodule_i" +
-        "d\030\001 \001(\tB\t\272H\006r\004\020\001\030@R\tmodule_id\022#\n\007version" +
-        "\030\002 \001(\tB\t\272H\006r\004\020\001\030 R\007version\022\"\n\006reason\030\003 \001" +
-        "(\tB\n\272H\007r\005\020\001\030\200\004R\006reason\022\032\n\010operator\030\004 \001(\t" +
-        "R\010operator\"L\n\023RejectModelResponse\0225\n\005mod" +
-        "el\030\001 \001(\0132\037.fusion.ai.proto.model.ModelRo" +
-        "wR\005model\"\256\001\n\023PromoteModelRequest\022\'\n\tmodu" +
-        "le_id\030\001 \001(\tB\t\272H\006r\004\020\001\030@R\tmodule_id\022#\n\007ver" +
-        "sion\030\002 \001(\tB\t\272H\006r\004\020\001\030 R\007version\022\"\n\006reason" +
-        "\030\003 \001(\tB\n\272H\007r\005\020\001\030\200\004R\006reason\022%\n\010operator\030\004" +
-        " \001(\tB\t\272H\006r\004\020\001\030@R\010operator\"\367\001\n\017PointerRes" +
-        "ponse\022\034\n\tmodule_id\030\001 \001(\tR\tmodule_id\022\030\n\007v" +
-        "ersion\030\002 \001(\tR\007version\022\032\n\010previous\030\003 \001(\tR" +
-        "\010previous\022\"\n\014image_digest\030\004 \001(\tR\014image_d" +
-        "igest\022(\n\017release_version\030\005 \001(\tR\017release_" +
-        "version\022\"\n\014artifact_uri\030\006 \001(\tR\014artifact_" +
-        "uri\022\036\n\nupdated_at\030\007 \001(\tR\nupdated_at\"\212\001\n\024" +
-        "RollbackModelRequest\022\'\n\tmodule_id\030\001 \001(\tB" +
-        "\t\272H\006r\004\020\001\030@R\tmodule_id\022\"\n\006reason\030\002 \001(\tB\n\272" +
-        "H\007r\005\020\001\030\200\004R\006reason\022%\n\010operator\030\003 \001(\tB\t\272H\006" +
-        "r\004\020\001\030@R\010operator\"?\n\024GetProductionRequest" +
-        "\022\'\n\tmodule_id\030\001 \001(\tB\t\272H\006r\004\020\001\030@R\tmodule_i" +
-        "d\">\n\025ListPromotionsRequest\022%\n\tmodule_id\030" +
-        "\001 \001(\tB\007\272H\004r\002\030@R\tmodule_id\"Q\n\026ListPromoti" +
-        "onsResponse\0227\n\004rows\030\001 \003(\0132#.fusion.ai.pr" +
-        "oto.model.PromotionRowR\004rows\"n\n\036CreateMo" +
-        "delDownloadUrlsRequest\022\'\n\tmodule_id\030\001 \001(" +
-        "\tB\t\272H\006r\004\020\001\030@R\tmodule_id\022#\n\007version\030\002 \001(\t" +
-        "B\t\272H\006r\004\020\001\030 R\007version\"]\n\037CreateModelDownl" +
-        "oadUrlsResponse\022:\n\005files\030\001 \003(\0132$.fusion." +
-        "ai.proto.model.UploadFileURLR\005filesB\303\001\n\031" +
-        "com.fusion.ai.proto.modelB\021ModelMessageP" +
-        "rotoP\001Z\033fusion.ai.proto.model;model\242\002\004FA" +
-        "PM\252\002\025Fusion.Ai.Proto.Model\312\002\025Fusion\\Ai\\P" +
-        "roto\\Model\342\002!Fusion\\Ai\\Proto\\Model\\GPBMe" +
-        "tadata\352\002\030Fusion::Ai::Proto::Modelb\006proto" +
-        "3"
+        "onRowR\npromotions\"c\n\rUploadFileURL\022\022\n\004pa" +
+        "th\030\001 \001(\tR\004path\022\036\n\nupload_url\030\002 \001(\tR\nuplo" +
+        "ad_url\022\036\n\nobject_key\030\003 \001(\tR\nobject_key\"\242" +
+        "\001\n\022RejectModelRequest\022\'\n\tmodule_id\030\001 \001(\t" +
+        "B\t\272H\006r\004\020\001\030@R\tmodule_id\022#\n\007version\030\002 \001(\tB" +
+        "\t\272H\006r\004\020\001\030 R\007version\022\"\n\006reason\030\003 \001(\tB\n\272H\007" +
+        "r\005\020\001\030\200\004R\006reason\022\032\n\010operator\030\004 \001(\tR\010opera" +
+        "tor\"L\n\023RejectModelResponse\0225\n\005model\030\001 \001(" +
+        "\0132\037.fusion.ai.proto.model.ModelRowR\005mode" +
+        "l\"\256\001\n\023PromoteModelRequest\022\'\n\tmodule_id\030\001" +
+        " \001(\tB\t\272H\006r\004\020\001\030@R\tmodule_id\022#\n\007version\030\002 " +
+        "\001(\tB\t\272H\006r\004\020\001\030 R\007version\022\"\n\006reason\030\003 \001(\tB" +
+        "\n\272H\007r\005\020\001\030\200\004R\006reason\022%\n\010operator\030\004 \001(\tB\t\272" +
+        "H\006r\004\020\001\030@R\010operator\"\367\001\n\017PointerResponse\022\034" +
+        "\n\tmodule_id\030\001 \001(\tR\tmodule_id\022\030\n\007version\030" +
+        "\002 \001(\tR\007version\022\032\n\010previous\030\003 \001(\tR\010previo" +
+        "us\022\"\n\014image_digest\030\004 \001(\tR\014image_digest\022(" +
+        "\n\017release_version\030\005 \001(\tR\017release_version" +
+        "\022\"\n\014artifact_uri\030\006 \001(\tR\014artifact_uri\022\036\n\n" +
+        "updated_at\030\007 \001(\tR\nupdated_at\"\212\001\n\024Rollbac" +
+        "kModelRequest\022\'\n\tmodule_id\030\001 \001(\tB\t\272H\006r\004\020" +
+        "\001\030@R\tmodule_id\022\"\n\006reason\030\002 \001(\tB\n\272H\007r\005\020\001\030" +
+        "\200\004R\006reason\022%\n\010operator\030\003 \001(\tB\t\272H\006r\004\020\001\030@R" +
+        "\010operator\"?\n\024GetProductionRequest\022\'\n\tmod" +
+        "ule_id\030\001 \001(\tB\t\272H\006r\004\020\001\030@R\tmodule_id\">\n\025Li" +
+        "stPromotionsRequest\022%\n\tmodule_id\030\001 \001(\tB\007" +
+        "\272H\004r\002\030@R\tmodule_id\"Q\n\026ListPromotionsResp" +
+        "onse\0227\n\004rows\030\001 \003(\0132#.fusion.ai.proto.mod" +
+        "el.PromotionRowR\004rows\"n\n\036CreateModelDown" +
+        "loadUrlsRequest\022\'\n\tmodule_id\030\001 \001(\tB\t\272H\006r" +
+        "\004\020\001\030@R\tmodule_id\022#\n\007version\030\002 \001(\tB\t\272H\006r\004" +
+        "\020\001\030 R\007version\"]\n\037CreateModelDownloadUrls" +
+        "Response\022:\n\005files\030\001 \003(\0132$.fusion.ai.prot" +
+        "o.model.UploadFileURLR\005filesB\303\001\n\031com.fus" +
+        "ion.ai.proto.modelB\021ModelMessageProtoP\001Z" +
+        "\033fusion.ai.proto.model;model\242\002\004FAPM\252\002\025Fu" +
+        "sion.Ai.Proto.Model\312\002\025Fusion\\Ai\\Proto\\Mo" +
+        "del\342\002!Fusion\\Ai\\Proto\\Model\\GPBMetadata\352" +
+        "\002\030Fusion::Ai::Proto::Modelb\006proto3"
       };
       descriptor = com.google.protobuf.Descriptors.FileDescriptor
         .internalBuildGeneratedFileFrom(descriptorData,
@@ -312,98 +266,68 @@ public final class ModelMessageProto extends com.google.protobuf.GeneratedFile {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_model_GetModelResponse_descriptor,
         new java.lang.String[] { "Model", "Promotions", });
-    internal_static_fusion_ai_proto_model_UploadFileSpec_descriptor =
-      getDescriptor().getMessageType(7);
-    internal_static_fusion_ai_proto_model_UploadFileSpec_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_fusion_ai_proto_model_UploadFileSpec_descriptor,
-        new java.lang.String[] { "Path", "Size", "Sha256", });
-    internal_static_fusion_ai_proto_model_BeginModelUploadRequest_descriptor =
-      getDescriptor().getMessageType(8);
-    internal_static_fusion_ai_proto_model_BeginModelUploadRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_fusion_ai_proto_model_BeginModelUploadRequest_descriptor,
-        new java.lang.String[] { "ModuleId", "Files", "Operator", });
     internal_static_fusion_ai_proto_model_UploadFileURL_descriptor =
-      getDescriptor().getMessageType(9);
+      getDescriptor().getMessageType(7);
     internal_static_fusion_ai_proto_model_UploadFileURL_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_model_UploadFileURL_descriptor,
         new java.lang.String[] { "Path", "UploadUrl", "ObjectKey", });
-    internal_static_fusion_ai_proto_model_BeginModelUploadResponse_descriptor =
-      getDescriptor().getMessageType(10);
-    internal_static_fusion_ai_proto_model_BeginModelUploadResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_fusion_ai_proto_model_BeginModelUploadResponse_descriptor,
-        new java.lang.String[] { "UploadId", "Files", });
-    internal_static_fusion_ai_proto_model_CommitModelUploadRequest_descriptor =
-      getDescriptor().getMessageType(11);
-    internal_static_fusion_ai_proto_model_CommitModelUploadRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_fusion_ai_proto_model_CommitModelUploadRequest_descriptor,
-        new java.lang.String[] { "ModuleId", "UploadId", "DatasetId", "ReleaseVersion", "CommitSha", "Operator", "Metrics", });
-    internal_static_fusion_ai_proto_model_CommitModelUploadResponse_descriptor =
-      getDescriptor().getMessageType(12);
-    internal_static_fusion_ai_proto_model_CommitModelUploadResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_fusion_ai_proto_model_CommitModelUploadResponse_descriptor,
-        new java.lang.String[] { "Model", });
     internal_static_fusion_ai_proto_model_RejectModelRequest_descriptor =
-      getDescriptor().getMessageType(13);
+      getDescriptor().getMessageType(8);
     internal_static_fusion_ai_proto_model_RejectModelRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_model_RejectModelRequest_descriptor,
         new java.lang.String[] { "ModuleId", "Version", "Reason", "Operator", });
     internal_static_fusion_ai_proto_model_RejectModelResponse_descriptor =
-      getDescriptor().getMessageType(14);
+      getDescriptor().getMessageType(9);
     internal_static_fusion_ai_proto_model_RejectModelResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_model_RejectModelResponse_descriptor,
         new java.lang.String[] { "Model", });
     internal_static_fusion_ai_proto_model_PromoteModelRequest_descriptor =
-      getDescriptor().getMessageType(15);
+      getDescriptor().getMessageType(10);
     internal_static_fusion_ai_proto_model_PromoteModelRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_model_PromoteModelRequest_descriptor,
         new java.lang.String[] { "ModuleId", "Version", "Reason", "Operator", });
     internal_static_fusion_ai_proto_model_PointerResponse_descriptor =
-      getDescriptor().getMessageType(16);
+      getDescriptor().getMessageType(11);
     internal_static_fusion_ai_proto_model_PointerResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_model_PointerResponse_descriptor,
         new java.lang.String[] { "ModuleId", "Version", "Previous", "ImageDigest", "ReleaseVersion", "ArtifactUri", "UpdatedAt", });
     internal_static_fusion_ai_proto_model_RollbackModelRequest_descriptor =
-      getDescriptor().getMessageType(17);
+      getDescriptor().getMessageType(12);
     internal_static_fusion_ai_proto_model_RollbackModelRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_model_RollbackModelRequest_descriptor,
         new java.lang.String[] { "ModuleId", "Reason", "Operator", });
     internal_static_fusion_ai_proto_model_GetProductionRequest_descriptor =
-      getDescriptor().getMessageType(18);
+      getDescriptor().getMessageType(13);
     internal_static_fusion_ai_proto_model_GetProductionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_model_GetProductionRequest_descriptor,
         new java.lang.String[] { "ModuleId", });
     internal_static_fusion_ai_proto_model_ListPromotionsRequest_descriptor =
-      getDescriptor().getMessageType(19);
+      getDescriptor().getMessageType(14);
     internal_static_fusion_ai_proto_model_ListPromotionsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_model_ListPromotionsRequest_descriptor,
         new java.lang.String[] { "ModuleId", });
     internal_static_fusion_ai_proto_model_ListPromotionsResponse_descriptor =
-      getDescriptor().getMessageType(20);
+      getDescriptor().getMessageType(15);
     internal_static_fusion_ai_proto_model_ListPromotionsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_model_ListPromotionsResponse_descriptor,
         new java.lang.String[] { "Rows", });
     internal_static_fusion_ai_proto_model_CreateModelDownloadUrlsRequest_descriptor =
-      getDescriptor().getMessageType(21);
+      getDescriptor().getMessageType(16);
     internal_static_fusion_ai_proto_model_CreateModelDownloadUrlsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_model_CreateModelDownloadUrlsRequest_descriptor,
         new java.lang.String[] { "ModuleId", "Version", });
     internal_static_fusion_ai_proto_model_CreateModelDownloadUrlsResponse_descriptor =
-      getDescriptor().getMessageType(22);
+      getDescriptor().getMessageType(17);
     internal_static_fusion_ai_proto_model_CreateModelDownloadUrlsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_fusion_ai_proto_model_CreateModelDownloadUrlsResponse_descriptor,
