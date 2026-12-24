@@ -36,6 +36,12 @@ class WorkbenchSiteRow extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>repeated string module_ids = 4 [json_name = "module_ids"];</code>
      */
     private $module_ids;
+    /**
+     * 本站注册 ID。一场站一条注册；参数卡 GET /sites/{registration_id} 用。
+     *
+     * Generated from protobuf field <code>string registration_id = 5 [json_name = "registration_id"];</code>
+     */
+    protected $registration_id = '';
 
     /**
      * Constructor.
@@ -49,6 +55,8 @@ class WorkbenchSiteRow extends \Google\Protobuf\Internal\Message
      *           展示标签，如「光伏 2.4MW」；可由应用拼装。
      *     @type string[] $module_ids
      *           本站已开通的 module_id 列表。
+     *     @type string $registration_id
+     *           本站注册 ID。一场站一条注册；参数卡 GET /sites/{registration_id} 用。
      * }
      */
     public function __construct($data = null)
@@ -149,6 +157,32 @@ class WorkbenchSiteRow extends \Google\Protobuf\Internal\Message
     {
         $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::STRING);
         $this->module_ids = $arr;
+
+        return $this;
+    }
+
+    /**
+     * 本站注册 ID。一场站一条注册；参数卡 GET /sites/{registration_id} 用。
+     *
+     * Generated from protobuf field <code>string registration_id = 5 [json_name = "registration_id"];</code>
+     * @return string
+     */
+    public function getRegistrationId()
+    {
+        return $this->registration_id;
+    }
+
+    /**
+     * 本站注册 ID。一场站一条注册；参数卡 GET /sites/{registration_id} 用。
+     *
+     * Generated from protobuf field <code>string registration_id = 5 [json_name = "registration_id"];</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setRegistrationId(string $var)
+    {
+        GPBUtil::checkString($var, true);
+        $this->registration_id = $var;
 
         return $this;
     }

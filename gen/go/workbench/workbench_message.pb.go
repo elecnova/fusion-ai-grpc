@@ -83,9 +83,11 @@ type WorkbenchSiteRow struct {
 	// 展示标签，如「光伏 2.4MW」；可由应用拼装。
 	Tags []string `protobuf:"bytes,3,rep,name=tags,proto3" json:"tags,omitempty"`
 	// 本站已开通的 module_id 列表。
-	ModuleIds     []string `protobuf:"bytes,4,rep,name=module_ids,proto3" json:"module_ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	ModuleIds []string `protobuf:"bytes,4,rep,name=module_ids,proto3" json:"module_ids,omitempty"`
+	// 本站注册 ID。一场站一条注册；参数卡 GET /sites/{registration_id} 用。
+	RegistrationId string `protobuf:"bytes,5,opt,name=registration_id,proto3" json:"registration_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *WorkbenchSiteRow) Reset() {
@@ -144,6 +146,13 @@ func (x *WorkbenchSiteRow) GetModuleIds() []string {
 		return x.ModuleIds
 	}
 	return nil
+}
+
+func (x *WorkbenchSiteRow) GetRegistrationId() string {
+	if x != nil {
+		return x.RegistrationId
+	}
+	return ""
 }
 
 type ListWorkbenchSitesResponse struct {
@@ -1087,14 +1096,15 @@ const file_workbench_workbench_message_proto_rawDesc = "" +
 	"\n" +
 	"!workbench/workbench_message.proto\x12\x19fusion.ai.proto.workbench\x1a\x1bbuf/validate/validate.proto\")\n" +
 	"\x19ListWorkbenchSitesRequest\x12\f\n" +
-	"\x01q\x18\x01 \x01(\tR\x01q\"t\n" +
+	"\x01q\x18\x01 \x01(\tR\x01q\"\x9e\x01\n" +
 	"\x10WorkbenchSiteRow\x12\x18\n" +
 	"\asite_id\x18\x01 \x01(\tR\asite_id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
 	"\x04tags\x18\x03 \x03(\tR\x04tags\x12\x1e\n" +
 	"\n" +
 	"module_ids\x18\x04 \x03(\tR\n" +
-	"module_ids\"]\n" +
+	"module_ids\x12(\n" +
+	"\x0fregistration_id\x18\x05 \x01(\tR\x0fregistration_id\"]\n" +
 	"\x1aListWorkbenchSitesResponse\x12?\n" +
 	"\x04rows\x18\x01 \x03(\v2+.fusion.ai.proto.workbench.WorkbenchSiteRowR\x04rows\"\xf5\x01\n" +
 	"\x16GetWorkbenchDayRequest\x12!\n" +
